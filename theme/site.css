@@ -27,9 +27,11 @@
 
 /* The shelf */
 .shelf h2,.menu h2{font-size:clamp(1.9rem,4vw,2.7rem)}
-.row{display:flex;align-items:flex-end;gap:clamp(18px,4vw,48px);margin-top:34px;padding:0 clamp(6px,3vw,36px)}
-.plank{height:26px;background:linear-gradient(var(--wood-lit) 0 7px,var(--wood) 7px 100%);border-radius:3px;box-shadow:0 12px 0 -2px #29160f}
-.cover{--c:#b32d2a;--spine:#8d1f1e;--edge:#d0514c;container-type:inline-size;position:relative;overflow:hidden;flex:none;width:clamp(150px,24vw,250px);aspect-ratio:2/3;background:var(--c);color:#fff4dc;text-decoration:none;border-radius:3px 7px 7px 3px;padding:14px 0 10px 14px;display:flex;flex-direction:column;box-shadow:7px 0 0 -2px #f0d9a8;transition:transform .2s}
+.row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:56px 0;margin-top:34px}
+/* Each slot carries its own piece of plank, so any number of books makes full shelves. */
+.slot{position:relative;display:flex;align-items:flex-end;justify-content:center;padding:0 12px 26px}
+.slot::after{content:"";position:absolute;inset:auto 0 0;height:26px;background:linear-gradient(var(--wood-lit) 0 7px,var(--wood) 7px 100%);box-shadow:0 10px 0 #29160f}
+.cover{--c:#b32d2a;--spine:#8d1f1e;--edge:#d0514c;container-type:inline-size;position:relative;overflow:hidden;flex:none;width:100%;max-width:226px;aspect-ratio:2/3;background:var(--c);color:#fff4dc;text-decoration:none;border-radius:3px 7px 7px 3px;padding:14px 0 10px 14px;display:flex;flex-direction:column;box-shadow:7px 0 0 -2px #f0d9a8;transition:transform .2s}
 .cover::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(90deg,var(--spine) 12px,var(--edge) 12px)}
 .cover:hover{transform:translateY(-8px)}
 .cover b{font:400 40cqw/.8 var(--display);color:var(--lamp);padding:4px 10px 0 12px}
@@ -37,11 +39,15 @@
 .cover span{font:400 max(.92rem,9.2cqw)/1.1 var(--display);padding:0 8px 0 12px}
 @container (max-width:185px){.cover span{display:none}.cover svg{margin-bottom:0}}
 .cover.teal{--c:var(--teal);--spine:#123f40;--edge:#4a8f8a}
-.cover.teal b{font-size:28cqw}
-.gap{flex:1;display:flex;align-items:flex-end;gap:5px;height:clamp(150px,24vw,250px);overflow:hidden}
+.cover.amber{--c:#8f4a18;--spine:#6a340d;--edge:#c47a3c}
+.cover.navy{--c:#27435c;--spine:#182c3e;--edge:#52789a}
+.cover.olive{--c:#5d5a25;--spine:#403e17;--edge:#8f8b47}
+.cover.green{--c:#2c5c3f;--spine:#1c3f2a;--edge:#5a9271}
+.cover.plum{--c:#4f2338;--spine:#351524;--edge:#8a4a68}
+.gap{flex:1;display:flex;align-items:flex-end;gap:5px;height:clamp(120px,20vw,220px);overflow:hidden}
 .gap i{flex:1 1 0;border:2px dashed #966a4b;border-bottom:0;border-radius:3px 3px 0 0}
-.cup{flex:none;width:clamp(74px,12vw,128px);height:auto;display:block}
-.under{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;margin-top:44px}
+.cup{flex:none;width:clamp(74px,12vw,128px);max-width:100%;height:auto;display:block}
+.under{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 56px;margin-top:44px}
 .under h3{font:400 1.3rem/1.15 var(--display);margin:0 0 8px}
 .under p{color:var(--muted);max-width:52ch}
 .under p+a{margin-top:16px}
@@ -66,9 +72,8 @@
   .hero .say{padding:14px 0 0}
   .under{grid-template-columns:minmax(0,1fr)}
   .menu ol{columns:1}
-  .gap i:nth-child(n+3){display:none}
+  .row{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 0}
 }
-@media(max-width:480px){.row{gap:20px;padding:0}.row .cover{flex:1 1 0}.gap,.cup{display:none}.under{gap:24px}}
 
 .under h3 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 .go{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
@@ -82,8 +87,9 @@
 /* Book page header: each book's own picture on its own colour */
 .scene.red{background:#8a2020}
 .scene.teal{background:#1b5558}
-.scene.red .ta-btn{background:var(--lamp);color:#331c12;box-shadow:0 4px 0 #b5791f}
-.scene.red .ta-btn:hover{background:#ffdf98}
+.scene.amber{background:#8f4a18}.scene.navy{background:#27435c}.scene.olive{background:#5d5a25}.scene.green{background:#2c5c3f}.scene.plum{background:#4f2338}
+.scene:not(.teal) .ta-btn{background:var(--lamp);color:#331c12;box-shadow:0 4px 0 #b5791f}
+.scene:not(.teal) .ta-btn:hover{background:#ffdf98}
 .scene .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
 .scene .say{padding:20px 0 76px;align-self:center}
 .scene svg{display:block;width:100%;height:auto;overflow:visible}

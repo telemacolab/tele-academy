@@ -1,0 +1,46 @@
+{
+  "book": {
+    "title": "The Manager's Path",
+    "author": "Camille Fournier",
+    "edition": "First edition, 2017",
+    "subtitle": "A Guide for Tech Leaders Navigating Growth and Change",
+    "cover": {
+      "mark": "PATH",
+      "text": "The Manager's Path",
+      "colour": "navy"
+    },
+    "details": {
+      "Published": "2017",
+      "Publisher": "O'Reilly Media",
+      "Pages": "244",
+      "ISBN": "9781491973899",
+      "Subjects": "Engineering management, careers"
+    },
+    "shelf": 4,
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781491973899"
+    }
+  },
+  "note": "Titles checked against library or publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "Management 101",
+    "Mentoring",
+    "Tech Lead",
+    "Managing People",
+    "Managing a Team",
+    "Managing Multiple Teams",
+    "Managing Managers",
+    "The Big Leagues",
+    "Bootstrapping Culture"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Management 101",
+      "summary": "What to expect from a manager, and what to bring yourself.",
+      "file": "01-management-101.html",
+      "picture": "Two people talking across a small table with a cup each."
+    }
+  ]
+}

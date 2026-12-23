@@ -53,7 +53,8 @@ def page(title, body, up, desc):
 
 def cover(book, attrs):
     c = book["cover"]
-    return (f'<a class="cover {c["colour"]}"{attrs}><b aria-hidden="true">{escape(c["mark"])}</b>{book["art"]}'
+    size = {1: 40, 2: 40, 3: 34}.get(len(c["mark"]), 28)  # of the cover's width, so short marks can be large
+    return (f'<a class="cover {c["colour"]}"{attrs}><b aria-hidden="true" style="font-size:{size}cqw">{escape(c["mark"])}</b>{book["art"]}'
             f'<span>{escape(c["text"])}</span></a>')
 
 
@@ -115,10 +116,13 @@ CUP = """<svg class="cup" viewBox="0 0 128 130" aria-hidden="true">
 def library(books):
     b = next(x for x in books if x["on_tree"])  # the tree shows the first book that has notes
     n = len(b["notes"])
-    covers = "".join(cover(x, f' href="books/{x["slug"]}.html" aria-label="{escape(x["title"])} by {escape(x["author"])}"') for x in books)
+    slots = [cover(x, f' href="books/{x["slug"]}.html" aria-label="{escape(x["title"])} by {escape(x["author"])}"') for x in books]
+    # Four to a shelf (two on a phone). Gaps stand in for books to come, and the cup ends the last shelf.
+    slots += ['<div class="gap" aria-hidden="true"><i style="height:88%"></i><i style="height:74%"></i><i style="height:94%"></i></div>'] * (-(len(slots) + 1) % 4) + [CUP]
+    covers = "".join(f'<div class="slot">{s}</div>' for s in slots)
     about = "\n    ".join(
         f'<div><h3><a href="books/{x["slug"]}.html">{escape(x["title"])}</a></h3><p>{escape(x["author"])}. {escape(x["edition"])}. '
-        + (f'{len(x["chapters"])} chapters, {"each" if len(x["notes"]) == len(x["chapters"]) else len(x["notes"])} with an interactive note.' if x["chapters"] else f'{len(x["notes"])} interactive notes, in order.')
+        + (f'{len(x["chapters"])} {x.get("unit", "chapters")}, {"each" if len(x["notes"]) == len(x["chapters"]) else len(x["notes"])} with an interactive note.' if x["chapters"] else f'{len(x["notes"])} interactive notes, in order.')
         + '</p></div>' for x in books)
     return page("Tele Academy", f"""<main>
 <section class="sky">
@@ -135,8 +139,7 @@ def library(books):
 </section>
 <section class="shelf band"><div class="wrap">
   <h2>On the shelf</h2>
-  <div class="row">{covers}<div class="gap" aria-hidden="true">{'<i style="height:88%"></i><i style="height:74%"></i><i style="height:94%"></i>'}</div>{CUP}</div>
-  <div class="plank"></div>
+  <div class="row">{covers}</div>
   <div class="under">
     {about}
   </div>
@@ -169,8 +172,8 @@ def book_page(b):
         start = link.format("out")
         if n:
             x = b["notes"][0]
-            start = f'<a class="ta-btn" href="../notes/{b["slug"]}/{x["file"]}">Open the {escape(x["title"])} note</a>' + start
-        head = f"<h2>In the book</h2>\n  <p>{len(b['chapters'])} chapters, {'each with a note' if n == len(b['chapters']) else f'{n} with a note so far'}.</p>"
+            start = f'<a class="ta-btn" href="../notes/{b["slug"]}/{x["file"]}">Open the note on {escape(x["title"])}</a>' + start
+        head = f"<h2>In the book</h2>\n  <p>{len(b['chapters'])} {b.get('unit', 'chapters')}, {'each with a note' if n == len(b['chapters']) else f'{n} with a note so far'}.</p>"
         by_number, rows = {x["number"]: x for x in b["notes"]}, ""
         for i, t in enumerate(b["chapters"], 1):
             x = by_number.get(i)
@@ -184,7 +187,7 @@ def book_page(b):
   <div style="padding:0 18px"><div class="book wrap">
     <div class="say">
       <h1>{escape(b['title'])}</h1>
-      <p>{escape(b['subtitle'])}</p>
+      {'<p>' + escape(b['subtitle']) + '</p>' if b.get('subtitle') else ''}
       <p>{escape(b['author'])}. {escape(b['edition'])}.</p>
       <div class="go">{start}</div>
     </div>
@@ -205,7 +208,7 @@ def note_page(b, i):
     x = b["notes"][i]
     src = (ROOT / "notes" / b["slug"] / x["file"]).read_text(encoding="utf-8")
     where = x["file"]
-    back = "All chapters" if b["chapters"] else f"All {len(b['notes'])} notes"
+    back = f"All {b.get('unit', 'chapters')}" if b["chapters"] else f"All {len(b['notes'])} notes"
     # Hosting leftovers from the platform the notes were first written on.
     src = sub1(r'<meta name="claude:search"[^>]*>\n', "", src, f"{where} search tag", optional=True)
     src = sub1(r'<script type="module">const h=self\.claude\?\.hot.*?</script>\n?|  window\.claude\?\.hot\?\.snapshot\([^\n]*\n  window\.claude\?\.hot\?\.ready[^\n]*\n', "__HOT__", src, f"{where} hot script", re.S, optional=True)
@@ -245,6 +248,7 @@ def main():
         d = json.loads(f.read_text(encoding="utf-8"))
         books.append({**d["book"], "notes": d["notes"], "chapters": d.get("chapters", []), "slug": f.parent.name,
                       "art": (f.parent / "art.svg").read_text(encoding="utf-8").strip()})
+    books.sort(key=lambda b: b.get("shelf", 99))  # left to right on the shelf; the first book gets the tree
     if not books:
         raise SystemExit("no books found in notes/")
     first = next(b for b in books if b["notes"])

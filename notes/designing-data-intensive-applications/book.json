@@ -1,5 +1,6 @@
 {
   "book": {
+    "shelf": 2,
     "title": "Designing Data-Intensive Applications",
     "author": "Martin Kleppmann and Chris Riccomini",
     "edition": "Second edition, 2026",

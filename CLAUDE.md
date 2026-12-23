@@ -45,10 +45,11 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 - Each tree window is one note. Marking a note as read lights its window. Marks live in the
   browser's localStorage under `tele-academy:stamps`, so they do not follow the owner to
   another device and are lost if site data is cleared.
-- The owner has two books for now, entered by hand in `notes/<book>/book.json`. The
+- The owner has seven books, entered by hand in `notes/<book>/book.json`. The
   Goodreads importer is not built and is not needed yet; it needs their real CSV first.
 - Each book folder has an `art.svg` (480 by 400, original artwork, drawn inline) used on its
-  shelf cover and page header, and a `cover` colour (`red` or `teal`) in `book.json`.
+  shelf cover and page header, and a `cover` colour in `book.json`:
+  `red`, `teal`, `amber`, `navy`, `olive`, `green` or `plum`, each defined in `theme/site.css`.
   Do not use publishers' cover images or O'Reilly's animal.
 - A book can also have a picture per note: `art/NN.svg` (480 by 240), with its description in the
   note's `picture` field in `book.json`. All 21 laws and all 14 DDIA chapters have one;
@@ -56,6 +57,13 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 - A book with `chapters` lists them all and links the ones that have a note; note numbers
   are chapter numbers. DDIA (second edition) has a draft
   for all 14 chapters, written from general knowledge and not checked against the book.
+- `shelf` in `book.json` sets the order on the shelf. The first book gets the tree, so keep the
+  21 laws at 1. `unit` replaces the word "chapters" (48 Laws uses "laws"). `subtitle` is optional
+  and is only for the book's real subtitle.
+- Five books are queued and not read yet: Developing the Leader Within You 2.0, The Manager's
+  Path, The Mom Test, Atomic Habits and The 48 Laws of Power. Each lists all its chapters and
+  has a draft note for the first one only. Notes for 48 Laws say what a law claims, how to spot
+  it being used on you, and what is worth keeping; they do not coach manipulation.
 - The owner rereads with this, and other people may use it as a reading aid. Each
   visitor's read marks are their own. Notes should support reading the book, not replace it.
 

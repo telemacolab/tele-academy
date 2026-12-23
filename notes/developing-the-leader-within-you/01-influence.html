@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Influence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; six colleagues and what each one does when you ask is the hero. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Developing the Leader Within You 2.0, chapter 1</p>
+  <h1>Influence</h1>
+  <p class="lede">Maxwell starts with one word: leadership is influence. A title can make people do what they must. It cannot make them want to, and it does not come with you when you leave the room.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.tick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.team{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.team li{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:9px 11px;font-size:.9rem}.team b,.team span{display:block}
+.team .extra{border-color:var(--liquid)}.team .extra span{color:var(--liquid);font-weight:600}.team .none span{color:var(--lost);font-weight:600}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Who follows you, and why?</h2>
+  <p>You ask six colleagues to help with something that is not strictly their job. Each has a different reason for saying yes. Choose what you have built with them so far, then try taking the title away.</p>
+  <span class="tag">Example team, made-up people</span>
+  <label class="tick"><input type="checkbox" id="t" checked><span>You have the title<small>They report to you</small></span></label>
+  <label class="tick"><input type="checkbox" id="p"><span>You know them as people<small>You listen, and they trust you</small></span></label>
+  <label class="tick"><input type="checkbox" id="r"><span>You deliver<small>The team has won things with you</small></span></label>
+  <label class="tick"><input type="checkbox" id="g"><span>You help them grow<small>They are better at their work because of you</small></span></label>
+  <ul class="team" id="team"></ul>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sE"></b><span>Give extra effort</span></div>
+    <div class="stat"><b class="num" id="sD"></b><span>Do only what they must</span></div>
+    <div class="stat"><b class="num" id="sN"></b><span>Do not follow</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Five levels</h2>
+  <p>Maxwell describes influence as steps, each resting on the one below. The names are his and the explanations are ours.</p>
+  <dl class="rows">
+    <div><dt>Position</dt><dd>People follow because they have to. Everyone starts here, and it is a poor place to stay.</dd></div>
+    <div><dt>Permission</dt><dd>People follow because they want to. This comes from trust, and it takes time.</dd></div>
+    <div><dt>Production</dt><dd>People follow because of what you have achieved together.</dd></div>
+    <div><dt>People development</dt><dd>People follow because of what you have done for them.</dd></div>
+    <div><dt>Pinnacle</dt><dd>People follow because of who you are and what you stand for. Few get here, and it takes years.</dd><dd>You stand on a different level with each person. The colleague you mentored and the one who joined on Monday do not see the same leader.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Influence without a title</h2>
+  <dl class="rows">
+    <div><dt>On a client's site</dt><dd>You cannot order a client's team to do anything. Everything you get done there runs on trust, results and how useful you are to them.</dd></div>
+    <div><dt>As the newest person</dt><dd>Prepare well, keep small promises, and make other people's work easier. Influence often starts before anyone notices.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Ask what happens when you are away.</strong> If work only moves while you are watching, you have compliance.</span></li>
+    <li><b>2</b><span><strong>Do not skip a step.</strong> Results without trust feel like being used. Trust without results feels like a nice chat.</span></li>
+    <li><b>3</b><span><strong>Spend it carefully.</strong> Every favour draws on what you have built. Unfair requests cost far more than fair ones.</span></li>
+    <li><b>4</b><span><strong>Pick one person.</strong> Choose someone whose support you need this month. Which level are you on with them, and what would the next one take?</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 1 of John C. Maxwell, <em>Developing the Leader Within You 2.0</em> (2018). Drafted from general knowledge and not yet checked against the book. The team is invented, and real people have more than one reason.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var T=[['Ana','p'],['Ben','r'],['Cleo','g'],['Dev','pr'],['Esme','pg'],['Finn','rg']],WHY={p:'trust',r:'results',g:'growth'};
+  function render(){var has={t:$('t').checked,p:$('p').checked,r:$('r').checked,g:$('g').checked},c={extra:0,must:0,none:0};
+    $('team').innerHTML=T.map(function(x){var ok=x[1].split('').every(function(k){return has[k]}),s=ok?'extra':has.t?'must':'none';c[s]++;
+      return '<li class="'+s+'"><b>'+x[0]+'</b>Looks for '+x[1].split('').map(function(k){return WHY[k]}).join(' and ')+'<span>'+{extra:'Glad to help',must:'Does the minimum',none:'Politely says no'}[s]+'</span></li>'}).join('');
+    $('sE').textContent=c.extra;$('sD').textContent=c.must;$('sN').textContent=c.none;$('sN').style.color=c.none?'var(--lost)':'';
+    $('verdict').textContent=c.extra===6?(has.t?'All six are with you. Now untick the title and see what changes.':'No title, and all six still follow. The title was never what they were following.'):
+      has.t&&!c.extra?'Everyone does as asked and nobody does more. That is what a title buys.':
+      !has.t&&!c.extra?'Without a title there is nothing here yet for anyone to follow.':
+      has.t?c.extra+' of 6 would go further for you. The others comply because they report to you, and would stop if you moved on.':
+      c.extra+' of 6 follow you with no title at all. The rest were only following the job.'}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

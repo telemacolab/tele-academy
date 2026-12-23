@@ -1,0 +1,85 @@
+{
+  "book": {
+    "title": "The 48 Laws of Power",
+    "author": "Robert Greene",
+    "edition": "Paperback edition, 2000",
+    "cover": {
+      "mark": "48",
+      "text": "The 48 Laws of Power",
+      "colour": "plum"
+    },
+    "details": {
+      "Published": "2000 (first edition 1998)",
+      "Publisher": "Penguin Books",
+      "Pages": "496",
+      "ISBN": "9780140280197",
+      "Subjects": "Power, strategy"
+    },
+    "shelf": 7,
+    "unit": "laws",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780140280197"
+    }
+  },
+  "note": "Titles checked against library or publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "Never Outshine the Master",
+    "Never Put Too Much Trust in Friends, Learn How to Use Enemies",
+    "Conceal Your Intentions",
+    "Always Say Less Than Necessary",
+    "So Much Depends on Reputation",
+    "Court Attention at All Cost",
+    "Get Others to Do the Work, but Always Take the Credit",
+    "Make Other People Come to You",
+    "Win Through Your Actions, Never Through Argument",
+    "Avoid the Unhappy and Unlucky",
+    "Learn to Keep People Dependent on You",
+    "Use Selective Honesty and Generosity",
+    "When Asking for Help, Appeal to Self-Interest",
+    "Pose as a Friend, Work as a Spy",
+    "Crush Your Enemy Totally",
+    "Use Absence to Increase Respect and Honor",
+    "Cultivate an Air of Unpredictability",
+    "Do Not Build Fortresses to Protect Yourself",
+    "Know Who You're Dealing With",
+    "Do Not Commit to Anyone",
+    "Seem Dumber Than Your Mark",
+    "Use the Surrender Tactic",
+    "Concentrate Your Forces",
+    "Play the Perfect Courtier",
+    "Re-Create Yourself",
+    "Keep Your Hands Clean",
+    "Play on People's Need to Believe",
+    "Enter Action with Boldness",
+    "Plan All the Way to the End",
+    "Make Your Accomplishments Seem Effortless",
+    "Control the Options",
+    "Play to People's Fantasies",
+    "Discover Each Man's Thumbscrew",
+    "Be Royal in Your Own Fashion",
+    "Master the Art of Timing",
+    "Disdain Things You Cannot Have",
+    "Create Compelling Spectacles",
+    "Think as You Like but Behave Like Others",
+    "Stir Up Waters to Catch Fish",
+    "Despise the Free Lunch",
+    "Avoid Stepping into a Great Man's Shoes",
+    "Strike the Shepherd and the Sheep Will Scatter",
+    "Work on the Hearts and Minds of Others",
+    "Disarm and Infuriate with the Mirror Effect",
+    "Preach the Need for Change, but Never Reform Too Much at Once",
+    "Never Appear Too Perfect",
+    "In Victory, Learn When to Stop",
+    "Assume Formlessness"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Never Outshine the Master",
+      "summary": "Being right in public can cost you. Know when, and why.",
+      "file": "01-never-outshine-the-master.html",
+      "picture": "A small person holding a very bright lamp beside a frowning king."
+    }
+  ]
+}

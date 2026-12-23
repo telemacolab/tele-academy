@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Management 101</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; twelve weeks as a row per worry, showing when it starts and when someone hears it, is the hero. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">The Manager's Path, chapter 1</p>
+  <h1>Management 101</h1>
+  <p class="lede">Before you manage anyone, you are managed. Fournier starts from that side of the table: what a good manager should give you, and what you have to bring yourself.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.wk{display:flex;flex-direction:column;gap:12px;list-style:none;margin:0;padding:0;font-size:.92rem}
+.wk div{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:3px;margin-top:4px}.wk i{height:18px;border-radius:3px;background:var(--bg)}
+.wk .w{background:var(--line)}.wk .l{background:var(--lost)}.wk .h{background:var(--liquid)}.wk em{font-style:normal;color:var(--muted)}
+.k{display:inline-block;width:13px;height:13px;border-radius:3px;vertical-align:-2px;margin-left:6px}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Twelve weeks of one-to-ones</h2>
+  <p>Over one quarter, five things start to bother you. Each is easy to sort out early and harder later. Choose how often you meet your manager, and what you talk about.</p>
+  <span class="tag">Example quarter, made-up worries</span>
+  <fieldset class="pick">
+    <legend>How often do you meet, one to one?</legend>
+    <label><input type="radio" name="f" id="f-4" value="4" checked><span>Every four weeks</span></label>
+    <label><input type="radio" name="f" id="f-2" value="2"><span>Every two weeks</span></label>
+    <label><input type="radio" name="f" id="f-1" value="1"><span>Every week</span></label>
+    <label><input type="radio" name="f" id="f-0" value="0"><span>When something comes up<small>"My door is always open"</small></span></label>
+  </fieldset><fieldset class="pick">
+    <legend>What fills the meeting?</legend>
+    <label><input type="radio" name="a" id="a-mine" value="mine" checked><span>Your list<small>You bring what is on your mind</small></span></label>
+    <label><input type="radio" name="a" id="a-status" value="status"><span>A status update<small>What you finished and what is next</small></span></label>
+  </fieldset>
+  <ul class="wk" id="wk"></ul>
+  <p class="cap">Weeks 1 to 12: <span class="k" style="background:var(--line)" aria-hidden="true"></span> on your mind <span class="k" style="background:var(--lost)" aria-hidden="true"></span> harder to fix <span class="k" style="background:var(--liquid)" aria-hidden="true"></span> talked about</p>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sE"></b><span>Heard in time</span></div>
+    <div class="stat"><b class="num" id="sL"></b><span>Heard late</span></div>
+    <div class="stat"><b class="num" id="sN"></b><span>Never heard</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">What to expect from a manager</h2>
+  <dl class="rows">
+    <div><dt>Regular time alone with you</dt><dd>It builds the trust you will need on a bad day, and gives small problems somewhere to go.</dd></div>
+    <div><dt>Feedback, soon and specific</dt><dd>Praise in public where you can. Criticism in private, close to when it happened. An annual review should hold no surprises.</dd></div>
+    <div><dt>Help to grow</dt><dd>Finding training, stretching work, and a clear picture of what the next level looks like.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">What to bring yourself</h2>
+  <dl class="rows">
+    <div><dt>Know what you want</dt><dd>Your manager can open doors. They cannot guess which ones you care about.</dd></div>
+    <div><dt>Give them a break</dt><dd>They are a person with their own pressures and will get things wrong. Bring a suggestion with the problem when you have one.</dd></div>
+    <div><dt>Choose your manager with care</dt><dd>When you weigh up a job, weigh up the person too. A good manager can matter more than a good project.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Own the agenda.</strong> Keep a running note and add to it all week. Five minutes of preparation changes the whole meeting.</span></li>
+    <li><b>2</b><span><strong>Ask for feedback by name.</strong> "What is one thing I could have done better in Tuesday's demo?" gets an answer. "Any feedback?" gets a shrug.</span></li>
+    <li><b>3</b><span><strong>Send status another way.</strong> Write it down, and save the conversation for things that need one.</span></li>
+    <li><b>4</b><span><strong>Take notes for later.</strong> You are learning what helps and what hurts from the receiving end. That is worth writing down before you manage someone.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> Google studied its own managers from 2008, partly to test whether they mattered at all. They did: teams with great managers were happier and more productive. Its higher-scoring managers were more likely to hold frequent one-to-ones. <a href="https://rework.withgoogle.com/en/guides/managers-coach-managers-to-coach">Google's guide</a> describes how the best ones ran them.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 1 of Camille Fournier, <em>The Manager's Path</em> (2017). Drafted from general knowledge and not yet checked against the book. The quarter and its worries are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  // what, week it starts, last week it is still easy to fix
+  var I=[['Unsure what matters most',1,3],['Want to lead a project',2,6],['Friction with a teammate',4,5],['Pay feels unfair',6,10],['Thinking of leaving',8,11]];
+  function render(){var f=+val('f'),st=val('a')==='status',e=0,l=0;
+    $('wk').innerHTML=I.map(function(x){var h=0;if(f&&!st)h=(Math.floor(x[1]/f)+1)*f;if(h>12)h=0;if(h)h<=x[2]?e++:l++;var s='';
+      for(var w=1;w<=12;w++)s+='<i class="'+(w<x[1]||h&&w>h?'':w===h?'h':w>x[2]?'l':'w')+'"></i>';
+      return '<li>'+x[0]+' <em>'+(h?(h<=x[2]?'heard in week '+h:'heard late, in week '+h):'never came up')+'</em><div aria-hidden="true">'+s+'</div></li>'}).join('');
+    var n=5-e-l;$('sE').textContent=e;$('sL').textContent=l;$('sN').textContent=n;$('sL').style.color=l?'var(--lost)':'';$('sN').style.color=n?'var(--lost)':'';
+    $('verdict').textContent=!f?'The door was open and nobody walked through it. It is hard to book a meeting to say you are unhappy.':
+      st?'You met '+12/f+' times and none of this came up. The slot was full of things an email could have said.':
+      f===1?'Everything was heard while it was still small. Most weeks the meeting was short.':
+      f===2?'Nearly everything was caught. Friction with a teammate moves faster than two weeks.':
+      'Your manager hears about it in the end, but '+l+' of 5 had already grown. In the last one, you were nearly out of the door.'}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

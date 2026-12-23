@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mom Test</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; two owners answering the same question side by side is the hero. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">The Mom Test, chapter 1</p>
+  <h1>The Mom Test</h1>
+  <p class="lede">Ask your mum if your idea is good and she will say yes, because she loves you. Fitzpatrick's point is that the question was bad. Ask about people's lives instead of your idea, and even your mum can tell you something useful.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.say2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.say2>div{background:var(--bg);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:6px}.say2 b{font:700 1.05rem/1.2 var(--display)}.say2 small{color:var(--muted);font-size:.84rem}
+@media(max-width:430px){.say2{grid-template-columns:1fr}}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">One question, two café owners</h2>
+  <p>You want to build an app that plans staff shifts. Rosa loses hours to it every week and would pay. Theo has three staff who always work the same days, and never would. Both are polite. Can your question tell them apart?</p>
+  <span class="tag">Example owners, made-up answers</span>
+  <fieldset class="pick">
+    <legend>What do you ask?</legend>
+    <label><input type="radio" name="q" id="q-good" value="good" checked><span>Do you think it's a good idea?</span></label>
+    <label><input type="radio" name="q" id="q-buy" value="buy"><span>Would you buy an app that did this?</span></label>
+    <label><input type="radio" name="q" id="q-price" value="price"><span>How much would you pay for it?</span></label>
+    <label><input type="radio" name="q" id="q-last" value="last"><span>How did you plan last week's shifts?</span></label>
+    <label><input type="radio" name="q" id="q-tried" value="tried"><span>What have you tried to make it easier?</span></label>
+    <label><input type="radio" name="q" id="q-cost" value="cost"><span>What happens when it goes wrong?</span></label>
+  </fieldset>
+  <div class="say2"><div><b>Rosa</b><small>Really has the problem</small><p id="a1"></p></div><div><b>Theo</b><small>Does not</small><p id="a2"></p></div></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sK"></b><span>Questions tried</span></div>
+    <div class="stat"><b class="num" id="sW"></b><span>That told them apart</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">The three rules in short</h2>
+  <dl class="rows">
+    <div><dt>Talk about their life</dt><dd>Leave your idea out of it. Once you mention it, people start looking after your feelings.</dd></div>
+    <div><dt>Ask about the past</dt><dd>What someone did last Tuesday is a fact. What they would do next year is a guess, and usually a kind one.</dd></div>
+    <div><dt>Listen more than you talk</dt><dd>If you are explaining, you are not learning.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Questions worth swapping</h2>
+  <dl class="rows">
+    <div><dt>"Would you use this?"</dt><dd>Try: how are you dealing with it now?</dd></div>
+    <div><dt>"What features do you want?"</dt><dd>Try: why do you want that? What would it let you do?</dd><dd>People know their problems well. Designing the answer is your job.</dd></div>
+    <div><dt>"Is this a big problem?"</dt><dd>Try: what did you do the last time it happened?</dd><dd>If they never looked for a fix, it may not hurt enough to pay for one.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Distrust compliments.</strong> "Love it!" feels like progress and tells you nothing. Thank them, and go back to what they do today.</span></li>
+    <li><b>2</b><span><strong>Follow the money and the time.</strong> A clumsy spreadsheet someone fills in every Friday is better evidence than any praise.</span></li>
+    <li><b>3</b><span><strong>Hope to be proved wrong.</strong> Learning that nobody needs it costs you a coffee now. Later it costs a year.</span></li>
+    <li><b>4</b><span><strong>Use it at work too.</strong> When a client asks for a feature, ask what happened the last time they needed it. The request and the need are often different.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> In one experiment, some people were asked whether they would buy a health service at a stated price, and others were really offered it. Of the first group 38% said yes. Of the second, 12% bought. People who said they were "definitely sure" came much closer to the truth. <a href="https://www.sciencedirect.com/science/article/abs/pii/S0167629601000753">The study</a> was published in 2001.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 1 of Rob Fitzpatrick, <em>The Mom Test</em> (2013). Drafted from general knowledge and not yet checked against the book. The owners, the app and their answers are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var A={good:['"Oh, lovely idea! You should definitely do it."','"Oh, lovely idea! You should definitely do it."',0,'Both say the same kind thing. You would leave happy and know nothing.'],
+    buy:['"Yes, I think I would."','"Sure, why not? Sounds handy."',0,'Two promises about the future, and neither costs anything. Theo means it kindly and will never buy.'],
+    price:['"Maybe ten a month?"','"Ten a month sounds fair."',0,'You have a number that looks like data. Nobody has paid it, and one of them never will.'],
+    last:['"Sunday night, two hours, and then two people swapped and I did it again."','"I didn\'t. It\'s the same every week."',1,'Now you can hear the difference. You did not mention an app, and Theo has just saved you a year.'],
+    tried:['"Two apps and a spreadsheet. The spreadsheet almost works."','"Nothing, really. It\'s never come up."',1,'Rosa is already spending effort on this. Someone who has looked for a fix is far more likely to buy one.'],
+    cost:['"Last month nobody opened up on a Saturday. I lost the morning\'s takings."','"I suppose I\'d ring someone?"',1,'Rosa has a story and Theo has a guess. The story also tells you what the problem is worth to her.']},tried={};
+  function render(){var q=val('q'),a=A[q];tried[q]=a[2];$('a1').textContent=a[0];$('a2').textContent=a[1];var k=Object.keys(tried);
+    $('sK').textContent=k.length+' of 6';$('sW').textContent=k.filter(function(x){return tried[x]}).length;
+    $('verdict').textContent=a[3]+(k.length===6?' That is all six: the three about your idea told you nothing, and the three about their week told you everything.':'')}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

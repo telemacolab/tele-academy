@@ -4,7 +4,7 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 
 **[Open the live site](https://telemacolab.github.io/tele-academy/)**
 
-![The home page: a tree with 21 round windows above a shelf holding two books](docs/home.png)
+![The home page: a tree with 21 round windows above two shelves holding seven books](docs/home.png)
 
 ## What is in it
 
@@ -12,12 +12,20 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 |---|---|
 | *The 21 Irrefutable Laws of Leadership*, John C. Maxwell | 21 of 21 laws |
 | *Designing Data-Intensive Applications*, second edition, Martin Kleppmann and Chris Riccomini | 14 of 14 chapters |
+| *Developing the Leader Within You 2.0*, John C. Maxwell | 1 of 10 chapters |
+| *The Manager's Path*, Camille Fournier | 1 of 9 chapters |
+| *The Mom Test*, Rob Fitzpatrick | 1 of 8 chapters |
+| *Atomic Habits*, James Clear | 1 of 20 chapters |
+| *The 48 Laws of Power*, Robert Greene | 1 of 48 laws |
+
+The last five are next on the reading list. Their opening notes are ready, and the rest are added as the reading gets there.
 
 Every note has a working model you can change, not only text. A few to try:
 
 - **Sharding:** split a shop's orders across machines, then add one and see how much data has to move.
 - **Transactions:** put the steps of two overlapping jobs in any order and see which orders go wrong.
 - **Data Models:** ask one book club the same question as tables, documents and a graph.
+- **The Mom Test:** ask two café owners the same question and see which questions tell them apart.
 - **The Law of the Lid:** move two sliders and watch how leadership limits results.
 
 ![The Sharding note: controls for splitting orders, and one overloaded machine](docs/sharding.png)

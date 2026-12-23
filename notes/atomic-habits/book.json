@@ -1,0 +1,57 @@
+{
+  "book": {
+    "title": "Atomic Habits",
+    "author": "James Clear",
+    "edition": "First edition, 2018",
+    "subtitle": "An Easy & Proven Way to Build Good Habits & Break Bad Ones",
+    "cover": {
+      "mark": "1%",
+      "text": "Atomic Habits",
+      "colour": "green"
+    },
+    "details": {
+      "Published": "October 2018",
+      "Publisher": "Avery",
+      "Pages": "320",
+      "ISBN": "9780735211292",
+      "Subjects": "Habits, behaviour"
+    },
+    "shelf": 6,
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780735211292"
+    }
+  },
+  "note": "Titles checked against library or publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "The Surprising Power of Atomic Habits",
+    "How Your Habits Shape Your Identity (and Vice Versa)",
+    "How to Build Better Habits in 4 Simple Steps",
+    "The Man Who Didn't Look Right",
+    "The Best Way to Start a New Habit",
+    "Motivation Is Overrated; Environment Often Matters More",
+    "The Secret to Self-Control",
+    "How to Make a Habit Irresistible",
+    "The Role of Family and Friends in Shaping Your Habits",
+    "How to Find and Fix the Causes of Your Bad Habits",
+    "Walk Slowly, but Never Backward",
+    "The Law of Least Effort",
+    "How to Stop Procrastinating by Using the Two-Minute Rule",
+    "How to Make Good Habits Inevitable and Bad Habits Impossible",
+    "The Cardinal Rule of Behavior Change",
+    "How to Stick with Good Habits Every Day",
+    "How an Accountability Partner Can Change Everything",
+    "The Truth About Talent (When Genes Matter and When They Don't)",
+    "The Goldilocks Rule: How to Stay Motivated in Life and Work",
+    "The Downside of Creating Good Habits"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "The Surprising Power of Atomic Habits",
+      "summary": "Tiny changes pile up. Most people stop before it shows.",
+      "file": "01-surprising-power-of-atomic-habits.html",
+      "picture": "A row of five pots, from a bare seed to a tall plant."
+    }
+  ]
+}

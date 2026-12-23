@@ -1,0 +1,47 @@
+{
+  "book": {
+    "title": "Developing the Leader Within You 2.0",
+    "author": "John C. Maxwell",
+    "edition": "Revised edition, 2018",
+    "subtitle": "Essential Wisdom for Today's Generation of Leaders",
+    "cover": {
+      "mark": "2.0",
+      "text": "Developing the Leader Within You",
+      "colour": "amber"
+    },
+    "details": {
+      "Published": "January 2018",
+      "Publisher": "HarperCollins Leadership",
+      "Pages": "256",
+      "ISBN": "9780718073992",
+      "Subjects": "Leadership, personal growth"
+    },
+    "shelf": 3,
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780718073992"
+    }
+  },
+  "note": "Titles checked against library or publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "Influence",
+    "Priorities",
+    "Character",
+    "Creating Positive Change",
+    "Problem Solving",
+    "Attitude",
+    "Serving People",
+    "Vision",
+    "Self-Discipline",
+    "Personal Growth"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Influence",
+      "summary": "A title gets the minimum. Influence gets the rest.",
+      "file": "01-influence.html",
+      "picture": "A person walking ahead with a lantern while three others follow."
+    }
+  ]
+}

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Never Outshine the Master</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a small table of what happens to the idea, the trust and the credit is the hero. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">The 48 Laws of Power, law 1</p>
+  <h1>Never Outshine the Master</h1>
+  <p class="lede">Greene's first law says that making the person above you look small is dangerous, even when you are right. You do not have to like that to find it useful. It explains some bad meetings, and it helps you see when someone is using it on you.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.out{display:grid;gap:8px;list-style:none;margin:0;padding:0}.out li{display:flex;justify-content:space-between;gap:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.out b{text-align:right;color:var(--liquid)}.out .bad{color:var(--lost)}.out .mid{color:var(--ink)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">You spot a flaw in the boss's plan</h2>
+  <p>Your manager is presenting a plan to a client. You can see a problem with it, and you have a better idea. Choose who you work for and how you raise it.</p>
+  <span class="tag">Example meeting, simplified</span>
+  <fieldset class="pick">
+    <legend>Your manager is</legend>
+    <label><input type="radio" name="m" id="m-sec" value="sec" checked><span>Secure<small>Likes being challenged</small></span></label>
+    <label><input type="radio" name="m" id="m-ins" value="ins"><span>Easily threatened<small>Hears a correction as an attack</small></span></label>
+  </fieldset><fieldset class="pick">
+    <legend>You</legend>
+    <label><input type="radio" name="h" id="h-pub" value="pub" checked><span>Correct the plan in front of the client</span></label>
+    <label><input type="radio" name="h" id="h-shut" value="shut"><span>Say nothing</span></label>
+    <label><input type="radio" name="h" id="h-give" value="give"><span>Hand over the idea and let them present it as their own</span></label>
+    <label><input type="radio" name="h" id="h-priv" value="priv"><span>Raise it in private first, then present it together</span></label>
+  </fieldset>
+  <ul class="out" id="out"></ul>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">How to read this book</h2>
+  <p>Greene collects what people have done to win and keep power, and much of it is manipulative. These notes treat each law in three ways.</p>
+  <dl class="rows">
+    <div><dt>What it claims</dt><dd>People with power want to feel secure in it. Show them up and they may turn on you, whatever your intentions.</dd></div>
+    <div><dt>How to spot it used on you</dt><dd>Praise that arrives just before a request. Someone who always lets you think it was your idea. A colleague who agrees in the room and disagrees in the corridor.</dd></div>
+    <div><dt>The version worth keeping</dt><dd>Do not embarrass people in public. Bring bad news early and in private. Neither asks you to hide your ability or to flatter anyone.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Where the law goes wrong</h2>
+  <dl class="rows">
+    <div><dt>It assumes a weak boss</dt><dd>Good leaders want people who are better than they are. Hiding your work from one of those only holds you back.</dd></div>
+    <div><dt>It is costly when safety is at stake</dt><dd>If the plan could hurt someone, embarrassment is a small price. Say it there and then.</dd></div>
+    <div><dt>It can bury the truth</dt><dd>A team that protects the boss's feelings stops telling the boss things.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Correct the plan, protect the person.</strong> "Can we check the timing on step three?" does the job without a scene.</span></li>
+    <li><b>2</b><span><strong>No surprises.</strong> Tell your manager before the meeting. Most people can take bad news and few can take an ambush.</span></li>
+    <li><b>3</b><span><strong>Keep an honest record.</strong> Sharing credit is generous. Losing it every time is a pattern, so write down what you contributed.</span></li>
+    <li><b>4</b><span><strong>Turn it round.</strong> If you lead people, thank the first person who corrects you in public. Everyone will be watching what happens to them.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> Greene's example is Nicolas Fouquet, finance minister to Louis XIV, who gave a dazzling party for the king on 17 August 1661 and was arrested on 5 September. It is a neat story, but the party was not the start of it. <a href="https://gallica.bnf.fr/essentiels/fontaine/fouquet-brillant-protecteur">France's national library</a> says the decision had been made more than three months before the arrest. Check the history in this book before you repeat it.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to law 1 of Robert Greene, <em>The 48 Laws of Power</em> (1998). Drafted from general knowledge and not yet checked against the book. The meeting is invented, and real managers are rarely one type or the other.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  // idea, trust, credit: [text, class]; then what to say
+  var G='',B='bad',M='mid',D={
+    sec:{pub:[['Used',G],['Holds, after a wince',M],['Clear to everyone',G],'It works, because this manager can take it. The client still saw your side disagree, so a word beforehand would have been better.'],
+      shut:[['Lost',B],['Unchanged, for now',M],['None',B],'You protected someone who did not need it, and the client got the weaker plan. If the flaw surfaces later, they will ask why you kept quiet.'],
+      give:[['Used',G],['Good',G],['Nobody knows',B],'The client wins. But this manager would have been glad to name you, so you gave that up for nothing.'],
+      priv:[['Used, and improved',G],['Stronger',G],['Shared openly',G],'The best result here. The plan is better, nobody was ambushed, and people know what you did.']},
+    ins:{pub:[['Rejected, though right',B],['Badly hurt',B],['Remembered, unkindly',B],'This is the law in action. You were right, and the plan still went ahead. The client pays for that as well as you.'],
+      shut:[['Lost',B],['Unchanged',M],['None',B],'You are safe today. The client has a flawed plan, and you are now part of the reason.'],
+      give:[['Used',G],['Warm',G],['Nobody knows',B],'This is what Greene would suggest. It works once or twice. As a habit it makes your work invisible, so keep a record and think about how long you want to stay.'],
+      priv:[['Used',G],['Holds',M],['Partly yours',M],'You gave them time to make it theirs without giving it away. It is slower and less satisfying, and the client gets the better plan.']}};
+  function render(){var o=D[val('m')][val('h')];$('out').innerHTML=['The better idea','Your manager\'s trust','Credit for your work'].map(function(t,i){return '<li><span>'+t+'</span><b class="'+o[i][1]+'">'+o[i][0]+'</b></li>'}).join('');$('verdict').textContent=o[3]}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

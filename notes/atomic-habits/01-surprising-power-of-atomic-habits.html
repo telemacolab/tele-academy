@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Surprising Power of Atomic Habits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a curve that looks flat for weeks and then climbs is the hero. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Atomic Habits, chapter 1</p>
+  <h1>The Surprising Power of Atomic Habits</h1>
+  <p class="lede">A small improvement is hard to notice on the day you make it. Clear's opening argument is that small changes pile up on top of each other, for better or worse, and that most people stop just before it shows.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+.plot{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}
+.plot text{font:500 14px var(--body);fill:var(--muted)}
+@media(max-width:560px){.plot text{font-size:25px}}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">One per cent a day</h2>
+  <p>Say you get a tiny bit better at something each time you practise, and each gain builds on the last. Change the numbers and watch how long nothing seems to happen.</p>
+  <span class="tag">A sum, not a prediction</span>
+  <fieldset class="pick">
+    <legend>What happens on a practice day?</legend>
+    <label><input type="radio" name="c" id="c-0.01" value="0.01" checked><span>1% better</span></label>
+    <label><input type="radio" name="c" id="c-0.005" value="0.005"><span>Half a per cent better</span></label>
+    <label><input type="radio" name="c" id="c--0.01" value="-0.01"><span>1% worse<small>A bad habit counts too</small></span></label>
+  </fieldset>
+  <div class="slide"><label for="k">Days a week you do it: <span class="num" id="kT"></span></label><input type="range" id="k" min="1" max="7" step="1" value="7"></div>
+  <div class="slide"><label for="d">Look at day: <span class="num" id="dT"></span></label><input type="range" id="d" min="0" max="365" step="5" value="30"></div>
+  <svg class="plot" id="plot" viewBox="0 0 560 256" role="img"></svg>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sX"></b><span>Your level, starting from 1</span></div>
+    <div class="stat"><b class="num" id="sY"></b><span>Level after a year</span></div>
+    <div class="stat"><b class="num" id="s2"></b><span>Days until it doubles</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Why people stop too early</h2>
+  <dl class="rows">
+    <div><dt>The flat part</dt><dd>Early on, effort is obvious and results are not. Clear calls this stretch a plateau: the work is being stored up and has not shown yet.</dd></div>
+    <div><dt>Goals and systems</dt><dd>A goal is the result you want. A system is what you do on an ordinary Tuesday. Everyone in a race has the same goal, so the goal cannot be what separates them.</dd><dd>Goals choose the direction. Systems do the moving.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Where the picture stops being true</h2>
+  <dl class="rows">
+    <div><dt>Nothing grows like this for ever</dt><dd>Nobody becomes 37 times better at running. Real skills slow down as you improve, and good days and bad days get in the way.</dd></div>
+    <div><dt>What to keep from it</dt><dd>Direction matters more than size at the start. A small thing you still do in a year beats a big thing you gave up in a month.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Make it almost too small.</strong> Two pages, five minutes, one test. You are practising turning up.</span></li>
+    <li><b>2</b><span><strong>Judge the direction.</strong> In the first weeks, count the days you did it. Leave results for later.</span></li>
+    <li><b>3</b><span><strong>Look for the quiet minus.</strong> One late night or one skipped review hardly matters. The one you repeat does.</span></li>
+    <li><b>4</b><span><strong>Fix the setup.</strong> If a habit keeps failing, change when, where or how it happens before you blame yourself.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> Researchers in London followed 96 people building a daily habit. Among those whose progress could be modelled well, it took a median of 66 days to become close to automatic, but anywhere from 18 to 254. Missing a single day made no real difference. <a href="https://onlinelibrary.wiley.com/doi/full/10.1002/ejsp.674">The 2010 study</a> is a good answer to anyone who promises 21 days.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 1 of James Clear, <em>Atomic Habits</em> (2018). Drafted from general knowledge and not yet checked against the book. The percentages show how small changes add up. They do not predict anyone's progress.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  function level(c,k,d){return Math.pow(1+c,d*k/7)}
+  function fmt(x){return x>=10?x.toFixed(1):x.toFixed(2)}
+  function render(){var c=+val('c'),k=+$('k').value,d=+$('d').value,end=level(c,k,365),now=level(c,k,d),top=Math.max(2,end)*1.08,X=function(t){return 40+t/365*500},Y=function(v){return 215-v/top*190},p='';
+    for(var t=0;t<=365;t+=5)p+=(t?'L':'M')+X(t).toFixed(1)+' '+Y(level(c,k,t)).toFixed(1);
+    var col=c<0?'var(--lost)':'var(--liquid)';
+    $('plot').innerHTML='<path d="M40 215H540" stroke="var(--ink)" stroke-width="2"/><path d="M40 '+Y(1)+'H540" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 6"/><path d="'+p+'" fill="none" stroke="'+col+'" stroke-width="5" stroke-linecap="round"/><path d="M'+X(d)+' 215V'+Y(now)+'" stroke="var(--ink)" stroke-width="2"/><circle cx="'+X(d)+'" cy="'+Y(now)+'" r="8" fill="'+col+'" stroke="var(--ink)" stroke-width="2.5"/><text x="40" y="243">Day 0</text><text x="540" y="243" text-anchor="end">Day 365</text><text x="536" text-anchor="end" y="'+(c>0&&Y(1)<180?Y(1)+25:Y(1)-8)+'">Where you started</text>';
+    $('plot').setAttribute('aria-label','Level over a year. Day '+d+': '+fmt(now)+'. Day 365: '+fmt(end)+'.');
+    $('kT').textContent=k;$('dT').textContent=d;$('sX').textContent=fmt(now);$('sY').textContent=fmt(end);$('sX').style.color=c<0&&d?'var(--lost)':'';
+    var dbl=c>0?Math.ceil(Math.log(2)/Math.log(1+c)*7/k):0;$('s2').textContent=!dbl?'Never':dbl>365?'Over a year':dbl;
+    $('verdict').textContent=!d?'Day one. There is nothing to see yet.':c<0?(now>.8?'You have slipped a little, and hardly anyone would notice. That is why it is easy to carry on.':'You are at '+Math.round(now*100)+'% of where you began. No single day did this.'):
+      now<1.5?'After '+d+' days the line has barely left the ground. This is where most people decide it is not working.':
+      now<4?'Now it shows. The steps are the same size as before, but each one builds on a higher floor.':
+      'This is the part people see from outside, and they often call it sudden. It took '+d+' days.'}
+  on(render);render();
+})();
+</script>
+</body>
+</html>
