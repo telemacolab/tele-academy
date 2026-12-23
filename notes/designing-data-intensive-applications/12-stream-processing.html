@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stream Processing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; pairs of bars per ten minutes are the hero: what was sold beside what was counted. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 12</p>
+  <h1>Stream Processing</h1>
+  <p class="lede">A stream is a pile of input that never ends. Orders, clicks and sensor readings keep coming, and you want answers while they do. The hard question is when you have seen enough to answer.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+.bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:0;list-style:none;text-align:center;font-size:.86rem}
+.bars div{display:flex;align-items:flex-end;justify-content:center;gap:6px;height:150px;border-bottom:2px solid var(--ink)}
+.bars i{width:34px;font:700 1rem/1 var(--body);display:flex;align-items:flex-start;justify-content:center;padding-top:6px;border-radius:5px 5px 0 0;border:2px solid var(--ink);border-bottom:0}
+.bars .m{background:var(--bg);color:var(--ink)}.bars .c{background:var(--liquid);color:var(--surface)}.bars .off .c{background:var(--lost)}
+.k{display:inline-block;width:13px;height:13px;border:2px solid var(--ink);border-radius:3px;vertical-align:-2px;margin-left:6px}.k.c{background:var(--liquid)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Orders that turn up late</h2>
+  <p>A café counts its orders every ten minutes. Staff in the garden take orders on tablets, and when the signal drops, orders are sent later. Fourteen orders are made in half an hour.</p>
+  <span class="tag">Example café, made-up orders</span>
+  <fieldset class="pick">
+    <legend>Which time counts?</legend>
+    <label><input type="radio" name="b" id="b-arr" value="arr" checked><span>When the order reached the server</span></label>
+    <label><input type="radio" name="b" id="b-made" value="made"><span>When the order was made</span></label>
+  </fieldset>
+  <div class="slide" id="ws"><label for="wait">Wait for late orders: <span class="num" id="wT"></span></label><input type="range" id="wait" min="0" max="15" step="1" value="0"></div>
+  <ul class="bars" id="bars"></ul>
+  <p class="cap"><span class="k" aria-hidden="true"></span> really made <span class="k c" aria-hidden="true"></span> counted, red when it is wrong</p>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sB"></b><span>Ten-minute counts that are right</span></div>
+    <div class="stat"><b class="num" id="sM"></b><span>Orders left out</span></div>
+    <div class="stat"><b class="num" id="sD"></b><span>Minutes before a count is final</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Two ways to carry the messages</h2>
+  <dl class="rows">
+    <div><dt>A queue that forgets</dt><dd>Each message goes to one worker and is deleted once handled. Good for jobs to be done, such as sending emails.</dd><dd>The price: you cannot go back and look again.</dd></div>
+    <div><dt>A log that remembers</dt><dd>Messages are kept in order, and each reader remembers how far it has got. New readers can start from the beginning.</dd><dd>The price: storage, and one slow message holds up those behind it in the same part of the log.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Things you can do with a stream</h2>
+  <dl class="rows">
+    <div><dt>Watch</dt><dd>Raise an alarm when a pattern appears, such as three failed payments in a minute.</dd></div>
+    <div><dt>Count</dt><dd>Keep totals per minute or per hour, as in the model above.</dd></div>
+    <div><dt>Keep copies fresh</dt><dd>Treat every change in a database as an event, and let the search index and the cache follow along. This is called change data capture.</dd></div>
+    <div><dt>Join</dt><dd>Match an order with its payment when either may arrive first. You have to remember one while waiting for the other.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Record when it happened.</strong> Save the time of the event itself as well as the time it reached you. You cannot work it out later.</span></li>
+    <li><b>2</b><span><strong>Say how late is too late.</strong> That is a business decision. A live dashboard and a tax report need different answers.</span></li>
+    <li><b>3</b><span><strong>Decide what happens to stragglers.</strong> Drop them and count how many, or publish a corrected total. Pick one on purpose.</span></li>
+    <li><b>4</b><span><strong>Expect repeats.</strong> After a crash, some messages are handled twice. Make a second handling harmless.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> As LinkedIn grew, each new data system needed its own pipelines to the others, a tangle that grows with the square of the number of systems. Jay Kreps describes the answer: send everything through one shared log that any system can read at its own pace. That work became Kafka, and by late 2013 it carried over 60 billion new messages a day there. <a href="https://engineering.linkedin.com/distributed-systems/log-what-every-software-engineer-should-know-about-real-time-datas-unifying">His essay</a> is a classic.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 12 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The café and its orders are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  // [minute made, minute it reached the server]
+  var O=[[1,1],[3,3],[6,7],[9,12],[8,23],[11,11],[13,14],[16,16],[19,21],[17,24],[22,22],[25,26],[28,29],[27,36]];
+  function render(){var made=val('b')==='made',w=+$('wait').value,real=[0,0,0],got=[0,0,0],miss=0;
+    O.forEach(function(o){var r=Math.floor(o[0]/10),a=Math.floor(o[1]/10);real[r]++;if(made){if(o[1]<=r*10+10+w)got[r]++;else miss++}else if(a<3)got[a]++;else miss++});
+    var ok=real.filter(function(x,i){return x===got[i]}).length;
+    $('wait').disabled=!made;$('ws').style.opacity=made?1:.5;$('wT').textContent=made?w+(w===1?' minute':' minutes'):'not used';$('wait').setAttribute('aria-valuetext',w+' minutes');
+    $('bars').innerHTML=real.map(function(x,i){return '<li class="'+(x===got[i]?'':'off')+'"><div aria-hidden="true"><i class="m" style="height:'+x*22+'px">'+x+'</i><i class="c" style="height:'+got[i]*22+'px">'+got[i]+'</i></div><span>9:'+i+'0 to 9:'+(i+1)+'0<span class="vh">: '+x+' made, '+got[i]+' counted</span></span></li>'}).join('');
+    $('sB').textContent=ok+' of 3';$('sB').style.color=ok<3?'var(--lost)':'';$('sM').textContent=miss;$('sD').textContent=made?w:0;
+    $('verdict').textContent=!made?'The chart shows business picking up towards 9:30. It did not. The signal came back and old orders arrived in a rush.':
+      ok===3?'Every count is right. The price is that nobody sees a final number until '+w+' minutes after each period ends.':
+      miss>3?'Orders now land in the right ten minutes, but counting stops '+(w?'a minute after':'the moment')+' each period ends, so '+miss+' late ones are left out.':
+      'Better. '+miss+(miss===1?' order is':' orders are')+' still too late to count. Waiting longer catches more and makes the answer older.'}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Trouble with Distributed Systems</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; two panels, what the till sees and what really happened, are the hero. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 9</p>
+  <h1>The Trouble with Distributed Systems</h1>
+  <p class="lede">On one machine, things mostly work or they do not. Across a network, part of a system can fail while the rest carries on, and often nobody can tell which part. Good designs start by accepting that.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.tick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:4px}.two b{font-size:.85rem;color:var(--muted)}.two p{font-weight:600}
+@media(max-width:430px){.two{grid-template-columns:1fr}}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">The till hears nothing</h2>
+  <p>A café's till asks the bank to charge a customer. Five seconds pass with no answer. Choose what went wrong, then choose what the till should do.</p>
+  <span class="tag">Example café, simplified payment</span>
+  <fieldset class="pick">
+    <legend>What really happened?</legend>
+    <label><input type="radio" name="w" id="w-lost" value="lost" checked><span>The request got lost<small>The bank never heard about it</small></span></label>
+    <label><input type="radio" name="w" id="w-slow" value="slow"><span>The bank is just slow<small>It will finish the charge in a minute</small></span></label>
+    <label><input type="radio" name="w" id="w-reply" value="reply"><span>The answer got lost<small>The charge went through</small></span></label>
+  </fieldset><fieldset class="pick">
+    <legend>What does the till do?</legend>
+    <label><input type="radio" name="a" id="a-wait" value="wait" checked><span>Keep waiting</span></label>
+    <label><input type="radio" name="a" id="a-stop" value="stop"><span>Give up and say it failed</span></label>
+    <label><input type="radio" name="a" id="a-again" value="again"><span>Ask again</span></label>
+  </fieldset>
+  <label class="tick"><input type="checkbox" id="key"><span>Put the same order number on every try<small>The bank ignores an order it has already charged</small></span></label>
+  <div class="two"><div><b>What the till sees</b><p>No answer after 5 seconds.</p></div><div><b>What really happened</b><p id="real"></p></div></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sT"></b><span>Times the customer is charged</span></div>
+    <div class="stat"><b class="num" id="sS"></b><span>What the customer is told</span></div>
+    <div class="stat"><b class="num" id="sR"></b><span>Causes this plan gets right</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Three things you cannot fully trust</h2>
+  <dl class="rows">
+    <div><dt>The network</dt><dd>A message can be lost, delayed, or arrive after you stopped waiting. A timeout tells you that no answer came. It does not tell you why.</dd></div>
+    <div><dt>The clock</dt><dd>Every machine's clock is a little wrong, and corrections can make it jump, even backwards. Two machines' times cannot safely tell you which event came first.</dd><dd>For measuring how long something took, use a clock that only moves forward.</dd></div>
+    <div><dt>Your own attention</dt><dd>A program can freeze for seconds without noticing, then carry on as if no time had passed. Anything it believed before the pause may be out of date.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Who is in charge?</h2>
+  <p>One machine holds the only key to the store room, then freezes. The others wait, decide it is gone, and give the key to someone else. Then the first one wakes up.</p>
+  <dl class="rows">
+    <div><dt>Let the group decide</dt><dd>A machine cannot be the judge of its own health. Leave it to a majority of the group.</dd></div>
+    <div><dt>Number the keys</dt><dd>Each new key gets a higher number, called a fencing token. The store room remembers the highest it has seen and turns away anything lower.</dd><dd>The sleeper's old key no longer works, even if it still believes it is in charge.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Make repeating safe.</strong> If doing something twice is the same as doing it once, a missing answer stops being frightening. Just ask again.</span></li>
+    <li><b>2</b><span><strong>Choose timeouts with care.</strong> Too short, and you give up on machines that are only busy. Too long, and people stare at a spinner. Measure real delays before you pick.</span></li>
+    <li><b>3</b><span><strong>Wait a little longer each time.</strong> If thousands of clients all retry at once, they can knock over a service that was about to recover.</span></li>
+    <li><b>4</b><span><strong>Do not order events by clock time.</strong> Use a counter or a log to say what came first.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> At midnight UTC as 2017 began, a leap second was added to the world's clocks. Some Cloudflare servers measured a wait that came out below zero, a value the code assumed was impossible, and their DNS software crashed. At its peak it affected about 0.2% of DNS queries. <a href="https://blog.cloudflare.com/how-and-why-the-leap-second-affected-cloudflare-dns/">Their write-up</a> names the cause: a belief that time cannot go backwards.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 9 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The café, the bank and the payment are invented and simplified.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var REAL={lost:'The request never arrived. Nobody has been charged.',slow:'The bank has the request and will charge in a minute.',reply:'The bank charged the customer. Its answer vanished.'};
+  function run(w,a,key){var first=w==='lost'?0:1;
+    if(a==='wait')return {n:first,told:w==='slow'?'Paid':'Nothing'};
+    if(a==='stop')return {n:first,told:'Failed'};
+    return {n:first&&!key?2:1,told:'Paid'}}
+  function good(o){return o.n===1&&o.told==='Paid'||o.n===0&&o.told==='Failed'}
+  function render(){var w=val('w'),a=val('a'),k=$('key').checked,o=run(w,a,k),g=['lost','slow','reply'].filter(function(x){return good(run(x,a,k))}).length;
+    $('real').textContent=REAL[w];$('sT').textContent=o.n;$('sT').style.color=o.n>1?'var(--lost)':'';
+    $('sS').textContent=o.told;$('sS').style.color=good(o)?'':'var(--lost)';$('sR').textContent=g+' of 3';$('sR').style.color=g<3?'var(--lost)':'';
+    $('verdict').textContent=a==='wait'?(w==='slow'?'This time patience pays off. With either of the other causes, the till would wait for ever.':'No answer is coming, so the till waits for ever. '+(w==='reply'?'The customer has paid and nobody at the counter knows.':'Nobody has paid.')):
+      a==='stop'?(w==='lost'?'Giving up happens to be right, but the till is only guessing. With the other two causes, the customer has paid and is told it failed.':'The customer is told it failed, and their money is taken anyway.'):
+      k?'Asking again is now safe whatever went wrong. The till still does not know what happened, and it no longer needs to.':
+      w==='lost'?'Asking again works here. With the other two causes, the same button charges the customer twice.':'The customer is charged twice. The till did what seemed sensible, with no way to know better.'}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

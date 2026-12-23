@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Consistency and Consensus</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; the machines themselves are the hero, standing on either side of a cut in the network. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 10</p>
+  <h1>Consistency and Consensus</h1>
+  <p class="lede">Several machines often need to act as one: a single leader, a single owner of a username, a single last seat sold. Getting them to agree, and stay agreed when some of them vanish, is called consensus.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+.net{display:flex;gap:10px;align-items:stretch}
+.side{flex:1 1 0;background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center}
+.side.yes{border-color:var(--liquid)}.side p{font-size:.88rem;font-weight:600}
+.side div{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.node{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:var(--liquid);color:var(--surface);font:700 1.05rem var(--body);cursor:pointer}
+.node.off{background:none;color:var(--muted);border-style:dashed;text-decoration:line-through}
+.cut{width:0;border-left:4px dashed var(--lost)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Cut the network in two</h2>
+  <p>A few machines share one job: deciding who gets the last concert ticket. Cut the network between them, or tap a machine to switch it off, and see who may still decide.</p>
+  <span class="tag">Example ticket shop, simplified</span>
+  <fieldset class="pick">
+    <legend>How many machines?</legend>
+    <label><input type="radio" name="m" id="m-3" value="3"><span>Three</span></label>
+    <label><input type="radio" name="m" id="m-4" value="4"><span>Four</span></label>
+    <label><input type="radio" name="m" id="m-5" value="5" checked><span>Five</span></label>
+  </fieldset><fieldset class="pick">
+    <legend>Who may sell the ticket?</legend>
+    <label><input type="radio" name="r" id="r-maj" value="maj" checked><span>Only a group with more than half<small>Counting every machine, even the ones that are off</small></span></label>
+    <label><input type="radio" name="r" id="r-any" value="any"><span>Any group that is still running<small>Keep selling, whatever happens</small></span></label>
+  </fieldset>
+  <div class="slide"><label for="cut">Machines cut off from the rest: <span class="num" id="cT"></span></label><input type="range" id="cut" min="0" max="4" step="1" value="2"></div>
+  <div class="net" id="net"></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sG"></b><span>Groups that can sell the ticket</span></div>
+    <div class="stat"><b class="num" id="sF"></b><span>Machines that can stop before sales do</span></div>
+    <div class="stat"><b class="num" id="sN"></b><span>Machines needed to agree</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">What people mean by consistent</h2>
+  <dl class="rows">
+    <div><dt>As if there were one copy</dt><dd>Once anyone has seen the new value, everyone who looks afterwards sees it too. The formal name is linearizability.</dd><dd>The price: machines must talk before answering, so replies are slower and some stop when the network is cut.</dd></div>
+    <div><dt>Causes before effects</dt><dd>Nobody sees an answer before its question. Unrelated events may appear in any order. This is weaker, and it can keep working through a cut.</dd></div>
+    <div><dt>Everyone gets there eventually</dt><dd>Copies agree once changes stop. Until then, two people can see different things.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">One problem in many disguises</h2>
+  <p>These sound different, but a solution to one can be turned into a solution to the others.</p>
+  <dl class="rows">
+    <div><dt>Choose one leader</dt><dd>Exactly one machine takes the writes, and the rest accept it.</dd></div>
+    <div><dt>Hand out a name once</dt><dd>Two people ask for the same username, and only one gets it.</dd></div>
+    <div><dt>Keep one shared list</dt><dd>Every machine adds the same entries in the same order. Most consensus software works like this inside.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Borrow it, do not build it.</strong> Consensus is famously easy to get almost right. Use a well-tested service such as etcd or ZooKeeper.</span></li>
+    <li><b>2</b><span><strong>Use an odd number.</strong> Four machines survive one failure, the same as three. The fourth adds cost and no safety.</span></li>
+    <li><b>3</b><span><strong>Keep it for small, vital facts.</strong> Who leads, who holds a lock, what the settings are. Agreeing on every page view is slow and pointless.</span></li>
+    <li><b>4</b><span><strong>Ask what a wrong answer costs.</strong> Selling one seat twice may need this. A like count that is briefly behind does not.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> In November 2020 a network switch at Cloudflare half failed. One of three etcd machines could no longer reach the leader, but could still reach the third machine. It kept calling elections that settled nothing, and the group could not accept changes until the switch recovered. <a href="https://blog.cloudflare.com/a-byzantine-failure-in-the-real-world">Their post-mortem</a> shows that real networks do not always break as neatly as the model above.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 10 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The ticket shop is invented, and real systems also have to run elections and recover their data.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var off={};
+  function render(){var n=+val('m'),maj=val('r')==='maj',c=$('cut');c.max=n-1;var k=+c.value,need=Math.floor(n/2)+1;
+    var g=k?[[],[]]:[[]];for(var i=1;i<=n;i++)g[k&&i>k?1:0].push(i);
+    var can=g.map(function(x){var up=x.filter(function(i){return !off[i]}).length;return maj?up>=need:up>0}),cnt=can.filter(Boolean).length;
+    $('net').innerHTML=g.map(function(x,j){return '<div class="side '+(can[j]?'yes':'')+'"><div>'+x.map(function(i){return '<button type="button" class="node'+(off[i]?' off':'')+'" data-i="'+i+'" aria-pressed="'+!off[i]+'" aria-label="Machine '+i+(off[i]?', off':', running')+'">'+i+'</button>'}).join('')+'</div><p>'+(can[j]?'Can sell the ticket':'Must wait')+'</p></div>'}).join('<span class="cut" aria-hidden="true"></span>');
+    $('cT').textContent=k||'none';c.setAttribute('aria-valuetext',k?k+' of '+n:'none');
+    var bad=Object.keys(off).filter(function(i){return off[i]&&i<=n}).length;
+    $('sG').textContent=cnt;$('sG').style.color=cnt===1?'':'var(--lost)';$('sF').textContent=maj?n-need:n-1;$('sN').textContent=maj?need+' of '+n:'Any 1';
+    $('verdict').textContent=cnt===2?'Both sides sell the same ticket, and neither knows. When the network heals, two people will be standing at one seat. This is called split brain.':
+      cnt===0?(bad===n?'Every machine is off.':'No group has '+need+' running machines, so everyone waits. Nothing is sold, but nothing is sold twice.'):
+      maj?(k||bad?'One group has at least '+need+' running machines, so it carries on. Two groups can never both hold more than half, so the ticket is sold once.':'Everyone is connected and the group can decide. Now cut the network or switch a machine off.'):
+      k?'Only one side is still running, so there is no clash yet. If the other side were up, it would sell the ticket too.':'With no cut, this rule looks fine. Move the slider to see the danger.'}
+  $('net').addEventListener('click',function(e){var b=e.target.closest('.node');if(!b)return;var i=b.dataset.i;off[i]=!off[i];render();var f=document.querySelector('.node[data-i="'+i+'"]');if(f)f.focus()});
+  on(render);render();
+})();
+</script>
+</body>
+</html>

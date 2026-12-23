@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doing the Right Thing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; forty places on a care programme are the hero, coloured by town. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 14</p>
+  <h1>Doing the Right Thing</h1>
+  <p class="lede">Every table of data about people is about people. The systems in this book can decide who gets a loan, a job or a doctor's time. Building them well includes asking whether they should work that way at all.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+.dots{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--liquid);border:2px solid var(--liquid)}.dots i.s{background:none;border:5px solid var(--lost)}
+.k{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--liquid);vertical-align:-2px;margin-left:6px}.k.s{background:none;border:4px solid var(--lost)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Who gets the extra care?</h2>
+  <p>A clinic has 40 places for patients who need extra care. Northside and Southside each have 100 patients, and the two towns are exactly as ill as each other. Southside is a long bus ride away, so its patients see a doctor less often.</p>
+  <span class="tag">Example clinic, made-up patients</span>
+  <fieldset class="pick">
+    <legend>What does the computer go by?</legend>
+    <label><input type="radio" name="g" id="g-cost" value="cost" checked><span>Money spent on them last year<small>Easy to get, and sicker people usually cost more</small></span></label>
+    <label><input type="radio" name="g" id="g-ill" value="ill"><span>How ill they are<small>Harder to collect</small></span></label>
+  </fieldset>
+  <div class="slide"><label for="gap">Less spent on an equally ill Southside patient: <span class="num" id="gT"></span></label><input type="range" id="gap" min="0" max="60" step="5" value="30"></div>
+  <div class="dots" id="dots" role="img"></div>
+  <p class="cap">The 40 places <span class="k" aria-hidden="true"></span> Northside <span class="k s" aria-hidden="true"></span> Southside</p>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sN"></b><span>Places for Northside</span></div>
+    <div class="stat"><b class="num" id="sS"></b><span>Places for Southside</span></div>
+    <div class="stat"><b class="num" id="sM"></b><span>Of the 40 most ill, left out</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">How a fair-looking system goes wrong</h2>
+  <dl class="rows">
+    <div><dt>The stand-in</dt><dd>You cannot measure what you care about, so you use something close. The gap between the two lands on somebody.</dd></div>
+    <div><dt>The echo</dt><dd>A model learns from past decisions, including the unfair ones, and repeats them with confidence.</dd></div>
+    <div><dt>The loop</dt><dd>A low score makes life harder, which lowers the next score. The system then looks as if it was right all along.</dd></div>
+    <div><dt>The shrug</dt><dd>"The computer decided" is not an answer. Someone chose the data, the goal and the cut-off, and a person affected should be able to ask why.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Whose data is it?</h2>
+  <dl class="rows">
+    <div><dt>Agreeing means understanding</dt><dd>Ticking a box to use something you need is not much of a choice, above all when nobody can say what the data will be used for later.</dd></div>
+    <div><dt>Data can become a liability</dt><dd>It can be stolen, sold with the company, or demanded by a government not yet elected. What you never collected cannot leak.</dd></div>
+    <div><dt>Deleting is a feature</dt><dd>People ask to be forgotten, and in many places the law backs them. Logs, backups and copies make that hard unless it was planned for.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Say what the number stands in for.</strong> Write it down: "we use X because we cannot see Y". Then ask who has a different X for the same Y.</span></li>
+    <li><b>2</b><span><strong>Check results by group.</strong> An overall score can look excellent while one group does badly. You only find out by looking.</span></li>
+    <li><b>3</b><span><strong>Collect less, keep it for less time.</strong> For each field, name the use and the day it will be deleted. If you cannot, leave it out.</span></li>
+    <li><b>4</b><span><strong>Leave a way to object.</strong> Give people a reason, a person to talk to, and a real chance of changing the outcome.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> In 2019 researchers studied a tool used in US health care to choose patients for extra help. It predicted cost, and less money was spent on Black patients than on equally sick White patients. Correcting for that would have raised the share of Black patients picked for help from 17.7% to 46.5%. <a href="https://pubmed.ncbi.nlm.nih.gov/31649194/">The study</a> found that the choice of what to predict caused the bias.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 14 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The clinic, its towns and its patients are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  function render(){var ill=val('g')==='ill',gap=+$('gap').value/100,p=[],i;
+    for(i=1;i<=100;i++){p.push({t:'n',need:i,score:i});p.push({t:'s',need:i,score:ill?i:i*(1-gap)})}
+    // equal scores are shared out between the towns in turn
+    p.sort(function(a,b){return b.score-a.score||(a.need!==b.need?b.need-a.need:(a.need%2?1:-1)*(a.t<b.t?1:-1))});
+    var got=p.slice(0,40),s=got.filter(function(x){return x.t==='s'}).length,miss=40-got.filter(function(x){return x.need>80}).length,low=Math.min.apply(null,got.filter(function(x){return x.t==='n'}).map(function(x){return x.need}));
+    $('gT').textContent=Math.round(gap*100)+'%';$('gap').setAttribute('aria-valuetext',Math.round(gap*100)+'%');
+    $('dots').innerHTML=got.map(function(x,i){return '<i class="'+(i>=40-s?'s':'')+'"></i>'}).join('');$('dots').setAttribute('aria-label',(40-s)+' places for Northside, '+s+' for Southside');
+    $('sN').textContent=40-s;$('sS').textContent=s;$('sS').style.color=s<16?'var(--lost)':'';$('sM').textContent=miss;$('sM').style.color=miss?'var(--lost)':'';
+    $('verdict').textContent=ill?'The places go to the 40 people who need them most, however little was spent on them before. Moving the slider now changes nothing.':
+      gap===0?'With equal spending, money is a fair guide to illness. Nobody would spot a problem, because there is not one yet.':
+      s===0?'Not one place goes to Southside, although it is just as ill. The computer never saw which town anyone lives in.':
+      'The computer never saw which town anyone lives in, yet Southside gets '+s+' of 40 places. '+miss+' of the most ill people are passed over, because less was spent on them last year.'}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

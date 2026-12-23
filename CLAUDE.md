@@ -52,9 +52,8 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   note's `picture` field in `book.json`. All 21 laws and all 14 DDIA chapters have one;
   add the description when a chapter's note is written.
 - A book with `chapters` lists them all and links the ones that have a note; note numbers
-  are chapter numbers. DDIA (second edition) has drafts for chapters 1 (Trade-Offs), 2 (Nonfunctional Requirements),
-  3 (Data Models), 6 (Replication),
-  7 (Sharding) and 8 (Transactions), written from general knowledge and not checked against the book.
+  are chapter numbers. DDIA (second edition) has a draft
+  for all 14 chapters, written from general knowledge and not checked against the book.
 - The owner rereads with this, and other people may use it as a reading aid. Each
   visitor's read marks are their own. Notes should support reading the book, not replace it.
 

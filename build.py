@@ -118,7 +118,7 @@ def library(books):
     covers = "".join(cover(x, f' href="books/{x["slug"]}.html" aria-label="{escape(x["title"])} by {escape(x["author"])}"') for x in books)
     about = "\n    ".join(
         f'<div><h3><a href="books/{x["slug"]}.html">{escape(x["title"])}</a></h3><p>{escape(x["author"])}. {escape(x["edition"])}. '
-        + (f'{len(x["chapters"])} chapters, {len(x["notes"])} with an interactive note.' if x["chapters"] else f'{len(x["notes"])} interactive notes, in order.')
+        + (f'{len(x["chapters"])} chapters, {"each" if len(x["notes"]) == len(x["chapters"]) else len(x["notes"])} with an interactive note.' if x["chapters"] else f'{len(x["notes"])} interactive notes, in order.')
         + '</p></div>' for x in books)
     return page("Tele Academy", f"""<main>
 <section class="sky">
@@ -128,7 +128,7 @@ def library(books):
       <h1>Tele Academy</h1>
       <p>A library in a tree, with the coffee on. Pull up a chair and go back through a book.</p>
       <a class="ta-btn" href="books/{b['slug']}.html">Open the notes</a>
-      <p class="lit" data-count="{b['slug']}" data-total="{n}" data-none="{n} windows, one for each note. Finish one and its window lights up." data-some="windows lit. Pick a dark one to read next." data-all="All {n} windows lit.">{n} windows, one for each note. Finish one and its window lights up.</p>
+      <p class="lit" data-count="{b['slug']}" data-total="{n}" data-none="{n} windows, one for each note on {escape(b['title'])}. Finish one and its window lights up." data-some="windows lit. Pick a dark one to read next." data-all="All {n} windows lit.">{n} windows, one for each note on {escape(b['title'])}. Finish one and its window lights up.</p>
     </div>
     {tree(b)}
   </div>
@@ -170,7 +170,7 @@ def book_page(b):
         if n:
             x = b["notes"][0]
             start = f'<a class="ta-btn" href="../notes/{b["slug"]}/{x["file"]}">Open the {escape(x["title"])} note</a>' + start
-        head = f"<h2>In the book</h2>\n  <p>{len(b['chapters'])} chapters, {n} with a note so far.</p>"
+        head = f"<h2>In the book</h2>\n  <p>{len(b['chapters'])} chapters, {'each with a note' if n == len(b['chapters']) else f'{n} with a note so far'}.</p>"
         by_number, rows = {x["number"]: x for x in b["notes"]}, ""
         for i, t in enumerate(b["chapters"], 1):
             x = by_number.get(i)

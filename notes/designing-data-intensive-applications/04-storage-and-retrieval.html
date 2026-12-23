@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Storage and Retrieval</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a notebook and a pile of sorted files is the hero, with the places a lookup touches outlined. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 4</p>
+  <h1>Storage and Retrieval</h1>
+  <p class="lede">A database does two jobs: keep what you give it, and find it again. Whatever makes one job quicker tends to make the other dearer, so the way data is laid out on disk should follow the work you do most.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.tick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.store{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px;list-style:none;margin:0;padding:0}
+.store>li{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:8px 10px;font-size:.88rem}
+.store>li.hit{border-color:var(--lost)}
+.store>li.got{border-color:var(--liquid)}
+.store b{display:block;font-size:.82rem}.store em{display:block;font-style:normal;font-size:.8rem;color:var(--muted);min-height:1.3em}
+.store span{display:flex;justify-content:space-between;gap:6px}.store .old{color:var(--muted);text-decoration:line-through}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Save fast, tidy later</h2>
+  <p>A café saves its prices the quick way. New prices go in a notebook in memory. When it holds four drinks, they are copied into a sorted file on disk, and that file is never edited again.</p>
+  <span class="tag">Example café, made-up prices</span>
+  <ul class="store" id="store"></ul>
+  <div class="acts">
+    <button class="btn main" type="button" id="save">Save the next price</button>
+    <button class="btn" type="button" id="tidy">Merge the files</button>
+    <button class="btn" type="button" id="reset">Start again</button>
+  </div>
+  <fieldset class="pick">
+    <legend>Look up a price</legend>
+    <label><input type="radio" name="q" id="q-latte" value="latte" checked><span>Latte<small>Its price changes all the time</small></span></label>
+    <label><input type="radio" name="q" id="q-scone" value="scone"><span>Scone<small>Saved once, long ago</small></span></label>
+    <label><input type="radio" name="q" id="q-muffin" value="muffin"><span>Muffin<small>Never on the menu</small></span></label>
+  </fieldset>
+  <label class="tick"><input type="checkbox" id="hint"><span>Keep a small hint of what each file holds<small>It can say "not here" without opening the file</small></span></label>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sC"></b><span>Places searched for this price</span></div>
+    <div class="stat"><b class="num" id="sL"></b><span>Prices kept on disk</span></div>
+    <div class="stat"><b class="num" id="sW"></b><span>Prices written to disk so far</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Two ways to keep things sorted</h2>
+  <dl class="rows">
+    <div><dt>Write new files, merge later</dt><dd>This is the model above, known as a log-structured or LSM design. Saving is quick because nothing on disk is edited.</dd><dd>The price: a lookup may visit several files, and merging has to keep up with the saving.</dd></div>
+    <div><dt>Edit pages in place</dt><dd>A B-tree keeps fixed-size pages, and each one points to the next, like signs in a library. A lookup follows a few signs to the right page.</dd><dd>The price: one small change rewrites a whole page. The change is also written to a log first, in case of a crash.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Finding one thing, or adding up everything</h2>
+  <p>A till looks up one order. A manager wants the average of every order this year. Those jobs like different layouts.</p>
+  <dl class="rows">
+    <div><dt>Rows together</dt><dd>Everything about one order sits side by side. Good for opening or changing a single order.</dd></div>
+    <div><dt>Columns together</dt><dd>All the prices sit side by side, all the dates sit side by side. A report reads only the columns it needs, and similar values pack down small.</dd><dd>The price: changing a single order touches many places, so changes are gathered up and written in bulk.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>An index is a trade.</strong> It speeds up some questions, takes up space, and slows down every save. Add one for a question you really ask.</span></li>
+    <li><b>2</b><span><strong>Know your mix.</strong> Count reads, saves and big reports before choosing. A setting that is perfect for one is often poor for another.</span></li>
+    <li><b>3</b><span><strong>Give the tidying room.</strong> Merging uses the same disk as your customers. Leave spare capacity for it and watch whether it falls behind.</span></li>
+    <li><b>4</b><span><strong>Keep big reports away from the till.</strong> A separate copy, laid out in columns, lets analysts ask anything without slowing sales.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> By early 2022 Discord kept trillions of messages on 177 Cassandra machines, which store data much like the model above. Merging often fell behind, so reads grew slower. The team would take a machine out of service to let it catch up, then bring it back. <a href="https://discord.com/blog/how-discord-stores-trillions-of-messages">Their account</a> describes the move to 72 machines running a different database.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 4 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The café, its prices and its files are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var PLAN=['Latte','Scone','Tea','Mocha'],LOOP=['Latte','Tea','Cocoa','Juice','Latte','Mocha','Cocoa','Tea'],CAP=4,MOST=6,s;
+  function next(){var i=s.n++;var k=i<4?PLAN[i]:LOOP[(i-4)%8];s.mem[k]=(3+i/10).toFixed(2);
+    if(Object.keys(s.mem).length===CAP){s.files.unshift(s.mem);s.wrote+=CAP;s.mem={};s.last='flush'}else s.last='save'}
+  function fresh(){s={n:0,mem:{},files:[],wrote:0,last:''};for(var i=0;i<14;i++)next();s.last=''}
+  function merge(){var all={};s.files.slice().reverse().forEach(function(f){for(var k in f)all[k]=f[k]});s.files=[all];s.wrote+=Object.keys(all).length;s.last='merge'}
+  function render(){
+    var q={latte:'Latte',scone:'Scone',muffin:'Muffin'}[val('q')],hint=$('hint').checked,places=[s.mem].concat(s.files),found=-1,searched=0,seen={};
+    $('store').innerHTML=places.map(function(f,i){
+      var mark='',cls='';
+      if(found<0){if(i&&hint&&!(q in f))mark='Skipped: not here';else{searched++;if(q in f){found=i;cls='got';mark='Found it'}else{cls='hit';mark='Searched'}}}
+      var rows=Object.keys(f).sort().map(function(k){var old=seen[k];seen[k]=1;return '<span class="'+(old?'old':'')+'"><i style="font-style:normal">'+k+'</i><i style="font-style:normal" class="num">'+f[k]+'</i></span>'}).join('');
+      return '<li class="'+cls+'"><b>'+(i?'File '+(s.files.length-i+1):'Notebook')+'</b><em>'+mark+'</em>'+(rows||'<span>Empty</span>')+'</li>'}).join('');
+    var disk=s.files.reduce(function(a,f){return a+Object.keys(f).length},0),stale=disk-Object.keys(s.files.reduce(function(a,f){for(var k in f)a[k]=1;return a},{})).length;
+    $('sC').textContent=searched;$('sC').style.color=searched>3?'var(--lost)':'';$('sL').textContent=disk;$('sW').textContent=s.wrote;
+    $('save').disabled=s.files.length>=MOST;$('save').textContent=s.files.length>=MOST?'Merge first':'Save the next price';$('tidy').disabled=s.files.length<2;
+    var t=s.last==='merge'?'The files are now one, and old prices are gone. That tidy-up wrote '+Object.keys(s.files[0]).length+' prices to disk again. ':s.last==='flush'?'The notebook was full, so it became a new file. ':'';
+    t+=found===0?q+' is in the notebook, so nothing on disk was opened.':
+      found>0?(searched<3?q+' turned up quickly, in '+searched+(searched===1?' place.':' places.'):q+' was saved long ago, so the search worked back through '+searched+' places.'):
+      hint?'There is no muffin, and the hints ruled out every file without opening one.':'There is no muffin, but the only way to be sure was to search everywhere.';
+    if(stale>0)t+=' '+stale+(stale===1?' price on disk is':' prices on disk are')+' out of date and just taking up space.';
+    $('verdict').textContent=t}
+  $('save').addEventListener('click',function(){next();render()});$('tidy').addEventListener('click',function(){merge();render()});
+  $('reset').addEventListener('click',function(){fresh();render()});on(render);fresh();render();
+})();
+</script>
+</body>
+</html>

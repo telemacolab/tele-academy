@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encoding and Evolution</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one record drawn as labelled boxes is the hero, with what each version of the app makes of it below. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 5</p>
+  <h1>Encoding and Evolution</h1>
+  <p class="lede">Software is never updated everywhere at once. For a while old and new versions run side by side, and data saved years ago is still there. The format you choose decides whether they can still understand each other.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.rec{display:flex;flex-wrap:wrap;gap:6px;margin:0;padding:0;list-style:none}
+.rec li{border:2px solid var(--ink);border-radius:6px;padding:4px 10px;background:var(--bg);font-weight:600}.rec small{color:var(--muted);font-weight:400;margin-right:6px}
+.way{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
+.way h3{font:700 1.05rem/1.2 var(--display);margin:0}.way p b{color:var(--liquid)}.way p b.bad{color:var(--lost)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Change the order form</h2>
+  <p>A café's app saves each order as a few labelled fields: a name and a drink. You want to change the form. Half the tablets have the new app and half still run the old one.</p>
+  <span class="tag">Example café, simplified format</span>
+  <fieldset class="pick">
+    <legend>What changes?</legend>
+    <label><input type="radio" name="c" id="c-opt" value="opt" checked><span>Add an optional note<small>Such as "oat milk". Fine if it is missing</small></span></label>
+    <label><input type="radio" name="c" id="c-req" value="req"><span>Add a table number that must be there<small>The new app refuses an order without one</small></span></label>
+    <label><input type="radio" name="c" id="c-ren" value="ren"><span>Rename "drink" to "item"<small>Same meaning, nicer word</small></span></label>
+    <label><input type="radio" name="c" id="c-reu" value="reu"><span>Reuse the drink field for the table<small>Nobody sells drinks here any more</small></span></label>
+  </fieldset><fieldset class="pick">
+    <legend>How are fields labelled?</legend>
+    <label><input type="radio" name="f" id="f-num" value="num" checked><span>By number<small>The number is saved, and each app knows the name for it</small></span></label>
+    <label><input type="radio" name="f" id="f-name" value="name"><span>By name<small>The word itself is saved, as in JSON</small></span></label>
+  </fieldset>
+  <div class="way"><h3>New app saves, old app reads</h3><ul class="rec" id="r1"></ul><p id="v1"></p></div>
+  <div class="way"><h3>Old app saves, new app reads</h3><ul class="rec" id="r2"></ul><p id="v2"></p></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Two directions, two names</h2>
+  <dl class="rows">
+    <div><dt>Backward compatible</dt><dd>New code can read old data. You need this whenever data outlives the code that wrote it, which is nearly always.</dd></div>
+    <div><dt>Forward compatible</dt><dd>Old code can read new data. You need this whenever versions overlap, and to be able to undo a release.</dd><dd>The trap: an old app opens a new order, ignores the note it does not recognise, and saves the order back without it.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Where data crosses between versions</h2>
+  <dl class="rows">
+    <div><dt>Through a database</dt><dd>You are writing to your future self. A row saved five years ago is still in the shape it had then.</dd></div>
+    <div><dt>Through a service call</dt><dd>Clients and servers are updated at different times. Outside customers may never update at all.</dd></div>
+    <div><dt>Through messages and long-running jobs</dt><dd>A message can wait in a queue, and a job can pause for days, while the code around it changes.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Add, do not repurpose.</strong> A new optional field is almost always safe. Giving an old field a new meaning almost never is.</span></li>
+    <li><b>2</b><span><strong>Retire labels for good.</strong> When a field goes away, mark its number or name as used so nobody picks it up again.</span></li>
+    <li><b>3</b><span><strong>Test old with new.</strong> Before a release, have the old version read what the new one writes, and the other way round. Few teams do this, and it is cheap.</span></li>
+    <li><b>4</b><span><strong>Write the shape down.</strong> A schema that lives in the repository and is checked on every change catches most of these mistakes before customers do.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> On 1 August 2012 the trading firm Knight Capital released new code that reused an old flag. One server had not been updated, and there the flag woke up a feature that was no longer meant to run. The firm lost more than $460 million. <a href="https://www.sec.gov/news/press-release/2013-222">The regulator's summary</a> covers the 45 minutes, and <a href="https://www.theregister.com/2013/10/23/lone_sysadmin_caused_462_meeellion_wall_street_crash/">The Register</a> covers the flag and the missed server.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 5 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The café and its order form are invented, and the format is simplified.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  // each app is a list of fields: number, name, kind, required, and the saved name if it differs
+  var OLD=[[1,'name','text',1],[2,'drink','drink',1]];
+  function neu(c){return c==='opt'?OLD.concat([[3,'note','text',0]]):c==='req'?OLD.concat([[3,'table','table',1]]):c==='ren'?[OLD[0],[2,'item','drink',1]]:[OLD[0],[2,'drink','table',1,'table']]}
+  var VAL={name:'Ana',drink:'Latte',item:'Latte',note:'oat milk',table:'7'};
+  function save(app,f){return app.map(function(x){return [f==='num'?x[0]:x[1],VAL[x[4]||x[1]],x[2]]})}
+  function read(app,rec,f){var out={bad:'',sees:[]},used={};
+    app.forEach(function(x){var id=f==='num'?x[0]:x[1],r=rec.filter(function(y){return y[0]===id})[0];
+      if(!r){if(x[3])out.bad=out.bad||'miss:'+(x[4]||x[1]);return}used[id]=1;out.sees.push((x[4]||x[1])+' '+r[1]);if(r[2]!==x[2])out.bad='wrong:'+(x[4]||x[1])+':'+r[1]});
+    out.skip=rec.filter(function(y){return !used[y[0]]}).map(function(y){return y[1]});return out}
+  function show(ul,p,rec,o){$(ul).innerHTML=rec.map(function(r){return '<li><small>'+r[0]+'</small>'+r[1]+'</li>'}).join('');
+    var b=o.bad.split(':');
+    $(p).innerHTML=b[0]==='miss'?'<b class="bad">Fails.</b> It needs "'+b[1]+'" and cannot find it.':b[0]==='wrong'?'<b class="bad">Wrong, and nobody is told.</b> It reads '+b[2]+' as the '+b[1]+'.':
+      '<b>Works.</b> It reads '+o.sees.join(', ')+(o.skip.length?', and skips "'+o.skip.join(', ')+'", which it does not know.':'.')}
+  function render(){var c=val('c'),f=val('f'),N=neu(c),a=save(N,f),b=save(OLD,f),x=read(OLD,a,f),y=read(N,b,f);show('r1','v1',a,x);show('r2','v2',b,y);
+    $('verdict').textContent=c==='opt'?'Safe in both directions. You can update the tablets in any order, and go back if something else goes wrong.':
+      c==='req'?'Every order saved before today now fails in the new app. Make the field optional, or give it a default for old orders.':
+      c==='ren'?(f==='num'?'Safe, because the word was never saved. Only the number was, and it has not changed.':'The saved word is the label here, so renaming it breaks both directions. Add the new name, fill in both for a while, then drop the old one.'):
+      'This is the worst kind. Nothing crashes, so the wrong orders go out before anyone notices. Use a new label for a new meaning.'}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

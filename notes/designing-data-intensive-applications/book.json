@@ -21,7 +21,7 @@
       "url": "https://dataintensive.net/"
     }
   },
-  "note": "Chapter titles from O'Reilly's contents page. Page count and ISBN (paperback) from Martin Kleppmann's site. Notes are numbered by chapter. Chapters 1, 2, 3, 6, 7 and 8 are drafts from general knowledge, not checked against the book.",
+  "note": "Chapter titles from O'Reilly's contents page. Page count and ISBN (paperback) from Martin Kleppmann's site. Notes are numbered by chapter. All 14 notes are drafts from general knowledge, not checked against the book.",
   "chapters": [
     "Trade-Offs in Data Systems Architecture",
     "Defining Nonfunctional Requirements",
@@ -61,6 +61,20 @@
       "picture": "The same facts drawn as a table, a nested document and a web of connected dots."
     },
     {
+      "number": 4,
+      "title": "Storage and Retrieval",
+      "summary": "Save fast or find fast. The layout on disk decides.",
+      "file": "04-storage-and-retrieval.html",
+      "picture": "A person on a ladder taking one glowing book from a full shelf, while another waits with a coffee."
+    },
+    {
+      "number": 5,
+      "title": "Encoding and Evolution",
+      "summary": "Old and new versions must still understand each other.",
+      "file": "05-encoding-and-evolution.html",
+      "picture": "Two people at two tables with the same three shapes, and a letter passing between them."
+    },
+    {
       "number": 6,
       "title": "Replication",
       "summary": "Keep copies in step, and choose what a crash can cost.",
@@ -80,6 +94,48 @@
       "summary": "Two correct jobs can still go wrong when they overlap.",
       "file": "08-transactions.html",
       "picture": "Two people reaching for the same cup of coffee."
+    },
+    {
+      "number": 9,
+      "title": "Distributed Systems Trouble",
+      "summary": "No answer came. You cannot know why, so plan for that.",
+      "file": "09-trouble-with-distributed-systems.html",
+      "picture": "Two people on separate islands with a broken phone line between them and clocks that disagree."
+    },
+    {
+      "number": 10,
+      "title": "Consistency and Consensus",
+      "summary": "Let more than half decide, so nothing is decided twice.",
+      "file": "10-consistency-and-consensus.html",
+      "picture": "Five people in a row, three of them raising flags, under a tick."
+    },
+    {
+      "number": 11,
+      "title": "Batch Processing",
+      "summary": "Finish the big job, even when a machine lets you down.",
+      "file": "11-batch-processing.html",
+      "picture": "A baker beside a brick oven with trays of finished rolls."
+    },
+    {
+      "number": 12,
+      "title": "Stream Processing",
+      "summary": "Answer while data is still arriving, and expect it late.",
+      "file": "12-stream-processing.html",
+      "picture": "A person at the end of a conveyor belt of cups and parcels that keeps moving."
+    },
+    {
+      "number": 13,
+      "title": "Streaming Philosophy",
+      "summary": "Write facts down once, and build every view from them.",
+      "file": "13-philosophy-of-streaming-systems.html",
+      "picture": "One pipe with three taps, filling a mug, a glass and a flower pot."
+    },
+    {
+      "number": 14,
+      "title": "Doing the Right Thing",
+      "summary": "Behind every row is a person. Ask who pays for a mistake.",
+      "file": "14-doing-the-right-thing.html",
+      "picture": "Four people standing around a large padlock with a heart on it."
     }
   ]
 }

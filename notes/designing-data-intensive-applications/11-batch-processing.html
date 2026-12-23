@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Batch Processing</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a timeline with one lane per machine is the hero, with repeated work coloured. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 11</p>
+  <h1>Batch Processing</h1>
+  <p class="lede">Some jobs do not need an answer this second: last night's sales, a new search index, training data for a model. You hand over a fixed pile of input, wait, and get a complete result. What matters is finishing, even when machines misbehave.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.lanes{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.lanes li{display:grid;grid-template-columns:4.6em 1fr;align-items:center;gap:8px;font-size:.86rem}
+.lane{position:relative;height:34px;background:var(--bg);border-radius:6px}
+.lane i{position:absolute;top:3px;bottom:3px;background:var(--liquid);border-radius:4px;color:var(--surface);font:600 .8rem/28px var(--body);text-align:center;overflow:hidden}
+.lane i.x{background:var(--lost)}
+.axis{position:relative;height:1.4em;margin-left:calc(4.6em + 8px);font-size:.8rem;color:var(--muted)}
+.axis span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--lost);vertical-align:-1px}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Bake it again, or only the burnt part?</h2>
+  <p>Overnight, four machines share 12 equal pieces of work. Each piece takes 10 minutes, so with no trouble the job is done in half an hour. Now add some trouble.</p>
+  <span class="tag">Example job, made-up timings</span>
+  <fieldset class="pick">
+    <legend>What goes wrong?</legend>
+    <label><input type="radio" name="t" id="t-none" value="none" checked><span>Nothing</span></label>
+    <label><input type="radio" name="t" id="t-dead" value="dead"><span>Machine 4 stops after 15 minutes<small>Everything it had made is lost with it</small></span></label>
+    <label><input type="radio" name="t" id="t-slow" value="slow"><span>Machine 4 is five times slower<small>It still works, just badly</small></span></label>
+  </fieldset><fieldset class="pick">
+    <legend>What does the system do about it?</legend>
+    <label><input type="radio" name="p" id="p-all" value="all" checked><span>Start the whole job again if a machine stops</span></label>
+    <label><input type="radio" name="p" id="p-part" value="part"><span>Redo only the lost pieces</span></label>
+    <label><input type="radio" name="p" id="p-copy" value="copy"><span>Redo lost pieces, and copy slow ones<small>When a machine runs out of work, it races the last unfinished pieces</small></span></label>
+  </fieldset>
+  <ul class="lanes" id="lanes"></ul>
+  <div class="axis" aria-hidden="true"><span style="left:0">0</span><span style="left:33.3%">20</span><span style="left:66.7%">40</span><span style="left:100%">60 min</span></div>
+  <p class="cap"><span class="key" aria-hidden="true"></span> marks work that was thrown away. Numbers are pieces of the job.</p>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sF"></b><span>Minutes until the job is done</span></div>
+    <div class="stat"><b class="num" id="sR"></b><span>Pieces started, 12 needed</span></div>
+    <div class="stat"><b class="num" id="sX"></b><span>Pieces thrown away</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Why redoing a piece is safe</h2>
+  <dl class="rows">
+    <div><dt>The input never changes</dt><dd>The job reads its input and leaves it alone. If something goes wrong, the ingredients are still there.</dd></div>
+    <div><dt>The output appears all at once</dt><dd>Results are put in place only when they are complete. Nobody sees half a report.</dd><dd>If the code had a bug, fix it, run it again, and replace the output. That is hard to do with a database that was edited in place.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Bringing related data together</h2>
+  <p>Orders are in one pile and customers in another. To combine them across many machines, matching records have to meet.</p>
+  <dl class="rows">
+    <div><dt>Shuffle</dt><dd>Send every record to a machine chosen by its key, so everything about one customer lands in one place.</dd><dd>The price: nearly all the data crosses the network. This is often the slowest part.</dd></div>
+    <div><dt>Copy the small pile</dt><dd>If the customer list is small, give every machine its own copy and leave the orders where they are.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Keep the raw input.</strong> Cheap storage for original data buys you the right to be wrong. You can always run the job again.</span></li>
+    <li><b>2</b><span><strong>Cut work into small pieces.</strong> Many more pieces than machines means less to redo, and the work spreads out better.</span></li>
+    <li><b>3</b><span><strong>Look for the one slow piece.</strong> A job is finished when its last piece is. One huge customer or one tired machine can hold up everything.</span></li>
+    <li><b>4</b><span><strong>Try the boring tool first.</strong> A single database query or a short script on one machine handles more data than most people expect.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> Google's 2004 paper on MapReduce tested both kinds of trouble on a job sorting about a terabyte. Without copies of the slow pieces it took 44% longer. When 200 of 1,746 worker processes were killed partway through, it finished only 5% later than normal. <a href="https://www.cs.princeton.edu/courses/archive/spring16/cos598F/dean.pdf">The paper</a> is short and readable.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 11 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The job and its timings are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var T=12,W=4,LEN=10,SLOW=50,DIE=15;
+  // every run is {w,t,from,to,x}: machine, piece, start, end, thrown away
+  function sim(trouble,plan){
+    var runs=[],done={},queue=[],free=[0,0,0,0],dead=false,t,w,ends;for(t=1;t<=T;t++)queue.push(t);
+    for(var now=0;now<=200;now+=5){
+      runs.forEach(function(r){if(!r.x&&!r.end&&r.to<=now){r.end=1;if(done[r.t]){r.x=1}else done[r.t]=r;
+        runs.forEach(function(q){if(q!==r&&q.t===r.t&&!q.end&&!q.x){q.x=1;q.to=now;free[q.w]=now}})}});
+      if(trouble==='dead'&&!dead&&now>=DIE){dead=true;
+        runs.forEach(function(r){if(plan==='all'||r.w===3){r.x=1;r.to=Math.min(r.to,now);if(done[r.t]===r)delete done[r.t];queue.push(r.t);if(r.w!==3)free[r.w]=now}});
+        queue=queue.filter(function(q,i){return queue.indexOf(q)===i}).sort(function(a,b){return a-b})}
+      if(Object.keys(done).length===T){ends=now;break}
+      for(w=0;w<W;w++){if(free[w]>now||(dead&&w===3))continue;
+        t=queue.shift();
+        if(!t&&plan==='copy'){var late=runs.filter(function(r){return !r.end&&!r.x&&r.to>now+LEN&&r.w!==w&&runs.filter(function(q){return q.t===r.t&&!q.end&&!q.x}).length<2})[0];t=late&&late.t}
+        if(!t)continue;
+        var len=trouble==='slow'&&w===3?SLOW:LEN;runs.push({w:w,t:t,from:now,to:now+len});free[w]=now+len}
+    }
+    return {runs:runs,end:ends}}
+  function render(){var t=val('t'),p=val('p'),r=sim(t,p),x=r.runs.filter(function(q){return q.x}).length;
+    $('lanes').innerHTML=[0,1,2,3].map(function(w){return '<li><span>Machine '+(w+1)+'</span><span class="lane">'+r.runs.filter(function(q){return q.w===w}).map(function(q){return '<i class="'+(q.x?'x':'')+'" style="left:'+(q.from/60*100+.3)+'%;width:'+((q.to-q.from)/60*100-.6)+'%">'+q.t+'</i>'}).join('')+'</span></li>'}).join('');
+    $('sF').textContent=r.end;$('sF').style.color=r.end>40?'var(--lost)':'';$('sR').textContent=r.runs.length;$('sX').textContent=x;$('sX').style.color=x>2?'var(--lost)':'';
+    $('verdict').textContent=t==='none'?'Nothing goes wrong, so every plan looks equally good. Over thousands of machines, a night like this is rare.':
+      t==='dead'?(p==='all'?'One machine stopped, and the good work of the other three went in the bin with it. The bigger the job, the less likely it ever finishes this way.':'Only what machine 4 had touched is done again. The other three keep everything they made and share the extra.'):
+      p==='copy'?'Machine 3 or another idle machine makes its own copy of the piece machine 4 is stuck on, and wins easily. One wasted piece saves 10 minutes.'.replace('Machine 3 or another idle machine','An idle machine'):
+      'Nothing has failed, so nothing is redone. The other three finish and then everyone waits for one slow machine to hand in a single piece.'}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

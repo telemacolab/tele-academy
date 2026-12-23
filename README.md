@@ -11,7 +11,7 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 | Book | Notes |
 |---|---|
 | *The 21 Irrefutable Laws of Leadership*, John C. Maxwell | 21 of 21 laws |
-| *Designing Data-Intensive Applications*, second edition, Martin Kleppmann and Chris Riccomini | 6 of 14 chapters |
+| *Designing Data-Intensive Applications*, second edition, Martin Kleppmann and Chris Riccomini | 14 of 14 chapters |
 
 Every note has a working model you can change, not only text. A few to try:
 
