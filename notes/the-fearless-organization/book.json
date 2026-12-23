@@ -1,0 +1,94 @@
+{
+  "book": {
+    "title": "The Fearless Organization",
+    "author": "Amy C. Edmondson",
+    "edition": "First edition, 2018",
+    "subtitle": "Creating Psychological Safety in the Workplace for Learning, Innovation, and Growth",
+    "cover": {
+      "mark": "SAFE",
+      "text": "The Fearless Organization",
+      "colour": "jade"
+    },
+    "details": {
+      "Published": "November 2018",
+      "Publisher": "Wiley",
+      "ISBN": "9781119477242",
+      "Subjects": "Psychological safety, teams"
+    },
+    "shelf": 15,
+    "scene": "meeting",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781119477242"
+    }
+  },
+  "note": "Chapter titles checked against the publisher's contents. ISBN and dates checked against publisher and bookseller records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "The Underpinning",
+    "The Paper Trail",
+    "Avoidable Failure",
+    "Dangerous Silence",
+    "The Fearless Workplace",
+    "Safe and Sound",
+    "Making it Happen",
+    "What's Next?"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "The Underpinning",
+      "summary": "People say less than they know, for sensible reasons.",
+      "file": "01-the-underpinning.html",
+      "picture": "A row of people with their mouths covered, and one with a bright speech bubble."
+    },
+    {
+      "number": 2,
+      "title": "The Paper Trail",
+      "summary": "Better teams reported more mistakes, and that was the clue.",
+      "file": "02-the-paper-trail.html",
+      "picture": "A detective with a magnifying glass following a trail of papers."
+    },
+    {
+      "number": 3,
+      "title": "Avoidable Failure",
+      "summary": "A target nobody may question gets met on paper.",
+      "file": "03-avoidable-failure.html",
+      "picture": "A tall chart held up by thin sticks, with a worried person underneath."
+    },
+    {
+      "number": 4,
+      "title": "Dangerous Silence",
+      "summary": "Sometimes nobody speaks, and people get hurt.",
+      "file": "04-dangerous-silence.html",
+      "picture": "A control tower at night with one small unlit speech bubble beside it."
+    },
+    {
+      "number": 5,
+      "title": "The Fearless Workplace",
+      "summary": "Candour can be designed into an ordinary week.",
+      "file": "05-the-fearless-workplace.html",
+      "picture": "People around a table with sketches, all pointing and talking at once."
+    },
+    {
+      "number": 6,
+      "title": "Safe and Sound",
+      "summary": "In dangerous work, open talk keeps people alive.",
+      "file": "06-safe-and-sound.html",
+      "picture": "An aeroplane resting on calm water with people standing on its wings."
+    },
+    {
+      "number": 7,
+      "title": "Making it Happen",
+      "summary": "Set the stage, invite people in, and respond well.",
+      "file": "07-making-it-happen.html",
+      "picture": "A person holding a curtain open while others walk onto a bright stage."
+    },
+    {
+      "number": 8,
+      "title": "What's Next?",
+      "summary": "Safety is never finished. It needs small repairs, all the time.",
+      "file": "08-whats-next.html",
+      "picture": "A person watering a row of small plants, one of which is drooping."
+    }
+  ]
+}

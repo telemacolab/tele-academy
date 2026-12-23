@@ -1,0 +1,152 @@
+{
+  "book": {
+    "title": "The 15 Invaluable Laws of Growth",
+    "author": "John C. Maxwell",
+    "edition": "First edition, 2012",
+    "unit": "laws",
+    "subtitle": "Live Them and Reach Your Potential",
+    "cover": {
+      "mark": "15",
+      "text": "Invaluable Laws of Growth",
+      "colour": "fern"
+    },
+    "details": {
+      "Published": "October 2012",
+      "Publisher": "Center Street",
+      "Pages": "304",
+      "ISBN": "9781599953663",
+      "Subjects": "Personal growth"
+    },
+    "shelf": 13,
+    "scene": "balloons",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781599953663"
+    }
+  },
+  "note": "Law names follow the book's contents. ISBN and dates checked against publisher and bookseller records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "The Law of Intentionality",
+    "The Law of Awareness",
+    "The Law of the Mirror",
+    "The Law of Reflection",
+    "The Law of Consistency",
+    "The Law of Environment",
+    "The Law of Design",
+    "The Law of Pain",
+    "The Law of the Ladder",
+    "The Law of the Rubber Band",
+    "The Law of Trade-Offs",
+    "The Law of Curiosity",
+    "The Law of Modeling",
+    "The Law of Expansion",
+    "The Law of Contribution"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "The Law of Intentionality",
+      "summary": "Growth does not happen by itself.",
+      "file": "01-the-law-of-intentionality.html",
+      "picture": "A person planting a seed with a calendar beside them."
+    },
+    {
+      "number": 2,
+      "title": "The Law of Awareness",
+      "summary": "You have to know yourself before you can grow.",
+      "file": "02-the-law-of-awareness.html",
+      "picture": "A person looking at a map with a clear \"you are here\" mark."
+    },
+    {
+      "number": 3,
+      "title": "The Law of the Mirror",
+      "summary": "You will not look after something you think is worthless.",
+      "file": "03-the-law-of-the-mirror.html",
+      "picture": "A person facing a mirror whose reflection stands a little taller."
+    },
+    {
+      "number": 4,
+      "title": "The Law of Reflection",
+      "summary": "Stop, or the lesson passes you by.",
+      "file": "04-the-law-of-reflection.html",
+      "picture": "A person sitting on a bench beside a still pond that reflects a tree."
+    },
+    {
+      "number": 5,
+      "title": "The Law of Consistency",
+      "summary": "Motivation gets you going. Discipline keeps you growing.",
+      "file": "05-the-law-of-consistency.html",
+      "picture": "A long row of small steps cut into a hill, each one the same size."
+    },
+    {
+      "number": 6,
+      "title": "The Law of Environment",
+      "summary": "It is hard to grow in the wrong soil.",
+      "file": "06-the-law-of-environment.html",
+      "picture": "Two identical plants, one in a tiny dark pot and one in open ground with light."
+    },
+    {
+      "number": 7,
+      "title": "The Law of Design",
+      "summary": "You need a plan for growing, as you do for a holiday.",
+      "file": "07-the-law-of-design.html",
+      "picture": "A person drawing a garden plan, with the garden half built behind."
+    },
+    {
+      "number": 8,
+      "title": "The Law of Pain",
+      "summary": "Bad experiences can teach you a great deal, if you handle them well.",
+      "file": "08-the-law-of-pain.html",
+      "picture": "A person mending a cracked bowl with a line of gold."
+    },
+    {
+      "number": 9,
+      "title": "The Law of the Ladder",
+      "summary": "How high you can climb depends on what the ladder stands on.",
+      "file": "09-the-law-of-the-ladder.html",
+      "picture": "A tall ladder, with a person checking the ground beneath it."
+    },
+    {
+      "number": 10,
+      "title": "The Law of the Rubber Band",
+      "summary": "A rubber band is only useful when it is stretched.",
+      "file": "10-the-law-of-the-rubber-band.html",
+      "picture": "A rubber band stretched between two pegs, one low and one high."
+    },
+    {
+      "number": 11,
+      "title": "The Law of Trade-Offs",
+      "summary": "To get something better, you will have to put something good down.",
+      "file": "11-the-law-of-trade-offs.html",
+      "picture": "A person on a balance beam putting down one heavy bag to pick up a small bright one."
+    },
+    {
+      "number": 12,
+      "title": "The Law of Curiosity",
+      "summary": "Growing people keep asking why.",
+      "file": "12-the-law-of-curiosity.html",
+      "picture": "A child and an adult looking under a large stone with a magnifying glass."
+    },
+    {
+      "number": 13,
+      "title": "The Law of Modeling",
+      "summary": "It is hard to improve with only yourself to follow.",
+      "file": "13-the-law-of-modeling.html",
+      "picture": "A small figure painting while looking at a larger painter beside them."
+    },
+    {
+      "number": 14,
+      "title": "The Law of Expansion",
+      "summary": "You can hold more than you think, if you change how you work.",
+      "file": "14-the-law-of-expansion.html",
+      "picture": "A person opening the side of a small room so that it becomes a large one."
+    },
+    {
+      "number": 15,
+      "title": "The Law of Contribution",
+      "summary": "Growing yourself lets you help others grow.",
+      "file": "15-the-law-of-contribution.html",
+      "picture": "A person holding a lamp and lighting the lamps of three others."
+    }
+  ]
+}

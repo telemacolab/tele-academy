@@ -17,7 +17,11 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "site"
 
 # Where the front page tree has its windows, one per book in shelf order (SVG units).
-WINDOWS = [(190, 118), (320, 78), (450, 118), (100, 238), (225, 222), (320, 182), (415, 222), (540, 238), (165, 332), (475, 332)]
+WINDOWS = [(270, -44), (370, -44), (120, 42), (220, 42), (320, 46), (420, 42), (520, 42), (70, 138), (170, 138), (270, 142),
+           (370, 142), (470, 138), (570, 138), (118, 234), (320, 238), (522, 234)]
+# The canopy behind them: circles in shade and in light.
+SHADE = [(320, -14, 122), (166, 34, 118), (474, 34, 118), (105, 146, 103), (535, 146, 103), (320, 130, 170), (128, 262, 88), (512, 262, 88)]
+LIGHT = [(314, -34, 104), (156, 22, 98), (466, 22, 96), (94, 134, 86), (532, 134, 86), (312, 118, 118), (122, 254, 68), (508, 254, 68)]
 
 
 def sub1(pattern, repl, text, what, flags=0, optional=False):
@@ -53,7 +57,7 @@ def page(title, body, up, desc):
 
 def cover(book, attrs):
     c = book["cover"]
-    size = {1: 40, 2: 40, 3: 34}.get(len(c["mark"]), 28)  # of the cover's width, so short marks can be large
+    size = {1: 40, 2: 40, 3: 34, 4: 28}.get(len(c["mark"]), 24)  # of the cover's width, so short marks can be large
     return (f'<a class="cover {c["colour"]}"{attrs}><b aria-hidden="true" style="font-size:{size}cqw">{escape(c["mark"])}</b>{book["art"]}'
             f'<span>{escape(c["text"])}</span></a>')
 
@@ -65,12 +69,14 @@ def tree(books):
         print(f"note: the tree has {len(WINDOWS)} windows and there are {len(books)} books")
     for b, (x, y) in zip(books, WINDOWS):
         mark, label = b["cover"]["mark"], escape(b["title"])
-        size = {1: 34, 2: 34, 3: 24}.get(len(mark), 19)
+        size = {1: 34, 2: 34, 3: 24, 4: 20}.get(len(mark), 18)
         windows += (f'<a href="books/{b["slug"]}.html" data-shelf="{b["slug"]}" data-total="{len(b["chapters"] or b["notes"])}" data-label="{label}" aria-label="{label}"><title>{label}</title>'
-                    f'<circle class="halo" cx="{x}" cy="{y}" r="60"/><circle class="frame" cx="{x}" cy="{y}" r="48"/>'
-                    f'<circle class="ring" cx="{x}" cy="{y}" r="44" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 {x} {y})"/>'
-                    f'<circle class="pane {b["cover"]["colour"]}" cx="{x}" cy="{y}" r="38"/>'
+                    f'<circle class="halo" cx="{x}" cy="{y}" r="58"/><circle class="frame" cx="{x}" cy="{y}" r="46"/>'
+                    f'<circle class="ring" cx="{x}" cy="{y}" r="42" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 {x} {y})"/>'
+                    f'<circle class="pane {b["cover"]["colour"]}" cx="{x}" cy="{y}" r="37"/>'
                     f'<text x="{x}" y="{y + size * .36:g}" text-anchor="middle" font-size="{size}">{escape(mark)}</text></a>\n')
+    canopy = lambda circles: "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in circles)
+    shine = "".join(f'<path d="M{x - r * .91:.0f} {y - r * .42:.0f}A{r} {r} 0 0 1 {x + r * .09:.0f} {y - r:.0f}A{r * 1.25:.0f} {r * 1.25:.0f} 0 0 0 {x - r * .91:.0f} {y - r * .42:.0f}z"/>' for x, y, r in LIGHT[:5])
     spines, colours = "", ["#b32d2a", "#1f5f5e", "#fbeccb", "#d98a3a", "#6b8f4e", "#7a2c3c"]
     for row, base in enumerate((516, 548)):
         x, i = 268, row * 2
@@ -79,20 +85,13 @@ def tree(books):
             spines += f'<rect x="{x}" y="{base-h}" width="{w}" height="{h}" fill="{colours[i % 6]}"/>'
             x, i = x + w + 1, i + 1
         spines += f'<path d="M262 {base}h116v4h-116z" fill="#5b3320"/>'
-    return f"""<svg class="tree" viewBox="0 0 640 680" role="group" aria-label="The library tree. Each window opens a book.">
+    return f"""<svg class="tree" viewBox="0 -140 640 812" role="group" aria-label="The library tree. Each window opens a book.">
 <ellipse cx="320" cy="628" rx="300" ry="30" fill="#174a4d"/>
 <path d="M36 620c30-32 120-46 284-46s254 14 284 46c-40 18-150 24-284 24S76 638 36 620z" fill="#5f8a4c"/>
 <path d="M36 620c40 18 150 24 284 24s244-6 284-24c-14 26-130 42-284 42S50 646 36 620z" fill="#6b3d25"/>
-<g fill="#2c6350">
-<circle cx="110" cy="226" r="92"/><circle cx="530" cy="226" r="92"/><circle cx="196" cy="128" r="100"/>
-<circle cx="444" cy="128" r="100"/><circle cx="320" cy="98" r="94"/><circle cx="150" cy="306" r="66"/><circle cx="490" cy="306" r="66"/><circle cx="320" cy="230" r="130"/>
-</g>
-<g fill="#40805a">
-<circle cx="104" cy="208" r="74"/><circle cx="190" cy="114" r="82"/><circle cx="318" cy="82" r="78"/><circle cx="430" cy="118" r="78"/><circle cx="520" cy="212" r="72"/><circle cx="312" cy="190" r="86"/><circle cx="146" cy="292" r="50"/><circle cx="486" cy="294" r="50"/>
-</g>
-<g fill="#649c5e">
-<path d="M46 178a74 74 0 0 1 96-34 80 80 0 0 0-96 34zM122 70a82 82 0 0 1 112-26 96 96 0 0 0-112 26zM262 30a78 78 0 0 1 104-10 100 100 0 0 0-104 10zM398 48a78 78 0 0 1 90 18 92 92 0 0 0-90-18zM492 146a72 72 0 0 1 84 24 88 88 0 0 0-84-24z"/>
-</g>
+<g fill="#2c6350">{canopy(SHADE)}</g>
+<g fill="#40805a">{canopy(LIGHT)}</g>
+<g fill="#649c5e">{shine}</g>
 <path d="M150 610c56-18 82-56 86-124 4-58-8-96-46-126-20-16-44-24-66-28 38-4 72 2 98 20 14 10 26 22 34 36 2-40-6-74-28-104 30 14 48 38 58 68 6-34 14-62 34-84 20 22 28 50 34 84 10-30 28-54 58-68-22 30-30 64-28 104 8-14 20-26 34-36 26-18 60-24 98-20-22 4-46 12-66 28-38 30-50 68-46 126 4 68 30 106 86 124-48 14-96 16-170 16s-122-2-170-16z" fill="#8a5230"/>
 <path d="M490 610c-56-18-82-56-86-124-4-58 8-96 46-126 20-16 44-24 66-28-38-4-72 2-98 20-14 10-26 22-34 36-2-40 6-74 28-104-18 12-30 26-40 46 4 70-4 160 0 210 4 40 26 70 58 84 22 0 42-6 60-14z" fill="#6b3d25"/>
 <path d="M190 604c40-22 62-60 64-118M276 340c8 30 8 60 4 92M214 370c18 18 28 44 30 70" fill="none" stroke="#a9693f" stroke-width="5" stroke-linecap="round"/>

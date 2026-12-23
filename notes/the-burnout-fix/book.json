@@ -1,0 +1,87 @@
+{
+  "book": {
+    "title": "The Burnout Fix",
+    "author": "Jacinta M. Jiménez",
+    "edition": "First edition, 2021",
+    "subtitle": "Overcome Overwhelm, Beat Busy, and Sustain Success in the New World of Work",
+    "cover": {
+      "mark": "PULSE",
+      "text": "The Burnout Fix",
+      "colour": "night"
+    },
+    "details": {
+      "Published": "March 2021",
+      "Publisher": "McGraw Hill",
+      "Pages": "304",
+      "ISBN": "9781260464573",
+      "Subjects": "Burnout, wellbeing at work"
+    },
+    "shelf": 14,
+    "scene": "hammocks",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781260464573"
+    }
+  },
+  "note": "Chapter titles checked against the publisher's contents. The notes lean on published summaries for the names inside each practice, and have not been checked against the book. They are not medical advice.",
+  "chapters": [
+    "Pace for Performance",
+    "Undo Untidy Thinking",
+    "Leverage Leisure",
+    "Secure Support",
+    "Evaluate Effort",
+    "The Steady-Pulse Path",
+    "Steady-Pulse Teams and Organizations"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Pace for Performance",
+      "summary": "Go a little past what is easy, then stop and look.",
+      "file": "01-pace-for-performance.html",
+      "picture": "A runner on a gentle hill with small flags at even distances."
+    },
+    {
+      "number": 2,
+      "title": "Undo Untidy Thinking",
+      "summary": "Notice the thought before you believe it.",
+      "file": "02-undo-untidy-thinking.html",
+      "picture": "A person untangling a knot of string that comes out of a cloud above their head."
+    },
+    {
+      "number": 3,
+      "title": "Leverage Leisure",
+      "summary": "Rest is part of the work, and scrolling is not rest.",
+      "file": "03-leverage-leisure.html",
+      "picture": "A person in a hammock between two trees, with a phone lying on the grass."
+    },
+    {
+      "number": 4,
+      "title": "Secure Support",
+      "summary": "You need people, and you also need edges.",
+      "file": "04-secure-support.html",
+      "picture": "A small house with an open gate in its fence and three friends arriving."
+    },
+    {
+      "number": 5,
+      "title": "Evaluate Effort",
+      "summary": "Check now and then that your energy goes where you want it.",
+      "file": "05-evaluate-effort.html",
+      "picture": "A person comparing a map with a compass where the road divides."
+    },
+    {
+      "number": 6,
+      "title": "The Steady-Pulse Path",
+      "summary": "Five small habits, chosen one at a time.",
+      "file": "06-the-steady-pulse-path.html",
+      "picture": "A path of five stepping stones across a stream, the second one glowing."
+    },
+    {
+      "number": 7,
+      "title": "Steady-Pulse Teams and Organizations",
+      "summary": "You cannot fix a bad system with a yoga class.",
+      "file": "07-steady-pulse-teams-and-organizations.html",
+      "picture": "A person watering one plant while a broken pipe floods the bed behind them."
+    }
+  ]
+}

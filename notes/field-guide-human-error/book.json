@@ -1,0 +1,94 @@
+{
+  "book": {
+    "title": "The Field Guide to Understanding 'Human Error'",
+    "author": "Sidney Dekker",
+    "edition": "Third edition, 2014",
+    "cover": {
+      "mark": "WHY?",
+      "text": "Understanding 'Human Error'",
+      "colour": "bronze"
+    },
+    "details": {
+      "Published": "December 2014",
+      "Publisher": "Ashgate, now CRC Press",
+      "Pages": "248",
+      "ISBN": "9781472439055",
+      "Subjects": "Safety, accident investigation"
+    },
+    "shelf": 16,
+    "scene": "screens",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781472439055"
+    }
+  },
+  "note": "Chapter titles checked against library and publisher records. ISBN and dates checked against publisher and bookseller records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "Two Views of 'Human Error'",
+    "Containing Your Reactions to Failure",
+    "Doing a 'Human Error' Investigation",
+    "Explaining the Patterns of Breakdown",
+    "Understanding Your Accident Model",
+    "Creating an Effective Safety Department",
+    "Building a Safety Culture",
+    "Abandoning the Fallacy of a Quick Fix"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Two Views of 'Human Error'",
+      "summary": "Finding who did it is where the work starts.",
+      "file": "01-two-views-of-human-error.html",
+      "picture": "An apple with a brown spot in front of a large machine with many pipes."
+    },
+    {
+      "number": 2,
+      "title": "Containing Your Reactions to Failure",
+      "summary": "You know how it ended. They did not.",
+      "file": "02-containing-your-reactions-to-failure.html",
+      "picture": "A person looking back along a straight path, while the real path behind has many forks."
+    },
+    {
+      "number": 3,
+      "title": "Doing a 'Human Error' Investigation",
+      "summary": "Collect what people saw, in the order they saw it.",
+      "file": "03-doing-a-human-error-investigation.html",
+      "picture": "A long timeline pinned to a wall with notes and coloured string."
+    },
+    {
+      "number": 4,
+      "title": "Explaining the Patterns of Breakdown",
+      "summary": "The same few traps catch careful people again and again.",
+      "file": "04-explaining-the-patterns-of-breakdown.html",
+      "picture": "A person walking a path where the ground slopes away a little more with each step."
+    },
+    {
+      "number": 5,
+      "title": "Understanding Your Accident Model",
+      "summary": "What you believe about accidents decides what you find.",
+      "file": "05-understanding-your-accident-model.html",
+      "picture": "Three pairs of glasses in a row, each showing the same broken machine differently."
+    },
+    {
+      "number": 6,
+      "title": "Creating an Effective Safety Department",
+      "summary": "Close enough to know the work, and free enough to say no.",
+      "file": "06-creating-an-effective-safety-department.html",
+      "picture": "A person with a lantern standing on a bridge between an office and a workshop."
+    },
+    {
+      "number": 7,
+      "title": "Building a Safety Culture",
+      "summary": "Can bad news travel upwards here?",
+      "file": "07-building-a-safety-culture.html",
+      "picture": "A person carrying a letter up a ladder towards an open window with a light."
+    },
+    {
+      "number": 8,
+      "title": "Abandoning the Fallacy of a Quick Fix",
+      "summary": "There is no single cause to remove, and no single cure.",
+      "file": "08-abandoning-the-fallacy-of-a-quick-fix.html",
+      "picture": "A person putting a tiny plaster on a large cracked dam."
+    }
+  ]
+}

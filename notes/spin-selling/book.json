@@ -1,0 +1,94 @@
+{
+  "book": {
+    "title": "SPIN Selling",
+    "author": "Neil Rackham",
+    "edition": "First edition, 1988",
+    "cover": {
+      "mark": "SPIN",
+      "text": "SPIN Selling",
+      "colour": "sky"
+    },
+    "details": {
+      "Published": "May 1988",
+      "Publisher": "McGraw-Hill",
+      "Pages": "197",
+      "ISBN": "9780070511132",
+      "Subjects": "Sales, asking questions"
+    },
+    "shelf": 11,
+    "scene": "market",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780070511132"
+    }
+  },
+  "note": "Chapter titles checked against the publisher's contents. ISBN and dates checked against publisher and bookseller records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "Sales Behavior and Sales Success",
+    "Obtaining Commitment: Closing the Sale",
+    "Customer Needs in the Major Sale",
+    "The SPIN Strategy",
+    "Giving Benefits in Major Sales",
+    "Preventing Objections",
+    "Preliminaries: Opening the Call",
+    "Turning Theory into Practice"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Sales Behavior and Sales Success",
+      "summary": "What wins a small sale can lose a large one.",
+      "file": "01-sales-behavior-and-sales-success.html",
+      "picture": "A small market stall beside a long bridge with several people meeting on it."
+    },
+    {
+      "number": 2,
+      "title": "Obtaining Commitment: Closing the Sale",
+      "summary": "A good meeting ends with somebody doing something.",
+      "file": "02-obtaining-commitment-closing-the-sale.html",
+      "picture": "Two people at a table with a staircase leading up from it to a flag."
+    },
+    {
+      "number": 3,
+      "title": "Customer Needs in the Major Sale",
+      "summary": "A complaint is where a need begins. It has to grow before anyone pays.",
+      "file": "03-customer-needs-in-the-major-sale.html",
+      "picture": "A set of scales with a small worry on one side and a heavy bag of coins on the other."
+    },
+    {
+      "number": 4,
+      "title": "The SPIN Strategy",
+      "summary": "Four kinds of question, and an order that helps.",
+      "file": "04-the-spin-strategy.html",
+      "picture": "Four people passing a speech bubble along a line, and it grows each time."
+    },
+    {
+      "number": 5,
+      "title": "Giving Benefits in Major Sales",
+      "summary": "A benefit answers a want the buyer has already told you about.",
+      "file": "05-giving-benefits-in-major-sales.html",
+      "picture": "A key held next to a keyhole of the same shape, with two other keys on the floor."
+    },
+    {
+      "number": 6,
+      "title": "Preventing Objections",
+      "summary": "Many objections are answers to something you said too early.",
+      "file": "06-preventing-objections.html",
+      "picture": "A person holding an umbrella open before the first drops of rain fall."
+    },
+    {
+      "number": 7,
+      "title": "Preliminaries: Opening the Call",
+      "summary": "The first minutes matter less than people say. Use few of them.",
+      "file": "07-preliminaries-opening-the-call.html",
+      "picture": "A person stepping through an open door with a small clock above it."
+    },
+    {
+      "number": 8,
+      "title": "Turning Theory into Practice",
+      "summary": "You learn a skill by doing one part of it, badly, several times.",
+      "file": "08-turning-theory-into-practice.html",
+      "picture": "A person juggling a single ball while three others wait on the floor."
+    }
+  ]
+}

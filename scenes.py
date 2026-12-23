@@ -247,6 +247,150 @@ def band(n):
     return 560, 610, back, spots, ""
 
 
+def market(n):
+    """A street of shops. Each stall opens its shutter, and the shopkeeper listens."""
+    spots, back = [], circle(280, 300, 280, "#3a72b4")
+    for i in range(n):
+        r, c = divmod(i, 2)
+        x, y = 146 + c * 268, 158 + r * 160
+        if c == 0:
+            back += rect(10, y, 540, 12, "#1b4273", 5) + rect(10, y, 540, 4, "#6b9bd0", 2)
+        a, b = [(RED, CREAM), (TEAL, TAN), (ORANGE, CREAM), (LEAF, TAN)][i % 4]
+        def awning(p, q):
+            return "".join(path(f"M{x - 110 + k * 27.5:g} {y - 128}h27.5v30a13.75 12 0 0 1-27.5 0z", p if k % 2 else q) for k in range(8))
+        posts = rect(x - 106, y - 112, 8, 112, WOOD) + rect(x + 98, y - 112, 8, 112, WOOD)
+        counter = rect(x - 104, y - 34, 208, 34, WOOD2, 3) + rect(x - 110, y - 40, 220, 9, ORANGE, 3)
+        shut = rect(x - 98, y - 104, 196, 104, "#1f4a7d") + path("".join(f"M{x - 98} {y - 90 + k * 14}h196" for k in range(7)), s="#17395f", w=3)
+        goods = "".join(circle(x + d, y - 50, 10, [RED, LAMP, LEAF2, ORANGE][(i + k) % 4]) for k, d in enumerate((-86, -66, -46, 50, 70, 90))) + "".join(circle(x + d, y - 66, 10, [LAMP, RED, ORANGE, MINT][(i + k) % 4]) for k, d in enumerate((-76, -56, 60, 80)))
+        on = rect(x - 98, y - 104, 196, 104, "#f3c97a") + posts + person(x, y - 4, 82, COAT[(i + 1) % 6], SKIN[(i * 5) % 6]) + counter + goods + awning(a, b) + rect(x - 21, y - 31, 42, 27, CREAM, 6)
+        off = shut + posts + awning("#3a72b4", "#1b4273") + rect(x - 21, y - 58, 42, 30, "#1b4273", 6)
+        spots.append((x, y - 62, 232, 138, off, on, x, y - 10, CREAM))
+    return 560, 60 + 160 * ((n + 1) // 2), back, spots, ""
+
+
+def train(n):
+    """A second track, beside the management one. Each carriage lights up and takes its passengers."""
+    spots, back, k, r = [], circle(280, 330, 280, "#7650a2"), 0, 0
+    while k < n:
+        y = 100 + r * 112
+        back += rect(4, y + 8, 552, 6, "#b79ad6", 3) + path("".join(f"M{x} {y + 14}l-6 12" for x in range(20, 556, 30)), s="#452a64", w=7)
+        for c in range(4):
+            x = 76 + c * 136
+            wheels = "".join(circle(x + d, y, 10, DARK) + circle(x + d, y, 4, TAN) for d in (-38, 38))
+            if r == 0 and c == 0:
+                back += (wheels + rect(x - 56, y - 44, 92, 38, RED, 6) + rect(x + 6, y - 78, 50, 72, "#8a2020", 5) + rect(x + 16, y - 68, 30, 26, LAMP, 3) + path(f"M{x - 46} {y - 44}l-6-28h26l-6 28z", DARK)
+                         + circle(x - 40, y - 88, 11, CREAM, 'opacity=".8"') + circle(x - 22, y - 100, 14, CREAM, 'opacity=".6"') + circle(x + 4, y - 106, 10, CREAM, 'opacity=".4"') + circle(x - 58, y - 28, 7, LAMP) + rect(x + 56, y - 14, 24, 5, DARK))
+                continue
+            if k >= n:
+                if k == n:
+                    back += rect(x - 30, y - 74, 8, 82, WOOD) + rect(x - 48, y - 88, 44, 26, RED, 4) + rect(x - 42, y - 78, 32, 6, CREAM)
+                    k += 1
+                continue
+            hook = rect(x + 58, y - 14, 20, 5, DARK) if c < 3 and k + 1 < n else ""
+            box = lambda f, top: rect(x - 58, y - 70, 116, 64, f, 7) + rect(x - 62, y - 76, 124, 9, top, 4)
+            panes = lambda f: "".join(rect(x + d, y - 60, 28, 24, f, 4) for d in (-49, -14, 21))
+            col = [TEAL, ORANGE, LEAF, RED][k % 4]
+            faces = "".join(circle(x + d, y - 46, 8, SKIN[(k + m) % 6]) + path(f"M{x + d - 11} {y - 36}q0-6 11-6t11 6z", COAT[(k + m) % 6]) for m, d in enumerate((-35, 35)) if (k + m) % 3)
+            off = box("#50327a", "#452a64") + panes("#3a2458") + hook + wheels
+            on = box(col, CREAM) + panes(LAMP) + faces + hook + wheels + rect(x - 20, y - 33, 40, 24, CREAM, 5)
+            spots.append((x, y - 34, 130, 96, off, on, x, y - 12, CREAM))
+            k += 1
+        r += 1
+    return 560, 100 + (r - 1) * 112 + 50, back, spots, ""
+
+
+def balloons(n):
+    """Growth lifts you. Each balloon fills and takes someone up."""
+    spots = []
+    back = (circle(280, 300, 280, "#587f3a") + "".join(path(f"M{x} {y}q14-20 34-10 14-22 38-6 26-4 26 16z", "#6f9650") for x, y in ((-30, 90), (430, 96), (210, 330), (490, 420), (-20, 560)))
+            + path("M-1600 700Q-300 610 120 672T700 650 2160 690V1000H-1600z", "#2e481a"))
+    for i in range(n):
+        r, c = divmod(i, 4)
+        x, y = 74 + c * 137 + (68 if r == n // 4 else 0), 74 + r * 162 + (24 if c % 2 else 0)
+        a, b = [(RED, CREAM), (TEAL, LAMP), (ORANGE, CREAM), (CREAM, RED), (MINT, TEAL)][i % 5]
+        env = f"M{x - 14} {y + 52}Q{x - 50} {y + 24} {x - 50} {y - 6}A50 50 0 0 1 {x + 50} {y - 6}Q{x + 50} {y + 24} {x + 14} {y + 52}z"
+        gore = f"M{x - 6} {y + 52}Q{x - 24} {y + 20} {x - 24} {y - 6}Q{x - 24} {y - 46} {x} {y - 56}Q{x + 24} {y - 46} {x + 24} {y - 6}Q{x + 24} {y + 20} {x + 6} {y + 52}z"
+        rope = path(f"M{x - 13} {y + 52}L{x - 12} {y + 70}M{x + 13} {y + 52}L{x + 12} {y + 70}", s=DARK, w=2)
+        basket = lambda f: rect(x - 16, y + 70, 32, 20, f, 4)
+        on = path(env, a) + path(gore, b) + rope + circle(x, y + 63, 7, SKIN[i % 6]) + basket(WOOD2) + rect(x - 19, y + 68, 38, 5, ORANGE, 2) + circle(x, y - 6, 21, CREAM)
+        off = path(env, "#3a5a22", "#7ba058", 3) + rope + basket("#2e481a")
+        spots.append((x, y + 16, 112, 150, off, on, x, y + 2, CREAM))
+    return 560, 740, back, spots, ""
+
+
+def hammocks(n):
+    """Rest is part of the work. Someone lies down in each hammock."""
+    if n != 7:
+        raise SystemExit("the hammock scene has seven")
+    trunk = lambda x: rect(x - 13, -400, 26, 1100, "#3f2415") + path(f"M{x - 4} 40V600", s="#5b3320", w=4)
+    back = (circle(280, 210, 270, "#2f3868") + circle(404, 70, 40, LAMP) + circle(388, 60, 36, "#2f3868")
+            + "".join(circle(x, y, 2.5, CREAM) for x, y in ((90, 60), (190, 30), (240, 100), (470, 30), (510, 130), (80, 210), (350, 200), (200, 250), (470, 300), (-120, 90), (-300, 200), (-220, 330), (700, 60), (820, 210), (760, 340), (960, 120), (-480, 80)))
+            + ground(616, "#151a36", "#40805a") + trunk(24) + trunk(280) + trunk(536)
+            + "".join(circle(x, y, r, c) for x, y, r, c in ((24, -26, 74, "#2c6350"), (536, -30, 78, "#2c6350"), (280, -34, 70, "#2c6350"), (0, 0, 40, LEAF), (556, 6, 42, LEAF), (268, -10, 32, LEAF)))
+            + path("M90 612L152 520 214 612z", RED) + path("M152 520L214 612H176z", "#8a2020") + path("M136 612L152 566 168 612z", LAMP))
+    spots = []
+    for i, (x, y) in enumerate([(152, 100), (408, 130), (152, 236), (408, 266), (152, 372), (408, 402), (408, 530)]):
+        c = [RED, ORANGE, TEAL, CREAM, LEAF, MINT, RED][i]
+        cloth = lambda f, d: path(f"M{x - 84} {y}Q{x} {y + d} {x + 84} {y}Q{x} {y + d + 40} {x - 84} {y}z", f)
+        ropes = path(f"M{x - 115} {y - 14}L{x - 84} {y}M{x + 115} {y - 14}L{x + 84} {y}", s=TAN, w=3)
+        sleeper = (path(f"M{x - 44} {y + 22}Q{x} {y + 6} {x + 58} {y + 14}Q{x + 20} {y + 48} {x - 40} {y + 40}z", COAT[(i + 1) % 6]) + circle(x - 54, y + 14, 15, SKIN[(i * 5) % 6])
+                   + path(f"M{x - 69} {y + 14}A15 15 0 0 1 {x - 46} {y + 1}Q{x - 60} {y + 4} {x - 69} {y + 14}z", "#33150f") + path(f"M{x - 57} {y + 15}q4 3 8 0", s=DARK, w=2)
+                   + path(f"M{x - 34} {y - 8}h9l-9 10h9M{x - 16} {y - 28}h12l-12 13h12", s=LAMP, w=3))
+        off = ropes + cloth("#3c477f", 50)
+        on = ropes + sleeper + cloth(c, 56) + rect(x - 21, y + 34, 42, 27, CREAM, 6)
+        spots.append((x, y + 16, 216, 110, off, on, x, y + 54, CREAM))
+    return 560, 650, back, spots, ""
+
+
+def meeting(n):
+    """Everyone has a chair. Someone speaks up at each place whose chapter is read."""
+    back = circle(280, 300, 280, "#1f8069") + ground(570, "#0c4a3b", "#4aa58c")
+    back += "".join(rect(x, 24, 110, 74, LAMP, 4) + rect(x + 6, 30, 98, 62, "#2a6967") + circle(x + 74, 52, 12, LAMP) + path(f"M{x + 6} 92l30-32 24 24 14-12 30 20z", LEAF) for x in (60, 390)) + circle(280, 60, 34, CREAM) + path("M280 40V60L294 68", s=DARK, w=5)
+    rows = (n + 1) // 2, n // 2
+    spots, k = [], 0
+    for r, count in enumerate(rows):
+        y = 300 + r * 236
+        back += rect(60, y + 6, 18, 56, WOOD) + rect(482, y + 6, 18, 56, WOOD)
+        for c in range(count):
+            x = 280 + (c - (count - 1) / 2) * 128
+            chair = lambda f: rect(x - 27, y - 74, 54, 74, f, 10)
+            table = rect(x - 66, y - 12, 132, 40, WOOD2) + rect(x - 66, y - 12, 132, 8, ORANGE)
+            u = COAT[(k * 5 + 1) % 6]
+            arm = path(f"M{x + 12} {y - 50}L{x + 30} {y - 104}", s=u, w=11) + circle(x + 31, y - 108, 7, SKIN[k % 6])
+            say = rect(x - 56, y - 148, 60, 34, [CREAM, LAMP, MINT][k % 3], 12) + path(f"M{x - 30} {y - 118}l8 16 8-16z", [CREAM, LAMP, MINT][k % 3]) + path(f"M{x - 44} {y - 136}h36M{x - 44} {y - 126}h22", s=WOOD, w=4)
+            off = chair("#0c4a3b") + table + rect(x - 21, y - 1, 42, 27, WOOD, 6)
+            on = chair(WOOD) + person(x, y + 25, 112, u, SKIN[k % 6]) + arm + say + table + rect(x - 21, y - 1, 42, 27, CREAM, 6)
+            spots.append((x, y - 60, 124, 184, off, on, x, y + 20, CREAM))
+            k += 1
+    return 560, 640, back, spots, ""
+
+
+def screens(n):
+    """A control room, seen from the chair. Each screen shows what the operator could see."""
+    if n != 8:
+        raise SystemExit("the control room has eight screens")
+    back = (circle(280, 290, 280, "#94711f") + rect(6, 18, 548, 494, "#3b2a08", 14) + ground(600, "#3b2a08", "#b48f3a")
+            + path("M20 604L60 520H500L540 604z", WOOD2) + rect(52, 512, 456, 14, ORANGE, 4)
+            + "".join(circle(x, 556, 9, c) for x, c in ((110, RED), (140, LAMP), (170, MINT), (392, MINT), (422, LAMP), (452, RED))) + "".join(rect(x, 572, 70, 10, DARK, 4) for x in (100, 390))
+            + rect(236, 470, 88, 134, DARK, 22) + rect(266, 600, 28, 36, DARK) + circle(280, 352, 34, "#33150f") + path("M212 480Q212 404 280 404T348 480z", TEAL)
+            + path("M244 352a36 36 0 0 1 72 0", s=LAMP, w=7) + rect(236, 346, 14, 26, LAMP, 5) + rect(310, 346, 14, 26, LAMP, 5) + rect(236, 470, 88, 40, DARK, 12))
+    show = [lambda x, y: path(f"M{x - 60} {y + 30}l24-22 22 12 26-40 24 18 22-28", s=TEAL, w=6),
+            lambda x, y: path(f"M{x - 44} {y + 28}A46 46 0 0 1 {x + 44} {y + 28}", s=RED, w=11) + path(f"M{x} {y + 28}L{x + 24} {y - 6}", s=DARK, w=6),
+            lambda x, y: circle(x, y, 38, "#40805a") + circle(x, y, 24, "#5b9c74") + path(f"M{x} {y}L{x + 28} {y - 24}", s=LAMP, w=5) + circle(x - 14, y + 14, 5, RED),
+            lambda x, y: path(f"M{x - 70} {y + 44}V{y + 6}Q{x - 30} {y - 34} {x} {y + 2}T{x + 70} {y - 10}V{y + 44}z", LEAF2) + circle(x + 36, y - 26, 12, ORANGE),
+            lambda x, y: path(f"M{x - 44} {y + 44}L{x - 8} {y - 40}H{x + 8}L{x + 44} {y + 44}z", "#45535f") + path(f"M{x} {y + 36}V{y + 18}M{x} {y + 4}V{y - 10}M{x} {y - 20}V{y - 28}", s=CREAM, w=5),
+            lambda x, y: "".join(rect(x - 54 + k * 30, y + 38 - h, 20, h, c) for k, (h, c) in enumerate(((30, TEAL), (52, ORANGE), (40, TEAL), (72, RED)))),
+            lambda x, y: person(x - 22, y + 44, 74, ORANGE, SKIN[1]) + person(x + 26, y + 44, 74, TEAL, SKIN[2], True),
+            lambda x, y: path(f"M{x} {y - 38}L{x + 46} {y + 38}H{x - 46}z", LAMP) + path(f"M{x} {y - 12}V{y + 10}M{x} {y + 24}v1", s=DARK, w=8)]
+    spots = []
+    for i, (x, y) in enumerate([(100, 98), (280, 98), (460, 98), (100, 260), (280, 240), (460, 260), (100, 422), (460, 422)]):
+        frame = lambda f: rect(x - 82, y - 62, 164, 124, "#1a1204", 9) + rect(x - 74, y - 54, 148, 108, f, 5)
+        off = frame("#2c2f33") + circle(x + 60, y + 40, 4, "#8a3a2a")
+        on = frame("#dff0e4") + show[i](x, y) + rect(x - 72, y - 52, 34, 26, CREAM, 5) + rect(x - 82, y - 62, 164, 124, "none", 9, f'stroke="{LAMP}" stroke-width="5"')
+        spots.append((x, y, 166, 126, off, on, x - 55, y - 31, CREAM))
+    return 560, 650, back, spots, ""
+
+
 # name: (drawing, what one object is called, what several are called, what happens to it)
 SCENES = {
     "stairs": (stairs, "step", "steps", "someone joins you on its step"),
@@ -258,6 +402,12 @@ SCENES = {
     "river": (river, "boat", "boats", "its boat raises a sail"),
     "puzzle": (puzzle, "piece", "pieces", "its piece shows part of the picture"),
     "band": (band, "instrument", "instruments", "a musician joins the band"),
+    "market": (market, "stall", "stalls", "its stall opens"),
+    "train": (train, "carriage", "carriages", "its carriage lights up"),
+    "balloons": (balloons, "balloon", "balloons", "its balloon takes someone up"),
+    "hammocks": (hammocks, "hammock", "hammocks", "someone rests in its hammock"),
+    "meeting": (meeting, "chair", "chairs", "someone speaks up from its chair"),
+    "screens": (screens, "screen", "screens", "its screen comes on"),
     "board": (board, "square", "squares", "its square turns gold"),
 }
 

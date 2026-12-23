@@ -1,0 +1,199 @@
+{
+  "book": {
+    "title": "Staff Engineer",
+    "author": "Will Larson",
+    "edition": "First edition, 2021",
+    "unit": "essays",
+    "subtitle": "Leadership Beyond the Management Track",
+    "cover": {
+      "mark": "STAFF",
+      "text": "Staff Engineer",
+      "colour": "violet"
+    },
+    "details": {
+      "Published": "February 2021",
+      "Publisher": "Will Larson",
+      "ISBN": "9781736417911",
+      "Subjects": "Engineering careers, technical leadership"
+    },
+    "shelf": 12,
+    "scene": "train",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781736417911"
+    }
+  },
+  "note": "The book is a set of essays, so there is one note for each essay in its four guide parts. The interviews are not covered. Essay titles follow the author's own website. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "Staff archetypes",
+    "What do Staff engineers actually do?",
+    "Does the title even matter?",
+    "Work on what matters",
+    "Writing engineering strategy",
+    "Managing technical quality",
+    "Stay aligned with authority",
+    "To lead, you have to follow",
+    "Learn to never be wrong",
+    "Create space for others",
+    "Build a network of peers",
+    "Present to executives",
+    "Promotion packets",
+    "Find your sponsor",
+    "Staff projects",
+    "Get in the room, and stay there",
+    "Being visible",
+    "Deciding to leave your company",
+    "Finding the right company",
+    "Interviewing for Staff-plus roles",
+    "Negotiating your offer"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Staff archetypes",
+      "summary": "One job title, four quite different jobs.",
+      "file": "01-staff-archetypes.html",
+      "picture": "Four people in a row holding a map, a blueprint, a toolbox and a folder."
+    },
+    {
+      "number": 2,
+      "title": "What do Staff engineers actually do?",
+      "summary": "Less code, and more making sure that the right code gets written.",
+      "file": "02-what-do-staff-engineers-actually-do.html",
+      "picture": "A person holding a torch to light the way for four people carrying a beam."
+    },
+    {
+      "number": 3,
+      "title": "Does the title even matter?",
+      "summary": "It opens some doors. It does not do the job for you.",
+      "file": "03-does-the-title-even-matter.html",
+      "picture": "A name badge on a door that stands slightly open."
+    },
+    {
+      "number": 4,
+      "title": "Work on what matters",
+      "summary": "Your time is the one thing you cannot get more of.",
+      "file": "04-work-on-what-matters.html",
+      "picture": "A person choosing one large glowing stone and leaving a pile of small bright pebbles."
+    },
+    {
+      "number": 5,
+      "title": "Writing engineering strategy",
+      "summary": "Write five design documents, and the strategy is what they have in common.",
+      "file": "05-writing-engineering-strategy.html",
+      "picture": "Five small pages joined by lines to one larger page."
+    },
+    {
+      "number": 6,
+      "title": "Managing technical quality",
+      "summary": "Quality slips for good reasons. Start with the smallest fix that works.",
+      "file": "06-managing-technical-quality.html",
+      "picture": "A person tightening one bolt on a large machine with a small spanner."
+    },
+    {
+      "number": 7,
+      "title": "Stay aligned with authority",
+      "summary": "Influence is mostly borrowed. Keep the lender informed.",
+      "file": "07-stay-aligned-with-authority.html",
+      "picture": "Two people rowing a boat, one in front and one behind, in the same rhythm."
+    },
+    {
+      "number": 8,
+      "title": "To lead, you have to follow",
+      "summary": "Support a good plan that is not yours.",
+      "file": "08-to-lead-you-have-to-follow.html",
+      "picture": "A person walking second in a line of hikers and helping the person in front."
+    },
+    {
+      "number": 9,
+      "title": "Learn to never be wrong",
+      "summary": "Go into the room to understand, and you cannot lose the argument.",
+      "file": "09-learn-to-never-be-wrong.html",
+      "picture": "Two people looking at the same picture together from the same side of a table."
+    },
+    {
+      "number": 10,
+      "title": "Create space for others",
+      "summary": "If the team needs you in every meeting, you have become the limit.",
+      "file": "10-create-space-for-others.html",
+      "picture": "A person stepping back from a table and pulling out a chair for someone else."
+    },
+    {
+      "number": 11,
+      "title": "Build a network of peers",
+      "summary": "The higher you go, the fewer people near you do the same job.",
+      "file": "11-build-a-network-of-peers.html",
+      "picture": "Five people on separate hills connected by strings of lights."
+    },
+    {
+      "number": 12,
+      "title": "Present to executives",
+      "summary": "They have ten minutes. Start with the answer.",
+      "file": "12-present-to-executives.html",
+      "picture": "A person at a small stage with one large sheet, and three seated listeners with a clock above."
+    },
+    {
+      "number": 13,
+      "title": "Promotion packets",
+      "summary": "Write down the case for yourself long before you need it.",
+      "file": "13-promotion-packets.html",
+      "picture": "An open folder with a few pages, and one page with a gap in the middle."
+    },
+    {
+      "number": 14,
+      "title": "Find your sponsor",
+      "summary": "You are not in the room when it is decided. Somebody has to speak for you.",
+      "file": "14-find-your-sponsor.html",
+      "picture": "Closed double doors with light under them, and one person inside raising a hand."
+    },
+    {
+      "number": 15,
+      "title": "Staff projects",
+      "summary": "You may not need one great project. Take the hard one anyway, for what it teaches you.",
+      "file": "15-staff-projects.html",
+      "picture": "A person at the foot of a tall unusual mountain, looking at a sketch of it."
+    },
+    {
+      "number": 16,
+      "title": "Get in the room, and stay there",
+      "summary": "Being invited is half of it. Being useful is the other half.",
+      "file": "16-get-in-the-room-and-stay-there.html",
+      "picture": "A round table with one empty chair, and a person bringing a folded note."
+    },
+    {
+      "number": 17,
+      "title": "Being visible",
+      "summary": "Good work that nobody has heard of cannot help you, or them.",
+      "file": "17-being-visible.html",
+      "picture": "A lighthouse with a small beam and ships far away turning towards it."
+    },
+    {
+      "number": 18,
+      "title": "Deciding to leave your company",
+      "summary": "Leaving can be right. Try the cheaper repairs first.",
+      "file": "18-deciding-to-leave-your-company.html",
+      "picture": "A person with a suitcase at a railway platform, looking back at a lit window."
+    },
+    {
+      "number": 19,
+      "title": "Finding the right company",
+      "summary": "What does this place reward? That is what you will become.",
+      "file": "19-finding-the-right-company.html",
+      "picture": "A person holding a small compass before three doors of different shapes."
+    },
+    {
+      "number": 20,
+      "title": "Interviewing for Staff-plus roles",
+      "summary": "Companies are unsure how to test for this. Ask before you prepare.",
+      "file": "20-interviewing-for-staff-plus-roles.html",
+      "picture": "Two people at a table with a chessboard, and one of them also holding a list of questions."
+    },
+    {
+      "number": 21,
+      "title": "Negotiating your offer",
+      "summary": "You are strongest between the offer and your yes.",
+      "file": "21-negotiating-your-offer.html",
+      "picture": "Two hands either side of a balanced scale holding a letter and some coins."
+    }
+  ]
+}
