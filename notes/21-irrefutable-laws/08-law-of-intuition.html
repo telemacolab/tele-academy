@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Intuition</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Intuition, the leadership principle that leaders evaluate everything with a leadership bias. A project status report shows all green, and five switches let you read the same scene through Maxwell's five lenses of situation, trends, resources, people and yourself, each revealing a signal the report misses. Includes the three levels of intuition. Also called the rule of intuition or reading the room.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a green status report sits above five lenses, and each lens opened shows what the report missed. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's eighth law of leadership</p>
+  <h1>The Law of Intuition</h1>
+  <p class="lede">Leaders evaluate everything with a leadership bias. Two people can look at the same facts, and the leader reads things in them that the other never sees.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.report{border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.report h3{margin:0;padding:10px 12px;font:600 .82rem var(--body);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--bg)}
+.report ul{margin:0;padding:0;list-style:none}
+.report li{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 12px;border-top:1px solid var(--line);font-size:.92rem}
+.ok{font-size:.78rem;font-weight:600;color:var(--liquid);border:1.5px solid var(--liquid);border-radius:999px;padding:1px 10px;white-space:nowrap}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Read the same scene twice</h2>
+  <p>Here is a status report for a project in week 9 of 12. Everything on it is true.</p>
+  <span class="tag">Example project, made up</span>
+  <div class="report">
+    <h3>Status report</h3>
+    <ul>
+      <li><span>Schedule</span><span class="ok">On track</span></li>
+      <li><span>Budget</span><span class="ok">On track</span></li>
+      <li><span>Tasks closed this week</span><span class="ok">14 of 14</span></li>
+      <li><span>Open escalations</span><span class="ok">None</span></li>
+    </ul>
+  </div>
+
+<style>
+.lenses{display:flex;flex-direction:column;gap:8px}
+.lens{display:grid;grid-template-columns:22px 1fr;gap:12px;align-items:start;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer;border-left:4px solid var(--line)}
+.lens input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--lost)}
+.lens b{display:block;font-weight:600}
+.lens .note{display:none}
+.lens .hint{font-size:.85rem;color:var(--muted)}
+.lens:has(input:checked){border-left-color:var(--lost)}
+.lens:has(input:checked) .note{display:block;font-size:.92rem}
+.lens:has(input:checked) .hint{display:none}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.45rem/1.15 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <p>Now read it as a leader. Maxwell says leaders read five things. Open each one to see what it shows here.</p>
+  <div class="lenses">
+    <label class="lens" for="l1"><input type="checkbox" id="l1" checked>
+      <span><b>Read the situation</b><span class="hint">Tap to read.</span><span class="note">The report is green, yet the last two demos were postponed. What the report leaves out matters more than what it says.</span></span></label>
+    <label class="lens" for="l2"><input type="checkbox" id="l2">
+      <span><b>Read the trends</b><span class="hint">Tap to read.</span><span class="note">Tasks close on time, but each week more of them close on a Sunday. The direction is worse than the snapshot.</span></span></label>
+    <label class="lens" for="l3"><input type="checkbox" id="l3">
+      <span><b>Read the resources</b><span class="hint">Tap to read.</span><span class="note">The budget is on track because a planned hire never happened. One person now holds all the knowledge of the hardest part.</span></span></label>
+    <label class="lens" for="l4"><input type="checkbox" id="l4">
+      <span><b>Read the people</b><span class="hint">Tap to read.</span><span class="note">The most senior engineer has stopped arguing in meetings. Silence from someone who used to push back is a warning.</span></span></label>
+    <label class="lens" for="l5"><input type="checkbox" id="l5">
+      <span><b>Read yourself</b><span class="hint">Tap to read.</span><span class="note">You have put off the client's calls all week. Your own reluctance tells you what you already suspect.</span></span></label>
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-set="0">Report only</button>
+    <button type="button" data-set="1">Read everything</button>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num" id="sN">1 of 5</b><span>Signals read</span></div>
+    <div class="stat"><b id="sR">Something is off</b><span>Your reading of the project</span></div>
+  </div>
+  <p class="verdict" id="verdict">One signal does not fit the green report. A leader would not ignore it and would go looking for more.</p>
+  <p class="muted" style="font-size:.88rem">Nothing on the report changed. Only the reader did.</p>
+</section>
+
+<style>
+.levels{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.levels li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.levels li:first-child{border-top:0;padding-top:0}
+.levels li:last-child{padding-bottom:0}
+.levels li>b{width:30px;height:30px;border-radius:50%;border:2px solid var(--liquid);color:var(--liquid);display:grid;place-items:center;font:700 .9rem var(--display)}
+.levels strong{font-weight:600;display:block}
+.levels span span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="lv">
+  <h2 id="lv">Three levels of intuition</h2>
+  <p>Maxwell sorts people into three groups by how they read leadership situations.</p>
+  <ol class="levels">
+    <li><b>1</b><span><strong>Those who see it naturally</strong><span>They sense how people and situations are moving without being taught. They still need practice to sharpen it.</span></span></li>
+    <li><b>2</b><span><strong>Those who can learn to see it</strong><span>Most people are here. With coaching and experience they learn to read what they used to miss.</span></span></li>
+    <li><b>3</b><span><strong>Those who never look</strong><span>They treat leadership as irrelevant to their work, so they never build the habit of reading it.</span></span></li>
+  </ol>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Who you are shapes what you see.</strong> A leader looks at any problem and asks about people, momentum and timing before anything else.</span></li>
+    <li><b>2</b><span><strong>Intuition is informed.</strong> It is natural ability plus learned skill. It gets better the more situations you have read and checked afterwards.</span></li>
+    <li><b>3</b><span><strong>Use facts and instinct together.</strong> The report gives you the facts. Intuition tells you which facts to question.</span></li>
+    <li><b>4</b><span><strong>Practise on purpose.</strong> After each meeting, ask what was not said, who went quiet and what you avoided. Then check whether you were right.</span></li>
+    <li><b>5</b><span><strong>Maxwell's example.</strong> In the revised edition he points to Steve Jobs returning to Apple in 1997, reading what was wrong faster than the numbers showed it, and cutting the product line to a few machines.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The project and its signals are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var boxes=[1,2,3,4,5].map(function(k){return $('l'+k)});
+  var R=['On track','Something is off','Something is off','At risk','At risk','About to slip'];
+  var V=['You see what the report sees: a healthy project. Every warning in this scene is still there, unread.',
+    'One signal does not fit the green report. A leader would not ignore it and would go looking for more.',
+    'Two signals now point the same way. The green report is starting to look like a lagging measure.',
+    'Three readings agree. The project is at risk, and the report will not show it for weeks.',
+    'Four readings agree. You know enough to act before the schedule turns red.',
+    'Read through all five, the project is about to slip. A leader acts now: talks to the engineer, calls the client and spreads the knowledge held by one person.'];
+  function render(){
+    var n=boxes.filter(function(b){return b.checked}).length;
+    $('sN').textContent=n+' of 5';$('sR').textContent=R[n];
+    $('sR').style.color=n===0?'var(--liquid)':'var(--lost)';
+    $('verdict').textContent=V[n];
+  }
+  boxes.forEach(function(b){b.addEventListener('change',render)});
+  document.querySelectorAll('.presets button').forEach(function(btn){
+    btn.addEventListener('click',function(){var want=btn.dataset.set==='1';boxes.forEach(function(b){if(b.checked!==want)b.click()})});
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of the Inner Circle</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of the Inner Circle, the leadership principle that a leader's potential is determined by those closest to them. Eight example candidates can be seated in five places around you, and a ring shows your reach growing or shrinking with each choice. Includes Maxwell's five questions for choosing an inner circle. Also called the rule of the inner circle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; you sit at the centre of five seats, and a ring of reach around you grows or shrinks with who fills them. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's eleventh law of leadership</p>
+  <h1>The Law of the Inner Circle</h1>
+  <p class="lede">A leader's potential is determined by those closest to them. Nobody does anything large alone, so the people you keep nearest set how far you can go.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+#ring{display:block;width:100%;max-width:380px;height:auto;margin:0 auto}
+#ring .reach{fill:var(--liquid);opacity:.14;transition:r .4s ease}
+#ring .edge{fill:none;stroke:var(--liquid);stroke-width:2;transition:r .4s ease}
+#ring .alone{fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 5}
+#ring .seat{fill:var(--surface);stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 4}
+#ring .s-up{fill:var(--liquid)}#ring .s-flat{fill:var(--muted)}#ring .s-down{fill:var(--lost)}
+#ring .you{fill:var(--ink)}
+#ring text{font:700 12px var(--body);fill:var(--surface);text-anchor:middle}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sw-r{background:var(--liquid);opacity:.5}.sw-a{outline:2px dashed var(--muted);outline-offset:-2px}
+.sw-u{background:var(--liquid)}.sw-f{background:var(--muted)}.sw-d{background:var(--lost)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Fill your five seats</h2>
+  <p>Alone, your reach is 6. You have five seats beside you and eight people to choose from. Seat someone to see what they do to your reach.</p>
+  <span class="tag">Example people, made-up scores</span>
+  <svg id="ring" viewBox="0 0 320 290" role="img" aria-label="You at the centre of five seats, with a ring showing your reach"></svg>
+  <div class="legend">
+    <span><i class="sw-r"></i>Your reach</span>
+    <span><i class="sw-a"></i>Your reach alone</span>
+    <span><i class="sw-u"></i>Adds</span>
+    <span><i class="sw-f"></i>Adds nothing</span>
+    <span><i class="sw-d"></i>Takes away</span>
+  </div>
+
+<style>
+.people{display:flex;flex-direction:column;gap:8px}
+.person{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:start;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer}
+.person input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink)}
+.person b{display:block;font-weight:600}
+.person span span{font-size:.85rem;color:var(--muted);display:block}
+.person em{font:700 1.05rem var(--display);font-style:normal;visibility:hidden}
+.person:has(input:checked) em{visibility:visible}
+.person:has(input:disabled){opacity:.5;cursor:not-allowed}
+.e-up{color:var(--liquid)}.e-flat{color:var(--muted)}.e-down{color:var(--lost)}
+.reset{align-self:flex-start;font:500 .88rem var(--body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="people" id="people">
+    <label class="person" for="p1"><input type="checkbox" id="p1" data-v="3" data-n="Mara">
+      <span><b>Mara</b><span>Respected right across the organisation.</span></span><em class="e-up">+3</em></label>
+    <label class="person" for="p2"><input type="checkbox" id="p2" data-v="3" data-n="Jo">
+      <span><b>Jo</b><span>Strong exactly where you are weak.</span></span><em class="e-up">+3</em></label>
+    <label class="person" for="p3"><input type="checkbox" id="p3" data-v="2" data-n="Sam">
+      <span><b>Sam</b><span>Runs the function everything else depends on.</span></span><em class="e-up">+2</em></label>
+    <label class="person" for="p4"><input type="checkbox" id="p4" data-v="3" data-n="Lee">
+      <span><b>Lee</b><span>Makes your own work better every week.</span></span><em class="e-up">+3</em></label>
+    <label class="person" for="p5"><input type="checkbox" id="p5" data-v="2" data-n="Kai">
+      <span><b>Kai</b><span>Lifts everyone else in the room.</span></span><em class="e-up">+2</em></label>
+    <label class="person" for="p6"><input type="checkbox" id="p6" data-v="0" data-n="Pat" checked>
+      <span><b>Pat</b><span>Agrees with everything you say.</span></span><em class="e-flat">0</em></label>
+    <label class="person" for="p7"><input type="checkbox" id="p7" data-v="1" data-n="Ray" checked>
+      <span><b>Ray</b><span>Your double, with the same strengths and the same gaps.</span></span><em class="e-up">+1</em></label>
+    <label class="person" for="p8"><input type="checkbox" id="p8" data-v="-3" data-n="Vic">
+      <span><b>Vic</b><span>Talented, and sets people against each other.</span></span><em class="e-down">−3</em></label>
+  </div>
+  <button type="button" class="reset" id="clear">Empty the circle</button>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num">6</b><span>Your reach alone</span></div>
+    <div class="stat"><b class="num" id="sR">7</b><span>Reach with this circle</span></div>
+    <div class="stat"><b class="num" id="sS">2 of 5</b><span>Seats filled</span></div>
+  </div>
+  <p class="verdict" id="verdict">This circle moves you from 6 to 7. The people in it are comfortable to have around and add very little. Three seats are still open.</p>
+</section>
+
+<style>
+.five{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.five li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.five li:first-child{border-top:0;padding-top:0}
+.five li:last-child{padding-bottom:0}
+.five li>b{width:30px;height:30px;border-radius:50%;border:2px solid var(--liquid);color:var(--liquid);display:grid;place-items:center;font:700 .9rem var(--display)}
+.five strong{font-weight:600;display:block}
+.five span span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="five">
+  <h2 id="five">Five questions before you offer a seat</h2>
+  <p>Maxwell tests each candidate for his own inner circle with five questions. Here they are in plain words.</p>
+  <ol class="five">
+    <li><b>1</b><span><strong>Do other people follow them?</strong><span>Someone with influence brings their own followers with them.</span></span></li>
+    <li><b>2</b><span><strong>Do they bring a strength you lack?</strong><span>A circle of people like you repeats your blind spots.</span></span></li>
+    <li><b>3</b><span><strong>Do they hold a key position?</strong><span>Some roles are so central that the person in them has to be close to you.</span></span></li>
+    <li><b>4</b><span><strong>Do they add value to you and the organisation?</strong><span>You and the work should both be better for having them near.</span></span></li>
+    <li><b>5</b><span><strong>Do they lift the other members?</strong><span>The circle has to work as a team. One person who damages the others undoes several who help.</span></span></li>
+  </ol>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>There are no lone leaders.</strong> Anyone doing something significant has people close by who carry part of it.</span></li>
+    <li><b>2</b><span><strong>Choose on purpose.</strong> Most circles form by accident, from whoever is nearby or easy to be with. Comfort is a poor test.</span></li>
+    <li><b>3</b><span><strong>Look for people better than you.</strong> Seats given to people stronger than you in their field raise your own ceiling.</span></li>
+    <li><b>4</b><span><strong>Keep developing them.</strong> A circle that stops growing stops raising you. Spend your best time on the people closest to you.</span></li>
+    <li><b>5</b><span><strong>Review the seats.</strong> Roles change and people change. Someone right for the circle three years ago may not be now.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The people and their scores are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var boxes=[].slice.call(document.querySelectorAll('#people input')),svg=$('ring'),CX=160,CY=145,BASE=6;
+  function rad(p){return 24+Math.max(0,p)*5.5}
+  function render(){
+    var on=boxes.filter(function(b){return b.checked}),sum=0,vic=false,flat=0;
+    on.forEach(function(b){var v=+b.dataset.v;sum+=v;if(v<0)vic=true;if(v>=0&&v<=1)flat++});
+    var reach=BASE+sum,full=on.length>=5;
+    boxes.forEach(function(b){b.disabled=full&&!b.checked});
+    var h='<circle class="reach" cx="'+CX+'" cy="'+CY+'" r="'+rad(reach)+'"/><circle class="edge" cx="'+CX+'" cy="'+CY+'" r="'+rad(reach)+'"/>';
+    h+='<circle class="alone" cx="'+CX+'" cy="'+CY+'" r="'+rad(BASE)+'"/>';
+    for(var k=0;k<5;k++){
+      var a=(-90+k*72)*Math.PI/180,x=(CX+62*Math.cos(a)).toFixed(1),y=(CY+62*Math.sin(a)).toFixed(1),b=on[k];
+      if(b){var v=+b.dataset.v;h+='<circle class="'+(v<0?'s-down':v===0?'s-flat':'s-up')+'" cx="'+x+'" cy="'+y+'" r="17"/><text x="'+x+'" y="'+(+y+4)+'">'+b.dataset.n+'</text>'}
+      else h+='<circle class="seat" cx="'+x+'" cy="'+y+'" r="17"/>';
+    }
+    h+='<circle class="you" cx="'+CX+'" cy="'+CY+'" r="21"/><text x="'+CX+'" y="'+(CY+4)+'">You</text>';
+    svg.innerHTML=h;
+    $('sR').textContent=reach;$('sS').textContent=on.length+' of 5';
+    $('sR').style.color=reach<BASE?'var(--lost)':reach>BASE?'var(--liquid)':'';
+    var t,open=5-on.length;
+    if(!on.length)t='Alone, your reach stays at 6. That is the limit for anyone who tries to lead by themselves.';
+    else{
+      t=reach===BASE?'This circle leaves you at 6, exactly where you were alone.':'This circle moves you from 6 to '+reach+'.';
+      if(vic)t+=' Vic costs you more than any one strong member adds, because the damage lands on everyone else in the circle.';
+      else if(flat===on.length)t+=' The people in it are comfortable to have around and add very little.';
+      else if(reach===19)t+=' It is the strongest circle available here, and it more than triples what you could do alone.';
+      else if(flat>0&&full)t+=' Some seats are taken by people who add little. A stronger choice is waiting outside.';
+      if(open>0)t+=' '+(open===1?'One seat is':['','','Two','Three','Four'][open]+' seats are')+' still open.';
+    }
+    $('verdict').textContent=t;
+  }
+  boxes.forEach(function(b){b.addEventListener('change',render)});
+  $('clear').addEventListener('click',function(){boxes.forEach(function(b){if(b.checked)b.click()})});
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,110 @@
+# Tele Academy
+
+A personal reading log book. One user, no accounts. It holds the owner's Goodreads
+library and a set of interactive notes for each book they study.
+
+This folder is a starting kit handed over from a chat session. It contains the notes
+for the first book, the decisions made so far, and a static prototype of the site.
+
+## What the owner asked for
+
+- A website called **Tele Academy**.
+- It stores their Goodreads library (books, shelves, ratings, dates read).
+- It stores interactive study notes per book, like the 21 pages in `notes/`.
+- The purpose is to go back through books easily. It is for the owner only, "like a log book".
+- They asked for a prototype first.
+
+## Decisions already made
+
+- **Single user.** No sign-in, no multi-tenant data model.
+- **Goodreads has no usable API for a new project.** Goodreads stopped issuing developer
+  keys on 8 December 2020 and plans to retire the API. Do not build on it.
+- **Import, not live sync.** The agreed route is the owner's Goodreads library export
+  (a CSV downloaded from their Goodreads account), re-imported when they want to refresh.
+  Read the real header row of their file before writing a parser; do not assume column names.
+- **Not decided:** stack, hosting, and whether the public shelf RSS feeds are worth adding
+  later for something closer to sync. The RSS route is unverified. Ask the owner before
+  choosing a stack or a host.
+- **Avoid** scraping Goodreads pages or third-party scraper services. They break without
+  notice and may conflict with Goodreads' terms.
+
+## The prototype
+
+`python3 build.py` reads `notes/` and `theme/` and writes the whole site to `site/`.
+Standard library only. Open `site/index.html` directly; no server is needed.
+
+- **Never edit `site/`**, it is deleted and rebuilt. Never restyle inside `notes/` either:
+  the build swaps each page's base styles for `theme/theme.css` and `theme/note.css`.
+- Plain static files were chosen so that no stack or host is decided yet. That is still
+  the owner's call.
+- Look: retro coffee house inside a library tree (a nod to the Library of Ohara; no
+  artwork or characters from it). One fixed palette, no light and dark switch.
+- Each tree window is one note. Marking a note as read lights its window. Marks live in the
+  browser's localStorage under `tele-academy:stamps`, so they do not follow the owner to
+  another device and are lost if site data is cleared.
+- The owner has two books for now, entered by hand in `notes/<book>/book.json`. The
+  Goodreads importer is not built and is not needed yet; it needs their real CSV first.
+- Each book folder has an `art.svg` (480 by 400, original artwork, drawn inline) used on its
+  shelf cover and page header, and a `cover` colour (`red` or `teal`) in `book.json`.
+  Do not use publishers' cover images or O'Reilly's animal.
+- A book can also have a picture per note: `art/NN.svg` (480 by 240), with its description in the
+  note's `picture` field in `book.json`. All 21 laws and all 14 DDIA chapters have one;
+  add the description when a chapter's note is written.
+- A book with `chapters` lists them all and links the ones that have a note; note numbers
+  are chapter numbers. DDIA (second edition) has drafts for chapters 1 (Trade-Offs), 2 (Nonfunctional Requirements),
+  3 (Data Models), 6 (Replication),
+  7 (Sharding) and 8 (Transactions), written from general knowledge and not checked against the book.
+- The owner rereads with this, and other people may use it as a reading aid. Each
+  visitor's read marks are their own. Notes should support reading the book, not replace it.
+
+## What is in this folder
+
+```
+CLAUDE.md                              this file
+build.py                               builds the site
+theme/                                 shared styles, script and self-hosted fonts
+site/                                  build output
+notes/<book>/book.json                 details for each book, and its notes or chapters
+notes/21-irrefutable-laws/NN-*.html    one interactive page per law
+```
+
+Each HTML file is self-contained: inline CSS and JS, no build step, no dependencies
+except two Google Fonts (Bricolage Grotesque, IBM Plex Sans). Open any file in a browser
+to see it work.
+
+## About the note pages
+
+- Every page has the same structure: header, one interactive section, one or two
+  reference sections, a "what it means in practice" list, a footer.
+- They share one set of CSS tokens in `:root` (`--bg`, `--surface`, `--ink`, `--muted`,
+  `--line`, `--liquid`, `--lost`, `--display`, `--body`) with light and dark values.
+  Lift these into a shared stylesheet when you build the site shell.
+- Each page ends with a `<script type="module">` block that begins `const h=self.claude?.hot`.
+  It restored form state on the platform the pages were first hosted on. It does nothing
+  elsewhere and can be deleted. The same goes for the `<meta name="claude:search">` tag and,
+  in `06-law-of-solid-ground.html`, the two `window.claude?.hot` lines.
+- The pages were written for a phone-width screen first.
+
+## Known caveats (tell the owner if any of these matter)
+
+- **The book content was written from memory** of John C. Maxwell's *The 21 Irrefutable
+  Laws of Leadership* and was not checked against a copy. Verify before quoting.
+- **Numbering follows the 2007 revised edition.** The Law of Addition (5) and the Law of
+  the Picture (13) do not appear in the 1998 edition.
+- **All numbers in the interactive models are invented** to illustrate each idea. Each page
+  says so. They are not from the book.
+- **The pages were never visually checked** in a browser by their author. Expect small
+  layout faults; the train drawing in `16-law-of-the-big-mo.html` is the likeliest.
+- Some of the book's examples were left out (wartime and political ones). The pages are
+  about the leadership principle only.
+- Text is paraphrased throughout. Keep it that way; do not paste passages from the book.
+
+## A reasonable first milestone
+
+1. Ask the owner for their Goodreads export file and which stack they prefer.
+2. A library page that lists their books from the import.
+3. A book page that shows the book's details and links to its notes.
+4. The 21 law pages reachable from the Maxwell book page, in order, with previous and next links.
+
+Confirm this with the owner before starting. It is a suggestion from the handover,
+and they have not agreed to it.

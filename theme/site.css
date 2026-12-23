@@ -1,0 +1,97 @@
+/* Library and book pages. */
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(36px,5vw,68px) 18px}
+.sky{position:relative;background:linear-gradient(#1b5558 0,#2a6967 64%,#e9ac6c 90%);overflow:hidden}
+.sky>*{position:relative}
+.sky h1{font-size:clamp(2.7rem,6.4vw,4.6rem);color:#fff4dc}
+.sky p{color:#fff4dc}
+
+/* Hero: the tree on its lake */
+.hero{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);align-items:center;gap:12px;padding:0 18px}
+.hero .say{padding-bottom:90px;display:flex;flex-direction:column;gap:18px;align-items:flex-start}
+.hero .say p{font-size:1.25rem;max-width:30ch}
+.hero .say .lit{font-size:1.05rem;max-width:36ch}
+.sky>.lake{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(#2d7471,#174a4d)}
+.tree{display:block;width:100%;max-width:690px;margin:0 auto;height:auto}
+.tree a circle{transition:fill .3s}
+.tree .hit{fill:transparent}
+.tree .frame{fill:#4a2818}
+.tree .pane{fill:#8f6a3c}
+.tree .bars{stroke:#4a2818;stroke-width:2.5}
+.tree .halo{fill:#ffcf6b;opacity:0}
+.tree a.on .pane{fill:#ffe08a}.tree a.on .halo{opacity:.42}
+.tree a:hover .frame,.tree a:focus-visible .frame{fill:#b32d2a}
+.tree a:hover .pane{fill:#ffe08a}
+.tree a:focus-visible{outline:none}
+.tree a:focus-visible .frame{stroke:#fff4dc;stroke-width:4}
+
+/* The shelf */
+.shelf h2,.menu h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+.row{display:flex;align-items:flex-end;gap:clamp(18px,4vw,48px);margin-top:34px;padding:0 clamp(6px,3vw,36px)}
+.plank{height:26px;background:linear-gradient(var(--wood-lit) 0 7px,var(--wood) 7px 100%);border-radius:3px;box-shadow:0 12px 0 -2px #29160f}
+.cover{--c:#b32d2a;--spine:#8d1f1e;--edge:#d0514c;container-type:inline-size;position:relative;overflow:hidden;flex:none;width:clamp(150px,24vw,250px);aspect-ratio:2/3;background:var(--c);color:#fff4dc;text-decoration:none;border-radius:3px 7px 7px 3px;padding:14px 0 10px 14px;display:flex;flex-direction:column;box-shadow:7px 0 0 -2px #f0d9a8;transition:transform .2s}
+.cover::before{content:"";position:absolute;inset:0 auto 0 0;width:14px;background:linear-gradient(90deg,var(--spine) 12px,var(--edge) 12px)}
+.cover:hover{transform:translateY(-8px)}
+.cover b{font:400 40cqw/.8 var(--display);color:var(--lamp);padding:4px 10px 0 12px}
+.cover svg{display:block;width:100%;height:auto;margin:auto 0 8px;flex:none}
+.cover span{font:400 max(.92rem,9.2cqw)/1.1 var(--display);padding:0 8px 0 12px}
+@container (max-width:185px){.cover span{display:none}.cover svg{margin-bottom:0}}
+.cover.teal{--c:var(--teal);--spine:#123f40;--edge:#4a8f8a}
+.cover.teal b{font-size:28cqw}
+.gap{flex:1;display:flex;align-items:flex-end;gap:5px;height:clamp(150px,24vw,250px);overflow:hidden}
+.gap i{flex:1 1 0;border:2px dashed #966a4b;border-bottom:0;border-radius:3px 3px 0 0}
+.cup{flex:none;width:clamp(74px,12vw,128px);height:auto;display:block}
+.under{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 56px;margin-top:44px}
+.under h3{font:400 1.3rem/1.15 var(--display);margin:0 0 8px}
+.under p{color:var(--muted);max-width:52ch}
+.under p+a{margin-top:16px}
+
+/* Book page */
+.book .say{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.book h1{font-size:clamp(1.9rem,5vw,3.6rem)}
+.menu{background:var(--surface)}
+.menu ol{list-style:none;margin:28px 0 0;padding:0;columns:2;column-gap:56px}
+.menu li{break-inside:avoid;border-top:1.5px solid var(--line)}
+.menu li a{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:14px 4px;color:var(--ink);text-decoration:none}
+.menu li a:hover strong{text-decoration:underline;text-underline-offset:4px}
+.menu li strong{display:block;font:400 1.18rem/1.2 var(--display)}
+.menu li span{color:var(--muted)}
+.menu li em{display:block;color:var(--cherry);font-style:normal;font-weight:600}
+.menu li em:empty{display:none}
+.menu li b{width:52px;height:52px;display:grid;place-items:center;border-radius:50%;border:2px solid var(--line);font:400 1.2rem var(--display);color:var(--muted)}
+.menu li.on b{background:var(--cherry);border-color:var(--cherry);color:#fff4dc;box-shadow:inset 0 0 0 3px var(--cherry),inset 0 0 0 4.5px #fff4dc;transform:rotate(-9deg)}
+
+@media(max-width:760px){
+  .hero{grid-template-columns:minmax(0,1fr)}
+  .hero .say{padding:14px 0 0}
+  .under{grid-template-columns:minmax(0,1fr)}
+  .menu ol{columns:1}
+  .gap i:nth-child(n+3){display:none}
+}
+@media(max-width:480px){.row{gap:20px;padding:0}.row .cover{flex:1 1 0}.gap,.cup{display:none}.under{gap:24px}}
+
+.under h3 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
+.go{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center}
+.go .out{color:#fff4dc;min-height:44px;display:inline-flex;align-items:center;text-underline-offset:4px}
+.facts{background:#29160f;padding:22px 18px}
+.facts dl{margin-block:0;display:flex;flex-wrap:wrap;gap:16px 44px}
+.facts dt{color:var(--muted);font-size:.95rem}.facts dd{margin:0;font-weight:600}
+.menu .ch{display:grid;grid-template-columns:52px minmax(0,1fr);gap:16px;align-items:center;padding:12px 4px}
+.menu .soon b,.menu .soon strong{color:var(--muted)}
+
+/* Book page header: each book's own picture on its own colour */
+.scene.red{background:#8a2020}
+.scene.teal{background:#1b5558}
+.scene.red .ta-btn{background:var(--lamp);color:#331c12;box-shadow:0 4px 0 #b5791f}
+.scene.red .ta-btn:hover{background:#ffdf98}
+.scene .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.scene .say{padding:20px 0 76px;align-self:center}
+.scene svg{display:block;width:100%;height:auto;overflow:visible}
+.scene .say{position:relative;z-index:1}
+@media(max-width:760px){.scene .book{grid-template-columns:minmax(0,1fr)}.scene .say{padding:14px 0 6px}.scene svg{max-width:460px;margin:0 auto}}
+
+/* Note pictures on the menu */
+.menu li>:has(.ta-art){grid-template-columns:52px minmax(0,1fr) 132px}
+.menu .ta-art{display:block;width:100%;height:auto;border-radius:4px}
+@media(max-width:480px){.menu li>:has(.ta-art){grid-template-columns:44px minmax(0,1fr) 92px;gap:12px}.menu li>:has(.ta-art) b{width:44px;height:44px}}
+.menu .soon .ta-art{opacity:.55}

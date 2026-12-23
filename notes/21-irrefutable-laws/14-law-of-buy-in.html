@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Buy-In</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Buy-In, the leadership principle that people buy into the leader and then the vision. Two sliders set how far people have bought into you and into your vision; a marker moves across a two-by-two grid of Maxwell's four outcomes, and ten dots show how many people stay with you. Includes six ways leaders earn buy-in. Also called the rule of buy-in.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a two-by-two grid of leader against vision is the hero, with a marker placed by two sliders. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--l:3;--v:8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's fourteenth law of leadership</p>
+  <h1>The Law of Buy-In</h1>
+  <p class="lede">People buy into the leader, then the vision. A good idea from someone people do not trust goes nowhere, and they will follow a trusted leader toward an idea they are still unsure of.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.wrap{max-width:330px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:6px}
+.axis{font-size:.78rem;font-weight:600;color:var(--muted)}
+.axis.x{text-align:right}
+.mx{position:relative;aspect-ratio:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:4px}
+.cell{background:var(--bg);border-radius:8px;padding:8px;border:2px solid transparent;display:flex;flex-direction:column;justify-content:flex-start;gap:2px;font-size:.74rem;color:var(--muted);line-height:1.3;transition:border-color .3s ease}
+.cell b{font:700 .95rem/1.15 var(--display);color:var(--ink)}
+.cell.on{border-color:var(--lost)}
+.cell.win.on{border-color:var(--liquid)}
+.dot{position:absolute;left:calc((var(--l) - .5)*10%);bottom:calc((var(--v) - .5)*10%);width:20px;height:20px;margin:0 0 -10px -10px;border-radius:50%;background:var(--ink);border:3px solid var(--surface);box-shadow:0 0 0 2px var(--ink);transition:left .35s ease,bottom .35s ease}
+.ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;max-width:330px;width:100%;margin:0 auto}
+.ten span{aspect-ratio:1;border-radius:50%;border:2px solid var(--muted);transition:background .3s ease,border-color .3s ease}
+.ten span.on{background:var(--liquid);border-color:var(--liquid)}
+.cap{font-size:.85rem;color:var(--muted);text-align:center;margin-top:-8px}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Which do they buy: you, or the idea?</h2>
+  <p>Maxwell describes four outcomes, depending on whether people have bought into the leader and into the vision. Move the two sliders to place your team on the grid.</p>
+  <span class="tag">Example team, made-up numbers</span>
+  <div class="wrap">
+    <div class="axis">↑ Buy-in to the vision</div>
+    <div class="mx" id="mx" aria-hidden="true">
+      <div class="cell on" data-q="01"><b>Find another leader</b>They like the idea and will follow someone else to it.</div>
+      <div class="cell win" data-q="11"><b>Get behind the leader</b>They trust you and want what you want.</div>
+      <div class="cell" data-q="00"><b>Find another leader</b>Nothing holds them here.</div>
+      <div class="cell" data-q="10"><b>Find another vision</b>They stay with you and want a different goal.</div>
+      <div class="dot"></div>
+    </div>
+    <div class="axis x">Buy-in to you →</div>
+  </div>
+  <div class="ten" id="ten" aria-hidden="true"><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <p class="cap" id="cap">4 of 10 people stay with you.</p>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{color:var(--muted);font-size:.85rem}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink)}
+#vis{accent-color:var(--liquid)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="ctl">
+    <label for="lead">Buy-in to you <span class="num" id="leadVal">3</span></label>
+    <input type="range" id="lead" min="1" max="10" step="1" value="3">
+    <small>How far people trust you and believe you can take them there.</small>
+  </div>
+  <div class="ctl">
+    <label for="vis">Buy-in to the vision <span class="num" id="visVal">8</span></label>
+    <input type="range" id="vis" min="1" max="10" step="1" value="8">
+    <small>How much people like the goal itself.</small>
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-v="2,9">Great idea, unknown leader</button>
+    <button type="button" data-v="9,3">Trusted leader, weak idea</button>
+    <button type="button" data-v="9,9">Both</button>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite">People like the vision and have not bought into you, so they will not follow you to it. Some will take the idea and look for someone else to lead it. Work on your credibility before you work on the pitch.</p>
+  <p class="muted" style="font-size:.88rem">In this model, trust in the leader counts four times as much as the appeal of the idea. The weights are made up to show Maxwell's ordering.</p>
+</section>
+
+<style>
+.six{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+.six li{background:var(--bg);border-radius:10px;padding:12px;font-size:.88rem;color:var(--muted)}
+.six b{display:block;font:700 1rem/1.2 var(--display);color:var(--ink);margin-bottom:4px}
+</style>
+<section class="card" aria-labelledby="six">
+  <h2 id="six">How a leader earns buy-in</h2>
+  <p>Maxwell says credibility with people comes before credibility for the idea. He lists ways to build it.</p>
+  <ul class="six">
+    <li><b>Build the relationship</b>People need to know you before they will go anywhere with you.</li>
+    <li><b>Be honest</b>Trust follows from being straight with people, including about bad news.</li>
+    <li><b>Set the example</b>Hold yourself to a higher standard than you ask of them.</li>
+    <li><b>Equip them</b>Give people what they need to do their work well.</li>
+    <li><b>Back their goals</b>Help each person reach something they want for themselves.</li>
+    <li><b>Develop them</b>Grow people into leaders in their own right.</li>
+  </ul>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>The messenger comes before the message.</strong> People decide whether they believe in you first. Only then do they weigh what you are proposing.</span></li>
+    <li><b>2</b><span><strong>A good vision does not sell itself.</strong> When a strong idea fails to catch on, check your own standing with the team before you rewrite the idea.</span></li>
+    <li><b>3</b><span><strong>The order runs both ways.</strong> A leader finds the vision and then the people. The people find the leader and then the vision.</span></li>
+    <li><b>4</b><span><strong>Earn it before the big ask.</strong> Credibility takes time, so start building it well before you need people to commit to something hard.</span></li>
+    <li><b>5</b><span><strong>Maxwell's example.</strong> He describes spending years earning the trust of the organisation he led before asking its members to fund a costly relocation.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The team and its numbers are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var lead=$('lead'),vis=$('vis'),cells=document.querySelectorAll('#mx .cell'),dots=document.querySelectorAll('#ten span');
+  var V={'00':'People have bought into neither you nor the vision. Nothing holds them, and they will look for another leader.',
+    '01':'People like the vision and have not bought into you, so they will not follow you to it. Some will take the idea and look for someone else to lead it. Work on your credibility before you work on the pitch.',
+    '10':'People have bought into you and are not convinced by the vision. They stay, and they will press you for a different goal. You have the credibility to bring them a better one, or to win them over to this one.',
+    '11':'People have bought into you and into the vision. They get behind you, and the work can start.'};
+  function render(){
+    var l=+lead.value,v=+vis.value,q=(l>=6?'1':'0')+(v>=6?'1':'0'),n=Math.max(0,Math.min(10,Math.round(.8*l+.2*v)));
+    document.documentElement.style.setProperty('--l',l);document.documentElement.style.setProperty('--v',v);
+    cells.forEach(function(c){c.classList.toggle('on',c.dataset.q===q)});
+    dots.forEach(function(d,i){d.className=i<n?'on':''});
+    $('leadVal').textContent=l;$('visVal').textContent=v;
+    $('cap').textContent=n+' of 10 people stay with you.';
+    $('verdict').textContent=V[q];
+  }
+  lead.addEventListener('input',render);vis.addEventListener('input',render);
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.addEventListener('click',function(){var x=b.dataset.v.split(',');lead.value=x[0];vis.value=x[1];
+      lead.dispatchEvent(new Event('input',{bubbles:true}));vis.dispatchEvent(new Event('input',{bubbles:true}))});
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

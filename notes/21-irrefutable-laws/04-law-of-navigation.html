@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Navigation</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Navigation, the leadership principle that anyone can steer the ship but it takes a leader to chart the course. Four switches stand for what a navigator does before leaving port; a sea chart shows the ship rounding each hazard that was charted and stopping at the first one that was not. Includes the Amundsen and Scott race to the South Pole and the PLAN AHEAD memory aid. Also called the rule of navigation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a sea chart from port to destination is the hero, with four hazards on the direct line. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's fourth law of leadership</p>
+  <h1>The Law of Navigation</h1>
+  <p class="lede">Anyone can steer the ship. It takes a leader to chart the course. The work that decides the voyage happens before anyone leaves port.</p>
+</header>
+
+<style>
+#chart{display:block;width:100%;height:auto}
+#chart .sea{fill:var(--bg)}
+#chart text{font:500 11px var(--body);fill:var(--muted)}
+#chart .place{font-weight:600;fill:var(--ink)}
+#chart .unsailed{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:3 5;fill:none}
+#chart .sailed{stroke:var(--liquid);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+#chart .hz{fill:var(--surface);stroke:var(--muted);stroke-width:1.5}
+#chart .hz.hit{stroke:var(--lost);stroke-width:2.5}
+#chart .hzt.hit{fill:var(--lost);font-weight:600}
+#chart .dot{fill:var(--ink)}
+#chart .ship{fill:var(--liquid);stroke:var(--surface);stroke-width:2}
+#chart .ship.stop{fill:var(--lost)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;margin-right:6px}
+.sw-s{width:16px;height:4px;border-radius:2px;background:var(--liquid);vertical-align:3px}
+.sw-u{width:16px;height:0;border-top:2px dashed var(--muted);vertical-align:3px}
+.sw-h{width:11px;height:11px;border-radius:50%;border:2px solid var(--lost);vertical-align:-1px}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Chart the course before you sail</h2>
+  <p>Four hazards sit on the direct line. Each switch below is something a navigator does in port. The ship rounds every hazard you charted and stops at the first one you did not.</p>
+  <svg id="chart" viewBox="0 0 340 240" role="img" aria-label="Sea chart of a voyage from port to destination past four hazards"></svg>
+  <div class="legend">
+    <span><i class="sw-s"></i>Course sailed</span>
+    <span><i class="sw-u"></i>Never reached</span>
+    <span><i class="sw-h"></i>Hazard that stopped the ship</span>
+  </div>
+
+<style>
+.switches{display:flex;flex-direction:column;gap:8px}
+.switch{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer}
+.switch input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.switch b{display:block;font-weight:600}
+.switch span span{font-size:.85rem;color:var(--muted);display:block}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="switches">
+    <label class="switch" for="exp"><input type="checkbox" id="exp" checked>
+      <span><b>Draw on past voyages</b><span>What went wrong last time, and why. Charts the reef.</span></span></label>
+    <label class="switch" for="cond"><input type="checkbox" id="cond" checked>
+      <span><b>Check conditions before committing</b><span>Weather, resources, timing. Charts the storm.</span></span></label>
+    <label class="switch" for="crew"><input type="checkbox" id="crew">
+      <span><b>Listen to the crew</b><span>They have seen water you have not. Charts the shoals.</span></span></label>
+    <label class="switch" for="real"><input type="checkbox" id="real">
+      <span><b>Weigh hope against the facts</b><span>Believe you will arrive, and count the real cost. Charts the ice.</span></span></label>
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-set="0000">Just set sail</button>
+    <button type="button" data-set="1111">Chart everything</button>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num" id="sC">2 of 4</b><span>Hazards charted</span></div>
+    <div class="stat"><b class="num" id="sV">62%</b><span>Of the voyage completed</span></div>
+  </div>
+  <p class="verdict" id="verdict">The ship grounded on the shoals, 62% of the way there. The crew had seen them. Nobody asked the crew.</p>
+  <p class="muted" style="font-size:.88rem">Whoever holds the wheel steers the same way in every run. Only the charting changes.</p>
+</section>
+
+<style>
+.race{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.team{background:var(--bg);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px;border-top:4px solid var(--liquid)}
+.team.b{border-top-color:var(--lost)}
+.team h3{font:700 1.05rem/1.1 var(--display);margin:0}
+.team ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px;font-size:.88rem}
+.team li{padding-top:6px;border-top:1px solid var(--line)}
+.team li b{display:block;font-size:.72rem;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="pole">
+  <h2 id="pole">Maxwell's example: the race to the South Pole</h2>
+  <p>Two expeditions set out for the same point in 1911. Both leaders could steer. The difference lay in how each had charted the trip.</p>
+  <div class="race">
+    <div class="team">
+      <h3>Roald Amundsen</h3>
+      <ul>
+        <li><b>Transport</b>Sled dogs and expert skiers</li>
+        <li><b>Supplies</b>Large depots, clearly flagged</li>
+        <li><b>Pole reached</b>14 December 1911</li>
+        <li><b>Outcome</b>All five men returned</li>
+      </ul>
+    </div>
+    <div class="team b">
+      <h3>Robert Falcon Scott</h3>
+      <ul>
+        <li><b>Transport</b>Motor sledges and ponies, which failed, then men hauling</li>
+        <li><b>Supplies</b>Thin depots, hard to find</li>
+        <li><b>Pole reached</b>17 January 1912</li>
+        <li><b>Outcome</b>All five men died on the return</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.word{display:flex;gap:5px;flex-wrap:wrap;font:700 1.25rem/1 var(--display);letter-spacing:.04em}
+.word span{width:30px;height:34px;display:grid;place-items:center;border-radius:6px;background:var(--liquid);color:var(--surface)}
+.word span.gap{width:10px;background:none}
+.acro{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.acro li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.acro li.first{border-top:0;padding-top:0}
+.acro li.break{border-top:2px solid var(--ink)}
+.acro li>b{font:700 1.2rem/1 var(--display);color:var(--liquid);text-align:center}
+.acro strong{font-weight:600;display:block}
+.acro span span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="acro">
+  <h2 id="acro">Maxwell's memory aid: PLAN AHEAD</h2>
+  <p>Maxwell packs his planning method into the two words PLAN AHEAD. Each of the nine letters starts one step, and the steps run in order. The explanations below are in plain words.</p>
+  <div class="word" aria-hidden="true"><span>P</span><span>L</span><span>A</span><span>N</span><span class="gap"></span><span>A</span><span>H</span><span>E</span><span>A</span><span>D</span></div>
+  <ol class="acro">
+    <li class="first"><b>P</b><span><strong>Predetermine</strong><span>Decide the course of action before anyone moves.</span></span></li>
+    <li><b>L</b><span><strong>Lay out</strong><span>Write down the goals, so everyone can see what arriving looks like.</span></span></li>
+    <li><b>A</b><span><strong>Adjust</strong><span>Reorder your priorities to fit those goals. Something else has to give.</span></span></li>
+    <li><b>N</b><span><strong>Notify</strong><span>Tell the key people before the plan goes public.</span></span></li>
+    <li class="break"><b>A</b><span><strong>Allow</strong><span>Give people time to accept the plan. Agreement rarely comes on the first hearing.</span></span></li>
+    <li><b>H</b><span><strong>Head</strong><span>Move into action. A plan that stays on paper changes nothing.</span></span></li>
+    <li><b>E</b><span><strong>Expect</strong><span>Count on problems. They are part of the trip, and no proof the plan was wrong.</span></span></li>
+    <li><b>A</b><span><strong>Always</strong><span>Keep pointing to the successes, so people see the course is working.</span></span></li>
+    <li><b>D</b><span><strong>Daily</strong><span>Review the plan every day and correct the course.</span></span></li>
+  </ol>
+  <p class="muted" style="font-size:.88rem">The first word, PLAN, is the work done in port. The second, AHEAD, is how you carry people through the voyage.</p>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Make the trip in your head first.</strong> Decide the course and the goals before anyone moves, and name what could stop you.</span></li>
+    <li><b>2</b><span><strong>Tell the key people early.</strong> Give them time to accept the plan. A course nobody has bought into does not get sailed.</span></li>
+    <li><b>3</b><span><strong>Expect problems.</strong> A good chart does not remove hazards. It means you meet them with a way round already planned.</span></li>
+    <li><b>4</b><span><strong>Review the plan every day.</strong> Conditions change, so point to progress and correct the course as you go.</span></li>
+    <li><b>5</b><span><strong>Bigger ship, earlier turn.</strong> The larger the team or project, the further ahead its leader has to look.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998). The voyage is an illustration of the idea, with invented hazards.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var ids=['exp','cond','crew','real'],boxes=ids.map($),svg=$('chart');
+  var A=[30,205],B=[310,40],dx=B[0]-A[0],dy=B[1]-A[1],len=Math.sqrt(dx*dx+dy*dy),nx=-dy/len,ny=dx/len;
+  var HZ=[{t:.22,name:'Reef',s:1},{t:.42,name:'Storm',s:-1},{t:.62,name:'Shoals',s:1},{t:.82,name:'Ice',s:-1}];
+  var MSG=['The ship ran onto the reef, 22% of the way there. It was a hazard from earlier voyages, and nobody looked back at them.',
+    'The ship sailed into the storm, 42% of the way there. The weather could have been read before leaving port.',
+    'The ship grounded on the shoals, 62% of the way there. The crew had seen them. Nobody asked the crew.',
+    'The ship was stopped by ice, 82% of the way there. Hope said the passage would be open, and the facts said otherwise.'];
+  function P(t){return[A[0]+dx*t,A[1]+dy*t]}
+  function f(p){return p[0].toFixed(1)+' '+p[1].toFixed(1)}
+  function render(){
+    var on=boxes.map(function(b){return b.checked}),stop=on.indexOf(false),n=on.filter(Boolean).length;
+    var d='M'+f(A),h='<rect class="sea" x="0" y="0" width="340" height="240" rx="12"/>';
+    for(var k=0;k<4;k++){
+      var z=HZ[k],c=P(z.t);
+      if(stop===k){d+='L'+f(c);break}
+      d+='L'+f(P(z.t-.08))+'Q'+f([c[0]+nx*52*z.s,c[1]+ny*52*z.s])+' '+f(P(z.t+.08));
+    }
+    var end=stop<0?B:P(HZ[stop].t);
+    if(stop<0)d+='L'+f(B);else h+='<path class="unsailed" d="M'+f(end)+'L'+f(B)+'"/>';
+    h+='<path class="sailed" d="'+d+'"/>';
+    HZ.forEach(function(z,k){
+      var c=P(z.t),hit=stop===k?' hit':'',lx=c[0]-nx*22*z.s,ly=c[1]-ny*22*z.s+4;
+      h+='<circle class="hz'+hit+'" cx="'+c[0].toFixed(1)+'" cy="'+c[1].toFixed(1)+'" r="9"/>';
+      h+='<text class="hzt'+hit+'" x="'+lx.toFixed(1)+'" y="'+ly.toFixed(1)+'" text-anchor="'+(z.s>0?'end':'start')+'">'+z.name+'</text>';
+    });
+    h+='<circle class="dot" cx="'+A[0]+'" cy="'+A[1]+'" r="4"/><text class="place" x="'+(A[0]-8)+'" y="'+(A[1]+20)+'">Port</text>';
+    h+='<circle class="dot" cx="'+B[0]+'" cy="'+B[1]+'" r="4"/><text class="place" x="'+(B[0]+8)+'" y="'+(B[1]-14)+'" text-anchor="end">Destination</text>';
+    h+='<circle class="ship'+(stop<0?'':' stop')+'" cx="'+end[0].toFixed(1)+'" cy="'+end[1].toFixed(1)+'" r="7"/>';
+    svg.innerHTML=h;
+    $('sC').textContent=n+' of 4';
+    $('sV').textContent=(stop<0?100:Math.round(HZ[stop].t*100))+'%';
+    $('verdict').textContent=stop<0?'The ship arrived. All four hazards were still there. The course went round each of them because someone charted it first.':MSG[stop];
+  }
+  boxes.forEach(function(b){b.addEventListener('change',render)});
+  document.querySelectorAll('.presets button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      boxes.forEach(function(b,k){if(b.checked!==(btn.dataset.set[k]==='1'))b.click()});
+    });
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

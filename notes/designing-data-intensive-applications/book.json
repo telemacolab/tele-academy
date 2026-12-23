@@ -1,0 +1,85 @@
+{
+  "book": {
+    "title": "Designing Data-Intensive Applications",
+    "author": "Martin Kleppmann and Chris Riccomini",
+    "edition": "Second edition, 2026",
+    "subtitle": "The Big Ideas Behind Reliable, Scalable, and Maintainable Systems",
+    "cover": {
+      "mark": "DDIA",
+      "text": "Designing Data-Intensive Applications",
+      "colour": "teal"
+    },
+    "details": {
+      "Published": "March 2026",
+      "Publisher": "O'Reilly Media",
+      "Pages": "670",
+      "ISBN": "9781098119065",
+      "Subjects": "Databases, distributed systems"
+    },
+    "link": {
+      "text": "Visit the book's website",
+      "url": "https://dataintensive.net/"
+    }
+  },
+  "note": "Chapter titles from O'Reilly's contents page. Page count and ISBN (paperback) from Martin Kleppmann's site. Notes are numbered by chapter. Chapters 1, 2, 3, 6, 7 and 8 are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "Trade-Offs in Data Systems Architecture",
+    "Defining Nonfunctional Requirements",
+    "Data Models and Query Languages",
+    "Storage and Retrieval",
+    "Encoding and Evolution",
+    "Replication",
+    "Sharding",
+    "Transactions",
+    "The Trouble with Distributed Systems",
+    "Consistency and Consensus",
+    "Batch Processing",
+    "Stream Processing",
+    "A Philosophy of Streaming Systems",
+    "Doing the Right Thing"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Trade-Offs",
+      "summary": "Every design gives something up. Choose what, on purpose.",
+      "file": "01-trade-offs.html",
+      "picture": "A person at a fork in the road, with signs pointing two ways."
+    },
+    {
+      "number": 2,
+      "title": "Nonfunctional Requirements",
+      "summary": "Say how fast and how reliable, in numbers you can test.",
+      "file": "02-nonfunctional-requirements.html",
+      "picture": "A person checking two dials, one safely in the green and one in the red."
+    },
+    {
+      "number": 3,
+      "title": "Data Models",
+      "summary": "Tables, documents or a graph: pick the shape your questions need.",
+      "file": "03-data-models.html",
+      "picture": "The same facts drawn as a table, a nested document and a web of connected dots."
+    },
+    {
+      "number": 6,
+      "title": "Replication",
+      "summary": "Keep copies in step, and choose what a crash can cost.",
+      "file": "06-replication.html",
+      "picture": "A painter with a finished picture and two copyists, one still only partly done."
+    },
+    {
+      "number": 7,
+      "title": "Sharding",
+      "summary": "Split the data so no machine drowns and growing stays cheap.",
+      "file": "07-sharding.html",
+      "picture": "A large pie with slices carried away on separate plates."
+    },
+    {
+      "number": 8,
+      "title": "Transactions",
+      "summary": "Two correct jobs can still go wrong when they overlap.",
+      "file": "08-transactions.html",
+      "picture": "Two people reaching for the same cup of coffee."
+    }
+  ]
+}

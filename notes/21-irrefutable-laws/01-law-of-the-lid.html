@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of the Lid</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of the Lid, the leadership principle that a person's leadership ability caps their effectiveness. Two sliders set effort and leadership; a vessel shows the level rising until it hits the lid, with the held-back effort hatched. A second chart shows an example team capped under its leader's lid. Also called the rule of the lid or leadership ceiling.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a measured vessel (0-10 scale) is the hero, everything else reads off it. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--e:8;--l:3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's first law of leadership</p>
+  <h1>The Law of the Lid</h1>
+  <p class="lede">Your leadership ability is a lid on your effectiveness. You can pour in more effort, but the level stops where the lid sits.</p>
+</header>
+
+<style>
+.rig{display:grid;grid-template-columns:28px minmax(0,200px);gap:10px;justify-content:center;padding-top:38px}
+.scale,.vessel{position:relative;height:270px}
+.scale span{position:absolute;right:0;transform:translateY(50%);font-size:.78rem;color:var(--muted)}
+.vessel{border:2px solid var(--ink);border-top:0;border-radius:0 0 16px 16px}
+.inner{position:absolute;inset:0;overflow:hidden;border-radius:0 0 13px 13px}
+.fill,.held{position:absolute;left:0;right:0;transition:height .35s ease,bottom .35s ease}
+.fill{bottom:0;height:calc(min(var(--e),var(--l))*10%);background:var(--liquid)}
+.held{bottom:calc(var(--l)*10%);height:calc(max(0,var(--e) - var(--l))*10%);
+  background:repeating-linear-gradient(135deg,var(--lost) 0 3px,transparent 3px 9px)}
+.lid{position:absolute;left:-12px;right:-12px;bottom:calc(var(--l)*10%);height:9px;background:var(--ink);border-radius:3px;transition:bottom .35s ease}
+.lid::before{content:"";position:absolute;left:50%;bottom:9px;width:34px;height:9px;margin-left:-17px;border:3px solid var(--ink);border-bottom:0;border-radius:8px 8px 0 0}
+.lid b{position:absolute;right:0;bottom:14px;font:600 .78rem/1 var(--body);white-space:nowrap}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sw-fill{background:var(--liquid)}
+.sw-held{background:repeating-linear-gradient(135deg,var(--lost) 0 2px,transparent 2px 5px);outline:1px solid var(--lost)}
+.sw-lid{background:var(--ink)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Move the sliders</h2>
+  <div class="rig" aria-hidden="true">
+    <div class="scale">
+      <span style="bottom:0">0</span><span style="bottom:20%">2</span><span style="bottom:40%">4</span><span style="bottom:60%">6</span><span style="bottom:80%">8</span><span style="bottom:100%">10</span>
+    </div>
+    <div class="vessel">
+      <div class="inner"><div class="fill"></div><div class="held"></div></div>
+      <div class="lid"><b>Lid at <span class="num" id="lidTag">3</span></b></div>
+    </div>
+  </div>
+  <div class="legend">
+    <span><i class="sw-fill"></i>Effectiveness</span>
+    <span><i class="sw-held"></i>Effort held back</span>
+    <span><i class="sw-lid"></i>The lid</span>
+  </div>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{color:var(--muted);font-size:.85rem}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+#lid{accent-color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.held-n{color:var(--lost)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="ctl">
+    <label for="effort">Effort and talent <span class="num" id="effortVal">8</span></label>
+    <input type="range" id="effort" min="1" max="10" step="1" value="8">
+    <small>How hard and how well you work.</small>
+  </div>
+  <div class="ctl">
+    <label for="lid">Leadership ability <span class="num" id="lidVal">3</span></label>
+    <input type="range" id="lid" min="1" max="10" step="1" value="3">
+    <small>How well you set direction, grow people and multiply their work.</small>
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-e="9" data-l="2">Star performer, low lid</button>
+    <button type="button" data-e="6" data-l="6">Evenly matched</button>
+    <button type="button" data-e="9" data-l="8">Lid raised</button>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num" id="sEff">3</b><span>Effectiveness, out of 10</span></div>
+    <div class="stat"><b class="num held-n" id="sHeld">5</b><span>Points of effort held back</span></div>
+    <div class="stat"><b class="num" id="sReach">24</b><span>Reach, out of 100</span></div>
+  </div>
+  <p class="verdict" id="verdict">The lid holds back 5 points of effort. Working harder won't change the result. Raising the lid will.</p>
+  <p class="muted" style="font-size:.88rem">Reach uses Maxwell's own arithmetic, which multiplies the two: <span class="num" id="math">8 × 3 = 24</span>. Raising a low lid moves that number far more than adding effort.</p>
+</section>
+
+<style>
+.team{position:relative;height:170px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;border-bottom:2px solid var(--ink);margin-top:22px}
+.bar{position:relative;height:100%}
+.bar .use,.bar .cap{position:absolute;left:0;right:0;transition:height .35s ease,bottom .35s ease}
+.bar .use{bottom:0;height:calc(min(var(--a),var(--l))*10%);background:var(--liquid);border-radius:5px 5px 0 0}
+.bar .cap{bottom:calc(var(--l)*10%);height:calc(max(0,var(--a) - var(--l))*10%);background:repeating-linear-gradient(135deg,var(--lost) 0 3px,transparent 3px 9px);border-radius:5px 5px 0 0}
+.teamlid{position:absolute;left:-6px;right:-6px;bottom:calc(var(--l)*10%);height:5px;background:var(--ink);border-radius:3px;transition:bottom .35s ease}
+.teamlid b{position:absolute;right:0;bottom:8px;font:600 .75rem/1 var(--body);white-space:nowrap}
+.names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center;font-size:.8rem;color:var(--muted);margin-top:-8px}
+.names b{display:block;color:var(--ink);font-weight:600}
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+</style>
+<section class="card" aria-labelledby="teamh">
+  <h2 id="teamh">The lid covers the whole team</h2>
+  <p>A team rarely performs above its leader's lid. The same leadership slider sets the line below. Anyone taller than the line is working under their own ceiling.</p>
+  <span class="tag">Example team, made-up numbers</span>
+  <div class="team" aria-hidden="true">
+    <div class="bar" style="--a:9"><div class="use"></div><div class="cap"></div></div>
+    <div class="bar" style="--a:7"><div class="use"></div><div class="cap"></div></div>
+    <div class="bar" style="--a:5"><div class="use"></div><div class="cap"></div></div>
+    <div class="bar" style="--a:4"><div class="use"></div><div class="cap"></div></div>
+    <div class="bar" style="--a:2"><div class="use"></div><div class="cap"></div></div>
+    <div class="teamlid"><b>Leader's lid</b></div>
+  </div>
+  <div class="names">
+    <span><b>Ana</b>9</span><span><b>Ben</b>7</span><span><b>Caro</b>5</span><span><b>Dev</b>4</span><span><b>Eli</b>2</span>
+  </div>
+  <p class="verdict" id="teamVerdict" aria-live="polite">4 of 5 people are capped by a lid at 3. The strongest lose the most.</p>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Effort has a ceiling.</strong> Past the lid, more hours add strain and no result.</span></li>
+    <li><b>2</b><span><strong>The lid can move.</strong> Leadership is a skill. Delegating, developing people and setting clear direction all raise it.</span></li>
+    <li><b>3</b><span><strong>Your lid is your team's lid.</strong> If the team has stalled, check the leader's ceiling before you blame the team's effort.</span></li>
+    <li><b>4</b><span><strong>Maxwell's example.</strong> The McDonald brothers ran a superb restaurant but could not scale it. Ray Kroc, who bought them out in 1961, had the higher lid and built the chain.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998). The 1 to 10 scores are an illustration of the idea and measure nothing.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var eIn=$('effort'),lIn=$('lid'),root=document.documentElement,team=[9,7,5,4,2];
+  function render(){
+    var e=+eIn.value,l=+lIn.value,eff=Math.min(e,l),held=Math.max(0,e-l);
+    root.style.setProperty('--e',e);root.style.setProperty('--l',l);
+    $('effortVal').textContent=e;$('lidVal').textContent=l;$('lidTag').textContent=l;
+    $('sEff').textContent=eff;$('sHeld').textContent=held;$('sReach').textContent=e*l;
+    $('math').textContent=e+' × '+l+' = '+(e*l);
+    var v;
+    if(held>0)v='The lid holds back '+held+' point'+(held>1?'s':'')+' of effort. Working harder won\'t change the result. Raising the lid will.';
+    else if(e===l)v='Effort and leadership are matched at '+e+'. To grow from here, both have to rise.';
+    else v='There are '+(l-e)+' point'+(l-e>1?'s':'')+' of headroom under the lid. Here effort is the limit, and leadership has room to spare.';
+    $('verdict').textContent=v;
+    var capped=team.filter(function(a){return a>l}).length;
+    $('teamVerdict').textContent=capped===0?'Nobody is capped. A lid at '+l+' leaves the whole team room to grow.':
+      capped+' of 5 '+(capped===1?'person is':'people are')+' capped by a lid at '+l+'. The strongest lose the most.';
+  }
+  eIn.addEventListener('input',render);lIn.addEventListener('input',render);
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.addEventListener('click',function(){
+      eIn.value=b.dataset.e;lIn.value=b.dataset.l;
+      eIn.dispatchEvent(new Event('input',{bubbles:true}));lIn.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

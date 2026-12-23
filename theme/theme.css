@@ -1,0 +1,39 @@
+/* Tele Academy: a retro coffee house built into a library tree.
+   Walnut walls, custard menu paper, enamel teal, cherry red, lamplight. */
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo-latin-400-normal.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Zilla Slab";src:url(fonts/zilla-slab-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Zilla Slab";src:url(fonts/zilla-slab-latin-400-italic.woff2) format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Zilla Slab";src:url(fonts/zilla-slab-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+@font-face{font-family:"Zilla Slab";src:url(fonts/zilla-slab-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Zilla Slab";src:url(fonts/zilla-slab-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+
+/* On the wall: light text on walnut. The note pages read these same seven tokens. */
+:root{color-scheme:dark;
+  --bg:#3a2118;--surface:#4b2d20;--ink:#fbeccb;--muted:#dcbf98;--line:#75503a;--liquid:#8fd0b6;--lost:#f3b14e;
+  --lamp:#ffcf6b;--cherry:#b32d2a;--teal:#1f5f5e;--wood:#8a5230;--wood-lit:#a9693f;--wood-dark:#5b3320;
+  --display:Caprasimo,"Cooper Black",Georgia,serif;--body:"Zilla Slab",Rockwell,Georgia,serif}
+/* On paper: dark text on custard. */
+.card,.ta-paper{color-scheme:light;color:var(--ink);
+  --bg:#f0d9a8;--surface:#fbeccb;--ink:#331c12;--muted:#69462f;--line:#cfae78;--liquid:#1b625a;--lost:#a83a1e}
+
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+h1,h2{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.08}
+p{margin:0}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--lamp);outline-offset:3px;border-radius:4px}
+.card :focus-visible,.ta-paper :focus-visible{outline-color:var(--cherry)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Shared shell. Everything here is prefixed so it cannot collide with a note page's own classes. */
+.ta-bar{display:flex;align-items:center;gap:4px 18px;flex-wrap:wrap;padding:6px max(18px,calc(50vw - 590px))}
+.ta-bar a{color:var(--ink);text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.ta-bar a:first-child{font:400 1.15rem var(--display)}
+.ta-bar a:hover{text-decoration:underline;text-underline-offset:4px}
+.ta-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:10px 22px;border:0;border-radius:999px;background:var(--cherry);color:#fff4dc;font:600 1.05rem/1.2 var(--body);text-decoration:none;cursor:pointer;box-shadow:0 4px 0 #6f1716}
+.ta-btn:hover{background:#c43835}
+.ta-btn:active{transform:translateY(3px);box-shadow:0 1px 0 #6f1716}
+.ta-floor{height:56px;background:repeating-conic-gradient(#fbeccb 0 25%,#1f5f5e 0 50%) 0 0/56px 56px}
+.ta-foot{background:#29160f;padding:28px max(18px,calc(50vw - 590px)) 36px;color:var(--muted);font-size:.95rem}
+.ta-foot p{max-width:62ch}.ta-foot p+p{margin-top:6px}

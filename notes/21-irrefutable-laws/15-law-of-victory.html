@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Victory</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Victory, the leadership principle that leaders find a way for the team to win. Three sliders set unity of vision, diversity of skills and the leader's commitment to winning; ten markers show how many contests out of ten the team wins, and a switch puts the team behind to show what the leader's commitment is worth under pressure. Also called the rule of victory.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a win-chance meter and ten contests are the hero, driven by the three components of a winning team. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--w:53}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's fifteenth law of leadership</p>
+  <h1>The Law of Victory</h1>
+  <p class="lede">Leaders find a way for the team to win. They treat losing as unacceptable, take responsibility for the result, and build the three things a winning team needs.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font:700 3.2rem/1 var(--display);color:var(--liquid)}
+.big span{color:var(--muted)}
+.meter{position:relative;height:18px;border-radius:9px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.meter i{position:absolute;left:0;top:0;bottom:0;width:calc(var(--w)*1%);background:var(--liquid);transition:width .4s ease}
+.ticks{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:-10px}
+.ten{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.ten span{aspect-ratio:1;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font:700 .7rem var(--body);color:transparent;transition:background .3s ease,border-color .3s ease}
+.ten span.won{background:var(--liquid);border-color:var(--liquid);color:var(--surface)}
+.cap{font-size:.85rem;color:var(--muted);text-align:center;margin-top:-8px}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Build a team that wins</h2>
+  <p>Maxwell names three components of victory. Set each one and see how often the team comes out ahead.</p>
+  <span class="tag">Example team, made-up odds</span>
+  <div class="big" aria-live="polite"><b class="num" id="pct">53%</b><span>chance the team wins</span></div>
+  <div class="meter" aria-hidden="true"><i></i></div>
+  <div class="ticks" aria-hidden="true"><span>0</span><span>50%</span><span>100%</span></div>
+  <div class="ten" id="ten" aria-hidden="true">
+    <span class="won">W</span><span class="won">W</span><span class="won">W</span><span class="won">W</span><span class="won">W</span><span>W</span><span>W</span><span>W</span><span>W</span><span>W</span>
+  </div>
+  <p class="cap" id="cap">Out of ten contests like this, the team wins about 5.</p>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{color:var(--muted);font-size:.85rem}
+.ctl.weak label{color:var(--lost)}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+.ctl.weak input{accent-color:var(--lost)}
+.switch{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer}
+.switch input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--lost);flex:none}
+.switch b{display:block;font-weight:600}
+.switch span span{font-size:.85rem;color:var(--muted)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="ctl" id="k-u">
+    <label for="u">Unity of vision <span class="num" id="uVal">7</span></label>
+    <input type="range" id="u" min="1" max="10" step="1" value="7">
+    <small>Everyone is pulling for the same goal.</small>
+  </div>
+  <div class="ctl" id="k-d">
+    <label for="d">Diversity of skills <span class="num" id="dVal">7</span></label>
+    <input type="range" id="d" min="1" max="10" step="1" value="7">
+    <small>The team covers every kind of work the goal needs.</small>
+  </div>
+  <div class="ctl" id="k-c">
+    <label for="c">Leader's commitment to winning <span class="num" id="cVal">7</span></label>
+    <input type="range" id="c" min="1" max="10" step="1" value="7">
+    <small>You refuse to accept defeat and push each person toward their best.</small>
+  </div>
+  <label class="switch" for="behind">
+    <input type="checkbox" id="behind">
+    <span><b>The team falls behind</b><span>Halfway through, you are losing. See what your commitment is worth now.</span></span>
+  </label>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-v="3,9,7">Talented, divided</button>
+    <button type="button" data-v="9,3,7">United, one skill set</button>
+    <button type="button" data-v="9,9,9">All three in place</button>
+  </div>
+  <p class="verdict" id="verdict">All three components are level at 7, and the team wins about half the time. Raising any one alone helps a little. Raising all three together helps a lot.</p>
+  <p class="muted" style="font-size:.88rem">The odds are made up. They are set so that one weak component drags the whole result down, which is Maxwell's point.</p>
+</section>
+
+<style>
+.three{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.three li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.three li:first-child{border-top:0;padding-top:0}
+.three li:last-child{padding-bottom:0}
+.three li>b{width:30px;height:30px;border-radius:50%;border:2px solid var(--liquid);color:var(--liquid);display:grid;place-items:center;font:700 .9rem var(--display)}
+.three strong{font-weight:600;display:block}
+.three span span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="three">
+  <h2 id="three">The three components of victory</h2>
+  <ol class="three">
+    <li><b>1</b><span><strong>Unity of vision</strong><span>A team of gifted people with separate agendas loses to a less gifted team that wants one thing.</span></span></li>
+    <li><b>2</b><span><strong>Diversity of skills</strong><span>A team where everyone is good at the same thing has gaps an opponent will find. Winning needs different strengths that fit together.</span></span></li>
+    <li><b>3</b><span><strong>A leader dedicated to victory</strong><span>Unity and skill do not arrange themselves. Someone has to supply the drive, the direction and the belief that brings out each person's best.</span></span></li>
+  </ol>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>The result is yours.</strong> A leader who lives this law takes responsibility for the team's success and does not hand the blame down when it falls short.</span></li>
+    <li><b>2</b><span><strong>No acceptable alternative.</strong> If losing is tolerable, you will stop looking when the first plan fails. If it is not, you keep finding another way.</span></li>
+    <li><b>3</b><span><strong>Pressure shows the leader.</strong> When the team is behind, people look to see whether you still believe it can be done. Your answer becomes theirs.</span></li>
+    <li><b>4</b><span><strong>Check all three.</strong> Ask whether your team wants the same thing, covers the skills the goal needs, and has a leader fully committed to getting there. Fix the weakest first.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The team and its odds are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var K=[{id:'u',n:'Unity of vision',s:'unity'},{id:'d',n:'Diversity of skills',s:'the range of skills'},{id:'c',n:'Your commitment',s:'your own commitment'}];
+  var ins=K.map(function(k){return $(k.id)}),behind=$('behind'),dots=document.querySelectorAll('#ten span');
+  function chance(u,d,c,b){var p=Math.pow(u*d*c/1000,.6);if(b)p*=.35+.065*c;return p}
+  function render(){
+    var v=ins.map(function(i){return +i.value}),b=behind.checked,p=chance(v[0],v[1],v[2],b),pc=Math.round(p*100),w=Math.round(p*10);
+    document.documentElement.style.setProperty('--w',pc);
+    K.forEach(function(k,i){$(k.id+'Val').textContent=v[i]});
+    $('pct').textContent=pc+'%';
+    dots.forEach(function(s,i){s.className=i<w?'won':''});
+    $('cap').textContent='Out of ten contests like this, the team wins about '+w+'.';
+    var mn=Math.min.apply(null,v),weak=v.filter(function(x){return x===mn}).length===1?v.indexOf(mn):-1;
+    K.forEach(function(k,i){$('k-'+k.id).className='ctl'+(i===weak?' weak':'')});
+    var t;
+    if(weak<0){
+      t=v[0]===v[1]&&v[1]===v[2]?'All three components are level at '+mn+(mn>=9?', and the team wins most of the time.':mn>=6?', and the team wins about '+(w===5?'half the time':w+' times in ten')+'. Raising all three together helps far more than raising one.':', and the team rarely wins. None of the three is strong enough to carry the others.'):
+        'Two components are tied for weakest at '+mn+'. Between them they hold the team to '+pc+'%.';
+    }else{
+      var others=v.filter(function(x,i){return i!==weak}),to=Math.min.apply(null,others),w2=v.slice();w2[weak]=to;
+      var up=Math.round(chance(w2[0],w2[1],w2[2],b)*100);
+      t=K[weak].n+' is the weakest of the three at '+mn+', and it holds the whole result down. Raising '+K[weak].s+' to '+to+' would lift the chance from '+pc+'% to '+up+'%.';
+    }
+    if(b)t+=v[2]>=8?' The team is behind, and your refusal to accept losing keeps most of that chance alive.':v[2]>=5?' The team is behind, and your commitment is only partly holding. Some of the chance has gone.':' The team is behind and you have begun to accept it. The chance has dropped sharply.';
+    $('verdict').textContent=t;
+  }
+  ins.forEach(function(i){i.addEventListener('input',render)});behind.addEventListener('change',render);
+  document.querySelectorAll('.presets button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      btn.dataset.v.split(',').forEach(function(x,i){ins[i].value=x;ins[i].dispatchEvent(new Event('input',{bubbles:true}))});
+    });
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

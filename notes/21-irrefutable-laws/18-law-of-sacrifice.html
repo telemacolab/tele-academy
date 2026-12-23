@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Sacrifice</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Sacrifice, the leadership principle that a leader must give up to go up. Two sliders set how high you want to lead and how much you are willing to give up; a figure climbs a five-step staircase as far as the sacrifice allows, while two bars show rights shrinking and responsibilities growing at each level. A switch shows what happens if you stop giving. Also called the rule of sacrifice.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a five-step staircase is the hero, with rights and responsibilities measured at whichever step you reach. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--reach:2}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's eighteenth law of leadership</p>
+  <h1>The Law of Sacrifice</h1>
+  <p class="lede">A leader must give up to go up. Each step in leadership costs something, the cost rises with the step, and it has to keep being paid.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.stairs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;height:210px;align-items:end;border-bottom:2px solid var(--ink)}
+.step{position:relative;border-radius:6px 6px 0 0;border:1.5px dashed var(--line);border-bottom:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:6px;font:700 .95rem var(--display);color:var(--muted);transition:background .3s ease,border-color .3s ease,color .3s ease}
+.step:nth-child(1){height:20%}.step:nth-child(2){height:35%}.step:nth-child(3){height:50%}.step:nth-child(4){height:65%}.step:nth-child(5){height:80%}
+.step.done{background:var(--liquid);border:0;color:var(--surface)}
+.step.want{border:2px dashed var(--lost);border-bottom:0;color:var(--lost)}
+.step .who,.step .flag{position:absolute;left:50%;bottom:100%;display:none}
+.step.here .who{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 4px -11px}
+.who i{display:block;background:var(--ink)}
+.who i:first-child{width:12px;height:12px;border-radius:50%}
+.who i:last-child{width:22px;height:18px;border-radius:9px 9px 2px 2px}
+.step.goal .flag{display:block;margin:0 0 4px -4px;font:600 .68rem/1 var(--body);color:var(--surface);background:var(--lost);padding:3px 5px;border-radius:4px;white-space:nowrap;transform:translateX(-30%)}
+.cap{font-size:.82rem;color:var(--muted);text-align:center;margin-top:-8px}
+.sub{font:600 .78rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.pair{display:flex;flex-direction:column;gap:10px}
+.pb{display:grid;grid-template-columns:8.5em 1fr 3em;gap:10px;align-items:center;font-size:.9rem;font-weight:600}
+.pb .bar{height:14px;border-radius:7px;background:var(--bg);border:1px solid var(--line);overflow:hidden;position:relative}
+.pb .bar i{position:absolute;left:0;top:0;bottom:0;transition:width .4s ease}
+.rights i{width:calc((6 - var(--reach))*20%);background:var(--lost)}
+.resp i{width:calc(var(--reach)*20%);background:var(--ink)}
+.pb span:last-child{text-align:right}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">How high, and at what price?</h2>
+  <p>Five levels of leadership, each a taller step. Set where you want to lead and how much you are willing to give up to get there.</p>
+  <span class="tag">Example ladder, made-up scale</span>
+  <div class="stairs" id="stairs" aria-hidden="true">
+    <div class="step done"><span class="who"><i></i><i></i></span><span class="flag">Goal</span>1</div>
+    <div class="step done here"><span class="who"><i></i><i></i></span><span class="flag">Goal</span>2</div>
+    <div class="step want"><span class="who"><i></i><i></i></span><span class="flag">Goal</span>3</div>
+    <div class="step want goal"><span class="who"><i></i><i></i></span><span class="flag">Goal</span>4</div>
+    <div class="step"><span class="who"><i></i><i></i></span><span class="flag">Goal</span>5</div>
+  </div>
+  <p class="cap" id="lvl">You are at level 2: leading a small team.</p>
+  <h3 class="sub">At the level you reach</h3>
+  <div class="pair" aria-live="polite">
+    <div class="pb rights"><span>Rights you keep</span><div class="bar"><i></i></div><span class="num" id="sRi">80%</span></div>
+    <div class="pb resp"><span>Responsibilities</span><div class="bar"><i></i></div><span class="num" id="sRe">40%</span></div>
+  </div>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{color:var(--muted);font-size:.85rem}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--lost)}
+#give{accent-color:var(--liquid)}
+.switch{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer}
+.switch input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--lost);flex:none}
+.switch b{display:block;font-weight:600}
+.switch span span{font-size:.85rem;color:var(--muted)}
+.costs{display:flex;flex-direction:column;margin:0;padding:0;list-style:none;font-size:.92rem}
+.costs li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-top:1px solid var(--line);align-items:baseline}
+.costs li:first-child{border-top:0}
+.costs em{font-style:normal;font-size:.75rem;font-weight:600;border-radius:999px;padding:1px 10px;white-space:nowrap;border:1.5px solid var(--line);color:var(--muted)}
+.costs em.paid{border-color:var(--liquid);color:var(--liquid)}
+.costs em.owed{border-color:var(--lost);color:var(--lost)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="ctl">
+    <label for="want">How high you want to lead <span class="num" id="wantVal">4</span></label>
+    <input type="range" id="want" min="1" max="5" step="1" value="4">
+    <small id="wantName">Leading a department.</small>
+  </div>
+  <div class="ctl">
+    <label for="give">How much you are willing to give up <span class="num" id="giveVal">2</span></label>
+    <input type="range" id="give" min="1" max="5" step="1" value="2">
+    <small>Time, comfort, freedom and the option to put yourself first.</small>
+  </div>
+  <label class="switch" for="stop">
+    <input type="checkbox" id="stop">
+    <span><b>Stop giving once you arrive</b><span>Treat the sacrifice as a one-time payment.</span></span>
+  </label>
+  <h3 class="sub">What each step costs</h3>
+  <ul class="costs" id="costs">
+    <li><span>Level 2: doing only your own work</span><em class="paid">Paid</em></li>
+    <li><span>Level 3: evenings that are fully your own</span><em class="owed">Not paid</em></li>
+    <li><span>Level 4: being liked by everyone</span><em class="owed">Not paid</em></li>
+    <li><span>Level 5: privacy, and putting yourself first</span><em>Not needed</em></li>
+  </ul>
+  <p class="verdict" id="verdict" aria-live="polite">You want level 4 and are willing to pay for level 2, so you stall there. Talent and effort will not close the gap. The next step asks for something you have not yet agreed to give up.</p>
+</section>
+
+<style>
+.four{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.four li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.four li:first-child{border-top:0;padding-top:0}
+.four li:last-child{padding-bottom:0}
+.four li>b{width:30px;height:30px;border-radius:50%;border:2px solid var(--liquid);color:var(--liquid);display:grid;place-items:center;font:700 .9rem var(--display)}
+.four strong{font-weight:600;display:block}
+.four span span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="four">
+  <h2 id="four">Four truths about sacrifice</h2>
+  <ol class="four">
+    <li><b>1</b><span><strong>There is no success without it.</strong><span>Every real achievement was paid for by someone giving something up.</span></span></li>
+    <li><b>2</b><span><strong>Leaders are asked to give more than others.</strong><span>As you rise, your responsibilities grow and your rights shrink. That is the trade the two bars above show.</span></span></li>
+    <li><b>3</b><span><strong>You keep giving up to stay up.</strong><span>What got you to a level will not keep you there. The payment is ongoing.</span></span></li>
+    <li><b>4</b><span><strong>The higher the level, the greater the cost.</strong><span>Each step asks for more than the one before it.</span></span></li>
+  </ol>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Know the price before you ask for the role.</strong> Look at what the people one level up have given up, and decide whether you would.</span></li>
+    <li><b>2</b><span><strong>Choose the trade on purpose.</strong> Something will be given up either way. It is better to pick what than to find out later.</span></li>
+    <li><b>3</b><span><strong>Go first.</strong> When the team has to accept a cost, the leader's share should be the largest and the most visible.</span></li>
+    <li><b>4</b><span><strong>Maxwell's example.</strong> Lee Iacocca cut his own salary to one dollar a year while he asked Chrysler's workers and suppliers to accept cuts to save the company.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The five levels and their costs are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var want=$('want'),give=$('give'),stop=$('stop'),steps=document.querySelectorAll('#stairs .step'),rows=document.querySelectorAll('#costs em');
+  var N=['on the team','leading a small team','leading several teams','leading a department','leading the organisation'];
+  function render(){
+    var w=+want.value,g=+give.value,s=stop.checked,top=Math.min(w,g),r=s?Math.max(1,top-1):top;
+    document.documentElement.style.setProperty('--reach',r);
+    steps.forEach(function(el,i){var k=i+1;el.className='step'+(k<=r?' done':k<=w?' want':'')+(k===r?' here':'')+(k===w&&w>r?' goal':'')});
+    rows.forEach(function(em,i){var k=i+2;em.className=k<=r?'paid':k<=w?'owed':'';em.textContent=k<=r?'Paid':k<=w?'Not paid':'Not needed'});
+    $('wantVal').textContent=w;$('giveVal').textContent=g;$('wantName').textContent=N[w-1].charAt(0).toUpperCase()+N[w-1].slice(1)+'.';
+    $('lvl').textContent='You are at level '+r+': '+N[r-1]+'.';
+    $('sRi').textContent=(6-r)*20+'%';$('sRe').textContent=r*20+'%';
+    var t;
+    if(s&&top>1)t='You reached level '+top+' and then stopped giving, so you slipped back to level '+r+'. The sacrifice that gets you to a level also has to keep you there.';
+    else if(g<w)t='You want level '+w+' and are willing to pay for level '+g+', so you stall there. Talent and effort will not close the gap. The next step asks for something you have not yet agreed to give up.';
+    else if(w===1)t='Staying on the team costs the least and leaves you the most freedom. That is a fair choice. Leading asks for more.';
+    else t='You are willing to pay what level '+w+' costs, and you reach it. You keep '+(6-r)*20+'% of the freedom you started with and carry '+r*20+'% of the responsibility.'+(g>w?' You could go higher if you chose to.':'');
+    $('verdict').textContent=t;
+  }
+  want.addEventListener('input',render);give.addEventListener('input',render);stop.addEventListener('change',render);
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

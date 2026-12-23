@@ -1,1 +1,53 @@
-# tele-academy
+# Tele Academy
+
+A reading log drawn as a retro coffee house inside a giant library tree. Each book gets a set of short, interactive notes, made for going back to a book after reading it.
+
+![The home page: a tree with 21 round windows above a shelf holding two books](docs/home.png)
+
+## What is in it
+
+| Book | Notes |
+|---|---|
+| *The 21 Irrefutable Laws of Leadership*, John C. Maxwell | 21 of 21 laws |
+| *Designing Data-Intensive Applications*, second edition, Martin Kleppmann and Chris Riccomini | 6 of 14 chapters |
+
+Every note has a working model you can change, not only text. A few to try:
+
+- **Sharding:** split a shop's orders across machines, then add one and see how much data has to move.
+- **Transactions:** put the steps of two overlapping jobs in any order and see which orders go wrong.
+- **Data Models:** ask one book club the same question as tables, documents and a graph.
+- **The Law of the Lid:** move two sliders and watch how leadership limits results.
+
+![The Sharding note: controls for splitting orders, and one overloaded machine](docs/sharding.png)
+
+## Run it
+
+You need Python 3. There is nothing to install.
+
+```bash
+python3 build.py
+```
+
+Then open `site/index.html` in a browser. No server is needed.
+
+## How it works
+
+- `build.py` uses only the Python standard library. It reads `notes/` and `theme/` and writes a static site to `site/`.
+- Each note is one HTML file with its own model in plain JavaScript. The build adds the shared look, navigation and pictures, so notes can be written without thinking about the theme.
+- Book details and note lists live in `notes/<book>/book.json`. Adding a note means adding a file and one entry.
+- "Mark as read" is kept in the visitor's own browser. There are no accounts and no tracking.
+- The site works from 360 pixels wide. Fonts are included, so pages make no outside requests.
+
+### Decisions and what they cost
+
+| Choice | Why | The price |
+|---|---|---|
+| Static pages, no framework | Nothing to maintain, and it can be hosted anywhere | Shared changes need a rebuild |
+| Read marks in the browser | No sign-in and no personal data to protect | Marks do not follow you to another device |
+| Models with invented numbers | Each one shows a single idea clearly | They illustrate, they do not predict |
+
+## About the content
+
+The notes were drafted with AI assistance (Claude) from general knowledge. They have not yet been checked against the books, so read them beside the book and not in place of it. They paraphrase and do not quote. Numbers inside the models are invented, and each page says so.
+
+This project is not affiliated with the authors or publishers. The artwork is original. The fonts, Caprasimo and Zilla Slab, come with their licences in `theme/fonts/`.

@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nonfunctional Requirements</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a hundred page visits as dots is the hero, slow ones coloured. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 2</p>
+  <h1>Nonfunctional Requirements</h1>
+  <p class="lede">What an app does is only half the brief. The other half is how well: how fast, how reliable, how ready to grow, how easy to change. Until those have numbers, nobody can say whether you met them.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+.dots{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:4px}
+.dots i{aspect-ratio:1;border-radius:50%;background:var(--liquid)}
+.dots i.s{background:var(--lost)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.key{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--lost);vertical-align:-1px}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Where the slow pages hide</h2>
+  <p>To build one page, an app asks several services at once and waits for all of them. Each answer normally takes 100 ms, but now and then one takes a full second.</p>
+  <span class="tag">Example app, made-up numbers</span>
+  <fieldset class="pick">
+    <legend>How often is one service slow?</legend>
+    <label><input type="radio" name="p" id="p-1000" value="0.001"><span>1 answer in 1,000</span></label>
+    <label><input type="radio" name="p" id="p-100" value="0.01" checked><span>1 answer in 100</span></label>
+    <label><input type="radio" name="p" id="p-20" value="0.05"><span>1 answer in 20</span></label>
+  </fieldset>
+  <div class="slide">
+    <label for="n">Services asked per page: <span class="num" id="nT">1</span></label>
+    <input type="range" id="n" min="0" max="7" step="1" value="0">
+  </div>
+  <div class="dots" id="dots" role="img"></div>
+  <p class="cap">100 visits to the page. <span class="key" aria-hidden="true"></span> marks a visit that took a full second.</p>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sM"></b><span>Typical visit (the median)</span></div>
+    <div class="stat"><b class="num" id="sA"></b><span>Average visit</span></div>
+    <div class="stat"><b class="num" id="sS"></b><span>Visits that are slow</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="four">
+  <h2 id="four">Four words that need numbers</h2>
+  <dl class="rows">
+    <div><dt>Performance</dt><dd>How long one person waits, and how much work the system finishes per second.</dd><dd>Ask: how many people out of 100 must get an answer, and how quickly?</dd></div>
+    <div><dt>Reliability</dt><dd>It keeps working when a part breaks. A broken part is a fault. The whole service stopping is a failure. Good design stops the first from becoming the second.</dd><dd>Ask: which faults must it survive?</dd></div>
+    <div><dt>Scalability</dt><dd>It copes when the work grows in one particular way, such as more users, bigger files or busier evenings.</dd><dd>Ask: if this doubles, what do we add, and what will it cost?</dd></div>
+    <div><dt>Maintainability</dt><dd>People can run it, understand it and change it, years after the first team has gone.</dd><dd>Ask: how long would a new colleague need to make a safe change?</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="feed">
+  <h2 id="feed">Do the work now, or later?</h2>
+  <p>Think of the feed on a social network. Someone posts, and all their followers should see it. There are two moments when you can do the work.</p>
+  <dl class="rows">
+    <div><dt>When someone reads</dt><dd>Collect recent posts from everyone they follow, there and then. Posting is cheap.</dd><dd>The price: every refresh repeats a heavy search, and people refresh far more often than they post.</dd></div>
+    <div><dt>When someone posts</dt><dd>Drop the post into each follower's ready-made feed. Reading is quick.</dd><dd>The price: one post from an account with a million followers means a million deliveries. Those accounts are usually handled separately.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Turn adjectives into numbers.</strong> "Fast" starts arguments. "99 visits out of 100 in under half a second" can be tested.</span></li>
+    <li><b>2</b><span><strong>Do not trust the average alone.</strong> It describes nobody in particular. Look at the median and at the slowest few in every hundred.</span></li>
+    <li><b>3</b><span><strong>Break things on purpose.</strong> A backup nobody has restored, or a spare nobody has switched to, is only a hope.</span></li>
+    <li><b>4</b><span><strong>Do not build for imaginary crowds.</strong> Plan for the growth you can see coming. Work done early for scale you never reach makes everything else harder to change.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> Google engineers Jeffrey Dean and Luiz André Barroso described this effect in 2013. If one answer in 100 is slow and a page needs 100 answers, about 63 visits in 100 are slow. Set the model above to those numbers to see it. <a href="https://research.google/pubs/pub40801/">Their paper</a> covers ways to hide the slow ones.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 2 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The app and its timings are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},NS=[1,2,5,10,20,50,100,200],FAST=100,SLOW=1000,order=[];
+  // a fixed shuffle, so a visit that turns slow stays slow as the slider moves
+  for(var i=0;i<100;i++)order.push(i*37%100);
+  $('dots').innerHTML=new Array(101).join('<i></i>');
+  function render(){
+    var p=+document.querySelector('input[name=p]:checked').value,n=NS[+$('n').value];
+    var slow=1-Math.pow(1-p,n),k=Math.round(slow*100),avg=Math.round((FAST+(SLOW-FAST)*slow)/10)*10;
+    [].forEach.call($('dots').children,function(d,i){d.className=order[i]<k?'s':''});
+    var few=k===0?'Fewer than 1':'About '+k;
+    $('dots').setAttribute('aria-label',few+' of 100 visits took a full second');
+    $('nT').textContent=n;$('n').setAttribute('aria-valuetext',n+(n===1?' service':' services'));
+    $('sM').textContent=(slow>.5?SLOW:FAST)+' ms';$('sM').style.color=slow>.5?'var(--lost)':'';
+    $('sA').textContent=avg+' ms';
+    $('sS').textContent=k===0?'Under 1%':k+'%';$('sS').style.color=k>1?'var(--lost)':'';
+    $('verdict').textContent=
+      k===0?'So rare that none shows up in 100 visits. A busy site with a million visits a day would still give a slow page to about '+Math.round(slow*1e6).toLocaleString('en')+' of them.':
+      k===1?'The typical visit looks perfect and the average barely moves. Only one visitor in 100 notices, which is why you have to go looking.':
+      slow<=.5?'The typical visit still reads 100 ms, so a report on the median would say all is well. Yet '+k+' visitors in 100 wait ten times longer.'+(n>1?' A page is only as quick as its slowest answer.':''):
+      k<100?'Most visits are now slow, although each service is slow only once in '+Math.round(1/p).toLocaleString('en')+' answers. Asking more services gives every page more chances to be unlucky.':
+      'Almost every visit is slow. Each service still looks healthy on its own, so its team may insist that nothing is wrong.';
+  }
+  document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',render)});
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of the Big Mo</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of the Big Mo, the leadership principle that momentum is a leader's best friend. Two sliders set a team's momentum and the size of an obstacle; a train either breaks through a wall or is stopped by it, and a second scale shows how momentum makes the same team look better or worse than it is. Includes what momentum does and how leaders build it. Also called the rule of momentum.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a train meeting a wall is the hero, and a 1-10 scale below shows real ability against how it looks. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--look:3}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's sixteenth law of leadership</p>
+  <h1>The Law of the Big Mo</h1>
+  <p class="lede">Momentum is a leader's best friend. A team that is moving gets through problems that would stop the same team standing still.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+#scene{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}
+#scene .track{stroke:var(--ink);stroke-width:2}
+#scene .tie{stroke:var(--line);stroke-width:2}
+#scene .train{fill:var(--ink)}
+#scene .win{fill:var(--surface);opacity:.85}
+#scene .wheel{fill:var(--surface);stroke:var(--ink);stroke-width:3}
+#scene .speed{stroke:var(--liquid);stroke-width:3;stroke-linecap:round}
+#scene .wall{fill:var(--lost)}
+#scene .rubble{fill:var(--lost);opacity:.55}
+#scene text{font:600 11px var(--body);fill:var(--muted)}
+#scene .res{font:700 14px var(--display)}
+#scene .ok{fill:var(--liquid)}#scene .no{fill:var(--lost)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">The same team, moving or standing still</h2>
+  <p>Maxwell's picture is a train. At speed it goes through a wall. At rest, a small block on the track holds it. Set the team's momentum and the obstacle in front of it.</p>
+  <span class="tag">Example team, made-up scales</span>
+  <svg id="scene" viewBox="0 0 340 150" role="img" aria-label="A train meeting a wall on a track"></svg>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{color:var(--muted);font-size:.85rem}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+#obs{accent-color:var(--lost)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.sub{font:600 .78rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.line{position:relative;height:56px;margin:0 8px}
+.line::before{content:"";position:absolute;left:0;right:0;top:32px;height:4px;border-radius:2px;background:var(--line)}
+.mark{position:absolute;top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.72rem;font-weight:600;white-space:nowrap;transition:left .4s ease}
+.mark i{width:14px;height:14px;border-radius:50%}
+.real{left:calc((5 - 1)/9*100%);top:26px;flex-direction:column-reverse;color:var(--muted)}
+.real i{background:var(--surface);border:3px solid var(--ink)}
+.look{left:calc((var(--look) - 1)/9*100%);color:var(--liquid)}
+.look i{background:var(--liquid);margin-top:2px}
+.ends{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:-6px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+</style>
+  <div class="ctl">
+    <label for="mo">Momentum <span class="num" id="moVal">3</span></label>
+    <input type="range" id="mo" min="0" max="10" step="1" value="3">
+    <small>Recent wins the team can feel.</small>
+  </div>
+  <div class="ctl">
+    <label for="obs">Size of the obstacle <span class="num" id="obsVal">6</span></label>
+    <input type="range" id="obs" min="1" max="10" step="1" value="6">
+    <small>A lost customer, a missed date, a key person leaving.</small>
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-v="0,1">Standing still</button>
+    <button type="button" data-v="5,5">Just enough</button>
+    <button type="button" data-v="9,6">On a roll</button>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite">Momentum 3 is not enough for an obstacle of size 6. The team is no less able than it was. It needs wins behind it before it meets a problem this large.</p>
+
+  <h3 class="sub">How good the team looks</h3>
+  <div class="line" aria-hidden="true">
+    <div class="mark look"><span>Looks like</span><i></i></div>
+    <div class="mark real"><span>Real ability</span><i></i></div>
+  </div>
+  <div class="ends" aria-hidden="true"><span>1</span><span>10</span></div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num">5</b><span>The team's real ability</span></div>
+    <div class="stat"><b class="num" id="sL">3</b><span>How good it looks</span></div>
+    <div class="stat"><b class="num" id="sO">3</b><span>Largest obstacle it gets through</span></div>
+  </div>
+  <p class="muted" id="exag" style="font-size:.92rem">The team has not changed, but with little momentum every problem looks bigger and people doubt it. Maxwell calls momentum the great exaggerator.</p>
+</section>
+
+<style>
+.does{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+.does li{background:var(--bg);border-radius:10px;padding:12px;font-size:.88rem;color:var(--muted)}
+.does b{display:block;font:700 1rem/1.2 var(--display);color:var(--ink);margin-bottom:4px}
+</style>
+<section class="card" aria-labelledby="does">
+  <h2 id="does">What momentum does</h2>
+  <ul class="does">
+    <li><b>It exaggerates</b>With it, successes look larger than they are. Without it, so do failures.</li>
+    <li><b>It flatters the leader</b>People forgive the mistakes of a leader whose team is winning.</li>
+    <li><b>It lifts performance</b>People on a moving team do better work than their record suggests they can.</li>
+    <li><b>It makes steering easy</b>Changing the direction of a moving team is far easier than starting a stopped one.</li>
+    <li><b>It drives change</b>People accept change readily when they are already winning.</li>
+    <li><b>It starts with the leader</b>Creating it is the leader's job. Followers can catch it, and they rarely start it.</li>
+  </ul>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">How a leader builds it</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Show it yourself first.</strong> Momentum begins with the leader's own energy and belief. A team will not feel what you do not.</span></li>
+    <li><b>2</b><span><strong>Start with a small, certain win.</strong> Pick something the team can finish soon. The first movement is the hardest to get.</span></li>
+    <li><b>3</b><span><strong>Mark every win.</strong> Name what was achieved and who did it. A win nobody notices adds nothing.</span></li>
+    <li><b>4</b><span><strong>Remove what drags.</strong> Find the things that drain people's motivation and clear them. That often does more than adding incentives.</span></li>
+    <li><b>5</b><span><strong>Keep the run going.</strong> Momentum is far cheaper to keep than to rebuild. Line up the next win before the current one fades.</span></li>
+    <li><b>6</b><span><strong>Maxwell's example.</strong> The teacher Jaime Escalante began an advanced calculus class with a handful of students at a struggling Los Angeles school. Each year's passes drew more students, and it grew into one of the largest such programmes in the United States.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The team and its scales are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var mo=$('mo'),obs=$('obs'),svg=$('scene'),Y=118,WX=226;
+  function render(){
+    var m=+mo.value,o=+obs.value,pass=m>=o,look=Math.max(1,Math.min(10,Math.round(5+(m-5)*.8)));
+    var wh=14+o*8,tx=pass?244:WX-94,h='';
+    for(var x=10;x<340;x+=22)h+='<line class="tie" x1="'+x+'" x2="'+x+'" y1="'+(Y+2)+'" y2="'+(Y+10)+'"/>';
+    h+='<line class="track" x1="0" x2="340" y1="'+Y+'" y2="'+Y+'"/>';
+    if(pass){
+      h+='<rect class="rubble" x="'+WX+'" y="'+(Y-wh*.45)+'" width="14" height="'+(wh*.45)+'" transform="rotate(-24 '+WX+' '+Y+')"/>';
+      h+='<rect class="rubble" x="'+(WX-4)+'" y="'+(Y-12)+'" width="'+(wh*.5)+'" height="12" transform="rotate(8 '+WX+' '+Y+')"/>';
+      var n=Math.min(4,Math.ceil(m/2.5));
+      for(var k=0;k<n;k++){var ly=Y-34+k*9,len=12+m*3;h+='<line class="speed" x1="'+(tx-8)+'" x2="'+(tx-8-len+k*4)+'" y1="'+ly+'" y2="'+ly+'"/>'}
+    }else h+='<rect class="wall" x="'+WX+'" y="'+(Y-wh)+'" width="14" height="'+wh+'" rx="2"/>';
+    h+='<rect class="train" x="'+tx+'" y="'+(Y-42)+'" width="90" height="34" rx="7"/><rect class="win" x="'+(tx+56)+'" y="'+(Y-36)+'" width="24" height="12" rx="3"/>';
+    h+='<circle class="wheel" cx="'+(tx+20)+'" cy="'+(Y-7)+'" r="7"/><circle class="wheel" cx="'+(tx+68)+'" cy="'+(Y-7)+'" r="7"/>';
+    h+='<text x="10" y="18">Momentum '+m+'</text><text x="330" y="18" text-anchor="end">Obstacle '+o+'</text>';
+    h+='<text class="res '+(pass?'ok':'no')+'" x="170" y="38" text-anchor="middle">'+(pass?'Breaks through':m===0?'Cannot start':'Stopped')+'</text>';
+    svg.innerHTML=h;
+    document.documentElement.style.setProperty('--look',look);
+    $('moVal').textContent=m;$('obsVal').textContent=o;$('sL').textContent=look;$('sO').textContent=m===0?'None':m;
+    $('sL').style.color=look>5?'var(--liquid)':look<5?'var(--lost)':'';
+    $('verdict').textContent=pass?'With momentum at '+m+', the team goes straight through an obstacle of size '+o+'.'+(o>1?' At momentum '+(o-1)+' the same obstacle would have stopped it.':' Even this small obstacle would stop a team with no momentum at all.'):
+      m===0?'A team standing still is held by the smallest obstacle. Getting it moving is the hard part, and that is the leader\'s job.':
+      'Momentum '+m+' is not enough for an obstacle of size '+o+'. The team is no less able than it was. It needs wins behind it before it meets a problem this large.';
+    $('exag').textContent=look>5?'The team has not changed, but with this momentum it looks like a '+look+'. People credit it, and its leader, with more than its real ability. Maxwell calls momentum the great exaggerator.':
+      look<5?'The team has not changed, but with little momentum every problem looks bigger and people doubt it. Maxwell calls momentum the great exaggerator.':
+      'At middling momentum the team looks about as good as it is. Maxwell calls momentum the great exaggerator, and here it is exaggerating nothing.';
+  }
+  mo.addEventListener('input',render);obs.addEventListener('input',render);
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.addEventListener('click',function(){var v=b.dataset.v.split(',');mo.value=v[0];obs.value=v[1];
+      mo.dispatchEvent(new Event('input',{bubbles:true}));obs.dispatchEvent(new Event('input',{bubbles:true}))});
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

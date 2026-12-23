@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of the Picture</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of the Picture, the leadership principle that people do what people see. Four team standards are each stated by the leader, and a switch on each sets whether the leader also lives it; rows of dots show a six-person example team copying the leader's actions and ignoring the words. Includes Maxwell's four points on modelling. Also called the rule of the picture or leading by example.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; four stated standards, each with what you do beside what the team does, so the two can be compared row by row. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's thirteenth law of leadership</p>
+  <h1>The Law of the Picture</h1>
+  <p class="lede">People do what people see. A leader can describe the vision all day, but the team takes its picture of it from how the leader behaves.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.rows{display:flex;flex-direction:column;gap:10px}
+.row{background:var(--bg);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:10px;border-left:4px solid var(--lost)}
+.row:has(input:checked){border-left-color:var(--liquid)}
+.say{font:700 1.08rem/1.25 var(--display)}
+.say small{display:block;font:600 .7rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.do{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
+.do input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--liquid);flex:none}
+.do b{font-weight:600;display:block}
+.do span span{font-size:.85rem;color:var(--muted);display:block}
+.seen{display:flex;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:10px}
+.dots{display:flex;gap:5px}
+.dots i{width:16px;height:16px;border-radius:50%;border:2px solid var(--muted);transition:background .3s ease,border-color .3s ease}
+.dots i.on{background:var(--liquid);border-color:var(--liquid)}
+.seen span{font-size:.85rem;color:var(--muted)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.t-n{color:var(--liquid)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">What you say, what you do, what they copy</h2>
+  <p>You have told your team of six the same four standards many times. Tick the ones you also live yourself, and see which the team follows.</p>
+  <span class="tag">Example team, made-up numbers</span>
+  <div class="rows">
+    <div class="row">
+      <p class="say"><small>You say</small>"Our meetings start on time."</p>
+      <label class="do" for="d1"><input type="checkbox" id="d1" checked><span><b>You do it yourself</b><span>You are in the room before the hour.</span></span></label>
+      <div class="seen"><div class="dots" id="t1"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span id="c1">5 of 6 on the team do it</span></div>
+    </div>
+    <div class="row">
+      <p class="say"><small>You say</small>"We test before we ship."</p>
+      <label class="do" for="d2"><input type="checkbox" id="d2" checked><span><b>You do it yourself</b><span>Your own changes go through the same checks.</span></span></label>
+      <div class="seen"><div class="dots" id="t2"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div><span id="c2">5 of 6 on the team do it</span></div>
+    </div>
+    <div class="row">
+      <p class="say"><small>You say</small>"Raise risks early."</p>
+      <label class="do" for="d3"><input type="checkbox" id="d3"><span><b>You do it yourself</b><span>You admit your own mistakes while they are small.</span></span></label>
+      <div class="seen"><div class="dots" id="t3"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><span id="c3">1 of 6 on the team does it</span></div>
+    </div>
+    <div class="row">
+      <p class="say"><small>You say</small>"Take your time off."</p>
+      <label class="do" for="d4"><input type="checkbox" id="d4"><span><b>You do it yourself</b><span>You take yours, and you stay offline.</span></span></label>
+      <div class="seen"><div class="dots" id="t4"><i class="on"></i><i></i><i></i><i></i><i></i><i></i></div><span id="c4">1 of 6 on the team does it</span></div>
+    </div>
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-set="0">Say it, never do it</button>
+    <button type="button" data-set="1">Live all four</button>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num">4</b><span>Standards you state</span></div>
+    <div class="stat"><b class="num" id="sD">2</b><span>Standards you live</span></div>
+    <div class="stat"><b class="num t-n" id="sT">12 of 24</b><span>Times the team follows</span></div>
+  </div>
+  <p class="verdict" id="verdict">The team follows you on the 2 standards you live and ignores the 2 you only talk about. You said all four equally often. They copied what they could see.</p>
+</section>
+
+<style>
+.four{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.four li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.four li:first-child{border-top:0;padding-top:0}
+.four li:last-child{padding-bottom:0}
+.four li>b{width:30px;height:30px;border-radius:50%;border:2px solid var(--liquid);color:var(--liquid);display:grid;place-items:center;font:700 .9rem var(--display)}
+.four strong{font-weight:600;display:block}
+.four span span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="four">
+  <h2 id="four">Four things Maxwell says about setting the example</h2>
+  <ol class="four">
+    <li><b>1</b><span><strong>People are always watching.</strong><span>The team studies what you do far more closely than what you announce.</span></span></li>
+    <li><b>2</b><span><strong>Teaching it is easier than doing it.</strong><span>Explaining the right thing costs little. Living it every day is the hard part, and the part that counts.</span></span></li>
+    <li><b>3</b><span><strong>Change yourself first.</strong><span>Before you try to improve the team, fix the same thing in your own behaviour.</span></span></li>
+    <li><b>4</b><span><strong>A good example is the best thing you can give.</strong><span>People learn more from watching a leader do it well than from any instruction.</span></span></li>
+  </ol>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>You are the picture of the vision.</strong> The words explain where the team is going. Your behaviour shows what it looks like to go there.</span></li>
+    <li><b>2</b><span><strong>When words and actions differ, actions win.</strong> People resolve a mixed signal by copying what you do.</span></li>
+    <li><b>3</b><span><strong>Run the audit on yourself.</strong> List what you ask of the team. Beside each item, write what they have seen you do this month.</span></li>
+    <li><b>4</b><span><strong>It matters most in hard times.</strong> When things are uncertain, people watch their leader more closely and take their cue from what they see.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em>, revised edition (2007), where this law first appears. The team and its numbers are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var boxes=[1,2,3,4].map(function(k){return $('d'+k)});
+  function render(){
+    var live=0,total=0;
+    boxes.forEach(function(b,k){
+      var n=b.checked?5:1;if(b.checked)live++;total+=n;
+      $('t'+(k+1)).querySelectorAll('i').forEach(function(d,i){d.className=i<n?'on':''});
+      $('c'+(k+1)).textContent=n+' of 6 on the team '+(n===1?'does':'do')+' it';
+    });
+    $('sD').textContent=live;$('sT').textContent=total+' of 24';
+    var m=4-live,s=function(n){return n+' standard'+(n===1?'':'s')};
+    $('verdict').textContent=live===0?'You say all four and live none of them. The team has learned that your words are optional, and almost nobody follows any of them.':
+      live===4?'Your actions match your words on all four, and the team follows on every one. You did not have to enforce any of them.':
+      'The team follows you on the '+s(live)+' you live and ignores the '+m+' you only talk about. You said all four equally often. They copied what they could see.';
+  }
+  boxes.forEach(function(b){b.addEventListener('change',render)});
+  document.querySelectorAll('.presets button').forEach(function(btn){
+    btn.addEventListener('click',function(){var want=btn.dataset.set==='1';boxes.forEach(function(b){if(b.checked!==want)b.click()})});
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

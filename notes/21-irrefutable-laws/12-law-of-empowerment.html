@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Empowerment</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Empowerment, the leadership principle that only secure leaders give power to others. Three switches stand for the fears that make a leader hold on to power; letting each one go clears the queue of decisions waiting on the leader and raises five example team members toward their full potential. Includes the three barriers to empowerment and the Henry Ford example. Also called the rule of empowerment or delegation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a queue of decisions waiting on the leader sits above five team bars measured against their potential. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--g:0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's twelfth law of leadership</p>
+  <h1>The Law of Empowerment</h1>
+  <p class="lede">Only secure leaders give power to others. A leader who needs to hold every decision becomes the limit on what the whole team can do.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.sub{font:600 .78rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0}
+.desk{display:grid;grid-template-columns:auto 1fr;gap:14px;align-items:center;background:var(--bg);border-radius:10px;padding:12px}
+.me{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:.75rem;font-weight:600}
+.me i{display:block;background:var(--ink)}
+.me i:first-child{width:18px;height:18px;border-radius:50%}
+.me i:nth-child(2){width:30px;height:24px;border-radius:12px 12px 3px 3px}
+.queue{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;max-width:220px}
+.queue span{aspect-ratio:1;border-radius:4px;border:1.5px dashed var(--line);transition:background .3s ease,border-color .3s ease}
+.queue span.on{background:var(--lost);border:1.5px solid var(--lost)}
+.rig{display:grid;grid-template-columns:34px 1fr;gap:8px}
+.scale,.team{position:relative;height:150px}
+.scale span{position:absolute;right:0;transform:translateY(50%);font-size:.75rem;color:var(--muted)}
+.team{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;border-bottom:2px solid var(--ink)}
+.bar{position:relative;height:100%;border:1.5px dashed var(--line);border-bottom:0;border-radius:6px 6px 0 0}
+.bar i{position:absolute;left:-1.5px;right:-1.5px;bottom:0;height:calc((25 + var(--g)*25)*1%);background:var(--liquid);border-radius:6px 6px 0 0;transition:height .4s ease}
+.names{display:grid;grid-template-columns:34px 1fr;gap:8px;font-size:.8rem;font-weight:600;margin-top:-8px}
+.names div{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;text-align:center}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sw-q{background:var(--lost)}.sw-w{background:var(--liquid)}.sw-p{outline:1.5px dashed var(--muted);outline-offset:-2px}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Let go, and watch the team rise</h2>
+  <p>You lead five capable people. Three fears are making you hold on to every decision. Untick a fear to let it go.</p>
+  <span class="tag">Example team, made-up numbers</span>
+  <h3 class="sub">Decisions waiting for your sign-off</h3>
+  <div class="desk" aria-hidden="true">
+    <div class="me"><i></i><i></i>You</div>
+    <div class="queue" id="queue">
+      <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+      <span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span><span class="on"></span>
+    </div>
+  </div>
+  <h3 class="sub">How much of their potential the team uses</h3>
+  <div class="rig" aria-hidden="true">
+    <div class="scale"><span style="bottom:0">0</span><span style="bottom:50%">50%</span><span style="bottom:100%">100%</span></div>
+    <div class="team"><div class="bar"><i></i></div><div class="bar"><i></i></div><div class="bar"><i></i></div><div class="bar"><i></i></div><div class="bar"><i></i></div></div>
+  </div>
+  <div class="names" aria-hidden="true"><span></span><div><span>Ana</span><span>Ben</span><span>Caro</span><span>Dev</span><span>Eli</span></div></div>
+  <div class="legend">
+    <span><i class="sw-q"></i>Waiting on you</span>
+    <span><i class="sw-w"></i>Potential in use</span>
+    <span><i class="sw-p"></i>Full potential</span>
+  </div>
+
+<style>
+.switches{display:flex;flex-direction:column;gap:8px}
+.switch{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer;border-left:4px solid var(--liquid)}
+.switch:has(input:checked){border-left-color:var(--lost)}
+.switch input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--lost);flex:none}
+.switch b{display:block;font-weight:600}
+.switch span span{font-size:.85rem;color:var(--muted);display:block}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.q-n{color:var(--lost)}.w-n{color:var(--liquid)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <h3 class="sub">Fears you are holding</h3>
+  <div class="switches">
+    <label class="switch" for="f1"><input type="checkbox" id="f1" checked>
+      <span><b>"If they can do it, I'm not needed."</b><span>Fear for your own job.</span></span></label>
+    <label class="switch" for="f2"><input type="checkbox" id="f2" checked>
+      <span><b>"I want things to stay the way they are."</b><span>Resistance to change.</span></span></label>
+    <label class="switch" for="f3"><input type="checkbox" id="f3" checked>
+      <span><b>"I need to be the one who matters."</b><span>Worth that depends on being in charge.</span></span></label>
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-set="1">Hold on to everything</button>
+    <button type="button" data-set="0">Let all three go</button>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num q-n" id="sQ">12</b><span>Decisions waiting on you</span></div>
+    <div class="stat"><b class="num w-n" id="sP">25%</b><span>Of the team's potential in use</span></div>
+    <div class="stat"><b class="num" id="sO">10 of 40</b><span>Work the team gets done</span></div>
+  </div>
+  <p class="verdict" id="verdict">You hold every decision. Twelve are waiting on you, and five capable people work at a quarter of what they could do. You are busy and the team is stalled.</p>
+</section>
+
+<style>
+.three{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.three li{padding:12px 0;border-top:1px solid var(--line)}
+.three li:first-child{border-top:0;padding-top:0}
+.three li:last-child{padding-bottom:0}
+.three strong{font-weight:600;display:block}
+.three span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="bar">
+  <h2 id="bar">Three barriers to giving power away</h2>
+  <p>Maxwell names three reasons leaders fail to empower others. All three come from insecurity.</p>
+  <ul class="three">
+    <li><strong>Desire for job security</strong><span>The worry that helping others grow makes you dispensable. The opposite holds: a leader who keeps producing capable people becomes very hard to replace.</span></li>
+    <li><strong>Resistance to change</strong><span>Empowered people do things differently and move into new roles. Giving power away means accepting that change.</span></li>
+    <li><strong>Lack of self-worth</strong><span>If your sense of value comes from your position, you cannot hand any of it over. Leaders who are secure in themselves can.</span></li>
+  </ul>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Find good people, then get out of their way.</strong> Give the authority along with the task. Responsibility without authority is only more work.</span></li>
+    <li><b>2</b><span><strong>Count what waits on you.</strong> A long queue for your approval measures how little power you have handed over.</span></li>
+    <li><b>3</b><span><strong>Leading well means lifting others.</strong> The aim is people who reach their potential, even when that takes them past you.</span></li>
+    <li><b>4</b><span><strong>Giving power away adds to yours.</strong> A team that can act without you gets more done, and that result is credited to its leader.</span></li>
+    <li><b>5</b><span><strong>Maxwell's example.</strong> Henry Ford sold the Model T almost unchanged from 1908 to 1927. He overruled the engineers and his own son when they tried to improve it, and the company lost its lead.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The team and its numbers are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var boxes=[1,2,3].map(function(k){return $('f'+k)}),q=document.querySelectorAll('#queue span');
+  var V=['You hold every decision. Twelve are waiting on you, and five capable people work at a quarter of what they could do. You are busy and the team is stalled.',
+    'One fear is gone and a third of the decisions now sit with the team. Eight still wait on you. The team does twice the work it did.',
+    'One fear is left. Four decisions still come back to your desk, and the team works at three quarters of its potential.',
+    'No fear is holding power back. Nothing waits on you, the team works at full potential, and you are free for the work only you can do. A leader with a team like this is very hard to replace.'];
+  function render(){
+    var g=3-boxes.filter(function(b){return b.checked}).length,n=12-4*g;
+    document.documentElement.style.setProperty('--g',g);
+    q.forEach(function(s,i){s.className=i<n?'on':''});
+    $('sQ').textContent=n;$('sP').textContent=(25+25*g)+'%';$('sO').textContent=(10+10*g)+' of 40';
+    $('verdict').textContent=V[g];
+  }
+  boxes.forEach(function(b){b.addEventListener('change',render)});
+  document.querySelectorAll('.presets button').forEach(function(btn){
+    btn.addEventListener('click',function(){var want=btn.dataset.set==='1';boxes.forEach(function(b){if(b.checked!==want)b.click()})});
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Solid Ground</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Solid Ground, the leadership principle that trust is the foundation of leadership. Buttons for a leader's actions add or remove slabs of ground under a figure, showing that trust builds slowly through kept promises and falls fast when a leader breaks their word. Includes what builds trust and a log of actions. Also called the rule of solid ground or the trust account.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a leader standing on a stack of ten slabs is the hero, and every action adds or removes slabs. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--t:5}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's sixth law of leadership</p>
+  <h1>The Law of Solid Ground</h1>
+  <p class="lede">Trust is the foundation of leadership. It builds one kept promise at a time, and a single breach of character can take most of it away.</p>
+</header>
+
+<style>
+.rig{display:grid;grid-template-columns:22px minmax(0,190px);gap:10px;justify-content:center}
+.scale,.pit{position:relative;height:250px}
+.scale span{position:absolute;right:0;transform:translateY(50%);font-size:.78rem;color:var(--muted)}
+.pit{border-bottom:2px solid var(--ink)}
+.ground{position:absolute;left:0;right:0;bottom:0;height:180px;display:flex;flex-direction:column-reverse}
+.slab{flex:1;border:1px dashed var(--line);border-bottom:0;transition:background .3s ease,border-color .3s ease}
+.slab.on{background:var(--liquid);border:0;border-top:2px solid var(--surface)}
+.who{position:absolute;left:50%;bottom:calc(var(--t)*18px);margin-left:-17px;display:flex;flex-direction:column;align-items:center;gap:3px;transition:bottom .4s ease}
+.who i{display:block;background:var(--ink)}
+.who i:first-child{width:20px;height:20px;border-radius:50%}
+.who i:last-child{width:34px;height:30px;border-radius:14px 14px 0 0}
+.state{text-align:center;font:700 1.15rem var(--display)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Build the ground, then test it</h2>
+  <p>A new leader starts with some trust on credit. Each action below adds or removes slabs under the leader's feet.</p>
+  <div class="rig" aria-hidden="true">
+    <div class="scale"><span style="bottom:0">0</span><span style="bottom:90px">5</span><span style="bottom:180px">10</span></div>
+    <div class="pit">
+      <div class="ground" id="ground">
+        <div class="slab on"></div><div class="slab on"></div><div class="slab on"></div><div class="slab on"></div><div class="slab on"></div>
+        <div class="slab"></div><div class="slab"></div><div class="slab"></div><div class="slab"></div><div class="slab"></div>
+      </div>
+      <div class="who"><i></i><i></i></div>
+    </div>
+  </div>
+  <p class="state" id="state" aria-live="polite">Firm enough to lead on</p>
+
+<style>
+.acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.acts h3{font:600 .78rem var(--body);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 2px}
+.col{display:flex;flex-direction:column;gap:8px}
+.acts button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;font:500 .88rem/1.25 var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;min-height:58px}
+.acts button b{font:700 1.05rem var(--display);flex:none}
+.acts .up b{color:var(--liquid)}.acts .down b{color:var(--lost)}
+.acts button:hover:not(:disabled){border-color:var(--ink)}
+.acts button:disabled{opacity:.45;cursor:not-allowed}
+.reset{align-self:flex-start;font:500 .88rem var(--body);color:var(--ink);background:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.log{margin:0;padding:0;list-style:none;font-size:.88rem;display:flex;flex-direction:column}
+.log li{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-top:1px solid var(--line)}
+.log li:first-child{border-top:0}
+.log .p{color:var(--liquid);font-weight:600}.log .m{color:var(--lost);font-weight:600}
+</style>
+  <div class="acts">
+    <div class="col">
+      <h3>Builds trust</h3>
+      <button type="button" class="up" data-d="1" data-l="Kept a promise">Keep a promise<b>+1</b></button>
+      <button type="button" class="up" data-d="1" data-l="Told an uncomfortable truth">Tell an uncomfortable truth<b>+1</b></button>
+      <button type="button" class="up" data-d="1" data-l="Owned a mistake and fixed it">Own a mistake and fix it<b>+1</b></button>
+    </div>
+    <div class="col">
+      <h3>Spends trust</h3>
+      <button type="button" class="down" data-d="-1" data-l="Made an honest mistake">Make an honest mistake<b>−1</b></button>
+      <button type="button" class="down" data-d="-2" data-l="Cut a corner">Cut a corner<b>−2</b></button>
+      <button type="button" class="down" data-d="-4" data-l="Broke their word">Break your word<b>−4</b></button>
+    </div>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num" id="sT">5</b><span>Trust, out of 10</span></div>
+    <div class="stat"><b class="num" id="sUp">0</b><span>Slabs built</span></div>
+    <div class="stat"><b class="num" id="sDown">0</b><span>Slabs lost</span></div>
+  </div>
+  <p class="verdict" id="verdict">People will forgive an honest mistake from here. Breaking your word once would cost more than four kept promises earn.</p>
+  <ul class="log" id="log" aria-label="Recent actions"><li class="muted">No actions yet.</li></ul>
+  <button type="button" class="reset" id="reset">Start again</button>
+  <p class="muted" style="font-size:.88rem">The point values are made up. The imbalance between them is the lesson: trust goes up by ones and comes down in chunks.</p>
+</section>
+
+<style>
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.three div{background:var(--bg);border-radius:10px;padding:12px;border-top:4px solid var(--liquid);font-size:.88rem;color:var(--muted)}
+.three b{display:block;font:700 1rem/1.2 var(--display);color:var(--ink);margin-bottom:4px;overflow-wrap:anywhere}
+@media (max-width:430px){.three{grid-template-columns:1fr}}
+</style>
+<section class="card" aria-labelledby="built">
+  <h2 id="built">What the ground is made of</h2>
+  <p>Maxwell says a leader earns trust by showing three things consistently. People will forgive a gap in the first far more readily than a gap in the third.</p>
+  <div class="three">
+    <div><b>Competence</b>You can do the job, and people can see that you can.</div>
+    <div><b>Connection</b>You know your people and they know you care about them.</div>
+    <div><b>Character</b>You do what you said, including when it costs you.</div>
+  </div>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Trust works like change in your pocket.</strong> This is Maxwell's own picture. Good decisions add coins and poor ones pay them out. When the pocket is empty, you are finished as that group's leader.</span></li>
+    <li><b>2</b><span><strong>Ability and character are judged differently.</strong> People accept that leaders get things wrong. They do not accept being misled.</span></li>
+    <li><b>3</b><span><strong>There are no shortcuts.</strong> A corner cut to hit a deadline is paid for later, out of the trust you needed for the next hard decision.</span></li>
+    <li><b>4</b><span><strong>Own mistakes quickly and in the open.</strong> Maxwell tells of rushing changes through his own organisation, feeling the trust drop, and winning it back by apologising publicly.</span></li>
+    <li><b>5</b><span><strong>Character shows over time.</strong> One good day proves little. People trust the leader whose words and actions keep matching.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998). The trust score illustrates the idea and measures nothing.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var state={t:5,up:0,down:0,log:[]};
+  var slabs=document.querySelectorAll('#ground .slab'),btns=document.querySelectorAll('.acts button');
+  function render(){
+    var t=state.t;
+    document.documentElement.style.setProperty('--t',t);
+    slabs.forEach(function(s,i){s.className='slab'+(i<t?' on':'')});
+    $('sT').textContent=t;$('sUp').textContent=state.up;$('sDown').textContent=state.down;
+    $('state').textContent=t===0?'No ground left':t<=3?'Thin ground':t<=7?'Firm enough to lead on':'Solid ground';
+    $('state').style.color=t<=3?'var(--lost)':'';
+    $('verdict').textContent=t===0?'The ground is gone. People stop following, whatever the title says. Nothing you do now lands, because nobody is listening.':
+      t<=3?'One more lapse could end it. From here every promise has to be kept, and trust comes back one slab at a time.':
+      t<=7?'People will forgive an honest mistake from here. Breaking your word once would cost more than four kept promises earn.':
+      'People give you the benefit of the doubt, and a hard decision gets a fair hearing. This took many small actions to build.';
+    btns.forEach(function(b){b.disabled=t===0||(+b.dataset.d>0&&t===10)});
+    $('log').innerHTML=state.log.length?state.log.map(function(e){
+      return '<li><span>'+e.l+'</span><span class="num '+(e.d>0?'p':'m')+'">'+(e.d>0?'+':'−')+Math.abs(e.d)+'</span></li>'}).join(''):'<li class="muted">No actions yet.</li>';
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){
+    var d=+b.dataset.d,n=Math.max(0,Math.min(10,state.t+d)),real=n-state.t;
+    if(!real)return;
+    state.t=n;if(real>0)state.up+=real;else state.down-=real;
+    state.log.unshift({l:b.dataset.l,d:real});state.log=state.log.slice(0,5);
+    render();
+  })});
+  $('reset').addEventListener('click',function(){state.t=5;state.up=0;state.down=0;state.log=[];render()});
+  function start(d){
+    if(d&&typeof d.t==='number'){state.t=Math.max(0,Math.min(10,d.t|0));state.up=d.up|0;state.down=d.down|0;state.log=Array.isArray(d.log)?d.log.slice(0,5):[]}
+    render();
+  }
+  window.claude?.hot?.snapshot(function(){return state});
+  window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
+})();
+</script>
+</body>
+</html>

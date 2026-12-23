@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Explosive Growth</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Explosive Growth, the leadership principle that to add growth you lead followers and to multiply it you lead leaders. Two sliders set the number of years and how long it takes to develop a new leader; a line chart compares a leader who adds followers with one who develops leaders, and marks the year multiplying overtakes adding. Also called the rule of explosive growth or leader's math.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a two-line chart is the hero, a straight line for adding followers against a curve for developing leaders. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's twentieth law of leadership</p>
+  <h1>The Law of Explosive Growth</h1>
+  <p class="lede">To add growth, lead followers. To multiply, lead leaders. A leader who gathers followers grows one person at a time. A leader who develops leaders grows by whole teams.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+#chart{display:block;width:100%;height:auto}
+#chart text{font:500 11px var(--body);fill:var(--muted)}
+#chart .grid{stroke:var(--line);stroke-width:1}
+#chart .base{stroke:var(--muted);stroke-width:1}
+#chart .mul{fill:none;stroke:var(--liquid);stroke-width:2.5;stroke-linejoin:round}
+#chart .area{fill:var(--liquid);opacity:.13}
+#chart .add{fill:none;stroke:var(--lost);stroke-width:2.5}
+#chart .dM{fill:var(--liquid)}#chart .dA{fill:var(--lost)}
+#chart .lM{fill:var(--liquid);font-weight:600;font-size:13px}
+#chart .lA{fill:var(--lost);font-weight:600;font-size:13px}
+#chart .cross{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:3 4}
+#chart .ct{fill:var(--ink);font-weight:600}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.sw-m{background:var(--liquid)}.sw-a{background:var(--lost)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Adding against multiplying</h2>
+  <p>Two leaders each start with ten people. One keeps adding ten followers a year. The other spends that time developing leaders, who each lead ten people and develop leaders of their own.</p>
+  <span class="tag">Example, made-up rates</span>
+  <svg id="chart" viewBox="0 0 340 222" role="img" aria-label="Line chart of people reached over time by adding followers and by developing leaders"></svg>
+  <div class="legend">
+    <span><i class="sw-m"></i>Developing leaders</span>
+    <span><i class="sw-a"></i>Adding followers</span>
+  </div>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{color:var(--muted);font-size:.85rem}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+#years{accent-color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.6rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.a-n{color:var(--lost)}.m-n{color:var(--liquid)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="ctl">
+    <label for="dev">Years to develop one new leader <span class="num" id="devVal">2</span></label>
+    <input type="range" id="dev" min="1" max="4" step="1" value="2">
+    <small>How long before someone you invest in can lead a team of their own.</small>
+  </div>
+  <div class="ctl">
+    <label for="years">Years <span class="num" id="yearsVal">8</span></label>
+    <input type="range" id="years" min="2" max="12" step="1" value="8">
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-v="2,3">The first three years</button>
+    <button type="button" data-v="1,8">Fast developer</button>
+    <button type="button" data-v="4,12">Slow and patient</button>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num a-n" id="sA">90</b><span>People reached by adding followers</span></div>
+    <div class="stat"><b class="num m-n" id="sM">160</b><span>People reached by developing leaders</span></div>
+    <div class="stat"><b class="num" id="sX">Year 6</b><span>Multiplying overtakes</span></div>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite">After 8 years, adding followers reaches 90 people and developing leaders reaches 160. Developing leaders was behind for the first five years. It overtook in year 6 and the gap widens every year after.</p>
+  <p class="muted" style="font-size:.88rem">The rates are made up. The shapes are the lesson: adding gives a straight line, and multiplying gives a curve that starts slower and then leaves the line behind.</p>
+</section>
+
+<style>
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.86rem}
+.vs div{padding:9px 10px;border-top:1px solid var(--line)}
+.vs div:nth-child(odd){border-right:1px solid var(--line)}
+.vs .hd{border-top:0;font:700 .92rem/1.2 var(--display);background:var(--bg)}
+.vs .hd.a{color:var(--lost)}.vs .hd.m{color:var(--liquid)}
+</style>
+<section class="card" aria-labelledby="vs">
+  <h2 id="vs">Two kinds of leader</h2>
+  <p>Maxwell sets the two side by side. These are his contrasts in plain words.</p>
+  <div class="vs">
+    <div class="hd a">Gathers followers</div><div class="hd m">Develops leaders</div>
+    <div>Needs to be needed</div><div>Wants to be succeeded</div>
+    <div>Works on people's weaknesses</div><div>Builds on their strengths</div>
+    <div>Gives most time to the weakest fifth</div><div>Gives most time to the strongest fifth</div>
+    <div>Treats everyone the same</div><div>Invests in each person differently</div>
+    <div>Holds on to power</div><div>Gives power away</div>
+    <div>Affects only people they touch</div><div>Affects people far beyond their reach</div>
+    <div>Grows by addition</div><div>Grows by multiplication</div>
+  </div>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Expect it to be slower at first.</strong> Time spent developing a leader is time not spent producing. The early part of the curve sits under the line, and that is when most people give up on it.</span></li>
+    <li><b>2</b><span><strong>Leaders are hard to find, gather and keep.</strong> Maxwell is plain about the cost. Strong people are scarce, they resist being organised, and they leave if they stop growing.</span></li>
+    <li><b>3</b><span><strong>Put your best time into your best people.</strong> An hour with someone who will go on to lead others is an hour that keeps paying after you have left the room.</span></li>
+    <li><b>4</b><span><strong>Measure yourself by who you have developed.</strong> Count the people you lead, and also the people who can now lead without you.</span></li>
+    <li><b>5</b><span><strong>Maxwell's example.</strong> His own non-profit set out to train a million leaders around the world, by teaching leaders who each went on to teach others.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The two growth paths and their rates are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var dev=$('dev'),years=$('years'),svg=$('chart'),K=10,X0=12,X1=328,YT=26,YB=182;
+  function add(t){return K+K*t}function mul(t,d){return K*Math.pow(2,t/d)}
+  function render(){
+    var d=+dev.value,Y=+years.value,eA=add(Y),eM=mul(Y,d),max=Math.max(eA,eM)*1.02;
+    var x=function(t){return X0+(X1-X0)*t/Y},y=function(v){return YB-(YB-YT)*v/max};
+    var pM='',h='',step=Y>6?2:1;
+    for(var t=0;t<=Y+.001;t+=.25)pM+=(t?'L':'M')+x(t).toFixed(1)+' '+y(mul(t,d)).toFixed(1);
+    for(var k=step;k<Y;k+=step){var gx=x(k).toFixed(1);h+='<line class="grid" x1="'+gx+'" x2="'+gx+'" y1="'+YT+'" y2="'+YB+'"/><text x="'+gx+'" y="204" text-anchor="middle">'+k+'</text>'}
+    h+='<text x="'+X0+'" y="204">Today</text><text x="'+X1+'" y="204" text-anchor="end">Year '+Y+'</text>';
+    h+='<line class="base" x1="'+X0+'" x2="'+X1+'" y1="'+YB+'" y2="'+YB+'"/>';
+    h+='<path class="area" d="'+pM+'L'+X1+' '+YB+'L'+X0+' '+YB+'Z"/>';
+    h+='<path class="add" d="M'+x(0)+' '+y(add(0)).toFixed(1)+'L'+X1+' '+y(eA).toFixed(1)+'"/><path class="mul" d="'+pM+'"/>';
+    var cx=null;for(var s=.05;s<=Y;s+=.05)if(mul(s,d)>add(s)){cx=s;break}
+    var over=null;for(var n=1;n<=Y;n++)if(mul(n,d)>add(n)){over=n;break}
+    if(cx!==null&&x(cx)<X1-60){var px=x(cx).toFixed(1);h+='<line class="cross" x1="'+px+'" x2="'+px+'" y1="'+YT+'" y2="'+YB+'"/><text class="ct" x="'+px+'" y="'+(YT-8)+'" text-anchor="middle">Overtakes</text>'}
+    var yA=y(eA),yM=y(eM),mUp=yM<=yA;
+    h+='<circle class="dA" cx="'+X1+'" cy="'+yA.toFixed(1)+'" r="4.5"/><circle class="dM" cx="'+X1+'" cy="'+yM.toFixed(1)+'" r="4.5"/>';
+    h+='<text class="lM" x="'+(X1-8)+'" y="'+(mUp?Math.max(yM-9,14):yM+18).toFixed(1)+'" text-anchor="end">'+Math.round(eM)+'</text>';
+    h+='<text class="lA" x="'+(X1-8)+'" y="'+(mUp?yA+18:Math.max(yA-9,14)).toFixed(1)+'" text-anchor="end">'+Math.round(eA)+'</text>';
+    svg.innerHTML=h;
+    $('devVal').textContent=d;$('yearsVal').textContent=Y;
+    $('sA').textContent=Math.round(eA);$('sM').textContent=Math.round(eM).toLocaleString('en-US');$('sX').textContent=over?'Year '+over:'Not yet';
+    var yr=Y+' years',rA=Math.round(eA),rM=Math.round(eM).toLocaleString('en-US'),t='After '+yr+', adding followers reaches '+rA+' people and developing leaders reaches '+rM+'.';
+    if(!over)t+=' Developing leaders is still behind. At this pace it overtakes later than year '+Y+', and it does overtake, because a curve that keeps doubling always passes a straight line.';
+    else if(d===1)t+=' With a new leader ready every year, the two paths were level after one year and developing leaders pulled ahead in year 2.';
+    else t+=' Developing leaders was behind for the first '+(over-1===1?'year':(['','','two','three','four','five','six','seven','eight','nine','ten','eleven'][over-1])+' years')+'. It overtook in year '+over+(over<Y?' and the gap widens every year after.':'.');
+    $('verdict').textContent=t;
+  }
+  dev.addEventListener('input',render);years.addEventListener('input',render);
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.addEventListener('click',function(){var v=b.dataset.v.split(',');dev.value=v[0];years.value=v[1];
+      dev.dispatchEvent(new Event('input',{bubbles:true}));years.dispatchEvent(new Event('input',{bubbles:true}))});
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

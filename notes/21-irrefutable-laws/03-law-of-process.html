@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Process</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Process, the leadership principle that leadership develops daily and not in a day. Sliders set days practised per week, big events per year and the number of years; a line chart compares the compounding daily path with the spike-and-fade path of events alone. Includes the five phases of leadership growth. Also called the rule of process or daily growth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a two-line chart over time is the hero, daily practice against events alone. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's third law of leadership</p>
+  <h1>The Law of Process</h1>
+  <p class="lede">Leadership develops daily, not in a day. Small, regular practice compounds. A single big event lifts you for a while and then fades.</p>
+</header>
+
+<style>
+#chart{display:block;width:100%;height:auto}
+#chart text{font:500 11px var(--body);fill:var(--muted)}
+#chart .grid{stroke:var(--line);stroke-width:1}
+#chart .base{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 4}
+#chart .daily{fill:none;stroke:var(--liquid);stroke-width:2.5;stroke-linejoin:round}
+#chart .area{fill:var(--liquid);opacity:.13}
+#chart .event{fill:none;stroke:var(--lost);stroke-width:2;stroke-linejoin:round}
+#chart .dD{fill:var(--liquid)}#chart .dE{fill:var(--lost)}
+#chart .lD{fill:var(--liquid);font-weight:600;font-size:13px}
+#chart .lE{fill:var(--lost);font-weight:600;font-size:13px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:16px;height:4px;border-radius:2px;margin-right:6px;vertical-align:3px}
+.sw-d{background:var(--liquid)}.sw-e{background:var(--lost)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Daily practice against big events</h2>
+  <svg id="chart" viewBox="0 0 340 222" role="img" aria-label="Line chart of leadership level over time for daily practice and for events alone"></svg>
+  <div class="legend">
+    <span><i class="sw-d"></i>Daily practice</span>
+    <span><i class="sw-e"></i>Events alone</span>
+    <span>Both start at 100</span>
+  </div>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{color:var(--muted);font-size:.85rem}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+#events{accent-color:var(--lost)}
+#years{accent-color:var(--ink)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.d-n{color:var(--liquid)}.e-n{color:var(--lost)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="ctl">
+    <label for="days">Days practised each week <span class="num" id="daysVal">5</span></label>
+    <input type="range" id="days" min="0" max="7" step="1" value="5">
+    <small>Reading, reflecting, asking for feedback, trying one thing better.</small>
+  </div>
+  <div class="ctl">
+    <label for="events">Big events each year <span class="num" id="eventsVal">2</span></label>
+    <input type="range" id="events" min="0" max="6" step="1" value="2">
+    <small>A seminar, an offsite or a course, with nothing done in between.</small>
+  </div>
+  <div class="ctl">
+    <label for="years">Years <span class="num" id="yearsVal">3</span></label>
+    <input type="range" id="years" min="1" max="5" step="1" value="3">
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-d="0" data-e="6" data-y="3">Seminars only</button>
+    <button type="button" data-d="2" data-e="2" data-y="3">Now and then</button>
+    <button type="button" data-d="7" data-e="2" data-y="5">Every day, five years</button>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num d-n" id="sD">478</b><span>Daily practice ends at</span></div>
+    <div class="stat"><b class="num e-n" id="sE">101</b><span>Events alone end at</span></div>
+  </div>
+  <p class="verdict" id="verdict">After 3 years, daily practice puts you at 478, nearly 5 times where you started. Events alone leave you at 101, because each lift fades before the next one arrives.</p>
+  <p class="muted" style="font-size:.88rem">The shape is the point, and the numbers are made up: each practised day adds 0.2%, and each event adds 25 points that halve every three weeks.</p>
+</section>
+
+<style>
+.phases{display:flex;flex-direction:column;gap:0;margin:0;padding:0;list-style:none}
+.phases li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding-bottom:14px;position:relative}
+.phases li::before{content:"";position:absolute;left:14px;top:30px;bottom:0;width:2px;background:var(--line)}
+.phases li:last-child{padding-bottom:0}
+.phases li:last-child::before{display:none}
+.phases li>b{width:30px;height:30px;border-radius:50%;border:2px solid var(--liquid);color:var(--liquid);display:grid;place-items:center;font:700 .9rem var(--display)}
+.phases li:last-child>b{background:var(--liquid);color:var(--surface)}
+.phases strong{font-weight:600;display:block}
+.phases span span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="ph">
+  <h2 id="ph">Five phases of growing as a leader</h2>
+  <p>Maxwell describes the process as five phases. These are his stages in plain words.</p>
+  <ol class="phases">
+    <li><b>1</b><span><strong>Unaware</strong><span>You don't yet see what you are missing, so you don't work on it.</span></span></li>
+    <li><b>2</b><span><strong>Aware</strong><span>You realise leading is a skill and that you need to learn it.</span></span></li>
+    <li><b>3</b><span><strong>Planning</strong><span>You can name your gaps and you commit to a plan for closing them.</span></span></li>
+    <li><b>4</b><span><strong>Growing</strong><span>The daily work starts to show, and other people notice.</span></span></li>
+    <li><b>5</b><span><strong>Instinctive</strong><span>Leading well becomes automatic. This is where the payoff is largest.</span></span></li>
+  </ol>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Events start things. Process finishes them.</strong> A seminar is good for a decision or a burst of motivation. The skill itself comes from the days after.</span></li>
+    <li><b>2</b><span><strong>Have a plan you can state.</strong> Name the one skill you are working on and when in the day you work on it.</span></li>
+    <li><b>3</b><span><strong>Expect a slow start.</strong> The early part of the curve looks flat. Most of the gain arrives late, to those who kept going.</span></li>
+    <li><b>4</b><span><strong>Maxwell's example.</strong> Theodore Roosevelt began as a frail, sickly child and built his strength and his leadership through years of daily discipline.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998). The chart illustrates the idea and predicts nothing.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var dIn=$('days'),eIn=$('events'),yIn=$('years'),svg=$('chart');
+  var X0=12,X1=328,YT=26,YB=182;
+  function series(dpw,epy,yrs){
+    var N=yrs*365,D=[100],E=[100],lv=100,ts=[],k;
+    for(k=0;k<epy*yrs;k++)ts.push((k+.5)*365/epy);
+    for(var d=1;d<=N;d++){
+      if((d-1)%7<dpw)lv*=1.002;
+      var b=0;for(k=0;k<ts.length;k++)if(ts[k]<=d)b+=25*Math.pow(.5,(d-ts[k])/21);
+      D.push(lv);E.push(100+b);
+    }
+    return{D:D,E:E,N:N};
+  }
+  function render(){
+    var dpw=+dIn.value,epy=+eIn.value,yrs=+yIn.value,s=series(dpw,epy,yrs);
+    var max=Math.max(130,Math.max.apply(null,s.D),Math.max.apply(null,s.E));
+    var x=function(d){return X0+(X1-X0)*d/s.N},y=function(v){return YB-(YB-YT)*(v-100)/(max-100)};
+    var pD='',pE='';
+    for(var d=0;d<=s.N;d++){pD+=(d?'L':'M')+x(d).toFixed(1)+' '+y(s.D[d]).toFixed(1);pE+=(d?'L':'M')+x(d).toFixed(1)+' '+y(s.E[d]).toFixed(1)}
+    var endD=Math.round(s.D[s.N]),endE=Math.round(s.E[s.N]),yD=y(s.D[s.N]),yE=y(s.E[s.N]);
+    var dUp=yD<=yE,h='';
+    for(var k=1;k<yrs;k++){var gx=x(k*365).toFixed(1);h+='<line class="grid" x1="'+gx+'" x2="'+gx+'" y1="'+YT+'" y2="'+YB+'"/><text x="'+gx+'" y="204" text-anchor="middle">Year '+k+'</text>'}
+    h+='<text x="'+X0+'" y="204">Today</text><text x="'+X1+'" y="204" text-anchor="end">Year '+yrs+'</text>';
+    h+='<line class="base" x1="'+X0+'" x2="'+X1+'" y1="'+YB+'" y2="'+YB+'"/>';
+    h+='<path class="area" d="'+pD+'L'+X1+' '+YB+'L'+X0+' '+YB+'Z"/><path class="event" d="'+pE+'"/><path class="daily" d="'+pD+'"/>';
+    h+='<circle class="dE" cx="'+X1+'" cy="'+yE.toFixed(1)+'" r="4"/><circle class="dD" cx="'+X1+'" cy="'+yD.toFixed(1)+'" r="4.5"/>';
+    h+='<text class="lD" x="'+(X1-8)+'" y="'+(dUp?yD-9:yD+18).toFixed(1)+'" text-anchor="end">'+endD+'</text>';
+    h+='<text class="lE" x="'+(X1-8)+'" y="'+(dUp?yE+18:yE-9).toFixed(1)+'" text-anchor="end">'+endE+'</text>';
+    svg.innerHTML=h;
+    $('daysVal').textContent=dpw;$('eventsVal').textContent=epy;$('yearsVal').textContent=yrs;
+    $('sD').textContent=endD;$('sE').textContent=endE;
+    var yr=yrs+' year'+(yrs>1?'s':''),t;
+    if(dpw===0)t='With no practice between events, the daily line stays flat at 100.';
+    else{var m=endD/100;t='After '+yr+', daily practice puts you at '+endD+', '+(m>=1.95?(Math.abs(m-Math.round(m))<.12?'about ':m<Math.round(m)?'nearly ':'over ')+Math.round(m)+' times where you started.':'up '+(endD-100)+' points from where you started.')}
+    if(epy===0)t+=' With no events, the second line never leaves 100.';
+    else t+=' Events alone leave you at '+endE+', because each lift fades before the next one arrives.';
+    $('verdict').textContent=t;
+  }
+  [dIn,eIn,yIn].forEach(function(e){e.addEventListener('input',render)});
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.addEventListener('click',function(){
+      dIn.value=b.dataset.d;eIn.value=b.dataset.e;yIn.value=b.dataset.y;
+      [dIn,eIn,yIn].forEach(function(e){e.dispatchEvent(new Event('input',{bubbles:true}))});
+    });
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

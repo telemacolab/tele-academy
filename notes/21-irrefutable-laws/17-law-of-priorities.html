@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Priorities</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Priorities, the leadership principle that activity is not necessarily accomplishment. Ten example tasks can be fitted into a 40-hour week, and two meters compare hours used with results achieved, showing that two of the ten tasks produce most of the value. Includes Maxwell's three questions of requirement, return and reward. Also called the rule of priorities or the 80/20 principle.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; two meters, hours used against results achieved, sit above the list of tasks that fills them. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif;--h:40;--r:16}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's seventeenth law of leadership</p>
+  <h1>The Law of Priorities</h1>
+  <p class="lede">Leaders understand that activity is not necessarily accomplishment. A full calendar proves you were busy. It says nothing about whether the important work got done.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.meters{display:flex;flex-direction:column;gap:12px;position:sticky;top:0;background:var(--surface);padding:10px 0;z-index:1;border-bottom:1px solid var(--line)}
+.m{display:flex;flex-direction:column;gap:4px}
+.m .top{display:flex;justify-content:space-between;align-items:baseline;font-weight:600;font-size:.92rem}
+.m .top b{font:700 1.25rem var(--display)}
+.m .bar{position:relative;height:14px;border-radius:7px;background:var(--bg);border:1px solid var(--line);overflow:hidden}
+.m .bar i{position:absolute;left:0;top:0;bottom:0;transition:width .4s ease}
+.act i{width:calc(var(--h)/40*100%);background:var(--ink)}
+.acc i{width:calc(var(--r)*1%);background:var(--liquid)}
+.acc .top b{color:var(--liquid)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Fill a 40-hour week</h2>
+  <p>Here are ten things you could do this week. They add up to 58 hours and you have 40. Tick what you will do. Each task shows what it was worth once you choose it.</p>
+  <span class="tag">Example week, made-up numbers</span>
+  <div class="meters" aria-live="polite">
+    <div class="m act"><div class="top"><span>Activity: hours used</span><b class="num" id="sH">40 of 40</b></div><div class="bar"><i></i></div></div>
+    <div class="m acc"><div class="top"><span>Accomplishment: results</span><b class="num" id="sR">16 of 100</b></div><div class="bar"><i></i></div></div>
+  </div>
+
+<style>
+.tasks{display:flex;flex-direction:column;gap:8px}
+.task{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:start;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer}
+.task input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink)}
+.task b{display:block;font-weight:600}
+.task span span{font-size:.85rem;color:var(--muted);display:block}
+.task .r{text-align:right;font-size:.8rem;color:var(--muted);white-space:nowrap}
+.task .r em{display:block;font:700 1.05rem var(--display);font-style:normal;color:var(--liquid);visibility:hidden}
+.task .r em.low{color:var(--lost)}
+.task:has(input:checked) .r em{visibility:visible}
+.task:has(input:disabled){opacity:.5;cursor:not-allowed}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="tasks" id="tasks">
+    <label class="task" for="t1"><input type="checkbox" id="t1" data-h="8" data-r="40">
+      <span><b>Set next quarter's direction with the client</b><span>Only you can do this.</span></span><span class="r num">8 h<em>+40</em></span></label>
+    <label class="task" for="t2"><input type="checkbox" id="t2" data-h="6" data-r="40">
+      <span><b>Coach your two strongest people</b><span>The best return on an hour of your time.</span></span><span class="r num">6 h<em>+40</em></span></label>
+    <label class="task" for="t3"><input type="checkbox" id="t3" data-h="8" data-r="3" checked>
+      <span><b>Answer every email within the hour</b><span>Feels responsive.</span></span><span class="r num">8 h<em class="low">+3</em></span></label>
+    <label class="task" for="t4"><input type="checkbox" id="t4" data-h="8" data-r="3" checked>
+      <span><b>Sit in every status meeting</b><span>You are invited to all of them.</span></span><span class="r num">8 h<em class="low">+3</em></span></label>
+    <label class="task" for="t5"><input type="checkbox" id="t5" data-h="6" data-r="2" checked>
+      <span><b>Rework a report a colleague drafted</b><span>They could finish it nearly as well.</span></span><span class="r num">6 h<em class="low">+2</em></span></label>
+    <label class="task" for="t6"><input type="checkbox" id="t6" data-h="4" data-r="1" checked>
+      <span><b>Tidy the shared drive</b><span>It has bothered you for months.</span></span><span class="r num">4 h<em class="low">+1</em></span></label>
+    <label class="task" for="t7"><input type="checkbox" id="t7" data-h="4" data-r="2" checked>
+      <span><b>Approve small purchases yourself</b><span>Each one takes only a few minutes.</span></span><span class="r num">4 h<em class="low">+2</em></span></label>
+    <label class="task" for="t8"><input type="checkbox" id="t8" data-h="6" data-r="3" checked>
+      <span><b>Fix a problem the team could fix</b><span>You would be faster than they are.</span></span><span class="r num">6 h<em class="low">+3</em></span></label>
+    <label class="task" for="t9"><input type="checkbox" id="t9" data-h="4" data-r="2" checked>
+      <span><b>Format the weekly slides</b><span>You like them to look right.</span></span><span class="r num">4 h<em class="low">+2</em></span></label>
+    <label class="task" for="t10"><input type="checkbox" id="t10" data-h="4" data-r="4">
+      <span><b>Work on the problem you most enjoy</b><span>The part of the job that gives you energy.</span></span><span class="r num">4 h<em class="low">+4</em></span></label>
+  </div>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-set="0011111110">The busy week</button>
+    <button type="button" data-set="1100000001">Priorities first</button>
+    <button type="button" data-set="0000000000">Clear the week</button>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite">A full week with little to show. Every one of the 40 hours is spent, on work that produces 16 of a possible 100. The two tasks that matter most did not fit.</p>
+</section>
+
+<style>
+.three{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.three li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.three li:first-child{border-top:0;padding-top:0}
+.three li:last-child{padding-bottom:0}
+.three li>b{width:30px;height:30px;border-radius:50%;border:2px solid var(--liquid);color:var(--liquid);display:grid;place-items:center;font:700 .9rem var(--display)}
+.three strong{font-weight:600;display:block}
+.three span span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="three">
+  <h2 id="three">Maxwell's three questions</h2>
+  <p>He sorts his own work with three questions, which he calls the three Rs.</p>
+  <ol class="three">
+    <li><b>R</b><span><strong>Requirement: what is required of me?</strong><span>The things only you can do. Anything someone else can do should go to them.</span></span></li>
+    <li><b>R</b><span><strong>Return: what gives the greatest return?</strong><span>Work in your strengths. If someone can do a task about 80% as well as you, hand it over.</span></span></li>
+    <li><b>R</b><span><strong>Reward: what brings the greatest reward?</strong><span>The work you care about most. It keeps your energy up for everything else.</span></span></li>
+  </ol>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>A fifth of the work carries most of the result.</strong> Maxwell applies the 80/20 principle: find the few activities that produce most of the value and give them your best hours.</span></li>
+    <li><b>2</b><span><strong>Busy is easy.</strong> Prioritising means thinking ahead and saying no, which is harder than staying occupied.</span></li>
+    <li><b>3</b><span><strong>Rank before you schedule.</strong> Put the highest-value work into the week first, then let the rest compete for what is left.</span></li>
+    <li><b>4</b><span><strong>Keep re-sorting.</strong> Priorities shift as the work changes. No leader gets senior enough to stop asking what matters most.</span></li>
+    <li><b>5</b><span><strong>Maxwell's example.</strong> In the revised edition he points to Jack Welch at General Electric, who kept only the businesses that could be first or second in their market and dropped the rest.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The tasks, hours and results are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var boxes=[].slice.call(document.querySelectorAll('#tasks input')),CAP=40;
+  function render(){
+    var h=0,r=0;boxes.forEach(function(b){if(b.checked){h+=+b.dataset.h;r+=+b.dataset.r}});
+    boxes.forEach(function(b){b.disabled=!b.checked&&h+(+b.dataset.h)>CAP});
+    document.documentElement.style.setProperty('--h',h);document.documentElement.style.setProperty('--r',r);
+    $('sH').textContent=h+' of 40';$('sR').textContent=r+' of 100';
+    var a=boxes[0].checked,c=boxes[1].checked,free=CAP-h,t;
+    if(h===0)t='An empty week. Start with the work that matters most, and see how few hours it takes.';
+    else if(a&&c){
+      t='The two tasks that matter most are in. Together they take 14 hours and produce 80 of the 100.';
+      t+=free>=12?' You have '+free+' hours left, and nothing else on the list is worth much of them.':' The other '+(h-14)+' hours you chose add only '+(r-80)+' more.';
+    }else if(a||c)t='One of the two high-value tasks is in, and it alone produces 40 of your '+r+'. The other is still waiting for a place in the week.';
+    else if(h>=36)t='A full week with little to show. '+(h===40?'Every one of the 40 hours is':h+' of the 40 hours are')+' spent, on work that produces '+r+' of a possible 100. The two tasks that matter most did not fit.';
+    else t=h+' hours spent for '+r+' of a possible 100. None of it is the work that matters most.';
+    $('verdict').textContent=t;
+  }
+  boxes.forEach(function(b){b.addEventListener('change',render)});
+  document.querySelectorAll('.presets button').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      var s=btn.dataset.set;
+      boxes.forEach(function(b,i){if(b.checked&&s[i]==='0')b.click()});
+      boxes.forEach(function(b,i){if(!b.checked&&s[i]==='1')b.click()});
+    });
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

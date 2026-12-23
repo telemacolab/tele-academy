@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Replication</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; three copies of a database are the hero, and every button changes what they hold. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 6</p>
+  <h1>Replication</h1>
+  <p class="lede">Keeping the same data on several machines is easy until the data changes. Every design is a choice about what happens to a write while the copies disagree.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.modes{display:grid;gap:6px;border:0;margin:0;padding:0}
+.modes legend{font-weight:600;padding:0;margin-bottom:6px}
+.modes label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.modes input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.modes small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.copies{display:grid;gap:8px;padding:0;margin:0;list-style:none}
+.copy{border:2px solid var(--line);border-radius:10px;padding:12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 12px;align-items:center}
+.copy.lead{border-color:var(--liquid)}
+.copy.down{border-style:dashed;border-color:var(--lost)}
+.copy h3{margin:0;font:700 1.05rem/1.2 var(--display)}
+.copy h3 span{font:500 .88rem var(--body);color:var(--muted);margin-left:6px}
+.log{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:5px;min-height:30px;align-items:center;font-size:.88rem;color:var(--muted)}
+.log i{font:600 .88rem/1 var(--body);background:var(--liquid);color:var(--surface);border-radius:5px;padding:7px 8px}
+.copy.down .log i{background:var(--muted)}
+.sees{grid-column:1/-1;font-size:.9rem;color:var(--muted)}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default;border-color:var(--line)}
+.acts,.presets{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.sub{font:600 1rem var(--body);margin:0}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Break it and see what survives</h2>
+  <p>One leader takes every write and passes it on to two followers. Choose how long it waits for them, then take a machine offline.</p>
+  <span class="tag">Example cluster, simplified</span>
+  <fieldset class="modes">
+    <legend>When is a write confirmed?</legend>
+    <label><input type="radio" name="mode" id="m-async" value="async" checked><span>As soon as the leader has it<small>Asynchronous</small></span></label>
+    <label><input type="radio" name="mode" id="m-one" value="one"><span>When one follower has it too<small>Semi-synchronous</small></span></label>
+    <label><input type="radio" name="mode" id="m-all" value="all"><span>When every follower has it<small>Fully synchronous</small></span></label>
+  </fieldset>
+  <ul class="copies">
+    <li class="copy" id="c0"><h3>Ada<span></span></h3><button class="btn" type="button"></button><div class="log"></div><p class="sees"></p></li>
+    <li class="copy" id="c1"><h3>Bo<span></span></h3><button class="btn" type="button"></button><div class="log"></div><p class="sees"></p></li>
+    <li class="copy" id="c2"><h3>Cy<span></span></h3><button class="btn" type="button"></button><div class="log"></div><p class="sees"></p></li>
+  </ul>
+  <div class="acts">
+    <button class="btn main" type="button" id="write">Send a write</button>
+    <button class="btn" type="button" id="sync">Let followers catch up</button>
+    <button class="btn" type="button" id="fail">Promote a follower</button>
+    <button class="btn" type="button" id="reset">Start again</button>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sA">0</b><span>Confirmed writes kept</span></div>
+    <div class="stat"><b class="num" id="sL">0</b><span>Confirmed writes lost</span></div>
+    <div class="stat"><b class="num" id="sB">0</b><span>Writes the slowest online follower is missing</span></div>
+  </div>
+  <h3 class="sub">Or jump to a moment</h3>
+  <div class="presets" role="group" aria-label="Examples">
+    <button class="btn" type="button" id="p-lose">A write disappears</button>
+    <button class="btn" type="button" id="p-block">Writes stop</button>
+    <button class="btn" type="button" id="p-safe">A crash that loses nothing</button>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="lag">
+  <h2 id="lag">What a lagging copy looks like to a user</h2>
+  <p>Spreading reads across followers is cheap, and it lets people read old data. The gap closes once writes pause and the followers catch up, which is called eventual consistency. Nothing says how long that takes.</p>
+  <dl class="rows">
+    <div><dt>Your own comment vanishes</dt><dd>You post, the page reloads from a follower that has not heard yet, and your comment is gone.</dd><dd>The guarantee you want is read-your-writes. One fix is to read from the leader whatever the user may have just changed.</dd></div>
+    <div><dt>Time runs backwards</dt><dd>You refresh and see a new reply. You refresh again, reach a slower follower, and the reply is missing.</dd><dd>The guarantee is monotonic reads. One fix is to send each user to the same copy every time.</dd></div>
+    <div><dt>The answer arrives before the question</dt><dd>Two related writes travel by different routes, and an observer sees the second one first.</dd><dd>The guarantee is consistent prefix reads. One fix is to keep causally related writes in the same shard.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="who">
+  <h2 id="who">Who is allowed to take a write?</h2>
+  <dl class="rows">
+    <div><dt>One leader</dt><dd>All writes go through one machine, so they have one agreed order.</dd><dd>The price: if the leader is unreachable, writes stop until another takes over.</dd></div>
+    <div><dt>Several leaders</dt><dd>Each region, or each offline device, accepts writes and swaps them later.</dd><dd>The price: two people can change the same thing at once, and something has to settle it. Keeping only the last write is simple and silently drops the other. Merging keeps both and takes more design.</dd></div>
+    <div><dt>No leader</dt><dd>The client writes to several copies and reads from several. With 3 copies, writing to 2 and reading from 2 means the two groups share at least one copy, so a read should meet the newest value. The rule is w + r &gt; n.</dd><dd>The price: that overlap is weaker than it sounds. Concurrent writes and half-failed writes can still give an old or surprising answer.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Ask what "saved" means.</strong> Find out how many machines hold a write when your database confirms it. If the answer is one, losing that machine can lose the write.</span></li>
+    <li><b>2</b><span><strong>Design for minutes of lag.</strong> It is usually well under a second, until a follower is overloaded or a network link struggles. Decide what the user should see then.</span></li>
+    <li><b>3</b><span><strong>Treat failover as a risky step.</strong> Too quick, and a brief slowdown triggers one you did not need. Get it wrong, and two machines both believe they lead, which is called split brain.</span></li>
+    <li><b>4</b><span><strong>Replication is not a backup.</strong> A mistaken delete is copied as faithfully as everything else.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> In September 2012 a cluster fault at GitHub promoted a database copy already known to be out of date. For seven minutes its records fell out of step with a second data store, and 16 private repositories could be opened by people without access. <a href="https://github.blog/news-insights/github-availability-this-week/">GitHub's own account</a> is short and worth reading.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 6 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The three-machine cluster is a simplified model.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var names=['Ada','Bo','Cy'],els=names.map(function(_,i){return $('c'+i)});
+  var s;
+  function mode(){return document.querySelector('input[name=mode]:checked').value}
+  function setMode(m){$('m-'+m).checked=true}
+  function lead(){return s.copies[s.lead]}
+  function followers(up){return s.copies.filter(function(c,i){return i!==s.lead&&(!up||c.up)})}
+  function name(c){return names[s.copies.indexOf(c)]}
+  function longest(list){return list.reduce(function(a,b){return b.log.length>a.log.length?b:a})}
+  function fresh(){
+    s={copies:[{log:[1,2,3],up:true},{log:[1,2],up:true},{log:[1],up:true}],lead:0,next:4,acked:[1,2,3],lost:[],
+      msg:'Ada leads and has confirmed three writes. Bo and Cy are still catching up. Take Ada offline now and promote a follower to see what that costs.'};
+  }
+  function level(){s.copies.forEach(function(c){c.log=[1,2,3]})}
+  function write(){
+    var L=lead(),up=followers(true),m=mode();
+    if(!L.up){s.msg='Nobody can accept the write. '+names[s.lead]+' leads and is offline. Promote a follower or bring '+names[s.lead]+' back.';return}
+    if(m==='all'&&up.length<2){s.msg='The write is stuck. Every follower must confirm, and one is offline. No data is at risk, and nobody can save anything.';return}
+    if(m==='one'&&!up.length){s.msg='The write is stuck. It needs one follower to confirm, and both are offline.';return}
+    var id=s.next++;L.log.push(id);s.acked.push(id);
+    if(m==='async')s.msg='Write '+id+' is confirmed. Only '+names[s.lead]+' has it so far, so it would go down with that machine.';
+    else if(m==='one'){var f=longest(up);f.log=L.log.slice();s.msg='Write '+id+' is confirmed. '+name(f)+' has it as well, so it survives the loss of any one machine.'}
+    else{up.forEach(function(f){f.log=L.log.slice()});s.msg='Write '+id+' is confirmed and all three machines have it. The leader had to wait for the slowest one.'}
+  }
+  function sync(){followers(true).forEach(function(f){f.log=lead().log.slice()});s.msg='Every online follower now matches '+names[s.lead]+'. A reader gets the same answer from any of them.'}
+  function toggle(i){
+    var c=s.copies[i];c.up=!c.up;
+    if(!c.up){s.msg=i===s.lead?names[i]+' was the leader. Reads from followers still work. Writes have nowhere to go until you promote one.':
+      names[i]+' is offline. What happens to the next write depends on the rule you chose above.';return}
+    if(i===s.lead){s.msg=names[i]+' is back and still leads. Nothing was lost, because nobody took over.';return}
+    var L=lead().log,n=0;while(n<c.log.length&&c.log[n]===L[n])n++;
+    var dropped=c.log.length-n;c.log=c.log.slice(0,n);
+    s.msg=dropped?names[i]+' returns as a follower and has to throw away '+dropped+(dropped>1?' writes':' write')+' that '+names[s.lead]+' never received.':
+      names[i]+' is back as a follower and picks up from the last write it had.';
+  }
+  function promote(){
+    var up=followers(true);if(lead().up||!up.length)return;
+    var old=names[s.lead],f=longest(up);s.lead=s.copies.indexOf(f);
+    var gone=s.acked.filter(function(w){return f.log.indexOf(w)<0});
+    s.acked=s.acked.filter(function(w){return f.log.indexOf(w)>=0});s.lost=s.lost.concat(gone);
+    s.msg=gone.length?names[s.lead]+' now leads, and it never received '+(gone.length>1?'writes ':'write ')+gone.join(' and ')+'. '+old+' had told the user '+(gone.length>1?'they were':'it was')+' saved.':
+      names[s.lead]+' now leads and has every confirmed write. Users saw a pause and lost nothing.';
+  }
+  function render(){
+    s.copies.forEach(function(c,i){
+      var e=els[i],L=i===s.lead,q=function(x){return e.querySelector(x)};
+      e.className='copy'+(L?' lead':'')+(c.up?'':' down');
+      q('h3 span').textContent=(L?'Leader':'Follower')+(c.up?'':', offline');
+      q('button').textContent=c.up?'Take offline':'Bring back';
+      q('button').setAttribute('aria-label',(c.up?'Take '+names[i]+' offline':'Bring '+names[i]+' back'));
+      q('.log').innerHTML=(c.log.length>8?'<span>…</span>':'')+(c.log.length?c.log.slice(-8).map(function(w){return '<i>'+w+'</i>'}).join(''):'No writes yet');
+      q('.sees').textContent=!c.up?'Cannot be read.':c.log.length?'A reader here sees write '+c.log[c.log.length-1]+' as the latest.':'A reader here sees nothing.';
+    });
+    var up=followers(true),n=lead().log.length;
+    $('sA').textContent=s.acked.length;$('sL').textContent=s.lost.length;$('sL').style.color=s.lost.length?'var(--lost)':'';
+    $('sB').textContent=up.length?Math.max.apply(null,up.map(function(f){return n-f.log.length})):'None online';
+    $('sync').disabled=!lead().up||!up.some(function(f){return f.log.length<n});
+    $('fail').disabled=lead().up||!up.length;
+    $('verdict').textContent=s.msg;
+  }
+  function on(id,f){$(id).addEventListener('click',function(){f();render()})}
+  on('write',write);on('sync',sync);on('fail',promote);on('reset',fresh);
+  els.forEach(function(e,i){e.querySelector('button').addEventListener('click',function(){toggle(i);render()})});
+  document.querySelectorAll('input[name=mode]').forEach(function(r){r.addEventListener('change',function(){
+    s.msg={async:'New writes are confirmed at once. Fast, and the newest ones exist in only one place.',
+      one:'New writes wait for one follower. If that follower drops out, the other takes over the job.',
+      all:'New writes wait for both followers. One slow or missing machine now holds up everyone.'}[mode()];render()})});
+  on('p-lose',function(){fresh();setMode('async');level();write();toggle(0);promote()});
+  on('p-block',function(){fresh();setMode('all');level();toggle(2);write()});
+  on('p-safe',function(){fresh();setMode('one');level();write();toggle(0);promote()});
+  fresh();render();
+})();
+</script>
+</body>
+</html>

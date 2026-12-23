@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Data Models</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; the same six club members drawn as tables, documents or a graph is the hero, with the touched parts lit. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 3</p>
+  <h1>Data Models</h1>
+  <p class="lede">The same facts can be kept as tables, as documents or as a web of links. Each shape makes some questions easy and others awkward, so the shape you pick quietly decides what your app is good at.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.shape{display:flex;flex-direction:column;gap:10px}
+.tbl b{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px}
+.tbl div{display:flex;flex-wrap:wrap;gap:4px}
+.tbl span{font-size:.82rem;line-height:1.3;padding:3px 8px;border-radius:5px;background:var(--bg);color:var(--muted)}
+.shape .lit{background:var(--liquid);color:#fff4dc}
+.docs{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px}
+.docs p{font-size:.82rem;line-height:1.4;padding:8px 10px;border-radius:8px;background:var(--bg);color:var(--muted);margin:0}
+.docs p b{display:block;font-size:.95rem}
+.shape svg{display:block;width:100%;height:auto}
+.shape svg text{font:600 13px var(--body);fill:var(--ink);text-anchor:middle}
+.shape svg .n{fill:var(--bg);stroke:var(--line);stroke-width:1.5}
+.shape svg .n.on{fill:var(--liquid);stroke:var(--liquid)}
+.shape svg .on+text{fill:#fff4dc}
+.shape svg line{stroke:var(--line);stroke-width:2}
+.shape svg line.on{stroke:var(--liquid);stroke-width:4}
+.ask{margin:0;background:#29160f;color:#fbeccb;border-radius:8px;padding:12px;font:.82rem/1.5 ui-monospace,Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--liquid);vertical-align:-1px}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">One book club, three shapes</h2>
+  <p>Six members, two branches, four books and a few friendships. Pick a shape for the data, then ask it something.</p>
+  <span class="tag">Example club, made-up people</span>
+  <fieldset class="pick">
+    <legend>How the club is stored</legend>
+    <label><input type="radio" name="m" id="m-t" value="t" checked><span>Tables<small>Each fact once, joined up when needed</small></span></label>
+    <label><input type="radio" name="m" id="m-d" value="d"><span>Documents<small>Everything about a member in one place</small></span></label>
+    <label><input type="radio" name="m" id="m-g" value="g"><span>A graph<small>Things, and the links between them</small></span></label>
+  </fieldset>
+  <fieldset class="pick">
+    <legend>What you need to do</legend>
+    <label><input type="radio" name="q" id="q-1" value="1" checked><span>Show Ana's page<small>Her branch and favourite books</small></span></label>
+    <label><input type="radio" name="q" id="q-2" value="2"><span>Rename the Harbour branch</span></label>
+    <label><input type="radio" name="q" id="q-3" value="3"><span>Suggest books to Ana<small>What do her friends' friends love?</small></span></label>
+  </fieldset>
+  <div class="shape" id="shape"></div>
+  <p class="cap"><span class="key" aria-hidden="true"></span> marks what this question reads or changes.</p>
+  <pre class="ask" id="ask" tabindex="0" aria-label="The query"></pre>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sT"></b><span id="sTl"></span></div>
+    <div class="stat"><b class="num" id="sJ"></b><span>Joins to write</span></div>
+    <div class="stat"><b class="num" id="sR"></b><span>Trips to the database</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="which">
+  <h2 id="which">Which shape suits what?</h2>
+  <dl class="rows">
+    <div><dt>Tables</dt><dd>Good when many things refer to each other and you cannot predict every question. Each fact lives in one place, so a change happens once.</dd><dd>The price: one page of your app may need several joins.</dd></div>
+    <div><dt>Documents</dt><dd>Good when data is a tree that you load all at once, such as a form, an order or a profile. Records need not all look alike.</dd><dd>The price: links between documents are more work, and copies can drift apart.</dd></div>
+    <div><dt>Graphs</dt><dd>Good when the links are the point: friends of friends, routes, who owns what through whom.</dd><dd>The price: one more kind of database and language to learn, for data that may not need it.</dd></div>
+  </dl>
+  <p>The borders are soft. Many relational databases can store documents, and some document databases can join.</p>
+</section>
+
+<section class="card" aria-labelledby="say">
+  <h2 id="say">Say what, not how</h2>
+  <p>The table and graph queries above describe the answer and leave the route to the database. That is called declarative. The benefit is that the database can find a faster route later without anyone rewriting the query.</p>
+  <dl class="rows">
+    <div><dt>Keep the events instead</dt><dd>Another approach stores each thing that happened, such as "Ana joined" or "Ana moved branch", and works out the current picture from that list.</dd><dd>You keep the history and can build new views later. The price: more moving parts, and deleting someone's data takes planning.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>List the questions first.</strong> Write down the five things your app will ask most. The right shape is usually visible from that list.</span></li>
+    <li><b>2</b><span><strong>Look for "many to many".</strong> Members have many books, and books have many members. The more of these you find, the less a pile of separate documents will suit you.</span></li>
+    <li><b>3</b><span><strong>Copy on purpose.</strong> Copies make reading quick. For each one, decide who updates it when the original changes.</span></li>
+    <li><b>4</b><span><strong>"No schema" still means a schema.</strong> If the database does not check the shape of the data, every program that reads it has to.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> The social network Diaspora began on MongoDB, a document database, and moved to MySQL after eight months in production. Copying each person's details into every activity stream made reading easy, but one change had to be repeated everywhere. <a href="https://speakerdeck.com/sarahmei/switching-data-stores-a-postmodern-comedy">Sarah Mei, who worked on it, tells the story</a>. Others argue that the design was at fault, not the product.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 3 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The club and its members are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var P={Ana:['Harbour',['Bread','Maps'],['Ben','Femi'],150,120],Ben:['Harbour',['Maps'],['Ana','Chloe'],150,196],Chloe:['Hill',['Stars','Bread'],['Ben','Dev'],150,272],
+    Dev:['Harbour',['Stars'],['Chloe','Ella'],58,234],Ella:['Hill',['Maps','Stars'],['Dev'],58,310],Femi:['Harbour',['Bread'],['Ana'],150,44]};
+  var BR={Harbour:[46,100],Hill:[150,345]},BK={Bread:[262,70],Maps:[262,160],Stars:[262,290],Tides:[262,345]},names=Object.keys(P);
+  function has(o,k){return Object.prototype.hasOwnProperty.call(o,k)}
+  // everything one question touches, worked out from the club itself
+  function touched(q){
+    var t={members:{},branches:{},favourites:{},books:{},friends:{},docs:{},edges:{}};
+    function loves(n){P[n][1].forEach(function(b){t.favourites[n+' \u2192 '+b]=1;t.books[b]=1;t.edges[n+'|'+b]=1})}
+    if(q==='1'){t.members.Ana=t.docs.Ana=1;t.branches[P.Ana[0]]=1;t.edges['Ana|'+P.Ana[0]]=1;loves('Ana')}
+    if(q==='2'){t.branches.Harbour=1;names.forEach(function(n){if(P[n][0]==='Harbour')t.docs[n]=1})}
+    if(q==='3'){t.docs.Ana=1;P.Ana[2].forEach(function(f){t.friends['Ana \u2192 '+f]=1;t.docs[f]=1;t.edges[['Ana',f].sort().join('|')]=1;
+      P[f][2].forEach(function(g){t.friends[f+' \u2192 '+g]=1;if(g!=='Ana'){t.docs[g]=1;t.edges[[f,g].sort().join('|')]=1;loves(g)}})})}
+    return t}
+  var ASK={
+    t1:"SELECT m.name, br.name, b.title\nFROM members m\nJOIN branches br ON br.id = m.branch\nJOIN favourites v ON v.member = m.name\nJOIN books b ON b.id = v.book\nWHERE m.name = 'Ana'",
+    t2:"UPDATE branches\nSET name = 'Quayside'\nWHERE name = 'Harbour'",
+    t3:"SELECT DISTINCT b.title\nFROM friends f1\nJOIN friends f2 ON f2.member = f1.friend\nJOIN favourites v ON v.member = f2.friend\nJOIN books b ON b.id = v.book\nWHERE f1.member = 'Ana'\n  AND f2.friend <> 'Ana'",
+    d1:"members.findOne({ name: 'Ana' })",
+    d2:"members.updateMany(\n  { branch: 'Harbour' },\n  { $set: { branch: 'Quayside' } })",
+    d3:"1. Fetch Ana, note her friends\n2. Fetch those friends, note theirs\n3. Fetch them, collect their books\n(your own code does the joining)",
+    g1:"MATCH (a:Member {name: 'Ana'})\n  -[:BELONGS_TO|LOVES]->(x)\nRETURN x",
+    g2:"MATCH (b:Branch {name: 'Harbour'})\nSET b.name = 'Quayside'",
+    g3:"MATCH (a:Member {name: 'Ana'})\n  -[:FRIEND*2]-(m)-[:LOVES]->(b)\nRETURN DISTINCT b.title"};
+  var J={t1:3,t2:0,t3:3},TRIPS={d3:3};
+  var SAY={
+    t1:"Ana's page is spread over four tables, so the query joins them. The database does this quickly, but someone has to write it.",
+    t2:"One row changes and every page is right at once, because the name is stored in a single place.",
+    t3:"It works, but the friends table is joined to itself. Every extra step out, such as friends of friends of friends, adds another join.",
+    d1:"One document holds the whole page. This is what documents are best at: a tree of data that is always loaded together.",
+    d2:"Each member's document carries its own copy of the branch name, so four must change. If one is missed, the club disagrees with itself. Storing a reference avoids that, but then each page needs a second lookup.",
+    d3:"Each step needs the answer to the one before, so the app goes back three times. Some document databases can join for you, but you are now working against the shape.",
+    g1:"Start at Ana and follow her links. It is easy to ask, though a graph is more than this simple page needs.",
+    g2:"The branch is one point that members link to, so one change is enough, just as with tables.",
+    g3:"The question reads almost as you would say it. To go three steps out, change the 2 to a 3. This is where a graph earns its place."};
+  function draw(m,t){
+    if(m==='t'){var T={members:names,branches:Object.keys(BR),books:Object.keys(BK),favourites:[],friends:[]};
+      names.forEach(function(n){P[n][1].forEach(function(b){T.favourites.push(n+' \u2192 '+b)});P[n][2].forEach(function(f){T.friends.push(n+' \u2192 '+f)})});
+      return Object.keys(T).map(function(k){return '<div class="tbl"><b>'+k+'</b><div>'+T[k].map(function(r){return '<span'+(has(t[k],r)?' class="lit"':'')+'>'+r+'</span>'}).join('')+'</div></div>'}).join('')}
+    if(m==='d')return '<div class="docs">'+names.map(function(n){var p=P[n];return '<p'+(has(t.docs,n)?' class="lit"':'')+'><b>'+n+'</b>branch: '+p[0]+'<br>loves: '+p[1].join(', ')+'<br>friends: '+p[2].join(', ')+'</p>'}).join('')+'</div>';
+    var s='',seen={};
+    function line(k,a,b){if(has(seen,k))return;seen[k]=1;s+='<line'+(has(t.edges,k)?' class="on"':'')+' x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'"/>'}
+    var at={};names.forEach(function(n){at[n]=[P[n][3],P[n][4]]});
+    names.forEach(function(n){var p=P[n];line(n+'|'+p[0],at[n],BR[p[0]]);p[1].forEach(function(b){line(n+'|'+b,at[n],BK[b])});p[2].forEach(function(f){line([n,f].sort().join('|'),at[n],at[f])})});
+    function node(n,xy,on,box){s+=(box?'<rect class="n'+(on?' on':'')+'" x="'+(xy[0]-32)+'" y="'+(xy[1]-15)+'" width="64" height="30" rx="4"/>':'<circle class="n'+(on?' on':'')+'" cx="'+xy[0]+'" cy="'+xy[1]+'" r="23"/>')+'<text x="'+xy[0]+'" y="'+(xy[1]+4.5)+'">'+n+'</text>'}
+    Object.keys(BR).forEach(function(n){node(n,BR[n],has(t.branches,n),1)});Object.keys(BK).forEach(function(n){node(n,BK[n],has(t.books,n),1)});
+    names.forEach(function(n){node(n,at[n],q()==='3'?has(t.docs,n):has(t.members,n))});
+    return '<svg viewBox="0 0 304 368" role="img" aria-label="Members as circles, linked to each other and to boxes for branches and books">'+s+'</svg>'}
+  function q(){return document.querySelector('input[name=q]:checked').value}
+  function render(){
+    var m=document.querySelector('input[name=m]:checked').value,k=m+q();
+    $('shape').innerHTML=draw(m,touched(q()));$('ask').textContent=ASK[k];$('verdict').textContent=SAY[k];
+    $('sT').textContent=$('shape').querySelectorAll('.lit,.on').length;
+    var c=q()==='2';$('sTl').textContent=(m==='t'?'Rows ':m==='d'?'Documents ':'Points and links ')+(c?'to change':'to read');
+    $('sT').style.color=c&&m==='d'?'var(--lost)':'';
+    $('sJ').textContent=J[k]||0;$('sR').textContent=TRIPS[k]||1;$('sR').style.color=TRIPS[k]?'var(--lost)':'';
+  }
+  document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',render)});
+  render();
+})();
+</script>
+</body>
+</html>

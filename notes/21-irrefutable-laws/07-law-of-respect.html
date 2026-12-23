@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Respect</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Respect, the leadership principle that people naturally follow leaders stronger than themselves. A slider sets your leadership level on a 1 to 10 line of twelve example people, showing who follows you and who does not, and a switch brings a stronger leader into the room to show followers moving. Includes six ways leaders earn respect. Also called the rule of respect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; twelve people placed on a 1-10 leadership line are the hero, coloured by whom they follow. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's seventh law of leadership</p>
+  <h1>The Law of Respect</h1>
+  <p class="lede">People naturally follow leaders stronger than themselves. Who follows you is rarely an accident. It tracks how your leadership compares with theirs.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.room{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:2px;align-items:end}
+.colx{display:flex;flex-direction:column;align-items:center;gap:6px}
+.lead{height:58px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px}
+.pill{font:600 .66rem/1 var(--body);padding:4px 5px;border-radius:5px;white-space:nowrap;position:relative}
+.pill::after{content:"";position:absolute;left:50%;top:100%;margin-left:-4px;border:4px solid transparent;border-bottom:0}
+.pill.you{background:var(--ink);color:var(--surface);margin-bottom:5px}.pill.you::after{border-top-color:var(--ink)}
+.pill.new{background:var(--lost);color:var(--surface);margin-bottom:5px}.pill.new::after{border-top-color:var(--lost)}
+.dots{height:46px;display:flex;flex-direction:column-reverse;gap:4px;align-items:center}
+.dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--line);transition:background .3s ease,border-color .3s ease}
+.dot.you{background:var(--liquid);border-color:var(--liquid)}
+.dot.new{border-color:var(--lost);background:repeating-linear-gradient(135deg,var(--lost) 0 2px,transparent 2px 6px)}
+.ax{width:100%;text-align:center;border-top:2px solid var(--ink);padding-top:4px;font-size:.78rem;color:var(--muted)}
+.axl{display:flex;justify-content:space-between;font-size:.78rem;color:var(--muted);margin-top:-10px}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+.sw-y{background:var(--liquid)}
+.sw-w{background:repeating-linear-gradient(135deg,var(--lost) 0 2px,transparent 2px 5px);outline:1px solid var(--lost)}
+.sw-n{outline:2px solid var(--line);outline-offset:-2px}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Who in the room follows you?</h2>
+  <p>Twelve people stand on a line by leadership level. Set your own level and see who falls in behind you.</p>
+  <span class="tag">Example room, made-up levels</span>
+  <div class="room" id="room" aria-hidden="true"></div>
+  <div class="axl" aria-hidden="true"><span>Weaker leader</span><span>Stronger leader</span></div>
+  <div class="legend">
+    <span><i class="sw-y"></i>Follows you</span>
+    <span><i class="sw-w"></i>Follows the new leader</span>
+    <span><i class="sw-n"></i>Follows neither</span>
+  </div>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{color:var(--muted);font-size:.85rem}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--ink)}
+.switch{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer}
+.switch input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--lost);flex:none}
+.switch b{display:block;font-weight:600}
+.switch span span{font-size:.85rem;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.y-n{color:var(--liquid)}.w-n{color:var(--lost)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="ctl">
+    <label for="lvl">Your leadership level <span class="num" id="lvlVal">5</span></label>
+    <input type="range" id="lvl" min="1" max="10" step="1" value="5">
+    <small>Your ability to lead, as the people around you see it.</small>
+  </div>
+  <label class="switch" for="rival">
+    <input type="checkbox" id="rival">
+    <span><b>A level 8 leader walks in</b><span>See whether your followers stay with you.</span></span>
+  </label>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num y-n" id="sY">5</b><span>Follow you</span></div>
+    <div class="stat"><b class="num w-n" id="sW">0</b><span>Follow the new leader</span></div>
+    <div class="stat"><b class="num" id="sN">7</b><span>Follow neither</span></div>
+  </div>
+  <p class="verdict" id="verdict">5 of 12 follow you, all of them below level 5. The other 7 are at your level or above and will not follow. The strongest of them are the likeliest to leave.</p>
+</section>
+
+<style>
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+.ways li{background:var(--bg);border-radius:10px;padding:12px;font-size:.88rem;color:var(--muted)}
+.ways b{display:block;font:700 1rem/1.2 var(--display);color:var(--ink);margin-bottom:4px}
+</style>
+<section class="card" aria-labelledby="ways">
+  <h2 id="ways">Six ways leaders earn respect</h2>
+  <p>Respect cannot be demanded or assigned with a title. Maxwell names six things that earn it.</p>
+  <ul class="ways">
+    <li><b>Natural ability</b>Some talent for leading helps. It is a start and never the whole of it.</li>
+    <li><b>Respect for others</b>Leaders who respect their people, including those with less power, get it back.</li>
+    <li><b>Courage</b>Doing what is right when it carries a risk of failure or criticism.</li>
+    <li><b>Success</b>A record of results. People follow those who have already got somewhere.</li>
+    <li><b>Loyalty</b>Staying with the team and the task when leaving would be easier.</li>
+    <li><b>Value added</b>People follow leaders who have made their own lives and work better.</li>
+  </ul>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Look at who follows you.</strong> The calibre of the people who choose to follow you is a fair reading of your own level.</span></li>
+    <li><b>2</b><span><strong>Strong people need a stronger leader.</strong> To keep a level 8 on your team, you have to grow past them or give them room to lead.</span></li>
+    <li><b>3</b><span><strong>A new group sorts itself fast.</strong> People start out pulling in their own directions, then line up behind the strongest leader present.</span></li>
+    <li><b>4</b><span><strong>Respect shows when you ask for change.</strong> If people commit when the ask is hard, the respect is real.</span></li>
+    <li><b>5</b><span><strong>Maxwell's example.</strong> Harriet Tubman stood about five feet tall and held no office. She led many people to freedom on the Underground Railroad, and people who looked far stronger than her followed without question.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The levels illustrate the idea and measure nothing.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var lvl=$('lvl'),rival=$('rival'),room=$('room'),PEOPLE=[2,3,3,4,4,5,5,6,6,7,8,9],R=8;
+  function render(){
+    var L=+lvl.value,on=rival.checked,y=0,w=0,n=0,tie=0,h='';
+    var who=PEOPLE.map(function(p){
+      var a=p<L,b=on&&p<R,r;
+      if(a&&b)r=L>R?'you':L<R?'new':(tie++%2?'new':'you');
+      else r=a?'you':b?'new':'';
+      if(r==='you')y++;else if(r==='new')w++;else n++;
+      return r;
+    });
+    for(var c=1;c<=10;c++){
+      h+='<div class="colx"><div class="lead">'+(on&&c===R?'<span class="pill new">New</span>':'')+(c===L?'<span class="pill you">You</span>':'')+'</div><div class="dots">';
+      PEOPLE.forEach(function(p,i){if(p===c)h+='<span class="dot '+who[i]+'"></span>'});
+      h+='</div><div class="ax">'+c+'</div></div>';
+    }
+    room.innerHTML=h;
+    $('lvlVal').textContent=L;$('sY').textContent=y;$('sW').textContent=w;$('sN').textContent=n;
+    var t;
+    if(!on){
+      t=y===0?'Nobody follows you yet. Everyone in the room is at level '+L+' or above.':
+        y+' of 12 follow you, all of them below level '+L+'.';
+      if(n>0&&y>0)t+=' The other '+n+(n===1?' is':' are')+' at your level or above and will not follow. The strongest of them are the likeliest to leave.';
+      if(n===0)t+=' You are the strongest leader in the room.';
+    }else if(L>R){
+      t='You are still the strongest leader in the room, so all '+y+' stay with you. The level 8 leader is likely to follow you too.';
+    }else if(L===R){
+      t='Two leaders at the same level split the room. You keep '+y+' and the new leader takes '+w+'.';
+    }else{
+      t='Everyone below level 8 now follows the new leader, including all who were following you. Nobody stopped respecting you. They found someone stronger to follow.';
+    }
+    $('verdict').textContent=t;
+  }
+  lvl.addEventListener('input',render);rival.addEventListener('change',render);
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

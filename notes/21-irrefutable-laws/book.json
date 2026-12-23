@@ -1,0 +1,174 @@
+{
+  "book": {
+    "title": "The 21 Irrefutable Laws of Leadership",
+    "author": "John C. Maxwell",
+    "edition": "Revised edition, 2007",
+    "subtitle": "Follow Them and People Will Follow You",
+    "cover": {
+      "mark": "21",
+      "text": "Irrefutable Laws of Leadership",
+      "colour": "red"
+    },
+    "details": {
+      "Published": "2007 (first edition 1998)",
+      "Publisher": "Thomas Nelson",
+      "Pages": "309",
+      "ISBN": "9780785288374",
+      "Subjects": "Leadership, management"
+    },
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780785288374"
+    }
+  },
+  "note": "Summaries are paraphrased from memory of the book. Verify before quoting.",
+  "notes": [
+    {
+      "number": 1,
+      "title": "The Law of the Lid",
+      "summary": "Leadership ability determines a person's level of effectiveness.",
+      "file": "01-law-of-the-lid.html",
+      "picture": "Two jars of people. Under a low lid everyone is short; under a high lid they stand tall."
+    },
+    {
+      "number": 2,
+      "title": "The Law of Influence",
+      "summary": "The true measure of leadership is influence.",
+      "file": "02-law-of-influence.html",
+      "picture": "A person on a throne with no followers, and a person walking with four people behind."
+    },
+    {
+      "number": 3,
+      "title": "The Law of Process",
+      "summary": "Leadership develops daily, not in a day.",
+      "file": "03-law-of-process.html",
+      "picture": "A person watering a seedling, with taller and taller trees growing beyond it."
+    },
+    {
+      "number": 4,
+      "title": "The Law of Navigation",
+      "summary": "Anyone can steer the ship, but it takes a leader to chart the course.",
+      "file": "04-law-of-navigation.html",
+      "picture": "A sailing boat with a dotted course that curves around rocks to a flag."
+    },
+    {
+      "number": 5,
+      "title": "The Law of Addition",
+      "summary": "Leaders add value by serving others.",
+      "file": "05-law-of-addition.html",
+      "picture": "A leader carrying a tray of coffee to three people at a table."
+    },
+    {
+      "number": 6,
+      "title": "The Law of Solid Ground",
+      "summary": "Trust is the foundation of leadership.",
+      "file": "06-law-of-solid-ground.html",
+      "picture": "One person stands on thick, solid layers while another topples on cracking ground."
+    },
+    {
+      "number": 7,
+      "title": "The Law of Respect",
+      "summary": "People naturally follow leaders stronger than themselves.",
+      "file": "07-law-of-respect.html",
+      "picture": "A flock of geese flying in a V behind the largest one."
+    },
+    {
+      "number": 8,
+      "title": "The Law of Intuition",
+      "summary": "Leaders evaluate everything with a leadership bias.",
+      "file": "08-law-of-intuition.html",
+      "picture": "A small boat beside an iceberg that is far larger below the water."
+    },
+    {
+      "number": 9,
+      "title": "The Law of Magnetism",
+      "summary": "Who you are is who you attract.",
+      "file": "09-law-of-magnetism.html",
+      "picture": "A red magnet pulling in people who wear the same red."
+    },
+    {
+      "number": 10,
+      "title": "The Law of Connection",
+      "summary": "Leaders touch a heart before they ask for a hand.",
+      "file": "10-law-of-connection.html",
+      "picture": "Two people shaking hands in front of a large heart."
+    },
+    {
+      "number": 11,
+      "title": "The Law of the Inner Circle",
+      "summary": "A leader's potential is determined by those closest to them.",
+      "file": "11-law-of-the-inner-circle.html",
+      "picture": "Six people around a round table, seen from above."
+    },
+    {
+      "number": 12,
+      "title": "The Law of Empowerment",
+      "summary": "Only secure leaders give power to others.",
+      "file": "12-law-of-empowerment.html",
+      "picture": "A leader handing a large golden key to someone else."
+    },
+    {
+      "number": 13,
+      "title": "The Law of the Picture",
+      "summary": "People do what people see.",
+      "file": "13-law-of-the-picture.html",
+      "picture": "A framed picture of a person waving, and three people copying the pose."
+    },
+    {
+      "number": 14,
+      "title": "The Law of Buy-In",
+      "summary": "People buy into the leader, then the vision.",
+      "file": "14-law-of-buy-in.html",
+      "picture": "A crowd greets a leader with a heart on their chest, with a mountain and flag behind."
+    },
+    {
+      "number": 15,
+      "title": "The Law of Victory",
+      "summary": "Leaders find a way for the team to win.",
+      "file": "15-law-of-victory.html",
+      "picture": "A team lifting a trophy together under falling confetti."
+    },
+    {
+      "number": 16,
+      "title": "The Law of the Big Mo",
+      "summary": "Momentum is a leader's best friend.",
+      "file": "16-law-of-the-big-mo.html",
+      "picture": "A steam train breaking through a brick wall."
+    },
+    {
+      "number": 17,
+      "title": "The Law of Priorities",
+      "summary": "Activity is not necessarily accomplishment.",
+      "file": "17-law-of-priorities.html",
+      "picture": "A scale where one large stone outweighs a pile of small ones."
+    },
+    {
+      "number": 18,
+      "title": "The Law of Sacrifice",
+      "summary": "A leader must give up to go up.",
+      "file": "18-law-of-sacrifice.html",
+      "picture": "A hot-air balloon rising as sandbags drop from its basket."
+    },
+    {
+      "number": 19,
+      "title": "The Law of Timing",
+      "summary": "When to lead is as important as what to do and where to go.",
+      "file": "19-law-of-timing.html",
+      "picture": "A surfer catching a wave as it curls, beside a clock."
+    },
+    {
+      "number": 20,
+      "title": "The Law of Explosive Growth",
+      "summary": "To add growth, lead followers. To multiply, lead leaders.",
+      "file": "20-law-of-explosive-growth.html",
+      "picture": "One leader above two, then four, then eight, joined by branching lines."
+    },
+    {
+      "number": 21,
+      "title": "The Law of Legacy",
+      "summary": "A leader's lasting value is measured by succession.",
+      "file": "21-law-of-legacy.html",
+      "picture": "A short candle beside a row of taller ones, all lit."
+    }
+  ]
+}

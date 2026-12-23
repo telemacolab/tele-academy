@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sharding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a row of jars, one per machine, is the hero, filled to the share of requests each handles. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 7</p>
+  <h1>Sharding</h1>
+  <p class="lede">When data outgrows one machine, you split it across several. The rule you split by decides which machine gets busy, which questions stay cheap, and how painful it is to grow.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.jars{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,56px);justify-content:center;gap:5px;list-style:none;margin:0;padding:0}
+.jars li{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.82rem;color:var(--muted)}
+.jar{position:relative;width:100%;height:170px;border:2px solid var(--ink);border-top:0;border-radius:0 0 9px 9px;overflow:hidden;background:var(--bg)}
+.jar i{position:absolute;left:0;right:0;bottom:0;background:var(--liquid);transition:height .35s ease}
+.hot .jar i{background:var(--lost)}
+.jars b{color:var(--ink);font-weight:600}
+.hot b{color:var(--lost)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Spread the work, then grow</h2>
+  <p>A shop keeps 2,400 orders on several machines, numbered in the order they arrived. Pick a rule for splitting them, pick what customers are doing, and see who gets busy.</p>
+  <span class="tag">Example shop, made-up numbers</span>
+  <fieldset class="pick">
+    <legend>How orders are split</legend>
+    <label><input type="radio" name="rule" id="r-range" value="range" checked><span>By range<small>Oldest orders on the first machine, newest on the last</small></span></label>
+    <label><input type="radio" name="rule" id="r-mod" value="mod"><span>By hash, divided by the number of machines<small>Scramble the order number, then take the remainder</small></span></label>
+    <label><input type="radio" name="rule" id="r-fixed" value="fixed"><span>By hash, into 40 small shards<small>Each machine holds several, and whole shards move</small></span></label>
+  </fieldset>
+  <fieldset class="pick">
+    <legend>What customers are doing</legend>
+    <label><input type="radio" name="load" id="w-even" value="even" checked><span>Looking up orders of every age</span></label>
+    <label><input type="radio" name="load" id="w-new" value="new"><span>Mostly today's orders<small>90% of requests touch the newest 100</small></span></label>
+    <label><input type="radio" name="load" id="w-star" value="star"><span>One order goes viral<small>Half of all requests want a single record</small></span></label>
+  </fieldset>
+  <ul class="jars" id="jars"></ul>
+  <p class="cap">Share of all requests each machine handles</p>
+  <div class="acts">
+    <button class="btn main" type="button" id="add">Add a machine</button>
+    <button class="btn" type="button" id="reset">Back to four</button>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sH">25%</b><span>Load on the busiest machine</span></div>
+    <div class="stat"><b class="num" id="sQ">1</b><span>Machines asked to list 100 orders in a row</span></div>
+    <div class="stat"><b class="num" id="sM">None</b><span>Orders moved by the last change</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="find">
+  <h2 id="find">Finding a record again</h2>
+  <p>Once data is split, something has to know where each piece lives, and that answer changes whenever shards move.</p>
+  <dl class="rows">
+    <div><dt>Ask any machine</dt><dd>It answers if it can, or passes the request to the one that owns the data.</dd></div>
+    <div><dt>Ask a router</dt><dd>A layer in front keeps the map and sends each request to the right place.</dd></div>
+    <div><dt>Let the client know</dt><dd>The application holds the map and connects directly.</dd><dd>In all three, the hard part is agreeing on the map while it is changing. Many systems keep it in a coordination service.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="idx">
+  <h2 id="idx">Searching by something else</h2>
+  <p>Orders are split by order number. Now someone wants every order for red mugs. That needs a second index, and it has to be split too.</p>
+  <dl class="rows">
+    <div><dt>Local index</dt><dd>Each machine indexes only its own orders. Saving an order touches one machine.</dd><dd>The price: a search has to ask every machine and wait for the slowest.</dd></div>
+    <div><dt>Global index</dt><dd>One index covers all orders and is itself split, so "red mugs" lives in one place.</dd><dd>The price: saving one order may have to update several machines, and the index can lag behind.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Wait until you need it.</strong> One large machine goes a long way. Splitting makes joins, transactions and daily operations harder, and it is difficult to undo.</span></li>
+    <li><b>2</b><span><strong>Choose the key from the questions.</strong> List the requests you serve most. A good key lets each of them go to one machine.</span></li>
+    <li><b>3</b><span><strong>One customer per shard can be a gift.</strong> Splitting by tenant keeps each customer's data apart, which helps with privacy, backups and noisy neighbours. It strains when one customer outgrows a machine.</span></li>
+    <li><b>4</b><span><strong>Keep a person near the rebalance button.</strong> Moving shards adds load. Fully automatic moves can pile work onto a system that is already struggling.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> In October 2010 Foursquare was down for about 11 hours. Check-ins had grown unevenly, and one of two shards outgrew its machine's 66 GB of memory while the other held 50 GB. Adding a third shard did not free the memory in time. <a href="https://groups.google.com/g/mongodb-user/c/UoqU8ofp134">The database team's post-mortem</a> explains why.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 7 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The shop, its orders and its traffic are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},N=2400,S=40,MAX=8,STAR=1430,s;
+  function hash(t){t=String(t);var h=2166136261;for(var i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}
+    h^=h>>>15;h=Math.imul(h,2246822507);h^=h>>>13;h=Math.imul(h,3266489909);h^=h>>>16;return h>>>0}
+  var H=[];for(var k=1;k<=N;k++)H[k]=hash('order-'+k);
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  // cuts[i] is the last order on range i, and owner[i] the machine that holds it
+  function fresh(){s={n:4,cuts:[600,1200,1800,2400],owner:[0,1,2,3],shards:[],moved:null,note:''};for(var i=0;i<S;i++)s.shards.push(i%4)}
+  function where(k){var r=val('rule');
+    if(r==='mod')return H[k]%s.n;
+    if(r==='fixed')return s.shards[H[k]%S];
+    for(var i=0;i<s.cuts.length;i++)if(k<=s.cuts[i])return s.owner[i]}
+  function weight(k){var w=val('load');return w==='even'?1/N:w==='new'?(k>N-100?.9/100:.1/(N-100)):(k===STAR?.5:.5/(N-1))}
+  function loads(){var l=[];for(var i=0;i<s.n;i++)l.push(0);for(var k=1;k<=N;k++)l[where(k)]+=weight(k);return l}
+  function add(){
+    if(s.n>=MAX)return;
+    var before=[],k,l=loads();for(k=1;k<=N;k++)before[k]=where(k);
+    if(val('rule')==='range'){
+      // split the busiest range where its load halves; the later half goes to the new machine
+      var i=s.owner.indexOf(l.indexOf(Math.max.apply(null,l))),lo=i?s.cuts[i-1]+1:1,hi=s.cuts[i],sum=0,cut=lo;
+      for(k=lo;k<hi;k++){sum+=weight(k);cut=k;if(sum>=l[s.owner[i]]/2-1e-9)break}
+      s.cuts.splice(i,0,cut);s.owner.splice(i+1,0,s.n);
+    }else if(val('rule')==='fixed'){
+      for(var want=Math.floor(S/(s.n+1)),m=0;m<want;m++){var c=[];for(k=0;k<s.n;k++)c.push(s.shards.filter(function(x){return x===k}).length);
+        s.shards[s.shards.indexOf(c.indexOf(Math.max.apply(null,c)))]=s.n}
+    }
+    s.n++;s.moved=0;for(k=1;k<=N;k++)if(where(k)!==before[k])s.moved++;
+  }
+  function pct(x){return Math.round(x*100)+'%'}
+  function say(l,top){
+    var r=val('rule'),w=val('load'),t=pct(top),mv='';
+    if(s.moved!==null)mv=r==='mod'?'Changing the number of machines changed almost every remainder, so '+pct(s.moved/N)+' of orders had to move. ':
+      r==='fixed'?'The new machine took a few whole shards from the others, and '+pct(s.moved/N)+' of orders moved. ':
+      'The busiest range was split in two, and '+pct(s.moved/N)+' of orders moved. ';
+    if(w==='star')return mv+'One machine still carries '+t+'. No split helps, because a single record lives in a single place. The usual fix is in the application: keep several copies under different keys, and combine them when reading.';
+    if(w==='new'&&r==='range')return mv+(s.moved===null?'Nearly every request lands on the machine holding the newest orders. The other three have almost nothing to do.':
+      'That helps for now. New orders keep arriving at the end, so the last machine will heat up again tomorrow.');
+    if(w==='new')return mv+'Scrambling the numbers spreads today\'s orders around, so no machine is swamped. The price is that listing them in order means asking every machine.';
+    if(r==='range')return mv+(s.moved===null?'Load is even, and orders that sit side by side can be read from one machine.':'Splitting only the busiest range leaves the machines uneven until the others are split too.');
+    return mv+'Load is close to even. Neighbouring orders are scattered, so listing 100 in a row asks every machine.';
+  }
+  function render(){
+    var l=loads(),top=Math.max.apply(null,l),q={};for(var k=1301;k<=1400;k++)q[where(k)]=1;
+    // machines are drawn in order of age, or in key order when split by range
+    var order=val('rule')==='range'?s.owner:l.map(function(_,i){return i});
+    $('jars').innerHTML=order.map(function(m){var x=l[m];return '<li class="'+(x>1.6/s.n?'hot':'')+'"><b class="num">'+pct(x)+'</b><span class="jar" aria-hidden="true"><i style="height:'+(x*100).toFixed(1)+'%"></i></span><span><span class="vh">Machine </span>'+(m+1)+'</span></li>'}).join('');
+    $('sH').textContent=pct(top);$('sH').style.color=top>1.6/s.n?'var(--lost)':'';
+    $('sQ').textContent=Object.keys(q).length+' of '+s.n;
+    $('sM').textContent=s.moved===null?'None':pct(s.moved/N);$('sM').style.color=s.moved>N/2?'var(--lost)':'';
+    $('add').disabled=s.n>=MAX;$('add').textContent=s.n>=MAX?'Eight is the most here':'Add a machine';$('reset').disabled=s.n===4;
+    $('verdict').textContent=say(l,top);
+  }
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.addEventListener('change',function(){fresh();render()})});
+  $('add').addEventListener('click',function(){add();render()});
+  $('reset').addEventListener('click',function(){fresh();render()});
+  fresh();render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+/* Note pages: each section becomes a sheet of menu paper on a walnut wall. */
+main{max-width:660px;margin:0 auto;padding:22px 18px 36px;display:flex;flex-direction:column;gap:26px}
+h2{font-size:1.45rem}
+.card{background:var(--surface);border-radius:5px;padding:26px 22px;display:flex;flex-direction:column;gap:16px;
+  box-shadow:inset 0 0 0 7px var(--surface),inset 0 0 0 8.5px var(--line),0 10px 0 -4px #29160f}
+.muted{color:var(--muted)}
+.ta-end{max-width:660px;margin:0 auto;padding:0 18px 44px;display:flex;flex-direction:column;gap:22px}
+.ta-stamp{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.ta-stamp p{flex:1 1 220px;color:var(--muted)}
+.ta-turn{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;border-top:2px solid var(--line);padding-top:18px}
+.ta-turn a{color:var(--ink);text-decoration:none;font:400 1.12rem/1.2 var(--display);min-height:48px}
+.ta-turn a:hover{text-decoration:underline;text-underline-offset:4px}
+.ta-turn span{display:block;font:400 .95rem var(--body);color:var(--muted);margin-bottom:3px}
+.ta-turn a:last-child{text-align:right;grid-column:2}
+
+/* Repairs to faults in the note pages themselves, made here so notes/ stays as written. */
+.card .stats{display:flex;flex-wrap:wrap}
+.card .stat{flex:1 1 84px;min-width:min-content}   /* long outcomes such as "Resistance" take their own row */
+.card .stat b{font-size:1.5rem}
+.card .does b,.card .cell b{font-size:.95rem;overflow-wrap:break-word}
+.card .ctl label{gap:14px}
+.card .lid b{background:var(--surface);padding:4px 6px;border-radius:3px}
+header .eyebrow{font-size:1rem;letter-spacing:0;text-transform:none}
+
+/* Each note's own picture */
+.ta-art{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 5px #a9693f,0 7px 0 5px #29160f;margin:8px 0 12px}

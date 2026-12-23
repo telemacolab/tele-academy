@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trade-Offs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one shop day as twelve bars is the hero, each as tall as the checkout wait that hour. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 1</p>
+  <h1>Trade-Offs</h1>
+  <p class="lede">There is no best way to build a data system, only choices that suit some needs and cost you elsewhere. This chapter names the big ones, so you can choose on purpose.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+.day{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;height:170px;list-style:none;margin:0;padding:0;border-bottom:2px solid var(--ink)}
+.day li{position:relative}
+.day i{position:absolute;left:0;right:0;bottom:0;background:var(--liquid);border-radius:4px 4px 0 0;transition:height .3s ease}
+.day .run i{background:var(--lost)}
+.hours{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;font-size:.82rem;color:var(--muted);text-align:center;margin-top:-8px}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.key{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--lost);vertical-align:-1px}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Lunch rush, big report</h2>
+  <p>An online shop takes orders all day. The owner also wants a report that reads every order ever made and takes two hours. Choose where it runs and when.</p>
+  <span class="tag">Example shop, made-up numbers</span>
+  <fieldset class="pick">
+    <legend>Where the report runs</legend>
+    <label><input type="radio" name="place" id="p-same" value="same" checked><span>On the shop's own database<small>One system does everything</small></span></label>
+    <label><input type="radio" name="place" id="p-night" value="night"><span>On a separate copy, refreshed at midnight<small>A data warehouse, loaded once a day</small></span></label>
+    <label><input type="radio" name="place" id="p-often" value="often"><span>On a separate copy, refreshed every 5 minutes<small>Changes flow across all day</small></span></label>
+  </fieldset>
+  <div class="slide">
+    <label for="when">Report starts at <span class="num" id="whenT">12:00</span></label>
+    <input type="range" id="when" min="9" max="19" step="1" value="12">
+  </div>
+  <ul class="day" id="day"></ul>
+  <div class="hours num" aria-hidden="true"><span>9</span><span></span><span></span><span>12</span><span></span><span></span><span>15</span><span></span><span></span><span>18</span><span></span><span>20</span></div>
+  <p class="cap">How long a customer waits at checkout, hour by hour. <span class="key" aria-hidden="true"></span> marks hours when the report shares the shop's database.</p>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sW"></b><span>Slowest hour at checkout</span></div>
+    <div class="stat"><b class="num" id="sA"></b><span>Age of the report's data</span></div>
+    <div class="stat"><b class="num" id="sN"></b><span>Systems to look after</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="two">
+  <h2 id="two">Two kinds of work</h2>
+  <p>The shop and the report want opposite things from a database, which is why many companies end up with two.</p>
+  <dl class="rows">
+    <div><dt>Running the business</dt><dd>Many small reads and writes, a few records at a time, with a person waiting. Usually called operational, or OLTP.</dd></div>
+    <div><dt>Understanding the business</dt><dd>A few heavy questions that read huge numbers of records. Usually called analytical, or OLAP.</dd></div>
+    <div><dt>Original or derived?</dt><dd>One place should hold the original version of each fact. Everything else, such as a warehouse, a cache or a search index, is derived and can be rebuilt from it.</dd><dd>When two systems disagree, this tells you which one to believe.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="where">
+  <h2 id="where">Who runs it, and on how many machines</h2>
+  <dl class="rows">
+    <div><dt>Rent it from a cloud provider</dt><dd>Quick to start, easy to grow and shrink, and someone else handles much of the upkeep.</dd><dd>The price: less control, a bill that follows your usage, and a harder time leaving.</dd></div>
+    <div><dt>Run it yourself</dt><dd>You can tune it and see inside it, and steady work can cost less.</dd><dd>The price: you need the skills, and you buy for your busiest day.</dd></div>
+    <div><dt>One machine</dt><dd>Simple to build, test and understand. Modern machines are large.</dd><dd>The price: when it stops, everything stops, and it can only grow so far.</dd></div>
+    <div><dt>Many machines</dt><dd>Can survive a failure, sit closer to users and share heavy work.</dd><dd>The price: networks fail in confusing ways. Chapters 6 to 10 deal with the consequences.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Ask what it costs, not whether it is good.</strong> If nobody can name the downside of a design, the discussion is not finished.</span></li>
+    <li><b>2</b><span><strong>Ask how fresh the answer must be.</strong> "Live" is expensive. Many decisions are fine with yesterday's numbers.</span></li>
+    <li><b>3</b><span><strong>Start with one of everything.</strong> Add a second system when you can point at the problem it solves.</span></li>
+    <li><b>4</b><span><strong>Remember the people in the data.</strong> Laws such as the GDPR give people rights over their records, including deletion. Every extra copy is another place to delete from, so keep only what you need.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> 37signals spent $3.2 million on cloud services in 2022, then bought about $700,000 of servers and moved its applications out. By its own account the 2024 cloud bill was $1.3 million. It already had data center space and people to run it, so the same move may not suit others. <a href="https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd">Its co-founder's write-up</a> has the figures.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 1 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The shop, its traffic and its waiting times are invented.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  // percent of the shop database's capacity that customers use, 9:00 to 20:00
+  var LOAD=[20,30,45,70,60,40,45,65,50,25,12,6],REPORT=22,COPY=3,TOP=700;
+  function wait(u){return 50/(1-u/100)} // a busier database makes everyone queue longer
+  function show(ms){return Math.round(ms/10)*10+' ms'}
+  function render(){
+    var p=document.querySelector('input[name=place]:checked').value,t=+$('when').value,own=p==='same',max=0,out='';
+    LOAD.forEach(function(l,i){
+      var h=i+9,run=own&&(h===t||h===t+1),w=wait(l+(run?REPORT:0)+(p==='often'?COPY:0));
+      max=Math.max(max,w);
+      out+='<li class="'+(run?'run':'')+'"><span class="vh">'+h+':00, '+show(w)+(run?', report running':'')+'</span><i style="height:'+(w/TOP*100).toFixed(1)+'%"></i></li>';
+    });
+    $('day').innerHTML=out;
+    var usual=wait(Math.max.apply(null,LOAD)),hurt=max>usual*1.1;
+    $('whenT').textContent=t+':00';$('when').setAttribute('aria-valuetext',t+':00');
+    $('sW').textContent=show(max);$('sW').style.color=own&&hurt?'var(--lost)':'';
+    $('sA').textContent=own?'Live':p==='night'?t+' hours':'5 min';
+    $('sN').textContent=own?'1':'2';
+    var v;
+    if(own&&hurt)v='The report competes with customers, and the slowest hour goes from '+show(usual)+' to '+show(max)+'. The numbers are right up to date, but shoppers pay for them.';
+    else if(own&&t>=18)v='Customers barely notice, because the shop is quiet. One system is enough here, as long as the owner can wait until evening for the answer.';
+    else if(own)v='Checkout is slower while the report runs, but no worse than the usual lunch rush. That may be fine, until the shop or the report grows.';
+    else if(p==='night')v='Customers are safe whenever the report runs. The price is that it knows nothing about today: its data stopped at midnight, '+t+' hours ago.';
+    else v='Customers are safe and the numbers are nearly live. The price is a second system and a constant flow of changes between them, which adds a little load all day and can break.';
+    $('verdict').textContent=v;
+  }
+  document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',render)});
+  render();
+})();
+</script>
+</body>
+</html>

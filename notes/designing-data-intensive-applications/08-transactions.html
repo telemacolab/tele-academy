@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transactions</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; two transactions side by side are the hero, and the reader chooses who steps next. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Data-Intensive Applications, chapter 8</p>
+  <h1>Transactions</h1>
+  <p class="lede">A transaction bundles several steps so they succeed or fail as one. The hard part is two of them running at once, each correct alone and wrong together.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.db{border:2px solid var(--ink);border-radius:10px;padding:12px;display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.db h3{flex:1 0 100%;margin:0;font:600 .95rem var(--body);color:var(--muted)}
+.db b{font:700 1.35rem/1.1 var(--display)}
+.db span{white-space:nowrap}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tx{border:2px solid var(--line);border-radius:10px;padding:12px 10px;display:flex;flex-direction:column;gap:10px}
+.tx.done{border-color:var(--liquid)}
+.tx h3{margin:0;font:700 1.05rem/1.2 var(--display)}
+.tx h3 small{display:block;font:400 .88rem/1.3 var(--body);color:var(--muted);margin-top:3px}
+.tx ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px;flex:1;font-size:.92rem;line-height:1.35}
+.tx li{padding:7px 8px;border-radius:7px;background:var(--bg);border:2px solid transparent;color:var(--muted)}
+.tx li.now{border-color:var(--ink);color:var(--ink);font-weight:600}
+.tx li.past{background:var(--liquid);color:var(--surface)}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.verdict.bad{border-color:var(--lost)}
+.fine{font-size:.9rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">You decide who goes next</h2>
+  <p>Ana and Ben use the same database at the same moment. Step them forward in any order and try to make the result wrong.</p>
+  <span class="tag">Example data, simplified engine</span>
+  <fieldset class="pick">
+    <legend>The situation</legend>
+    <label><input type="radio" name="sc" id="s-stock" value="stock" checked><span>Two sales, one stock count<small>Lost update</small></span></label>
+    <label><input type="radio" name="sc" id="s-bank" value="bank"><span>Counting money while it moves<small>Read skew</small></span></label>
+    <label><input type="radio" name="sc" id="s-call" value="call"><span>Two doctors leaving the rota<small>Write skew</small></span></label>
+  </fieldset>
+  <fieldset class="pick">
+    <legend>How strictly the database keeps them apart</legend>
+    <label><input type="radio" name="lv" id="l-rc" value="rc" checked><span>Read committed<small>You never see unfinished work. The data can change between your reads.</small></span></label>
+    <label><input type="radio" name="lv" id="l-si" value="si"><span>Snapshot isolation<small>You work from one frozen picture of the data.</small></span></label>
+    <label><input type="radio" name="lv" id="l-ser" value="ser"><span>Serializable<small>The result must match running them one at a time.</small></span></label>
+  </fieldset>
+  <div class="db" id="db" aria-live="polite"></div>
+  <div class="pair">
+    <div class="tx" id="t0"><h3>Ana<small></small></h3><ol></ol><button class="btn main" type="button"></button></div>
+    <div class="tx" id="t1"><h3>Ben<small></small></h3><ol></ol><button class="btn main" type="button"></button></div>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="acts">
+    <button class="btn" type="button" id="bad">Play the worst timing</button>
+    <button class="btn" type="button" id="good">One at a time</button>
+    <button class="btn" type="button" id="reset">Start again</button>
+  </div>
+  <p class="fine">Databases differ here. This model stops lost updates under snapshot isolation, as PostgreSQL does at its repeatable read level. MySQL's level of the same name works from a snapshot and does not catch them for you.</p>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="acid">
+  <h2 id="acid">What ACID promises, letter by letter</h2>
+  <dl class="rows">
+    <div><dt>Atomicity</dt><dd>If a step fails, everything the transaction wrote is undone.</dd><dd>The useful part is that you can safely try again. It says nothing about other people working at the same time.</dd></div>
+    <div><dt>Consistency</dt><dd>Your own rules about the data still hold afterwards, such as "debits equal credits".</dd><dd>The database can enforce some rules. Most depend on your code getting them right.</dd></div>
+    <div><dt>Isolation</dt><dd>Transactions running together do not trip over each other.</dd><dd>This is the letter with small print. How much you really get depends on the level you pick, as the model above shows.</dd></div>
+    <div><dt>Durability</dt><dd>Once confirmed, the data stays saved.</dd><dd>No disk is perfect, so in practice this means reducing risk with logs, copies and backups.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="ser">
+  <h2 id="ser">Three ways to be fully serializable</h2>
+  <dl class="rows">
+    <div><dt>Really run one at a time</dt><dd>A single thread handles every transaction in turn. It works when each is tiny and the data fits in memory.</dd><dd>The price: one slow transaction holds up everybody.</dd></div>
+    <div><dt>Lock what you touch</dt><dd>Two-phase locking makes readers block writers and writers block readers until they finish.</dd><dd>The price: waiting, and deadlocks where two transactions wait for each other and one has to be stopped.</dd></div>
+    <div><dt>Carry on, then check</dt><dd>Serializable snapshot isolation lets everyone proceed and cancels a transaction at the end if something it relied on has changed. The model above works this way.</dd><dd>The price: cancelled work has to be retried, which hurts when many people want the same rows.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Look up your default.</strong> PostgreSQL starts at read committed and MySQL's InnoDB at repeatable read. Neither is serializable, and the names do not mean the same thing everywhere.</span></li>
+    <li><b>2</b><span><strong>Be wary of read, decide, write.</strong> If your code reads a value, thinks, then saves, ask what happens when someone else does the same in between.</span></li>
+    <li><b>3</b><span><strong>Let the database do the sum.</strong> "Take one off the stock" in a single update is safer than reading 10 and writing back 9.</span></li>
+    <li><b>4</b><span><strong>Write the retry.</strong> Stricter levels work by cancelling transactions. Code that never retries turns that protection into an error on the user's screen.</span></li>
+    <li><b>5</b><span><strong>A real case.</strong> In 2017 two Stanford researchers tested 12 popular online shop systems and found 22 flaws of this kind. In some, sending several checkouts at once let a buyer spend one gift card again and again. Their paper is called <a href="http://www.bailis.org/papers/acidrain-sigmod2017.pdf">ACIDRain</a>.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 8 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The database here is a simplified model with invented data.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)},names=['Ana','Ben'],els=[$('t0'),$('t1')];
+  function read(keys,label,say){return {k:'read',keys:keys,label:label,say:say}}
+  function save(label,fn,say){return {k:'write',label:label,fn:fn,say:say}}
+  var commit={k:'commit',label:'Commit'};
+  var sale=[read(['stock'],'Read the stock',function(g){return 'reads '+g.stock+' mugs in stock'}),
+    save('Save one fewer',function(g){return {stock:g.stock-1}},function(g){return 'works out '+(g.stock-1)+' and writes it, not yet committed'}),commit];
+  function leave(me){return [read(['Ana','Ben'],'Count who is on call',function(g){return 'counts '+n(g)+' on call'}),
+    save('Leave if someone stays',function(g){var o={};if(n(g)>1)o[me]='off';return o},function(g){return n(g)>1?'sees cover and signs off, not yet committed':'sees nobody else and stays on call'}),commit]}
+  function n(g){return (g.Ana==='on')+(g.Ben==='on')}
+  var SC={
+    stock:{rows:{stock:10},label:{stock:'Mugs in stock'},does:['Sells one mug','Sells one mug'],steps:[sale,sale],bad:[0,1,0,0,1,1],
+      ok:function(d){return d.stock===8},good:'Two mugs sold and the count says 8. Correct.',
+      wrong:function(d){return 'Two mugs sold, yet the count says '+d.stock+'. One sale overwrote the other.'}},
+    bank:{rows:{Savings:500,Current:500},label:{Savings:'Savings',Current:'Current'},does:['Adds up both accounts','Moves 100 to current'],
+      steps:[[read(['Savings'],'Read savings',function(g){return 'reads '+g.Savings+' in savings'}),read(['Current'],'Read current',function(g){return 'reads '+g.Current+' in current, so the total is '+(g.Savings+g.Current)}),commit],
+        [read(['Savings','Current'],'Read both',function(g){return 'reads '+g.Savings+' and '+g.Current}),save('Move 100 across',function(g){return {Savings:g.Savings-100,Current:g.Current+100}},function(){return 'moves 100 across, not yet committed'}),commit]],
+      bad:[0,1,1,1,0,0],ok:function(d,t){return t[0].got.Savings+t[0].got.Current===1000},good:'Ana counted 1000, which is right. The money was in one place or the other.',
+      wrong:function(d,t){var x=t[0].got.Savings+t[0].got.Current;return 'Ana counted '+x+' and the real total is 1000. She read one account before the move and the other after it.'}},
+    call:{rows:{Ana:'on',Ben:'on'},label:{Ana:'Ana',Ben:'Ben'},does:['Wants to go home','Wants to go home'],steps:[leave('Ana'),leave('Ben')],bad:[0,1,0,1,0,1],
+      ok:function(d){return n(d)>0},good:'Someone is still on call. The rule held.',
+      wrong:function(){return 'Nobody is on call. Each saw the other on the rota, and they changed different rows, so no clash was noticed.'}}
+  };
+  var s;
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function copy(o){return JSON.parse(JSON.stringify(o))}
+  function tx(){return {pc:0,snap:null,at:0,buf:{},got:{},seen:{},done:false,tries:1}}
+  function fresh(){
+    var c=SC[val('sc')];s={c:c,lv:val('lv'),rows:copy(c.rows),ver:{},clock:0,t:[tx(),tx()],msg:'Press a step for Ana or Ben. Mixing the two is where trouble starts.',bad:false};
+    for(var k in s.rows)s.ver[k]=0;
+  }
+  function waits(i){
+    var t=s.t[i],o=s.t[1-i],st=s.c.steps[i][t.pc];
+    if(t.done||!st||st.k!=='write'||o.done)return false;
+    return Object.keys(st.fn(t.got)).some(function(k){return k in o.buf});
+  }
+  function abort(i,why){var k=s.t[i].tries+1;s.t[i]=tx();s.t[i].tries=k;s.msg=names[i]+' is cancelled and starts over. '+why}
+  function step(i){
+    var t=s.t[i],st=s.c.steps[i][t.pc],who=names[i],other=names[1-i];
+    if(t.done||waits(i))return;
+    if(!t.snap){t.snap=copy(s.rows);t.at=s.clock}
+    if(st.k==='read'){
+      var from=s.lv==='rc'?s.rows:t.snap;
+      st.keys.forEach(function(k){t.got[k]=k in t.buf?t.buf[k]:from[k];t.seen[k]=1});
+      s.msg=who+' '+st.say(t.got)+'.';
+    }else if(st.k==='write'){
+      var w=st.fn(t.got);
+      if(s.lv!=='rc'&&Object.keys(w).some(function(k){return s.ver[k]>t.at}))return abort(i,other+' changed the same row after '+who+' took a snapshot.');
+      for(var k in w)t.buf[k]=w[k];
+      s.msg=who+' '+st.say(t.got)+'.';
+    }else{
+      if(s.lv==='ser'&&Object.keys(t.buf).length&&Object.keys(t.seen).some(function(k){return s.ver[k]>t.at}))return abort(i,'Something '+who+' read was changed by '+other+', so the decision no longer stands.');
+      if(Object.keys(t.buf).length)s.clock++;
+      for(var b in t.buf){s.rows[b]=t.buf[b];s.ver[b]=s.clock}
+      t.done=true;s.msg=who+' commits.';
+    }
+    t.pc++;
+    if(s.t[0].done&&s.t[1].done){var ok=s.c.ok(s.rows,s.t);s.bad=!ok;
+      s.msg=(ok?s.c.good:s.c.wrong(s.rows,s.t))+(ok&&s.t[0].tries+s.t[1].tries>2?' It cost one retry.':'')}
+  }
+  function play(order){fresh();order.forEach(step);for(var g=0;g<20&&!(s.t[0].done&&s.t[1].done);g++)step(s.t[0].done||waits(0)?1:0)}
+  function render(){
+    $('db').innerHTML='<h3>What the database holds</h3>'+Object.keys(s.rows).map(function(k){var v=s.rows[k];
+      return '<span>'+s.c.label[k]+' <b class="num">'+(v==='on'?'on call':v==='off'?'home':v)+'</b></span>'}).join('');
+    els.forEach(function(e,i){
+      var t=s.t[i],w=waits(i);e.className='tx'+(t.done?' done':'');
+      e.querySelector('small').textContent=s.c.does[i]+(t.tries>1?', attempt '+t.tries:'');
+      e.querySelector('ol').innerHTML=s.c.steps[i].map(function(x,j){return '<li class="'+(j<t.pc?'past':j===t.pc?'now':'')+'">'+x.label+'</li>'}).join('');
+      var b=e.querySelector('button');b.disabled=t.done||w;b.textContent=t.done?'Finished':w?'Waiting':'Step';
+      b.setAttribute('aria-label',t.done?names[i]+' has finished':w?names[i]+' is waiting for '+names[1-i]+' to commit':'Step '+names[i]+' forward');
+    });
+    var held=waits(0)?0:waits(1)?1:-1;
+    $('verdict').textContent=s.msg+(held>=0?' '+names[held]+' has to wait, because '+names[1-held]+' is changing the same row.':'');
+    $('verdict').className='verdict'+(s.bad?' bad':'');
+  }
+  els.forEach(function(e,i){e.querySelector('button').addEventListener('click',function(){step(i);render()})});
+  document.querySelectorAll('input[type=radio]').forEach(function(r){r.addEventListener('change',function(){fresh();render()})});
+  $('bad').addEventListener('click',function(){play(s.c.bad);render()});
+  $('good').addEventListener('click',function(){play([0,0,0,1,1,1]);render()});
+  $('reset').addEventListener('click',function(){fresh();render()});
+  fresh();render();
+})();
+</script>
+</body>
+</html>

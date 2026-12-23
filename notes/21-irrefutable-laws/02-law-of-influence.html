@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Influence</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Influence, the leadership principle that leadership is measured by influence and not by title or position. Two sliders set formal authority and influence; ten figures show who follows willingly, who only complies and who is unmoved, and a switch turns the group into a volunteer team where nobody has to comply. Also called the rule of influence or leading without authority.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a group of ten people is the hero, and every number on the page is a count of them. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's second law of leadership</p>
+  <h1>The Law of Influence</h1>
+  <p class="lede">Leadership is measured by influence. A title can make people comply, but only influence makes them follow.</p>
+</header>
+
+<style>
+.crowd{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px 8px;padding:14px 0 4px;max-width:340px;margin:0 auto;width:100%}
+.p{display:flex;flex-direction:column;align-items:center;gap:3px;transition:transform .35s ease,opacity .35s ease}
+.p i{display:block;border:2px solid var(--line);background:transparent;transition:background .35s ease,border-color .35s ease}
+.p i:first-child{width:20px;height:20px;border-radius:50%}
+.p i:last-child{width:34px;height:30px;border-radius:14px 14px 4px 4px}
+.p.follow{transform:translateY(-8px)}
+.p.follow i{background:var(--liquid);border-color:var(--liquid)}
+.p.comply i{border-color:var(--lost);background:repeating-linear-gradient(135deg,var(--lost) 0 2px,transparent 2px 7px)}
+.p.none{opacity:.75}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;justify-content:center;font-size:.85rem;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.sw-f{background:var(--liquid)}
+.sw-c{background:repeating-linear-gradient(135deg,var(--lost) 0 2px,transparent 2px 5px);outline:1px solid var(--lost)}
+.sw-n{outline:2px solid var(--line);outline-offset:-2px}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Who actually follows you?</h2>
+  <div class="crowd" id="crowd" aria-hidden="true">
+    <div class="p follow"><i></i><i></i></div><div class="p follow"><i></i><i></i></div><div class="p follow"><i></i><i></i></div><div class="p comply"><i></i><i></i></div><div class="p comply"><i></i><i></i></div>
+    <div class="p comply"><i></i><i></i></div><div class="p comply"><i></i><i></i></div><div class="p comply"><i></i><i></i></div><div class="p none"><i></i><i></i></div><div class="p none"><i></i><i></i></div>
+  </div>
+  <div class="legend">
+    <span><i class="sw-f"></i>Follows willingly</span>
+    <span><i class="sw-c"></i>Complies because they must</span>
+    <span><i class="sw-n"></i>Unmoved</span>
+  </div>
+
+<style>
+.ctl{display:flex;flex-direction:column;gap:4px}
+.ctl label{display:flex;justify-content:space-between;font-weight:600}
+.ctl small{color:var(--muted);font-size:.85rem}
+input[type=range]{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+#title{accent-color:var(--lost)}
+.switch{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:12px;cursor:pointer}
+.switch input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ink);flex:none}
+.switch b{display:block;font-weight:600}
+.switch span span{font-size:.85rem;color:var(--muted)}
+.presets{display:flex;flex-wrap:wrap;gap:8px}
+.presets button{font:500 .88rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;cursor:pointer}
+.presets button:hover{border-color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.f-n{color:var(--liquid)}.c-n{color:var(--lost)}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="ctl">
+    <label for="title">Formal authority <span class="num" id="titleVal">8</span></label>
+    <input type="range" id="title" min="0" max="10" step="1" value="8">
+    <small>Your title, rank or place on the org chart.</small>
+  </div>
+  <div class="ctl">
+    <label for="infl">Influence <span class="num" id="inflVal">3</span></label>
+    <input type="range" id="infl" min="0" max="10" step="1" value="3">
+    <small>How far people trust you and choose to go where you point.</small>
+  </div>
+  <label class="switch" for="vol">
+    <input type="checkbox" id="vol">
+    <span><b>Make it a volunteer team</b><span>Nobody has to do what you say. This is Maxwell's test of real leadership.</span></span>
+  </label>
+  <div class="presets" role="group" aria-label="Examples">
+    <button type="button" data-t="8" data-i="2">New manager</button>
+    <button type="button" data-t="0" data-i="8">Trusted peer, no title</button>
+    <button type="button" data-t="8" data-i="8">Leader in both</button>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num f-n" id="sF">3</b><span>Follow willingly</span></div>
+    <div class="stat"><b class="num c-n" id="sC">5</b><span>Only comply</span></div>
+    <div class="stat"><b class="num" id="sN">2</b><span>Unmoved</span></div>
+  </div>
+  <p class="verdict" id="verdict">You have the title, but only 3 of 10 people follow you. The other 5 do what the org chart requires and no more.</p>
+</section>
+
+<style>
+.myths{display:grid;grid-template-columns:1fr;gap:0;margin:0;padding:0;list-style:none}
+.myths li{display:grid;grid-template-columns:7.2em 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line);align-items:baseline}
+.myths li:first-child{border-top:0;padding-top:0}
+.myths b{font-weight:600}
+.myths span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="myths">
+  <h2 id="myths">Five things mistaken for leadership</h2>
+  <p>Maxwell lists five qualities people confuse with leading. Each is useful, and none of them guarantees that anyone follows.</p>
+  <ul class="myths">
+    <li><b>Managing</b><span>Keeps a system running. Leading moves people somewhere new.</span></li>
+    <li><b>Founding</b><span>Spotting an opportunity is a different skill from bringing people along.</span></li>
+    <li><b>Knowing</b><span>The smartest person in the room is often not the one the room follows.</span></li>
+    <li><b>Being first</b><span>Out in front counts only if people come after you.</span></li>
+    <li><b>Position</b><span>The title buys time to earn influence. It does not supply it.</span></li>
+  </ul>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Look behind you.</strong> The honest measure of your leadership is who would come along if they had a free choice.</span></li>
+    <li><b>2</b><span><strong>You can lead without the title.</strong> Someone working inside another team, with no place on its org chart, leads through trust alone.</span></li>
+    <li><b>3</b><span><strong>Influence is earned.</strong> Maxwell points to character, relationships, knowledge, intuition, experience, past success and ability.</span></li>
+    <li><b>4</b><span><strong>Compliance is fragile.</strong> People who only comply stop when the pressure stops. People who follow keep going when you leave the room.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998). The 0 to 10 scores and the ten figures are an illustration of the idea and measure nothing.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var tIn=$('title'),iIn=$('infl'),vol=$('vol'),ps=document.querySelectorAll('#crowd .p');
+  function render(){
+    var t=+tIn.value,inf=+iIn.value,v=vol.checked;
+    var f=inf,c=v?0:Math.max(0,t-inf),n=10-f-c;
+    ps.forEach(function(p,k){p.className='p '+(k<f?'follow':k<f+c?'comply':'none')});
+    $('titleVal').textContent=t;$('inflVal').textContent=inf;
+    $('sF').textContent=f;$('sC').textContent=c;$('sN').textContent=n;
+    var s;
+    if(v){
+      s=f===0?'With no one obliged to listen, nobody moves. The title was doing all the work.':
+        'With no one obliged to listen, '+f+' of 10 still follow. That number is your leadership.';
+      if(t>inf&&f>0)s+=' The '+(t-inf)+' who only complied have stopped.';
+    }else if(t>inf){
+      s=(f===0?'You have the title, but nobody follows you by choice.':'You have the title, but only '+f+' of 10 '+(f===1?'person follows':'people follow')+' you.')+
+        ' The other '+c+' '+(c===1?'does':'do')+' what the org chart requires and no more.';
+    }else if(inf>t){
+      s=f+' of 10 follow you, which is '+(inf-t)+' more than your formal authority reaches. This is leading without the title.';
+    }else if(t===0){
+      s='No title and no influence. Nobody is following yet.';
+    }else{
+      s='Authority and influence match at '+t+'. Everyone your title reaches would follow you without it.';
+    }
+    $('verdict').textContent=s;
+  }
+  [tIn,iIn].forEach(function(e){e.addEventListener('input',render)});
+  vol.addEventListener('change',render);
+  document.querySelectorAll('.presets button').forEach(function(b){
+    b.addEventListener('click',function(){
+      tIn.value=b.dataset.t;iIn.value=b.dataset.i;
+      tIn.dispatchEvent(new Event('input',{bubbles:true}));iIn.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+  });
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

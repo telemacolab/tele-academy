@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Law of Legacy</title>
+<meta name="claude:search" content="An interactive explainer of John C. Maxwell's Law of Legacy, the leadership principle that a leader's lasting value is measured by succession. Four options set how you lead, from doing the work yourself to putting leaders in place to carry on without you; a line chart shows results while you are there and for five years after you leave. Includes Maxwell's four stages of achievement, success, significance and legacy. Also called the rule of legacy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; a ten-year line chart split at the day you leave is the hero, and the second half is the measure. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Maxwell's twenty-first law of leadership</p>
+  <h1>The Law of Legacy</h1>
+  <p class="lede">A leader's lasting value is measured by succession. What you built while you were there counts for less than what keeps going once you have gone.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+#chart{display:block;width:100%;height:auto}
+#chart text{font:500 11px var(--body);fill:var(--muted)}
+#chart .after{fill:var(--bg)}
+#chart .base{stroke:var(--muted);stroke-width:1}
+#chart .leave{stroke:var(--ink);stroke-width:1.5;stroke-dasharray:4 4}
+#chart .lt{fill:var(--ink);font-weight:600}
+#chart .before{fill:none;stroke:var(--ink);stroke-width:2.5;stroke-linejoin:round}
+#chart .up{fill:none;stroke:var(--liquid);stroke-width:2.5;stroke-linejoin:round}
+#chart .down{fill:none;stroke:var(--lost);stroke-width:2.5;stroke-linejoin:round}
+#chart .dU{fill:var(--liquid)}#chart .dD{fill:var(--lost)}#chart .dP{fill:var(--ink)}
+#chart .vU{fill:var(--liquid);font-weight:600;font-size:13px}#chart .vD{fill:var(--lost);font-weight:600;font-size:13px}
+#chart .vP{fill:var(--ink);font-weight:600;font-size:13px}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">What happens after you leave?</h2>
+  <p>You lead for five years and then move on. Choose how you led, and see what the next five years look like without you.</p>
+  <span class="tag">Example organisation, made-up results</span>
+  <svg id="chart" viewBox="0 0 340 210" role="img" aria-label="Line chart of results for five years while you lead and five years after you leave"></svg>
+
+<style>
+.modes{display:flex;flex-direction:column;gap:8px}
+.modes label{position:relative;display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);cursor:pointer}
+.modes label>b{width:30px;height:30px;border-radius:50%;border:2px solid var(--muted);display:grid;place-items:center;font:700 .9rem var(--display)}
+.modes strong{display:block;font-weight:600}
+.modes span span{font-size:.85rem;color:var(--muted);display:block}
+.modes input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.modes label:has(input:checked){border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.modes label:has(input:checked)>b{background:var(--ink);border-color:var(--ink);color:var(--surface)}
+.modes label:has(input:focus-visible){outline:3px solid var(--liquid);outline-offset:2px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;font:700 1.7rem/1.1 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+</style>
+  <div class="modes" role="radiogroup" aria-label="How you led">
+    <label><input type="radio" name="mode" id="m1" value="1"><b>1</b>
+      <span><strong>You do the big things yourself</strong><span>The results come from your own work.</span></span></label>
+    <label><input type="radio" name="mode" id="m2" value="2" checked><b>2</b>
+      <span><strong>Followers do them for you</strong><span>You direct, and capable people carry it out.</span></span></label>
+    <label><input type="radio" name="mode" id="m3" value="3"><b>3</b>
+      <span><strong>Leaders do them with you</strong><span>You develop leaders and work alongside them.</span></span></label>
+    <label><input type="radio" name="mode" id="m4" value="4"><b>4</b>
+      <span><strong>Leaders are placed to do them without you</strong><span>You choose a successor, prepare them and hand over.</span></span></label>
+  </div>
+  <div class="stats" aria-live="polite">
+    <div class="stat"><b class="num" id="sP">60</b><span>Results the day you leave</span></div>
+    <div class="stat"><b class="num" id="sE">21</b><span>Results five years later</span></div>
+    <div class="stat"><b class="num" id="sL">35%</b><span>Of your work that lasted</span></div>
+  </div>
+  <p class="verdict" id="verdict" aria-live="polite">People did great things for you, and they needed you there to do them. Without you the results fall to about a third. Maxwell calls this stage success.</p>
+  <p class="muted" style="font-size:.88rem">The results are made up. They are drawn so that the first half of the chart looks good in all four cases, and only the second half tells them apart.</p>
+</section>
+
+<style>
+.stages{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0;padding:0;list-style:none}
+.stages li{background:var(--bg);border-radius:10px;padding:12px;font-size:.88rem;color:var(--muted);border-top:4px solid var(--line)}
+.stages li:last-child{border-top-color:var(--liquid)}
+.stages b{display:block;font:700 1rem/1.2 var(--display);color:var(--ink);margin-bottom:4px}
+</style>
+<section class="card" aria-labelledby="stages">
+  <h2 id="stages">Maxwell's four stages</h2>
+  <p>The four choices above are his own ladder. Each stage is named for what the leader has reached.</p>
+  <ol class="stages">
+    <li><b>1. Achievement</b>You do big things by yourself.</li>
+    <li><b>2. Success</b>You empower followers to do big things for you.</li>
+    <li><b>3. Significance</b>You develop leaders to do great things with you.</li>
+    <li><b>4. Legacy</b>You put leaders in position to do great things without you.</li>
+  </ol>
+</section>
+
+<style>
+.four{display:flex;flex-direction:column;margin:0;padding:0;list-style:none}
+.four li{display:grid;grid-template-columns:30px 1fr;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.four li:first-child{border-top:0;padding-top:0}
+.four li:last-child{padding-bottom:0}
+.four li>b{width:30px;height:30px;border-radius:50%;border:2px solid var(--liquid);color:var(--liquid);display:grid;place-items:center;font:700 .9rem var(--display)}
+.four strong{font-weight:600;display:block}
+.four span span{color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="four">
+  <h2 id="four">Four steps to leaving one</h2>
+  <ol class="four">
+    <li><b>1</b><span><strong>Know the legacy you want to leave.</strong><span>Decide on purpose what you want to outlast you. Most people leave one by accident.</span></span></li>
+    <li><b>2</b><span><strong>Live it.</strong><span>You have to be what you hope to leave behind. People inherit your example before your plan.</span></span></li>
+    <li><b>3</b><span><strong>Choose who will carry it on.</strong><span>A legacy lives in people. Pick them early and invest in them.</span></span></li>
+    <li><b>4</b><span><strong>Pass the baton.</strong><span>Hand over fully, while you can still help the next leader succeed. A handover that never quite happens is the most common failure.</span></span></li>
+  </ol>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Judge your leadership by the second half.</strong> Ask what would happen to your team's work in the year after you left it.</span></li>
+    <li><b>2</b><span><strong>Start succession on your first day.</strong> Preparing a successor takes years, so it cannot wait until you are ready to go.</span></li>
+    <li><b>3</b><span><strong>It draws on the other laws.</strong> Legacy needs the inner circle, empowerment and developing leaders to be in place already.</span></li>
+    <li><b>4</b><span><strong>Maxwell's example.</strong> When Coca-Cola's chief executive Roberto Goizueta died in 1997, the company carried on without a crisis, because he had spent years preparing his successor.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>Based on John C. Maxwell, <em>The 21 Irrefutable Laws of Leadership</em> (1998, revised 2007). The organisation and its results are invented to illustrate the idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var radios=document.querySelectorAll('input[name=mode]'),svg=$('chart'),X0=12,X1=328,YT=30,YB=168;
+  var M={1:{p:40,e:5,r:1,t:'You did great things yourself, and the results left with you. Five years on, almost nothing remains. Maxwell calls this stage achievement.'},
+    2:{p:60,e:20,r:.8,t:'People did great things for you, and they needed you there to do them. Without you the results fall to about a third. Maxwell calls this stage success.'},
+    3:{p:78,e:50,r:.5,t:'You developed leaders who worked with you, and they hold much of it together. Nobody was prepared to take your place, so the results slip year by year. Maxwell calls this stage significance.'},
+    4:{p:75,e:95,r:.5,t:'You put leaders in position to carry on without you. The work keeps growing after you leave and ends higher than you ever took it. Maxwell calls this stage legacy.'}};
+  function val(m,t){return t<=5?10+(m.p-10)*t/5:m.e+(m.p-m.e)*Math.exp(-m.r*(t-5))}
+  function render(){
+    var k='2';radios.forEach(function(r){if(r.checked)k=r.value});
+    var m=M[k],x=function(t){return X0+(X1-X0)*t/10},y=function(v){return YB-(YB-YT)*v/100};
+    var d='',end=val(m,10),up=end>=m.p,h='';
+    for(var t=5;t<=10.001;t+=.25)d+=(t===5?'M':'L')+x(t).toFixed(1)+' '+y(val(m,t)).toFixed(1);
+    h+='<rect class="after" x="'+x(5)+'" y="'+(YT-14)+'" width="'+(X1-x(5))+'" height="'+(YB-YT+14)+'" rx="6"/>';
+    h+='<line class="base" x1="'+X0+'" x2="'+X1+'" y1="'+YB+'" y2="'+YB+'"/><line class="leave" x1="'+x(5)+'" x2="'+x(5)+'" y1="'+(YT-14)+'" y2="'+YB+'"/>';
+    h+='<text class="lt" x="'+(x(5)-6)+'" y="'+(YT-2)+'" text-anchor="end">You lead</text><text class="lt" x="'+(x(5)+6)+'" y="'+(YT-2)+'">After you leave</text>';
+    h+='<path class="before" d="M'+x(0)+' '+y(10)+'L'+x(5)+' '+y(m.p)+'"/><path class="'+(up?'up':'down')+'" d="'+d+'"/>';
+    h+='<circle class="dP" cx="'+x(5)+'" cy="'+y(m.p)+'" r="4.5"/><text class="vP" x="'+(x(5)-9)+'" y="'+(y(m.p)+4)+'" text-anchor="end">'+m.p+'</text>';
+    h+='<circle class="'+(up?'dU':'dD')+'" cx="'+X1+'" cy="'+y(end).toFixed(1)+'" r="4.5"/><text class="'+(up?'vU':'vD')+'" x="'+(X1-8)+'" y="'+(y(end)-9).toFixed(1)+'" text-anchor="end">'+Math.round(end)+'</text>';
+    h+='<text x="'+X0+'" y="188">Start</text><text x="'+x(5)+'" y="188" text-anchor="middle">Year 5</text><text x="'+X1+'" y="188" text-anchor="end">Year 10</text>';
+    svg.innerHTML=h;
+    $('sP').textContent=m.p;$('sE').textContent=Math.round(end);$('sL').textContent=Math.round(end/m.p*100)+'%';
+    $('sE').style.color=$('sL').style.color=up?'var(--liquid)':'var(--lost)';
+    $('verdict').textContent=m.t;
+  }
+  radios.forEach(function(r){r.addEventListener('change',render)});
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
