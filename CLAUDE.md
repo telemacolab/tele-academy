@@ -22,9 +22,11 @@ for the first book, the decisions made so far, and a static prototype of the sit
 - **Import, not live sync.** The agreed route is the owner's Goodreads library export
   (a CSV downloaded from their Goodreads account), re-imported when they want to refresh.
   Read the real header row of their file before writing a parser; do not assume column names.
-- **Not decided:** stack, hosting, and whether the public shelf RSS feeds are worth adding
-  later for something closer to sync. The RSS route is unverified. Ask the owner before
-  choosing a stack or a host.
+- **Stack and host:** a static site built by `build.py`, on GitHub Pages. The repository's
+  Pages source must be "GitHub Actions"; with "Deploy from a branch", GitHub's own build
+  can replace the site with the README.
+- **Not decided:** whether the public shelf RSS feeds are worth adding later for something
+  closer to sync. The RSS route is unverified.
 - **Avoid** scraping Goodreads pages or third-party scraper services. They break without
   notice and may conflict with Goodreads' terms.
 
