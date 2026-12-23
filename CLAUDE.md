@@ -35,8 +35,9 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 
 - **Never edit `site/`**, it is deleted and rebuilt. Never restyle inside `notes/` either:
   the build swaps each page's base styles for `theme/theme.css` and `theme/note.css`.
-- Plain static files were chosen so that no stack or host is decided yet. That is still
-  the owner's call.
+- The owner chose GitHub Pages as the host. `.github/workflows/pages.yml` rebuilds and
+  publishes on every push to `main`, at https://telemacolab.github.io/tele-academy/.
+  Keep every link relative, because the site lives under `/tele-academy/`.
 - Look: retro coffee house inside a library tree (a nod to the Library of Ohara; no
   artwork or characters from it). One fixed palette, no light and dark switch.
 - Each tree window is one note. Marking a note as read lights its window. Marks live in the

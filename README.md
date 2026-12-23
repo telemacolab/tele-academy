@@ -2,6 +2,8 @@
 
 A reading log drawn as a retro coffee house inside a giant library tree. Each book gets a set of short, interactive notes, made for going back to a book after reading it.
 
+**[Open the live site](https://telemacolab.github.io/tele-academy/)**
+
 ![The home page: a tree with 21 round windows above a shelf holding two books](docs/home.png)
 
 ## What is in it
