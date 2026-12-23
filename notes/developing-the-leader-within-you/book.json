@@ -1,5 +1,6 @@
 {
   "book": {
+    "scene": "lanterns",
     "title": "Developing the Leader Within You 2.0",
     "author": "John C. Maxwell",
     "edition": "Revised edition, 2018",
@@ -42,6 +43,69 @@
       "summary": "A title gets the minimum. Influence gets the rest.",
       "file": "01-influence.html",
       "picture": "A person walking ahead with a lantern while three others follow."
+    },
+    {
+      "number": 2,
+      "title": "Priorities",
+      "summary": "Busy is easy. Choosing what not to do is the job.",
+      "file": "02-priorities.html",
+      "picture": "A person with an hourglass choosing one big box from a heap of small ones."
+    },
+    {
+      "number": 3,
+      "title": "Character",
+      "summary": "Trust fills slowly and drains fast.",
+      "file": "03-character.html",
+      "picture": "A tall tree with roots as deep as its branches."
+    },
+    {
+      "number": 4,
+      "title": "Creating Positive Change",
+      "summary": "People do not resist change so much as being changed.",
+      "file": "04-creating-positive-change.html",
+      "picture": "People carrying a wooden bridge into place across a gap."
+    },
+    {
+      "number": 5,
+      "title": "Problem Solving",
+      "summary": "Fix the cause, and the same problem stops visiting.",
+      "file": "05-problem-solving.html",
+      "picture": "A person pulling a weed up by its long root."
+    },
+    {
+      "number": 6,
+      "title": "Attitude",
+      "summary": "You cannot pick the week. You can pick the next move.",
+      "file": "06-attitude.html",
+      "picture": "A person in rain holding an umbrella with sun painted inside."
+    },
+    {
+      "number": 7,
+      "title": "Serving People",
+      "summary": "Ask what they need to do their best work, then go and get it.",
+      "file": "07-serving-people.html",
+      "picture": "A leader carrying a tray of cups to people at work."
+    },
+    {
+      "number": 8,
+      "title": "Vision",
+      "summary": "Say where you are going so clearly that people can steer without you.",
+      "file": "08-vision.html",
+      "picture": "A person on a hill pointing past clouds to a bright star."
+    },
+    {
+      "number": 9,
+      "title": "Self-Discipline",
+      "summary": "Build the routine once and argue with yourself less.",
+      "file": "09-self-discipline.html",
+      "picture": "A runner on a track before sunrise with a clock on the wall."
+    },
+    {
+      "number": 10,
+      "title": "Personal Growth",
+      "summary": "You cannot take people further than you are willing to go.",
+      "file": "10-personal-growth.html",
+      "picture": "A person climbing a ladder of books and reaching back to help another."
     }
   ]
 }

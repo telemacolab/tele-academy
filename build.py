@@ -11,13 +11,13 @@ import json, re, shutil
 from html import escape
 from pathlib import Path
 
+import scenes
+
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "site"
 
-# Where each window sits on the tree, in reading order (SVG units).
-WINDOWS = [(236,92),(320,66),(404,92),(152,150),(236,164),(320,140),(404,164),(488,150),
-           (92,226),(170,234),(250,240),(390,240),(470,234),(548,226),
-           (138,306),(502,306),(320,216),(320,300),(278,366),(362,366),(320,424)]
+# Where the front page tree has its windows, one per book in shelf order (SVG units).
+WINDOWS = [(190, 118), (320, 78), (450, 118), (100, 238), (243, 218), (397, 218), (540, 238), (320, 330)]
 
 
 def sub1(pattern, repl, text, what, flags=0, optional=False):
@@ -58,17 +58,19 @@ def cover(book, attrs):
             f'<span>{escape(c["text"])}</span></a>')
 
 
-def tree(book):
+def tree(books):
+    """The front page: each window is a book. It lights once a note is read, and its ring shows how far you are."""
     windows = ""
-    if len(book["notes"]) > len(WINDOWS):
-        print(f"note: the tree has {len(WINDOWS)} windows; {book['title']} has more notes than that")
-    for note, (x, y) in zip(book["notes"], WINDOWS):
-        label = escape(f"{note['number']}. {note['title']}")
-        windows += (f'<a href="notes/{book["slug"]}/{note["file"]}" data-note="{book["slug"]}#{note["number"]}" '
-                    f'data-label="{label}" aria-label="{label}"><title>{label}</title>'
-                    f'<circle class="hit" cx="{x}" cy="{y}" r="34"/><circle class="halo" cx="{x}" cy="{y}" r="31"/>'
-                    f'<circle class="frame" cx="{x}" cy="{y}" r="21"/><circle class="pane" cx="{x}" cy="{y}" r="16"/>'
-                    f'<path class="bars" d="M{x-16} {y}h32M{x} {y-16}v32"/></a>\n')
+    if len(books) > len(WINDOWS):
+        print(f"note: the tree has {len(WINDOWS)} windows and there are {len(books)} books")
+    for b, (x, y) in zip(books, WINDOWS):
+        mark, label = b["cover"]["mark"], escape(b["title"])
+        size = {1: 34, 2: 34, 3: 24}.get(len(mark), 19)
+        windows += (f'<a href="books/{b["slug"]}.html" data-shelf="{b["slug"]}" data-total="{len(b["chapters"] or b["notes"])}" data-label="{label}" aria-label="{label}"><title>{label}</title>'
+                    f'<circle class="halo" cx="{x}" cy="{y}" r="60"/><circle class="frame" cx="{x}" cy="{y}" r="48"/>'
+                    f'<circle class="ring" cx="{x}" cy="{y}" r="44" pathLength="100" stroke-dasharray="0 100" transform="rotate(-90 {x} {y})"/>'
+                    f'<circle class="pane {b["cover"]["colour"]}" cx="{x}" cy="{y}" r="38"/>'
+                    f'<text x="{x}" y="{y + size * .36:g}" text-anchor="middle" font-size="{size}">{escape(mark)}</text></a>\n')
     spines, colours = "", ["#b32d2a", "#1f5f5e", "#fbeccb", "#d98a3a", "#6b8f4e", "#7a2c3c"]
     for row, base in enumerate((516, 548)):
         x, i = 268, row * 2
@@ -77,7 +79,7 @@ def tree(book):
             spines += f'<rect x="{x}" y="{base-h}" width="{w}" height="{h}" fill="{colours[i % 6]}"/>'
             x, i = x + w + 1, i + 1
         spines += f'<path d="M262 {base}h116v4h-116z" fill="#5b3320"/>'
-    return f"""<svg class="tree" viewBox="0 0 640 680" role="group" aria-label="The library tree. Each window opens a note.">
+    return f"""<svg class="tree" viewBox="0 0 640 680" role="group" aria-label="The library tree. Each window opens a book.">
 <ellipse cx="320" cy="628" rx="300" ry="30" fill="#174a4d"/>
 <path d="M36 620c30-32 120-46 284-46s254 14 284 46c-40 18-150 24-284 24S76 638 36 620z" fill="#5f8a4c"/>
 <path d="M36 620c40 18 150 24 284 24s244-6 284-24c-14 26-130 42-284 42S50 646 36 620z" fill="#6b3d25"/>
@@ -114,8 +116,8 @@ CUP = """<svg class="cup" viewBox="0 0 128 130" aria-hidden="true">
 
 
 def library(books):
-    b = next(x for x in books if x["on_tree"])  # the tree shows the first book that has notes
-    n = len(b["notes"])
+    n = len(books)
+    idle = f"{n} windows, one for each book. Open one and look around."
     slots = [cover(x, f' href="books/{x["slug"]}.html" aria-label="{escape(x["title"])} by {escape(x["author"])}"') for x in books]
     # Four to a shelf (two on a phone). Gaps stand in for books to come, and the cup ends the last shelf.
     slots += ['<div class="gap" aria-hidden="true"><i style="height:88%"></i><i style="height:74%"></i><i style="height:94%"></i></div>'] * (-(len(slots) + 1) % 4) + [CUP]
@@ -131,20 +133,20 @@ def library(books):
     <div class="say">
       <h1>Tele Academy</h1>
       <p>A library in a tree, with the coffee on. Pull up a chair and go back through a book.</p>
-      <a class="ta-btn" href="books/{b['slug']}.html">Open the notes</a>
-      <p class="lit" data-count="{b['slug']}" data-total="{n}" data-none="{n} windows, one for each note on {escape(b['title'])}. Finish one and its window lights up." data-some="windows lit. Pick a dark one to read next." data-all="All {n} windows lit.">{n} windows, one for each note on {escape(b['title'])}. Finish one and its window lights up.</p>
+      <a class="ta-btn" href="#shelf">See the books</a>
+      <p class="lit" data-books="{idle}">{idle}</p>
     </div>
-    {tree(b)}
+    {tree(books)}
   </div>
 </section>
-<section class="shelf band"><div class="wrap">
+<section class="shelf band" id="shelf"><div class="wrap">
   <h2>On the shelf</h2>
   <div class="row">{covers}</div>
   <div class="under">
     {about}
   </div>
 </div></section>
-</main>""", "", "A personal reading library drawn as a retro coffee house inside a giant tree at dusk. Each round window opens an interactive study note and lights up once read. Below is a wooden bookshelf. Also called a reading log or book notes library.")
+</main>""", "", "A personal reading library drawn as a retro coffee house inside a giant tree at dusk. Each round window opens a book of interactive study notes and lights up once started. Below is a wooden bookshelf. Also called a reading log or book notes library.")
 
 
 def picture(b, x, up, alt=""):
@@ -152,35 +154,27 @@ def picture(b, x, up, alt=""):
     name = f"{x['number']:02d}.svg"
     if not (ROOT / "notes" / b["slug"] / "art" / name).exists():
         return ""
-    return f'<img class="ta-art" src="{up}art/{b["slug"]}/{name}" width="480" height="240" alt="{escape(alt)}">'
+    return f'<img class="ta-art" src="{up}art/{b["slug"]}/{name}" width="480" height="240" loading="lazy" alt="{escape(alt)}">'
 
 
 def book_page(b):
-    n = len(b["notes"])
-    link = f'<a class="{{}}" href="{escape(b["link"]["url"])}">{escape(b["link"]["text"])}</a>'
+    unit = b.get("unit", "chapters")
+    titles = b["chapters"] or [x["title"] for x in b["notes"]]
+    n, total = len(b["notes"]), len(titles)
+    by_number = {x["number"]: x for x in b["notes"]}
+    href = lambda x: f'../notes/{b["slug"]}/{x["file"]}'
+    link = f'<a class="out" href="{escape(b["link"]["url"])}">{escape(b["link"]["text"])}</a>'
+    start = f'<a class="ta-btn" data-next="{b["slug"]}" href="{href(b["notes"][0])}">Start with {unit[:-1]} {b["notes"][0]["number"]}</a>' if n else ""
     facts = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in b["details"].items())
-    if not b["chapters"]:
-        start = f'<a class="ta-btn" data-next="{b["slug"]}" href="../notes/{b["slug"]}/{b["notes"][0]["file"]}">Start with note {b["notes"][0]["number"]}</a>{link.format("out")}'
-        head = (f'<h2>On the menu</h2>\n  <p data-count="{b["slug"]}" data-total="{n}" data-none="{n} notes, none read yet." '
-                f'data-some="read." data-all="All {n} read.">{n} notes, none read yet.</p>')
-        rows = "\n".join(
-            f'<li data-note="{b["slug"]}#{x["number"]}"><a href="../notes/{b["slug"]}/{x["file"]}"><b>{x["number"]}</b>'
-            f'<div><strong>{escape(x["title"])}</strong><span>{escape(x["summary"])}</span><em></em></div>{picture(b, x, "../")}</a></li>' for x in b["notes"])
-        desc = f"A page for one book: its publication details and {n} interactive study notes in order, set like a coffee house menu. Notes already read are marked."
-    else:
-        # Notes are numbered by chapter. Chapters without a note yet are listed but not linked.
-        start = link.format("out")
-        if n:
-            x = b["notes"][0]
-            start = f'<a class="ta-btn" href="../notes/{b["slug"]}/{x["file"]}">Open the note on {escape(x["title"])}</a>' + start
-        head = f"<h2>In the book</h2>\n  <p>{len(b['chapters'])} {b.get('unit', 'chapters')}, {'each with a note' if n == len(b['chapters']) else f'{n} with a note so far'}.</p>"
-        by_number, rows = {x["number"]: x for x in b["notes"]}, ""
-        for i, t in enumerate(b["chapters"], 1):
-            x = by_number.get(i)
-            rows += (f'<li data-note="{b["slug"]}#{i}"><a href="../notes/{b["slug"]}/{x["file"]}"><b>{i}</b><div><strong>{escape(t)}</strong>'
-                     f'<span>{escape(x["summary"])}</span><em></em></div>{picture(b, x, "../")}</a></li>\n' if x
-                     else f'<li class="soon"><div class="ch"><b>{i}</b><strong>{escape(t)}</strong>{picture(b, {"number": i}, "../")}</div></li>\n')
-        desc = "A page for one book: its publication details and chapter list, set like a coffee house menu."
+    one, many, change = scenes.SCENES[b["scene"]][1:]
+    home = scenes.draw(b["scene"], [(i, escape(f"{i}. {t}"), href(by_number[i]) if i in by_number else None, f'{b["slug"]}#{i}') for i, t in enumerate(titles, 1)], escape(b["title"]))
+    idle = f"{total} {many}, one for each {unit[:-1]}. Finish a note and {change}."
+    rows = ""
+    for i, t in enumerate(titles, 1):
+        x = by_number.get(i)
+        rows += (f'<li data-note="{b["slug"]}#{i}"><a href="{href(x)}"><b>{i}</b><div><strong>{escape(t)}</strong>'
+                 f'<span>{escape(x["summary"])}</span><em></em></div>{picture(b, x, "../")}</a></li>\n' if x
+                 else f'<li class="soon"><div class="ch"><b>{i}</b><strong>{escape(t)}</strong></div></li>\n')
     return page(b["title"], f"""<main>
 <section class="sky scene {b['cover']['colour']}">
   <nav class="ta-bar" aria-label="Site"><a href="../index.html">Tele Academy</a></nav>
@@ -189,19 +183,21 @@ def book_page(b):
       <h1>{escape(b['title'])}</h1>
       {'<p>' + escape(b['subtitle']) + '</p>' if b.get('subtitle') else ''}
       <p>{escape(b['author'])}. {escape(b['edition'])}.</p>
-      <div class="go">{start}</div>
+      <div class="go">{start}{link}</div>
+      <p class="lit" data-count="{b['slug']}" data-total="{total}" data-none="{idle}" data-some="{unit} read." data-all="All {total} {unit} read.">{idle}</p>
     </div>
-    {b['art']}
+    {home}
   </div></div>
 </section>
 <section class="facts"><dl class="wrap">{facts}</dl></section>
 <section class="menu band ta-paper"><div class="wrap">
-  {head}
+  <h2>In the book</h2>
+  <p>{total} {unit}, {'each with a note' if n == total else f'{n} with a note so far'}.</p>
   <ol>
 {rows}
   </ol>
 </div></section>
-</main>""", "../", desc)
+</main>""", "../", f"The home screen of one book: a drawing with {total} {many}, each opening an interactive study note and changing once it is read, above the full list of {unit}.")
 
 
 def note_page(b, i):
@@ -233,7 +229,7 @@ def note_page(b, i):
     else:
         turn += f'<a href="../../books/{b["slug"]}.html"><span>{"That was the last one" if i else "Done for now"}</span>Back to the book</a>'
     end = f"""<div class="ta-end">
-  <div class="ta-stamp"><button class="ta-btn" id="ta-stamp" type="button" data-book="{b['slug']}" data-n="{x['number']}"{" data-window" if b["on_tree"] else ""}>Mark as read</button><p id="ta-stamped" aria-live="polite"></p></div>
+  <div class="ta-stamp"><button class="ta-btn" id="ta-stamp" type="button" data-book="{b['slug']}" data-n="{x['number']}" data-change="{scenes.SCENES[b['scene']][3]}">Mark as read</button><p id="ta-stamped" aria-live="polite"></p></div>
   <nav class="ta-turn" aria-label="Notes">{turn}</nav>
 </div>
 <div class="ta-floor"></div>
@@ -248,12 +244,9 @@ def main():
         d = json.loads(f.read_text(encoding="utf-8"))
         books.append({**d["book"], "notes": d["notes"], "chapters": d.get("chapters", []), "slug": f.parent.name,
                       "art": (f.parent / "art.svg").read_text(encoding="utf-8").strip()})
-    books.sort(key=lambda b: b.get("shelf", 99))  # left to right on the shelf; the first book gets the tree
+    books.sort(key=lambda b: b.get("shelf", 99))  # left to right on the shelf
     if not books:
         raise SystemExit("no books found in notes/")
-    first = next(b for b in books if b["notes"])
-    for b in books:
-        b["on_tree"] = b is first
     pages = {"index.html": library(books)}
     for b in books:
         pages[f"books/{b['slug']}.html"] = book_page(b)

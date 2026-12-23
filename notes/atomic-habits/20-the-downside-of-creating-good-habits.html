@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Downside of Creating Good Habits</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one small model, then the reference cards. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Atomic Habits, chapter 20</p>
+  <h1>The Downside of Creating Good Habits</h1>
+  <p class="lede">Habits free up your attention. They also let small mistakes slip by unseen. The book ends by adding something on top of habit: time to look at what you are doing.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.tick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.out{display:grid;gap:8px;list-style:none;margin:0;padding:0}.out li{display:flex;justify-content:space-between;gap:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.out b{text-align:right;color:var(--ink)}.out .good{color:var(--liquid)}.out .bad{color:var(--lost)}
+.bars{display:grid;gap:12px;list-style:none;margin:0;padding:0}.bars div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.bars i{display:block;height:16px;margin-top:4px;border-radius:4px;background:linear-gradient(var(--liquid),var(--liquid)) 0/var(--w) 100% no-repeat var(--bg)}.bars i.bad{background-image:linear-gradient(var(--lost),var(--lost))}
+.dots{display:grid;gap:4px;max-width:420px}.dots i{aspect-ratio:1;border-radius:4px;background:var(--bg);border:1.5px solid var(--line)}.dots .g{background:var(--liquid);border-color:var(--liquid)}.dots .b{background:var(--lost);border-color:var(--lost)}.dots .m{background:var(--line)}
+.plot{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}.plot text{font:500 14px var(--body);fill:var(--muted)}
+@media(max-width:560px){.plot text{font-size:25px}}
+.sort{list-style:none;margin:0;padding:0;display:grid;gap:12px}.sort li{background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:10px}.sort div{display:flex;flex-wrap:wrap;gap:8px}
+.sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
+.sort small{font-size:.94rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Good enough, or still improving?</h2>
+  <p>You have done the same task for two years. Choose whether you ever stop to look at how you do it.</p>
+  <span class="tag">A sketch, with made-up numbers</span>
+  <fieldset class="pick">
+    <legend>How often do you review it?</legend>
+    <label><input type="radio" name="r" id="r-0" value="0" checked><span>Never</span></label>
+    <label><input type="radio" name="r" id="r-1" value="1"><span>Once a year</span></label>
+    <label><input type="radio" name="r" id="r-2" value="2"><span>Every month</span></label>
+  </fieldset>
+  <label class="tick"><input type="checkbox" id="d"><span>You also practise one weak spot on purpose</span></label>
+  <div id="view" style="display:grid;gap:12px"></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Habit plus attention</h2>
+  <dl class="rows">
+    <div><dt>Habit alone</dt><dd>Fast, easy and slowly out of date.</dd></div>
+    <div><dt>Attention alone</dt><dd>Exhausting. You cannot think hard about everything.</dd></div>
+    <div><dt>Both</dt><dd>Make one part automatic, then use the attention you saved on the next part.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Reviewing without drama</h2>
+  <dl class="rows">
+    <div><dt>A yearly look back</dt><dd>What went well? What did not? What did I learn?</dd></div>
+    <div><dt>A check on your values</dt><dd>Clear also does one midway through the year. Am I living the way I said I would?</dd></div>
+    <div><dt>Hold your identity lightly</dt><dd>"I am a developer" can vanish with a job. "I am someone who builds useful things" moves with you.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Put the review in the calendar.</strong> It will not happen by itself, which is rather the point.</span></li>
+    <li><b>2</b><span><strong>Compare with a year ago.</strong> Yesterday is too close to show anything.</span></li>
+    <li><b>3</b><span><strong>Ask what you would not start today.</strong> Then stop doing it.</span></li>
+    <li><b>4</b><span><strong>This applies to these notes.</strong> If you have finished the book, go back to chapter 1 and see what you read differently.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 20 of James Clear, <em>Atomic Habits</em> (2018). Drafted from general knowledge and not yet checked against the book. The example is invented to show one idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var F=function(s){var p=[],v=20,c=78;for(var i=0;i<24;i++){p.push(v);if(i<8)v+=6.5;else{var up=(s.r==='2'?1.1:s.r==='1'&&i%12===0?6:0)*(s.d?1.6:1);v+=up-.55}v=Math.min(100,v)}var e=Math.round(p[23]);
+return {plot:{l:[{p:p,b:s.r==='0'}],max:100,x:['Month 1','Month 24'],alt:'Skill peaks at about '+Math.round(Math.max.apply(null,p))+' and ends at '+e},rows:[['At its best','about '+Math.round(Math.max.apply(null,p))],['After two years',(e>70?'+':'-')+e]],v:s.r==='0'?'It became easy in month eight. Since then it has slipped a little each month, and it felt fine the whole time.'+(s.d?' You meant to practise the weak spot, but you never looked, so you never found it.':''):s.r==='1'?'A yearly look catches the big things. The small slips happen in between.':s.d?'Habit does the routine and review finds the next weak spot. Together they keep climbing.':'You notice slips early and hold your level, with a little to spare.'}};
+  function st(){var s={};document.querySelectorAll('.card input').forEach(function(e){if(e.type==='radio'){if(e.checked)s[e.name]=e.value}else s[e.id]=e.type==='checkbox'?e.checked:+e.value});return s}
+  function render(){var s=st(),o=F(s),h='';
+    document.querySelectorAll('[data-of]').forEach(function(e){e.textContent=s[e.dataset.of]});
+    if(o.plot){var P=o.plot,m=P.max||Math.max.apply(null,[].concat.apply([],P.l.map(function(l){return l.p})))*1.08||1;
+      h+='<svg class="plot" viewBox="0 0 560 256" role="img" aria-label="'+P.alt+'"><path d="M30 215H545" stroke="var(--ink)" stroke-width="2"/>'+P.l.map(function(l){return '<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="'+(l.b?'var(--lost)':'var(--liquid)')+'"'+(l.d?' stroke-dasharray="3 11"':'')+' d="'+l.p.map(function(v,i){return (i?'L':'M')+(34+i/(l.p.length-1)*506).toFixed(1)+' '+(215-Math.min(v,m)/m*195).toFixed(1)}).join('')+'"/>'}).join('')+'<text x="30" y="243">'+P.x[0]+'</text><text x="545" y="243" text-anchor="end">'+P.x[1]+'</text></svg>'}
+    if(o.dots)h+='<div class="dots" role="img" aria-label="'+o.dots.alt+'" style="grid-template-columns:repeat('+o.dots.c+',minmax(0,1fr))">'+o.dots.a.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('')+'</div>';
+    if(o.bars)h+='<ul class="bars">'+o.bars.map(function(b){return '<li><div><span>'+b[0]+'</span><b>'+(b[2]===undefined?Math.round(b[1])+'%':b[2])+'</b></div><i'+(b[3]?' class="bad"':'')+' style="--w:'+Math.max(0,Math.min(100,b[1]))+'%"></i></li>'}).join('')+'</ul>';
+    if(o.rows)h+='<ul class="out">'+o.rows.map(function(r){var c=r[1][0],k=c==='+'?'good':c==='-'?'bad':'';return '<li><span>'+r[0]+'</span><b class="'+k+'">'+(k||c==='~'?r[1].slice(1):r[1])+'</b></li>'}).join('')+'</ul>';
+    $('view').innerHTML=h;$('verdict').textContent=o.v}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

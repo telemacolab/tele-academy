@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Play the Perfect Courtier</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one small model, then the reference cards. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">The 48 Laws of Power, law 24</p>
+  <h1>Play the Perfect Courtier</h1>
+  <p class="lede">Greene borrows the rules of royal courts: be polite, never boast, never be the bearer of bad news. Some of it is ordinary courtesy. Some of it would make you useless.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.out{display:grid;gap:8px;list-style:none;margin:0;padding:0}.out li{display:flex;justify-content:space-between;gap:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.out b{text-align:right;color:var(--ink)}.out .good{color:var(--liquid)}.out .bad{color:var(--lost)}
+.bars{display:grid;gap:12px;list-style:none;margin:0;padding:0}.bars div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.bars i{display:block;height:16px;margin-top:4px;border-radius:4px;background:linear-gradient(var(--liquid),var(--liquid)) 0/var(--w) 100% no-repeat var(--bg)}.bars i.bad{background-image:linear-gradient(var(--lost),var(--lost))}
+.dots{display:grid;gap:4px;max-width:420px}.dots i{aspect-ratio:1;border-radius:4px;background:var(--bg);border:1.5px solid var(--line)}.dots .g{background:var(--liquid);border-color:var(--liquid)}.dots .b{background:var(--lost);border-color:var(--lost)}.dots .m{background:var(--line)}
+.plot{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}.plot text{font:500 14px var(--body);fill:var(--muted)}
+@media(max-width:560px){.plot text{font-size:25px}}
+.sort{list-style:none;margin:0;padding:0;display:grid;gap:12px}.sort li{background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:10px}.sort div{display:flex;flex-wrap:wrap;gap:8px}
+.sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
+.sort small{font-size:.94rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Courtesy or cowardice?</h2>
+  <p>Sort these old rules for a modern office.</p>
+  <span class="tag">Example situation, simplified</span>
+  <ul class="sort" id="sort"></ul>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sD"></b><span>Answered</span></div>
+    <div class="stat"><b class="num" id="sR"></b><span>Matched our answer</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Three ways to read it</h2>
+  <dl class="rows">
+    <div><dt>What it claims</dt><dd>In any court, success goes to those who please gracefully and never seem to try.</dd></div>
+    <div><dt>How to spot it used on you</dt><dd>Colleagues who are charming upwards and unpleasant downwards. Watch how they treat the newest person.</dd></div>
+    <div><dt>The version worth keeping</dt><dd>Be polite, notice people, and make others comfortable.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Where the law goes wrong</h2>
+  <dl class="rows">
+    <div><dt>Pleasing upwards is not the job</dt><dd>The work and the people it serves come first.</dd></div>
+    <div><dt>It rewards a fake room</dt><dd>If everyone is a courtier, the one in charge is the last to know.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Learn the local customs.</strong> At a new client, watch for a week before you suggest changes.</span></li>
+    <li><b>2</b><span><strong>Bring bad news with a next step.</strong> "This broke, and here is what I am doing."</span></li>
+    <li><b>3</b><span><strong>Be equally polite to everybody.</strong> The person at reception often knows more than the director.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to law 24 of Robert Greene, <em>The 48 Laws of Power</em> (1998). Drafted from general knowledge and not yet checked against the book. The situation is invented, and real people are less predictable than this.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  var C=["Keep it", "Drop it"],I=[["Do not boast about how hard you worked.", 0, "Show the result. People can guess at the hours."], ["Never bring bad news.", 1, "It kept people alive at court. In a project it is how small faults become disasters."], ["Change your style to suit the person.", 0, "Speaking so that others understand is a kindness, if you still say the same things."], ["Never criticise those above you directly.", 1, "Not in front of a crowd. In private, clearly, yes."], ["Be careful with jokes about how people look.", 0, "Good advice then and now."], ["Flatter, but subtly.", 1, "If it is true, say it plainly. If it is not, leave it out."]],A={};
+  $('sort').innerHTML=I.map(function(x,i){return '<li><p id="q'+i+'">'+x[0]+'</p><div role="group" aria-labelledby="q'+i+'">'+C.map(function(c,j){return '<button type="button" data-i="'+i+'" data-j="'+j+'" aria-pressed="false">'+c+'</button>'}).join('')+'</div><small id="w'+i+'" aria-live="polite"></small></li>'}).join('');
+  function say(){var k=Object.keys(A),r=k.filter(function(i){return A[i]===I[i][1]}).length;$('sD').textContent=k.length+' of '+I.length;$('sR').textContent=r;
+    $('verdict').textContent=k.length<I.length?"Pick an answer for each one. The reason appears underneath.":"Keep the courtesy and drop the fear. A good colleague is easy to be with and still tells you the truth."}
+  $('sort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i,j=+b.dataset.j,ok=I[i][1]===j;A[i]=j;
+    b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);x.className=x===b&&!ok?'no':''});$('w'+i).textContent=(ok?'Yes. ':'Not quite. ')+I[i][2];say()});
+  say();
+})();
+</script>
+</body>
+</html>

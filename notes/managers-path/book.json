@@ -1,5 +1,6 @@
 {
   "book": {
+    "scene": "road",
     "title": "The Manager's Path",
     "author": "Camille Fournier",
     "edition": "First edition, 2017",
@@ -41,6 +42,62 @@
       "summary": "What to expect from a manager, and what to bring yourself.",
       "file": "01-management-101.html",
       "picture": "Two people talking across a small table with a cup each."
+    },
+    {
+      "number": 2,
+      "title": "Mentoring",
+      "summary": "Your first practice at leading, with one person.",
+      "file": "02-mentoring.html",
+      "picture": "A mentor and a newer colleague looking at one screen together."
+    },
+    {
+      "number": 3,
+      "title": "Tech Lead",
+      "summary": "You are still an engineer, but the project is now your problem.",
+      "file": "03-tech-lead.html",
+      "picture": "A person juggling a gear, a calendar and a speech bubble."
+    },
+    {
+      "number": 4,
+      "title": "Managing People",
+      "summary": "A few regular habits matter more than one brilliant talk.",
+      "file": "04-managing-people.html",
+      "picture": "Two chairs facing each other beside a calendar with ticks."
+    },
+    {
+      "number": 5,
+      "title": "Managing a Team",
+      "summary": "Ship often, argue well, and protect the time to do both.",
+      "file": "05-managing-a-team.html",
+      "picture": "Four people pushing a loaded cart together."
+    },
+    {
+      "number": 6,
+      "title": "Managing Multiple Teams",
+      "summary": "Your calendar is now your main tool. Look at what is on it.",
+      "file": "06-managing-multiple-teams.html",
+      "picture": "A person at a desk with three clocks and a big calendar."
+    },
+    {
+      "number": 7,
+      "title": "Managing Managers",
+      "summary": "You now hear about problems second-hand. Go and listen.",
+      "file": "07-managing-managers.html",
+      "picture": "A manager on a stair above two managers, each with a small team."
+    },
+    {
+      "number": 8,
+      "title": "The Big Leagues",
+      "summary": "Decide with half the facts, and explain it so people can act.",
+      "file": "08-the-big-leagues.html",
+      "picture": "A person at a large round table with a map and a compass."
+    },
+    {
+      "number": 9,
+      "title": "Bootstrapping Culture",
+      "summary": "Add a rule when the lack of one starts to hurt.",
+      "file": "09-bootstrapping-culture.html",
+      "picture": "Builders adding a floor to a house that people already live in."
     }
   ]
 }

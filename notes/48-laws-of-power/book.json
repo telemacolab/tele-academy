@@ -1,5 +1,6 @@
 {
   "book": {
+    "scene": "board",
     "title": "The 48 Laws of Power",
     "author": "Robert Greene",
     "edition": "Paperback edition, 2000",
@@ -80,6 +81,335 @@
       "summary": "Being right in public can cost you. Know when, and why.",
       "file": "01-never-outshine-the-master.html",
       "picture": "A small person holding a very bright lamp beside a frowning king."
+    },
+    {
+      "number": 2,
+      "title": "Never Put Too Much Trust in Friends, Learn How to Use Enemies",
+      "summary": "Friendship is not a job interview. Neither is an old quarrel.",
+      "file": "02-never-put-too-much-trust-in-friends-learn-how-to.html",
+      "picture": "A person choosing between a smiling friend and a frowning rival, each holding a key."
+    },
+    {
+      "number": 3,
+      "title": "Conceal Your Intentions",
+      "summary": "Privacy is fair. A false trail is not.",
+      "file": "03-conceal-your-intentions.html",
+      "picture": "A person behind a curtain with a small lamp showing their outline."
+    },
+    {
+      "number": 4,
+      "title": "Always Say Less Than Necessary",
+      "summary": "Say the thing, then stop.",
+      "file": "04-always-say-less-than-necessary.html",
+      "picture": "A person with a finger to their lips beside a very small speech bubble."
+    },
+    {
+      "number": 5,
+      "title": "So Much Depends on Reputation",
+      "summary": "It arrives before you do. Look after it by deserving it.",
+      "file": "05-so-much-depends-on-reputation.html",
+      "picture": "A long shadow walking ahead of a small person."
+    },
+    {
+      "number": 6,
+      "title": "Court Attention at All Cost",
+      "summary": "Being seen matters. \"At all cost\" is where it goes wrong.",
+      "file": "06-court-attention-at-all-cost.html",
+      "picture": "A person under a spotlight juggling, with an open toolbox in the dark behind."
+    },
+    {
+      "number": 7,
+      "title": "Get Others to Do the Work, but Always Take the Credit",
+      "summary": "Share the work, and share the credit too.",
+      "file": "07-get-others-to-do-the-work-but-always-take-the-cr.html",
+      "picture": "One person on a podium holding a trophy while three others hold the podium up."
+    },
+    {
+      "number": 8,
+      "title": "Make Other People Come to You",
+      "summary": "Choose the ground, and make it worth the walk.",
+      "file": "08-make-other-people-come-to-you.html",
+      "picture": "A person at a small table with a lamp, others walking towards it."
+    },
+    {
+      "number": 9,
+      "title": "Win Through Your Actions, Never Through Argument",
+      "summary": "Show it. A working example ends most debates.",
+      "file": "09-win-through-your-actions-never-through-argument.html",
+      "picture": "Two people at a table, one talking, one placing a small working model."
+    },
+    {
+      "number": 10,
+      "title": "Avoid the Unhappy and Unlucky",
+      "summary": "Moods spread. So does kindness.",
+      "file": "10-avoid-the-unhappy-and-unlucky.html",
+      "picture": "A person under a small rain cloud and another offering an umbrella."
+    },
+    {
+      "number": 11,
+      "title": "Learn to Keep People Dependent on You",
+      "summary": "Be worth keeping, not impossible to replace.",
+      "file": "11-learn-to-keep-people-dependent-on-you.html",
+      "picture": "A person holding the only key to a door with a queue behind."
+    },
+    {
+      "number": 12,
+      "title": "Use Selective Honesty and Generosity",
+      "summary": "One honest act can open a door. Look at what comes through it.",
+      "file": "12-use-selective-honesty-and-generosity.html",
+      "picture": "A gift box with a string leading off the page."
+    },
+    {
+      "number": 13,
+      "title": "When Asking for Help, Appeal to Self-Interest",
+      "summary": "Say what is in it for them, and mean it.",
+      "file": "13-when-asking-for-help-appeal-to-self-interest.html",
+      "picture": "A person handing over a plan with two arrows pointing to both people."
+    },
+    {
+      "number": 14,
+      "title": "Pose as a Friend, Work as a Spy",
+      "summary": "Be curious in the open.",
+      "file": "14-pose-as-a-friend-work-as-a-spy.html",
+      "picture": "A friendly face with a small notebook behind its back."
+    },
+    {
+      "number": 15,
+      "title": "Crush Your Enemy Totally",
+      "summary": "Finish the matter, not the person.",
+      "file": "15-crush-your-enemy-totally.html",
+      "picture": "A broken bridge between two cliffs, one side with a builder holding planks."
+    },
+    {
+      "number": 16,
+      "title": "Use Absence to Increase Respect and Honor",
+      "summary": "Be there, then leave room to be missed.",
+      "file": "16-use-absence-to-increase-respect-and-honor.html",
+      "picture": "An empty chair with a warm light on it."
+    },
+    {
+      "number": 17,
+      "title": "Cultivate an Air of Unpredictability",
+      "summary": "Surprise them with ideas, not with moods.",
+      "file": "17-cultivate-an-air-of-unpredictability.html",
+      "picture": "A weather vane spinning in several directions at once."
+    },
+    {
+      "number": 18,
+      "title": "Do Not Build Fortresses to Protect Yourself",
+      "summary": "Walls keep out trouble, and news.",
+      "file": "18-do-not-build-fortresses-to-protect-yourself.html",
+      "picture": "A tower with one small window and a path leading away to a busy town."
+    },
+    {
+      "number": 19,
+      "title": "Know Who You're Dealing With",
+      "summary": "The same words land differently on different people.",
+      "file": "19-know-who-youre-dealing-with.html",
+      "picture": "Four different masks on a wall above one person thinking."
+    },
+    {
+      "number": 20,
+      "title": "Do Not Commit to Anyone",
+      "summary": "Keep an open mind, then make up your mind.",
+      "file": "20-do-not-commit-to-anyone.html",
+      "picture": "A person standing at a crossing with three paths."
+    },
+    {
+      "number": 21,
+      "title": "Play a Sucker to Catch a Sucker, Seem Dumber Than Your Mark",
+      "summary": "Say \"I don't know\". Do not pretend it.",
+      "file": "21-play-a-sucker-to-catch-a-sucker-seem-dumber-than.html",
+      "picture": "A person in a plain hat asking a question to someone with a very tall hat."
+    },
+    {
+      "number": 22,
+      "title": "Use the Surrender Tactic: Transform Weakness into Power",
+      "summary": "Sometimes stepping back is the strongest move you have.",
+      "file": "22-use-the-surrender-tactic-transform-weakness-into.html",
+      "picture": "A reed bending in the wind beside a snapped tree."
+    },
+    {
+      "number": 23,
+      "title": "Concentrate Your Forces",
+      "summary": "One deep well gives more water than ten shallow holes.",
+      "file": "23-concentrate-your-forces.html",
+      "picture": "One deep well with water beside several shallow dry holes."
+    },
+    {
+      "number": 24,
+      "title": "Play the Perfect Courtier",
+      "summary": "Good manners at work, without losing yourself.",
+      "file": "24-play-the-perfect-courtier.html",
+      "picture": "A person balancing a tray of teacups on a polished floor."
+    },
+    {
+      "number": 25,
+      "title": "Re-Create Yourself",
+      "summary": "You are allowed to outgrow the role people gave you.",
+      "file": "25-re-create-yourself.html",
+      "picture": "A person painting a new version of their own portrait."
+    },
+    {
+      "number": 26,
+      "title": "Keep Your Hands Clean",
+      "summary": "If it was your decision, say so.",
+      "file": "26-keep-your-hands-clean.html",
+      "picture": "Two hands being washed in a basin while a third person holds a muddy bucket."
+    },
+    {
+      "number": 27,
+      "title": "Play on People's Need to Believe",
+      "summary": "Learn how a cult-like following is built, so you can walk past one.",
+      "file": "27-play-on-peoples-need-to-believe.html",
+      "picture": "A person on a crate with a megaphone and a crowd holding glowing stars."
+    },
+    {
+      "number": 28,
+      "title": "Enter Action with Boldness",
+      "summary": "If you are going to do it, do it as if you mean it.",
+      "file": "28-enter-action-with-boldness.html",
+      "picture": "A person leaping across a gap with arms wide."
+    },
+    {
+      "number": 29,
+      "title": "Plan All the Way to the End",
+      "summary": "Know what finished looks like before you begin.",
+      "file": "29-plan-all-the-way-to-the-end.html",
+      "picture": "A path of dominoes leading to a bell at the far end."
+    },
+    {
+      "number": 30,
+      "title": "Make Your Accomplishments Seem Effortless",
+      "summary": "Grace is nice. Hiding the work helps nobody learn.",
+      "file": "30-make-your-accomplishments-seem-effortless.html",
+      "picture": "A swan gliding on water with busy feet below the surface."
+    },
+    {
+      "number": 31,
+      "title": "Control the Options",
+      "summary": "Who wrote the list? That person has already half decided.",
+      "file": "31-control-the-options.html",
+      "picture": "A hand offering three cards, two of them identical."
+    },
+    {
+      "number": 32,
+      "title": "Play to People's Fantasies",
+      "summary": "A pleasant story sells. Someone still has to live in it.",
+      "file": "32-play-to-peoples-fantasies.html",
+      "picture": "A person selling a painted window view of a sunny beach on a brick wall."
+    },
+    {
+      "number": 33,
+      "title": "Discover Each Man's Thumbscrew",
+      "summary": "Everyone has a soft spot. Know your own first.",
+      "file": "33-discover-each-mans-thumbscrew.html",
+      "picture": "A suit of armour with one small glowing gap."
+    },
+    {
+      "number": 34,
+      "title": "Be Royal in Your Own Fashion: Act Like a King to Be Treated Like One",
+      "summary": "Carry yourself as someone worth listening to. Treat others the same way.",
+      "file": "34-be-royal-in-your-own-fashion-act-like-a-king-to.html",
+      "picture": "A person in ordinary clothes standing tall with a paper crown."
+    },
+    {
+      "number": 35,
+      "title": "Master the Art of Timing",
+      "summary": "The right idea on the wrong day is the wrong idea.",
+      "file": "35-master-the-art-of-timing.html",
+      "picture": "A surfer watching waves with a large clock as the sun."
+    },
+    {
+      "number": 36,
+      "title": "Disdain Things You Cannot Have: Ignoring Them Is the Best Revenge",
+      "summary": "Not every insult needs a reply.",
+      "file": "36-disdain-things-you-cannot-have-ignoring-them-is.html",
+      "picture": "A person watering a plant while a small figure shouts through a megaphone."
+    },
+    {
+      "number": 37,
+      "title": "Create Compelling Spectacles",
+      "summary": "People remember what they saw.",
+      "file": "37-create-compelling-spectacles.html",
+      "picture": "A stage with a curtain opening on a simple glowing cube."
+    },
+    {
+      "number": 38,
+      "title": "Think as You Like but Behave Like Others",
+      "summary": "Fit in on small things so that you can stand out on one.",
+      "file": "38-think-as-you-like-but-behave-like-others.html",
+      "picture": "A crowd in identical coats with one person showing a bright lining."
+    },
+    {
+      "number": 39,
+      "title": "Stir Up Waters to Catch Fish",
+      "summary": "If someone wants you angry, that is a good reason to wait.",
+      "file": "39-stir-up-waters-to-catch-fish.html",
+      "picture": "A calm person fishing while another splashes in the water."
+    },
+    {
+      "number": 40,
+      "title": "Despise the Free Lunch",
+      "summary": "Free things have a price. It is just written somewhere else.",
+      "file": "40-despise-the-free-lunch.html",
+      "picture": "A sandwich with a price tag hidden underneath the plate."
+    },
+    {
+      "number": 41,
+      "title": "Avoid Stepping into a Great Man's Shoes",
+      "summary": "Taking over from a legend? Do not do an impression.",
+      "file": "41-avoid-stepping-into-a-great-mans-shoes.html",
+      "picture": "Small feet standing beside a giant pair of boots."
+    },
+    {
+      "number": 42,
+      "title": "Strike the Shepherd and the Sheep Will Scatter",
+      "summary": "Trouble often has one source. So does energy.",
+      "file": "42-strike-the-shepherd-and-the-sheep-will-scatter.html",
+      "picture": "A shepherd on a hill with sheep, and a wolf looking at the shepherd."
+    },
+    {
+      "number": 43,
+      "title": "Work on the Hearts and Minds of Others",
+      "summary": "People will carry a heavy load for someone who asked how they are.",
+      "file": "43-work-on-the-hearts-and-minds-of-others.html",
+      "picture": "A person listening to another with a warm light between their chests."
+    },
+    {
+      "number": 44,
+      "title": "Disarm and Infuriate with the Mirror Effect",
+      "summary": "Reflecting someone back can calm them or enrage them. It depends on why you do it.",
+      "file": "44-disarm-and-infuriate-with-the-mirror-effect.html",
+      "picture": "Two people face to face with a mirror frame between them."
+    },
+    {
+      "number": 45,
+      "title": "Preach the Need for Change, but Never Reform Too Much at Once",
+      "summary": "People like the idea of change more than a changed Monday.",
+      "file": "45-preach-the-need-for-change-but-never-reform-too.html",
+      "picture": "A person swapping one brick at a time in a wall that people live behind."
+    },
+    {
+      "number": 46,
+      "title": "Never Appear Too Perfect",
+      "summary": "People trust someone who can laugh at their own mistakes.",
+      "file": "46-never-appear-too-perfect.html",
+      "picture": "A polished vase with one repaired golden crack."
+    },
+    {
+      "number": 47,
+      "title": "Do Not Go Past the Mark You Aimed For; in Victory, Learn When to Stop",
+      "summary": "You got what you came for. Now stop.",
+      "file": "47-do-not-go-past-the-mark-you-aimed-for-in-victory.html",
+      "picture": "An archer beside a target with an arrow in the centre and a bag of unused arrows."
+    },
+    {
+      "number": 48,
+      "title": "Assume Formlessness",
+      "summary": "Hold your aims firmly and your plans loosely.",
+      "file": "48-assume-formlessness.html",
+      "picture": "Water taking the shape of three different glasses."
     }
   ]
 }

@@ -14,16 +14,25 @@
 .sky>.lake{position:absolute;left:0;right:0;bottom:0;height:12%;background:linear-gradient(#2d7471,#174a4d)}
 .tree{display:block;width:100%;max-width:690px;margin:0 auto;height:auto}
 .tree a circle{transition:fill .3s}
-.tree .hit{fill:transparent}
 .tree .frame{fill:#4a2818}
-.tree .pane{fill:#8f6a3c}
-.tree .bars{stroke:#4a2818;stroke-width:2.5}
+.tree .ring{fill:none;stroke:#ffcf6b;stroke-width:7}
 .tree .halo{fill:#ffcf6b;opacity:0}
-.tree a.on .pane{fill:#ffe08a}.tree a.on .halo{opacity:.42}
+.tree a.on .halo{opacity:.42}
+.tree text{font-family:var(--display);fill:#ffcf6b}
+.tree .red{fill:#b32d2a}.tree .teal{fill:#1f5f5e}.tree .amber{fill:#8f4a18}.tree .navy{fill:#27435c}.tree .olive{fill:#5d5a25}.tree .green{fill:#2c5c3f}.tree .plum{fill:#4f2338}
 .tree a:hover .frame,.tree a:focus-visible .frame{fill:#b32d2a}
-.tree a:hover .pane{fill:#ffe08a}
-.tree a:focus-visible{outline:none}
-.tree a:focus-visible .frame{stroke:#fff4dc;stroke-width:4}
+.tree a:focus-visible,.home a:focus-visible{outline:none}
+.tree a:focus-visible .frame{stroke:#fff4dc;stroke-width:5}
+
+/* A book's home screen: see scenes.py */
+.home text{font:400 23px var(--display);pointer-events:none}
+.home .lit,.home a.on .off{display:none}
+.home a.on .lit{display:inline}
+.home a.on text{fill:#29160f}
+.home .hit{fill:transparent}
+.home a:hover .hit{fill:#fff4dc;fill-opacity:.2}
+.home a:focus-visible .hit{stroke:#fff4dc;stroke-width:5}
+.home .wait{opacity:.6}
 
 /* The shelf */
 .shelf h2,.menu h2{font-size:clamp(1.9rem,4vw,2.7rem)}
@@ -92,12 +101,15 @@
 .scene:not(.teal) .ta-btn:hover{background:#ffdf98}
 .scene .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
 .scene .say{padding:20px 0 76px;align-self:center}
+.scene .lit{max-width:36ch}
 .scene svg{display:block;width:100%;height:auto;overflow:visible}
 .scene .say{position:relative;z-index:1}
-@media(max-width:760px){.scene .book{grid-template-columns:minmax(0,1fr)}.scene .say{padding:14px 0 6px}.scene svg{max-width:460px;margin:0 auto}}
+@media(max-width:760px){.scene .book{grid-template-columns:minmax(0,1fr)}.scene .say{padding:14px 0 6px}.scene svg{max-width:520px;margin:0 auto}}
 
 /* Note pictures on the menu */
 .menu li>:has(.ta-art){grid-template-columns:52px minmax(0,1fr) 132px}
 .menu .ta-art{display:block;width:100%;height:auto;border-radius:4px}
 @media(max-width:480px){.menu li>:has(.ta-art){grid-template-columns:44px minmax(0,1fr) 92px;gap:12px}.menu li>:has(.ta-art) b{width:44px;height:44px}}
 .menu .soon .ta-art{opacity:.55}
+html{scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

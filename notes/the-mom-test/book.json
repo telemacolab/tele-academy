@@ -1,5 +1,6 @@
 {
   "book": {
+    "scene": "bubbles",
     "title": "The Mom Test",
     "author": "Rob Fitzpatrick",
     "edition": "First edition, 2013",
@@ -40,6 +41,55 @@
       "summary": "Ask about their life. Leave your idea out of it.",
       "file": "01-the-mom-test.html",
       "picture": "A mother gives a big heart to a person holding a lightbulb."
+    },
+    {
+      "number": 2,
+      "title": "Avoiding Bad Data",
+      "summary": "Compliments, fluff and ideas all feel like evidence. None of them is.",
+      "file": "02-avoiding-bad-data.html",
+      "picture": "A person sieving hearts and clouds to find a few solid coins."
+    },
+    {
+      "number": 3,
+      "title": "Asking Important Questions",
+      "summary": "If no answer could upset you, you are asking the wrong thing.",
+      "file": "03-asking-important-questions.html",
+      "picture": "A person opening a small door with a monster shadow behind it."
+    },
+    {
+      "number": 4,
+      "title": "Keeping It Casual",
+      "summary": "You can learn more in five minutes at a counter than in an hour in a meeting room.",
+      "file": "04-keeping-it-casual.html",
+      "picture": "Two people chatting at a coffee counter."
+    },
+    {
+      "number": 5,
+      "title": "Commitment and Advancement",
+      "summary": "A good meeting ends with them giving something up.",
+      "file": "05-commitment-and-advancement.html",
+      "picture": "A person placing a large coin on a shop counter."
+    },
+    {
+      "number": 6,
+      "title": "Finding Conversations",
+      "summary": "Cold messages are a way to start, so that you can stop sending them.",
+      "file": "06-finding-conversations.html",
+      "picture": "A person fishing in a small pond full of speech bubbles."
+    },
+    {
+      "number": 7,
+      "title": "Choosing Your Customers",
+      "summary": "If everyone is your customer, their answers will not add up.",
+      "file": "07-choosing-your-customers.html",
+      "picture": "A target with three rings and one person in the centre."
+    },
+    {
+      "number": 8,
+      "title": "Running the Process",
+      "summary": "Prepare together, take notes, and share what you heard.",
+      "file": "08-running-the-process.html",
+      "picture": "A team around a wall of sticky notes sorting them into columns."
     }
   ]
 }

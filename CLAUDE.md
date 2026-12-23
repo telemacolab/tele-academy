@@ -42,7 +42,9 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   Keep every link relative, because the site lives under `/tele-academy/`.
 - Look: retro coffee house inside a library tree (a nod to the Library of Ohara; no
   artwork or characters from it). One fixed palette, no light and dark switch.
-- Each tree window is one note. Marking a note as read lights its window. Marks live in the
+- Each window in the front page tree is one book; its ring fills as notes are read. Each book page
+  has its own home scene, drawn by `scenes.py` and chosen by `scene` in `book.json`, with one spot per
+  chapter that lights up when its note is read. A new book needs a scene there. Marks live in the
   browser's localStorage under `tele-academy:stamps`, so they do not follow the owner to
   another device and are lost if site data is cleared.
 - The owner has seven books, entered by hand in `notes/<book>/book.json`. The
@@ -52,17 +54,16 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   `red`, `teal`, `amber`, `navy`, `olive`, `green` or `plum`, each defined in `theme/site.css`.
   Do not use publishers' cover images or O'Reilly's animal.
 - A book can also have a picture per note: `art/NN.svg` (480 by 240), with its description in the
-  note's `picture` field in `book.json`. All 21 laws and all 14 DDIA chapters have one;
-  add the description when a chapter's note is written.
+  note's `picture` field in `book.json`. Every note has one, and
+  the drawing must match the description.
 - A book with `chapters` lists them all and links the ones that have a note; note numbers
   are chapter numbers. DDIA (second edition) has a draft
   for all 14 chapters, written from general knowledge and not checked against the book.
-- `shelf` in `book.json` sets the order on the shelf. The first book gets the tree, so keep the
-  21 laws at 1. `unit` replaces the word "chapters" (48 Laws uses "laws"). `subtitle` is optional
+- `shelf` in `book.json` sets the order on the shelf. `unit` replaces the word "chapters" (48 Laws uses "laws"). `subtitle` is optional
   and is only for the book's real subtitle.
 - Five books are queued and not read yet: Developing the Leader Within You 2.0, The Manager's
-  Path, The Mom Test, Atomic Habits and The 48 Laws of Power. Each lists all its chapters and
-  has a draft note for the first one only. Notes for 48 Laws say what a law claims, how to spot
+  Path, The Mom Test, Atomic Habits and The 48 Laws of Power. All their
+  notes are drafted from general knowledge and not checked against the books. Notes for 48 Laws say what a law claims, how to spot
   it being used on you, and what is worth keeping; they do not coach manipulation.
 - The owner rereads with this, and other people may use it as a reading aid. Each
   visitor's read marks are their own. Notes should support reading the book, not replace it.
@@ -72,6 +73,7 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 ```
 CLAUDE.md                              this file
 build.py                               builds the site
+scenes.py                              draws each book's home screen
 theme/                                 shared styles, script and self-hosted fonts
 site/                                  build output
 notes/<book>/book.json                 details for each book, and its notes or chapters

@@ -4,7 +4,7 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 
 **[Open the live site](https://telemacolab.github.io/tele-academy/)**
 
-![The home page: a tree with 21 round windows above two shelves holding seven books](docs/home.png)
+![The home page: a tree with one round window for each book, above two shelves holding the same seven books](docs/home.png)
 
 ## What is in it
 
@@ -12,13 +12,15 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 |---|---|
 | *The 21 Irrefutable Laws of Leadership*, John C. Maxwell | 21 of 21 laws |
 | *Designing Data-Intensive Applications*, second edition, Martin Kleppmann and Chris Riccomini | 14 of 14 chapters |
-| *Developing the Leader Within You 2.0*, John C. Maxwell | 1 of 10 chapters |
-| *The Manager's Path*, Camille Fournier | 1 of 9 chapters |
-| *The Mom Test*, Rob Fitzpatrick | 1 of 8 chapters |
-| *Atomic Habits*, James Clear | 1 of 20 chapters |
-| *The 48 Laws of Power*, Robert Greene | 1 of 48 laws |
+| *Developing the Leader Within You 2.0*, John C. Maxwell | 10 of 10 chapters |
+| *The Manager's Path*, Camille Fournier | 9 of 9 chapters |
+| *The Mom Test*, Rob Fitzpatrick | 8 of 8 chapters |
+| *Atomic Habits*, James Clear | 20 of 20 chapters |
+| *The 48 Laws of Power*, Robert Greene | 48 of 48 laws |
 
-The last five are next on the reading list. Their opening notes are ready, and the rest are added as the reading gets there.
+The last five are next on the reading list, so their notes are waiting for when the reading gets there.
+
+Each book has its own home screen, drawn from its cover, where every chapter is something you light up by reading it: stairs for the 21 laws, jars for the data book, lanterns, a road, speech bubbles, plant pots and a game board.
 
 Every note has a working model you can change, not only text. A few to try:
 
@@ -43,6 +45,7 @@ Then open `site/index.html` in a browser. No server is needed.
 ## How it works
 
 - `build.py` uses only the Python standard library. It reads `notes/` and `theme/` and writes a static site to `site/`.
+- `scenes.py` draws each book's home screen. A book picks its scene by name in `book.json`.
 - Each note is one HTML file with its own model in plain JavaScript. The build adds the shared look, navigation and pictures, so notes can be written without thinking about the theme.
 - Book details and note lists live in `notes/<book>/book.json`. Adding a note means adding a file and one entry.
 - "Mark as read" is kept in the visitor's own browser. There are no accounts and no tracking.

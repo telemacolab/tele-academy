@@ -1,5 +1,6 @@
 {
   "book": {
+    "scene": "pots",
     "title": "Atomic Habits",
     "author": "James Clear",
     "edition": "First edition, 2018",
@@ -52,6 +53,139 @@
       "summary": "Tiny changes pile up. Most people stop before it shows.",
       "file": "01-surprising-power-of-atomic-habits.html",
       "picture": "A row of five pots, from a bare seed to a tall plant."
+    },
+    {
+      "number": 2,
+      "title": "How Your Habits Shape Your Identity (and Vice Versa)",
+      "summary": "Each time you do it, you vote for the kind of person you are.",
+      "file": "02-how-your-habits-shape-your-identity-and-vice-ver.html",
+      "picture": "A ballot box with small ticks turning into a portrait."
+    },
+    {
+      "number": 3,
+      "title": "How to Build Better Habits in 4 Simple Steps",
+      "summary": "Cue, craving, response, reward. Fix the step that is broken.",
+      "file": "03-how-to-build-better-habits-in-4-simple-steps.html",
+      "picture": "A loop of four stepping stones with an arrow going round."
+    },
+    {
+      "number": 4,
+      "title": "The Man Who Didn't Look Right",
+      "summary": "You cannot change a habit you have not noticed.",
+      "file": "04-the-man-who-didnt-look-right.html",
+      "picture": "A magnifying glass over a row of everyday objects."
+    },
+    {
+      "number": 5,
+      "title": "The Best Way to Start a New Habit",
+      "summary": "Say when and where. \"Soon\" is not a time.",
+      "file": "05-the-best-way-to-start-a-new-habit.html",
+      "picture": "A calendar square connected by a string to a kettle."
+    },
+    {
+      "number": 6,
+      "title": "Motivation Is Overrated; Environment Often Matters More",
+      "summary": "You pick what you can see. So move things.",
+      "file": "06-motivation-is-overrated-environment-often-matter.html",
+      "picture": "A kitchen counter with a big fruit bowl in front and a biscuit tin on a high shelf."
+    },
+    {
+      "number": 7,
+      "title": "The Secret to Self-Control",
+      "summary": "People with great self-control mostly avoid needing it.",
+      "file": "07-the-secret-to-self-control.html",
+      "picture": "A person closing a door on a glowing phone."
+    },
+    {
+      "number": 8,
+      "title": "How to Make a Habit Irresistible",
+      "summary": "Tie what you need to do to something you want to do.",
+      "file": "08-how-to-make-a-habit-irresistible.html",
+      "picture": "A gift ribbon joining a dumbbell and a pair of headphones."
+    },
+    {
+      "number": 9,
+      "title": "The Role of Family and Friends in Shaping Your Habits",
+      "summary": "Join a group where what you want to do is normal.",
+      "file": "09-the-role-of-family-and-friends-in-shaping-your-h.html",
+      "picture": "A person joining a group of runners."
+    },
+    {
+      "number": 10,
+      "title": "How to Find and Fix the Causes of Your Bad Habits",
+      "summary": "Every bad habit is solving something. Find out what.",
+      "file": "10-how-to-find-and-fix-the-causes-of-your-bad-habit.html",
+      "picture": "A tangled knot of string with a question mark in the middle."
+    },
+    {
+      "number": 11,
+      "title": "Walk Slowly, but Never Backward",
+      "summary": "Planning feels like progress. Doing it is progress.",
+      "file": "11-walk-slowly-but-never-backward.html",
+      "picture": "A tortoise passing a stack of maps and plans."
+    },
+    {
+      "number": 12,
+      "title": "The Law of Least Effort",
+      "summary": "Water runs downhill, and so do we. Dig the channel.",
+      "file": "12-the-law-of-least-effort.html",
+      "picture": "Water flowing downhill round a rock into a garden."
+    },
+    {
+      "number": 13,
+      "title": "How to Stop Procrastinating by Using the Two-Minute Rule",
+      "summary": "Make the first two minutes so easy that saying no feels silly.",
+      "file": "13-how-to-stop-procrastinating-by-using-the-two-min.html",
+      "picture": "An egg timer beside running shoes."
+    },
+    {
+      "number": 14,
+      "title": "How to Make Good Habits Inevitable and Bad Habits Impossible",
+      "summary": "Decide once, while you are thinking clearly.",
+      "file": "14-how-to-make-good-habits-inevitable-and-bad-habit.html",
+      "picture": "A piggy bank with a lock beside a machine that drops coins in."
+    },
+    {
+      "number": 15,
+      "title": "The Cardinal Rule of Behavior Change",
+      "summary": "What feels good now gets repeated. What pays later has to borrow some of that.",
+      "file": "15-the-cardinal-rule-of-behavior-change.html",
+      "picture": "A scale with a cake on one side and a tree sapling on the other."
+    },
+    {
+      "number": 16,
+      "title": "How to Stick with Good Habits Every Day",
+      "summary": "Missing once is an accident. Missing twice is the start of something.",
+      "file": "16-how-to-stick-with-good-habits-every-day.html",
+      "picture": "A wall calendar with a long chain of crosses and one gap."
+    },
+    {
+      "number": 17,
+      "title": "How an Accountability Partner Can Change Everything",
+      "summary": "Make the cost of skipping arrive today, from someone whose opinion you value.",
+      "file": "17-how-an-accountability-partner-can-change-everyth.html",
+      "picture": "Two people shaking hands over a signed paper."
+    },
+    {
+      "number": 18,
+      "title": "The Truth About Talent (When Genes Matter and When They Don't)",
+      "summary": "Choose the game that suits you, then work at it.",
+      "file": "18-the-truth-about-talent-when-genes-matter-and-whe.html",
+      "picture": "A tall swimmer and a short runner, each in their own lane."
+    },
+    {
+      "number": 19,
+      "title": "The Goldilocks Rule: How to Stay Motivated in Life and Work",
+      "summary": "Not too hard, not too easy, and then learn to like the boring days.",
+      "file": "19-the-goldilocks-rule-how-to-stay-motivated-in-lif.html",
+      "picture": "Three bowls of different sizes with one glowing."
+    },
+    {
+      "number": 20,
+      "title": "The Downside of Creating Good Habits",
+      "summary": "Once it is automatic, you stop noticing whether it is still good.",
+      "file": "20-the-downside-of-creating-good-habits.html",
+      "picture": "A person looking into a mirror with a notebook in hand."
     }
   ]
 }

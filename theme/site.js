@@ -20,17 +20,29 @@
       const total = +el.dataset.total, done = Object.keys(all[el.dataset.count] || {}).length;
       el.textContent = done === 0 ? el.dataset.none : done >= total ? el.dataset.all : `${done} of ${total} ${el.dataset.some}`;
     });
+    // Front page: a window lights once its book is started, and the ring fills as notes are read.
+    const shelf = [...document.querySelectorAll('[data-shelf]')];
+    let begun = 0;
+    shelf.forEach(el => {
+      const total = +el.dataset.total, done = Object.keys(all[el.dataset.shelf] || {}).length;
+      if (done) begun++;
+      el.classList.toggle('on', done > 0);
+      el.querySelector('.ring').setAttribute('stroke-dasharray', `${Math.min(100, done / total * 100)} 100`);
+      el.setAttribute('aria-label', el.dataset.label + (done ? `, ${done} of ${total} read` : ''));
+    });
+    const books = document.querySelector('[data-books]');
+    if (books) books.textContent = begun ? `${begun} of ${shelf.length} books started. The ring round a window shows how far you are.` : books.dataset.books;
     const next = document.querySelector('[data-next]');
     if (next) {
-      const done = all[next.dataset.next] || {}, rows = [...document.querySelectorAll('.menu li')];
+      const done = all[next.dataset.next] || {}, rows = [...document.querySelectorAll('.menu li[data-note]')];
       const row = rows.find(r => !done[r.dataset.note.split('#')[1]]);
-      if (row && Object.keys(done).length) { next.href = row.querySelector('a').getAttribute('href'); next.textContent = `Continue with note ${row.dataset.note.split('#')[1]}`; }
+      if (row && Object.keys(done).length) { next.href = row.querySelector('a').getAttribute('href'); next.textContent = `Continue with ${row.dataset.note.split('#')[1]}`; }
     }
     const btn = document.getElementById('ta-stamp');
     if (btn) {
-      const when = all[btn.dataset.book]?.[btn.dataset.n], tree = 'window' in btn.dataset;
+      const when = all[btn.dataset.book]?.[btn.dataset.n], change = btn.dataset.change;
       btn.textContent = when ? 'Mark as unread' : 'Mark as read';
-      document.getElementById('ta-stamped').textContent = when ? `Read ${pretty(when)}.${tree ? ' Its window in the tree is lit.' : ''}` : `Finished? Mark it${tree ? ', and its window lights up in the tree on the front page' : ' to see the date on the book page'}. Only this browser remembers it.`;
+      document.getElementById('ta-stamped').textContent = when ? `Read ${pretty(when)}.` : `Finished? Mark it, and ${change} on the book's page. Only this browser remembers it.`;
     }
   };
 

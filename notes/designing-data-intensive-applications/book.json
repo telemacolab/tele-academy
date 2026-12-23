@@ -1,5 +1,6 @@
 {
   "book": {
+    "scene": "jars",
     "shelf": 2,
     "title": "Designing Data-Intensive Applications",
     "author": "Martin Kleppmann and Chris Riccomini",
