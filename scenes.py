@@ -165,6 +165,88 @@ def board(n):
     return 560, 740, back, spots, ""
 
 
+def river(n):
+    """Teams for fast flow. Every boat waits with a bare mast until its chapter is read."""
+    at = [(140, 566), (400, 520), (170, 432), (420, 380), (160, 306), (386, 252), (214, 190), (344, 122)]
+    back = (circle(280, 60, 74, LAMP, 'opacity=".9"') + path("M-1600 90Q-300 30 120 66T460 60Q900 10 2160 80V800H-1600z", "#2f5a46")
+            + path("M250 66C330 110 70 170 60 260-10 360 20 420-60 700H640C600 520 560 470 540 380 530 260 450 190 420 140 400 110 330 90 300 66z", "#2f7f96")
+            + path("M262 74C320 130 110 190 110 270 50 370 70 440 20 690M292 74C380 120 440 200 480 280 500 380 510 480 560 690", s=MINT, w=4).replace("<path", '<path opacity=".5" stroke-dasharray="26 22"')
+            + "".join(path(f"M{x} {y}V{y - 26}", s=WOOD, w=6) + path(f"M{x - 22} {y - 18}L{x} {y - 66}L{x + 22} {y - 18}z", LEAF) for x, y in ((36, 178), (8, 300), (508, 160), (548, 268), (86, 122), (470, 108))))
+    spots = []
+    for i, (x, y) in enumerate(at[:n]):
+        c = [RED, ORANGE, CREAM, LAMP][i % 4]
+        hull = lambda f: path(f"M{x - 52} {y}H{x + 52}L{x + 36} {y + 30}H{x - 36}z", f) + rect(x - 54, y - 4, 108, 8, WOOD, 3)
+        mast = rect(x - 3, y - 66, 6, 64, WOOD, 1)
+        crew = "".join(circle(x + d, y - 10, 9, SKIN[(i + k) % 6]) + path(f"M{x + d - 11} {y - 2}q0-6 11-6t11 6z", COAT[(i + k) % 6]) for k, d in enumerate((-36, -20, 24, 40)))
+        sail = path(f"M{x + 3} {y - 68}Q{x + 52} {y - 50} {x + 44} {y - 18}H{x + 3}z", c) + path(f"M{x - 3} {y - 62}Q{x - 34} {y - 44} {x - 32} {y - 18}H{x - 3}z", CREAM if c != CREAM else LAMP)
+        spots.append((x, y - 18, 116, 104, mast + hull(WOOD2), crew + mast + sail + hull(ORANGE), x, y + 24, CREAM))
+    return 560, 640, back, spots, ""
+
+
+def puzzle(n):
+    """One jigsaw that shows a picture. Every chapter read puts its piece in place."""
+    W, H, X, Y = 250, 142, 30, 26
+    pic = (rect(X, Y, 500, 568, "#e9ac6c") + rect(X, Y, 500, 190, "#2a6967") + rect(X, Y + 190, 500, 90, "#d98a3a") + circle(280, 262, 66, LAMP)
+           + path("M30 330Q160 250 280 316T530 290V594H30z", LEAF) + path("M30 430Q200 360 360 440T530 420V594H30z", "#2c5c3f")
+           + rect(262, 250, 36, 210, WOOD2) + circle(280, 176, 74, LEAF) + circle(214, 214, 52, "#2c6350") + circle(346, 214, 52, "#2c6350") + circle(280, 124, 46, LEAF2)
+           + "".join(circle(x, y, 13, LAMP) for x, y in ((280, 118), (238, 180), (322, 176), (206, 222), (352, 224), (280, 214)))
+           + path("M30 520Q180 470 300 520T530 500V594H30z", RED) + person(120, 548, 74, CREAM, SKIN[1]) + person(170, 552, 62, ORANGE, SKIN[2]) + person(478, 546, 74, TEAL, SKIN[4], True))
+    tab = lambda a, b, d: f"H{a}q-10 {-22 * d} 16 {-22 * d}t16 {22 * d}H{b}"        # along x, left to right
+    bat = lambda a, b, d: f"H{a}q10 {-22 * d}-16 {-22 * d}t-16 {22 * d}H{b}"        # right to left
+    clips, spots = "", []
+    for i in range(n):
+        r, c = divmod(i, 2)
+        wide = i == 6
+        x, y = X + c * W, Y + r * H
+        x2, y2, m = (X + 2 * W if wide else x + W), y + H, y + 71
+        d = f"M{x} {y}" + ("" if r else f"H{x2}")
+        if r:
+            d += tab(155 - 16, 280, 1) + tab(405 - 16, x2, -1) if wide else tab(x + 109, x2, -1 if c else 1)
+        if c == 0 and not wide:
+            d += f"V{m - 16}q-22-10-22 16t22 16V{y2}" if r % 2 else f"V{m - 16}q22-10 22 16t-22 16V{y2}"
+        else:
+            d += f"V{y2}"
+        d += f"H{x}" if wide else bat(x + 141, x, -1 if c else 1)
+        if c == 1:
+            d += f"V{m + 16}q-22 10-22-16t22-16" if r % 2 else f"V{m + 16}q22 10 22-16t-22-16"
+        d += "z"
+        clips += f'<clipPath id="piece{i}"><path d="{d}"/></clipPath>'
+        nx, ny = x + (38 if c == 0 else W - 38), y + 42
+        off = path(d, "#33404a", "#74889a", 4)
+        on = f'<g clip-path="url(#piece{i})"><use href="#whole"/></g>' + path(d, s=CREAM, w=4) + circle(nx, ny - 8, 21, CREAM)
+        spots.append(((x + x2) / 2, y + H / 2, x2 - x, H, off, on, nx, ny))
+    back = f'<defs><g id="whole">{pic}</g>{clips}</defs>' + ground(618, "#2e3942", "#74889a") + rect(12, 8, 536, 604, WOOD, 10) + rect(24, 20, 512, 580, "#26303a", 4)
+    return 560, 660, back, spots, ""
+
+
+def band(n):
+    """More bands, fewer rockstars. A musician joins at each instrument once its chapter is read."""
+    at = [(280, 256), (140, 256), (420, 256), (90, 420), (217, 420), (343, 420), (470, 420)]
+    if n != 7:
+        raise SystemExit("the band scene seats seven")
+    lights = "".join(path(f"M{x} 26L{x - 74} 420H{x + 74}z", LAMP).replace("<path", '<path opacity=".12"') + rect(x - 14, 8, 28, 24, DARK, 5) for x in (110, 280, 450))
+    back = (rect(0, 0, 560, 470, "#5a1c38") + lights + "".join(path(f"M{x} 0h40v{h}q-20 16-40 0z", c) for x, h, c in ((0, 440, RED), (36, 380, "#8a2020"), (484, 380, "#8a2020"), (520, 440, RED))) + rect(-6, -8, 572, 20, ORANGE, 5)
+            + rect(70, 256, 420, 26, WOOD2, 4) + rect(70, 256, 420, 6, ORANGE, 3) + rect(20, 420, 520, 30, WOOD2, 4) + rect(20, 420, 520, 7, ORANGE, 3) + ground(520, "#3f1226", "#bb6388")
+            + "".join(circle(x, 540, 20, "#2a0b19") + rect(x - 27, 556, 54, 60, "#2a0b19", 20) for x in range(36, 560, 81)))
+    def drum(x, y): return circle(x, y - 30, 29, RED) + circle(x, y - 30, 22, CREAM) + rect(x - 50, y - 58, 30, 5, LAMP, 2) + rect(x + 20, y - 58, 30, 5, LAMP, 2) + path(f"M{x - 35} {y - 55}V{y}M{x + 35} {y - 55}V{y}", s=DARK, w=3)
+    def guitar(x, y): return path(f"M{x - 16} {y - 30}L{x + 36} {y - 64}", s=DARK, w=7) + circle(x - 14, y - 30, 17, ORANGE) + circle(x + 1, y - 39, 12, ORANGE) + circle(x - 9, y - 33, 6, DARK)
+    def keys(x, y): return rect(x - 42, y - 44, 84, 16, CREAM, 3) + "".join(rect(x - 34 + k * 14, y - 44, 6, 9, DARK) for k in range(6)) + path(f"M{x - 28} {y - 28}L{x + 28} {y}M{x + 28} {y - 28}L{x - 28} {y}", s=DARK, w=5)
+    def horn(x, y): return path(f"M{x - 4} {y - 54}H{x + 30}", s=LAMP, w=7) + path(f"M{x + 26} {y - 57}L{x + 48} {y - 72}V{y - 36}L{x + 26} {y - 51}z", LAMP) + rect(x + 4, y - 52, 18, 13, "#b5791f", 5)
+    def cello(x, y): return path(f"M{x} {y}V{y - 92}", s=DARK, w=5) + circle(x, y - 24, 20, WOOD2) + circle(x, y - 48, 14, WOOD2) + path(f"M{x} {y - 58}V{y - 14}", s=CREAM, w=2)
+    def mic(x, y): return path(f"M{x - 14} {y}H{x + 14}M{x} {y}V{y - 66}", s=DARK, w=5) + circle(x, y - 70, 9, "#9fb0bd")
+    def shaker(x, y): return path(f"M{x - 26} {y - 40}V{y - 62}M{x + 26} {y - 40}V{y - 62}", s=DARK, w=5) + circle(x - 26, y - 70, 12, MINT) + circle(x + 26, y - 70, 12, MINT)
+    kit = [(drum, 0, -14, 0), (keys, 0, 0, 0), (horn, 8, 0, 0), (guitar, 6, 0, 0), (mic, 34, 0, 0), (cello, 34, 0, 0), (shaker, 0, 0, 1)]
+    spots = []
+    for i, (x, y) in enumerate(at):
+        f, dx, dy, up = kit[i]
+        behind = person(x, y + (dy if i == 0 else 0), 104, COAT[(i + 1) % 6], SKIN[(i * 5 + 1) % 6], bool(up) or i == 0)
+        note = path(f"M{x - 42} {y - 100}V{y - 122}l14-5V{y - 105}", s=LAMP, w=3) + circle(x - 45, y - 100, 5, LAMP) + circle(x - 31, y - 104, 5, LAMP)
+        plate = rect(x - 21, y + 3, 42, 26, CREAM, 6)
+        low = f(x + dx, y)
+        spots.append((x, y - 48, 122, 156, '<g opacity=".55">' + low + "</g>" + rect(x - 21, y + 3, 42, 26, "#c98aa6", 6), behind + low + note + plate, x, y + 24))
+    return 560, 610, back, spots, ""
+
+
 # name: (drawing, what one object is called, what several are called, what happens to it)
 SCENES = {
     "stairs": (stairs, "step", "steps", "someone joins you on its step"),
@@ -173,6 +255,9 @@ SCENES = {
     "road": (road, "sign", "signs", "its sign raises a flag"),
     "bubbles": (bubbles, "speech bubble", "speech bubbles", "its speech bubble gets a heart"),
     "pots": (pots, "pot", "pots", "its pot grows a plant"),
+    "river": (river, "boat", "boats", "its boat raises a sail"),
+    "puzzle": (puzzle, "piece", "pieces", "its piece shows part of the picture"),
+    "band": (band, "instrument", "instruments", "a musician joins the band"),
     "board": (board, "square", "squares", "its square turns gold"),
 }
 

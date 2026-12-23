@@ -1,0 +1,87 @@
+{
+  "book": {
+    "title": "An Elegant Puzzle",
+    "author": "Will Larson",
+    "edition": "First edition, 2019",
+    "subtitle": "Systems of Engineering Management",
+    "cover": {
+      "mark": "AEP",
+      "text": "An Elegant Puzzle",
+      "colour": "slate"
+    },
+    "details": {
+      "Published": "May 2019",
+      "Publisher": "Stripe Press",
+      "Pages": "288",
+      "ISBN": "9781732265189",
+      "Subjects": "Engineering management, systems"
+    },
+    "shelf": 9,
+    "scene": "puzzle",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781732265189"
+    }
+  },
+  "note": "Chapter titles checked against published reviews, ISBN against bookseller records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "Introduction",
+    "Organizations",
+    "Tools",
+    "Approaches",
+    "Culture",
+    "Careers",
+    "Appendix"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Introduction",
+      "summary": "Treat management problems as puzzles, and look for the system behind them.",
+      "file": "01-introduction.html",
+      "picture": "A person holding one jigsaw piece in front of a half-finished puzzle."
+    },
+    {
+      "number": 2,
+      "title": "Organizations",
+      "summary": "A struggling team is in one of four states, and each needs a different fix.",
+      "file": "02-organizations.html",
+      "picture": "Four stepping stones rising out of deep water, with a small team on each."
+    },
+    {
+      "number": 3,
+      "title": "Tools",
+      "summary": "Drawings, numbers and plans that make a messy problem smaller.",
+      "file": "03-tools.html",
+      "picture": "A toolbox with a gauge, a map, a wrench and a small bathtub filling from a tap."
+    },
+    {
+      "number": 4,
+      "title": "Approaches",
+      "summary": "Fix the rule. Stop handing out exceptions.",
+      "file": "04-approaches.html",
+      "picture": "A person at a desk with a long queue of people, each holding a slip of paper."
+    },
+    {
+      "number": 5,
+      "title": "Culture",
+      "summary": "Chances to do good work, and a place in the group. Check both.",
+      "file": "05-culture.html",
+      "picture": "Several people around a table with one chair pulled out and waiting."
+    },
+    {
+      "number": 6,
+      "title": "Careers",
+      "summary": "Hiring is a funnel. Fix the narrowest part.",
+      "file": "06-careers.html",
+      "picture": "A large funnel with many small figures at the top and one coming out below."
+    },
+    {
+      "number": 7,
+      "title": "Appendix",
+      "summary": "A shelf of tools: which routines to add as you grow, and what to read next.",
+      "file": "07-appendix.html",
+      "picture": "A bookshelf with labelled drawers and a person picking one of them."
+    }
+  ]
+}

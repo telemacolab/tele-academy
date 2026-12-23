@@ -4,7 +4,7 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 
 **[Open the live site](https://telemacolab.github.io/tele-academy/)**
 
-![The home page: a tree with one round window for each book, above two shelves holding the same seven books](docs/home.png)
+![The home page: a tree with one round window for each book, above three shelves holding the same ten books](docs/home.png)
 
 ## What is in it
 
@@ -17,10 +17,13 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 | *The Mom Test*, Rob Fitzpatrick | 8 of 8 chapters |
 | *Atomic Habits*, James Clear | 20 of 20 chapters |
 | *The 48 Laws of Power*, Robert Greene | 48 of 48 laws |
+| *Team Topologies*, second edition, Matthew Skelton and Manuel Pais | 8 of 8 chapters |
+| *An Elegant Puzzle*, Will Larson | 7 of 7 chapters |
+| *The Psychology of Software Teams*, Cat Hicks | 7 of 7 chapters |
 
-The last five are next on the reading list, so their notes are waiting for when the reading gets there.
+The last eight are next on the reading list, so their notes are waiting for when the reading gets there.
 
-Each book has its own home screen, drawn from its cover, where every chapter is something you light up by reading it: stairs for the 21 laws, jars for the data book, lanterns, a road, speech bubbles, plant pots and a game board.
+Each book has its own home screen, drawn from its cover, where every chapter is something you light up by reading it: stairs for the 21 laws, jars for the data book, lanterns, a road, speech bubbles, plant pots, a game board, boats on a river, a jigsaw and a stage.
 
 Every note has a working model you can change, not only text. A few to try:
 
@@ -61,6 +64,6 @@ Then open `site/index.html` in a browser. No server is needed.
 
 ## About the content
 
-The notes were drafted with AI assistance (Claude) from general knowledge. They have not yet been checked against the books, so read them beside the book and not in place of it. They paraphrase and do not quote. Numbers inside the models are invented, and each page says so.
+The notes were drafted with AI assistance (Claude) from general knowledge. They have not yet been checked against the books, so read them beside the book and not in place of it. *The Psychology of Software Teams* came out in July 2026, so its notes lean on the publisher's outline, reviews and interviews. They all paraphrase and do not quote. Numbers inside the models are invented, and each page says so.
 
 This project is not affiliated with the authors or publishers. The artwork is original. The fonts, Caprasimo and Zilla Slab, come with their licences in `theme/fonts/`.

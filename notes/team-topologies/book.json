@@ -1,0 +1,95 @@
+{
+  "book": {
+    "title": "Team Topologies",
+    "author": "Matthew Skelton and Manuel Pais",
+    "edition": "Second edition, 2025",
+    "subtitle": "Organizing Business and Technology for Fast Flow of Value",
+    "cover": {
+      "mark": "FLOW",
+      "text": "Team Topologies",
+      "colour": "indigo"
+    },
+    "details": {
+      "Published": "September 2025",
+      "Publisher": "IT Revolution",
+      "Pages": "304",
+      "ISBN": "9781966280002",
+      "Subjects": "Team design, software delivery"
+    },
+    "shelf": 8,
+    "scene": "river",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781966280002"
+    }
+  },
+  "note": "Chapter titles checked against the publisher's online reader. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "The Problem with Org Charts",
+    "Conway's Law and Why It Matters",
+    "Team-First Thinking",
+    "Static Team Topologies",
+    "The Four Fundamental Team Topologies",
+    "Choose Team-First Boundaries",
+    "Team Interaction Modes",
+    "Evolve Team Structures with Organizational Sensing"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "The Problem with Org Charts",
+      "summary": "The chart shows who reports to whom. Work travels another way.",
+      "file": "01-the-problem-with-org-charts.html",
+      "picture": "Neat boxes on a chart, with a tangled line running between the people below."
+    },
+    {
+      "number": 2,
+      "title": "Conway's Law and Why It Matters",
+      "summary": "Systems end up shaped like the teams that build them.",
+      "file": "02-conways-law-and-why-it-matters.html",
+      "picture": "Three groups of people, each beside a building with the same shape as the group."
+    },
+    {
+      "number": 3,
+      "title": "Team-First Thinking",
+      "summary": "Give a team no more than it can hold in its head.",
+      "file": "03-team-first-thinking.html",
+      "picture": "A small team carrying a large glowing brain together, with a few extra boxes piling up behind."
+    },
+    {
+      "number": 4,
+      "title": "Static Team Topologies",
+      "summary": "Copying a famous company's teams copies its answers to other questions.",
+      "file": "04-static-team-topologies.html",
+      "picture": "A person trying on a suit that is far too large, beside a mirror."
+    },
+    {
+      "number": 5,
+      "title": "The Four Fundamental Team Topologies",
+      "summary": "Four kinds of team are enough. Most should be the first kind.",
+      "file": "05-the-four-fundamental-team-topologies.html",
+      "picture": "Four boats on a river, one large and three small ones helping it along."
+    },
+    {
+      "number": 6,
+      "title": "Choose Team-First Boundaries",
+      "summary": "Cut the system where it already wants to come apart.",
+      "file": "06-choose-team-first-boundaries.html",
+      "picture": "A large stone splitting neatly along a glowing crack, with a small hammer beside it."
+    },
+    {
+      "number": 7,
+      "title": "Team Interaction Modes",
+      "summary": "Decide how two teams work together, and for how long.",
+      "file": "07-team-interaction-modes.html",
+      "picture": "Two small boats tied side by side on a river, with a third passing a crate across."
+    },
+    {
+      "number": 8,
+      "title": "Evolve Team Structures with Organizational Sensing",
+      "summary": "Teams should change when the work does, and not only in January.",
+      "file": "08-evolve-team-structures-with-organizational-sensi.html",
+      "picture": "A person on a ship's mast looking through a telescope at a river that forks."
+    }
+  ]
+}

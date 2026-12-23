@@ -1,0 +1,86 @@
+{
+  "book": {
+    "title": "The Psychology of Software Teams",
+    "author": "Cat Hicks",
+    "edition": "First edition, 2026",
+    "cover": {
+      "mark": "BAND",
+      "text": "The Psychology of Software Teams",
+      "colour": "rose"
+    },
+    "details": {
+      "Published": "July 2026",
+      "Publisher": "CRC Press",
+      "Pages": "210",
+      "ISBN": "9781032963389",
+      "Subjects": "Psychology, software teams"
+    },
+    "shelf": 10,
+    "scene": "band",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781032963389"
+    }
+  },
+  "note": "Chapter titles checked against the publisher's record. The book was new when these were written, so the notes lean on the publisher's outline, reviews and interviews, and have not been checked against the book.",
+  "chapters": [
+    "The Brains and Hearts That Build the World",
+    "Breaking Up with Brains-in-Jars",
+    "More Bands and Fewer Rockstars",
+    "The Performance Paradox",
+    "Conflict or Coalitions?",
+    "Becoming an Organization That Wants to Understand Itself",
+    "Fighting Dirty for Good Culture"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "The Brains and Hearts That Build the World",
+      "summary": "Software is made by whole people. Their conditions are part of the system.",
+      "file": "01-the-brains-and-hearts-that-build-the-world.html",
+      "picture": "A person at a laptop with a brain and a heart joined by a line above them."
+    },
+    {
+      "number": 2,
+      "title": "Breaking Up with Brains-in-Jars",
+      "summary": "Nobody types with only a brain.",
+      "file": "02-breaking-up-with-brains-in-jars.html",
+      "picture": "A brain floating in a glass jar with a small ladder leaning against it."
+    },
+    {
+      "number": 3,
+      "title": "More Bands and Fewer Rockstars",
+      "summary": "Good software comes from groups that play well together.",
+      "file": "03-more-bands-and-fewer-rockstars.html",
+      "picture": "A band on a stage: one with a guitar, one at a drum and one singing."
+    },
+    {
+      "number": 4,
+      "title": "The Performance Paradox",
+      "summary": "Watch performance too closely and it gets worse.",
+      "file": "04-the-performance-paradox.html",
+      "picture": "A person balancing on a tall, thin tower of blocks while others clap below."
+    },
+    {
+      "number": 5,
+      "title": "Conflict or Coalitions?",
+      "summary": "Us and them is easy to start. A shared goal is the way out.",
+      "file": "05-conflict-or-coalitions.html",
+      "picture": "Two groups on either side of a table, reaching for the same rope."
+    },
+    {
+      "number": 6,
+      "title": "Becoming an Organization That Wants to Understand Itself",
+      "summary": "Measure to learn. People can tell when you measure to judge.",
+      "file": "06-becoming-an-organization-that-wants-to-understan.html",
+      "picture": "A person with a magnifying glass looking at a small model of an office."
+    },
+    {
+      "number": 7,
+      "title": "Fighting Dirty for Good Culture",
+      "summary": "A good culture has to be defended, in small ways and often.",
+      "file": "07-fighting-dirty-for-good-culture.html",
+      "picture": "A person with a small shield protecting a candle from the wind."
+    }
+  ]
+}

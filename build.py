@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "site"
 
 # Where the front page tree has its windows, one per book in shelf order (SVG units).
-WINDOWS = [(190, 118), (320, 78), (450, 118), (100, 238), (243, 218), (397, 218), (540, 238), (320, 330)]
+WINDOWS = [(190, 118), (320, 78), (450, 118), (100, 238), (225, 222), (320, 182), (415, 222), (540, 238), (165, 332), (475, 332)]
 
 
 def sub1(pattern, repl, text, what, flags=0, optional=False):
