@@ -25,6 +25,8 @@ for the first book, the decisions made so far, and a static prototype of the sit
 - **Stack and host:** a static site built by `build.py`, on GitHub Pages. The repository's
   Pages source must be "GitHub Actions"; with "Deploy from a branch", GitHub's own build
   can replace the site with the README.
+  To check after a push: `gh run list` should show "Publish site" and no "pages build and
+  deployment", and a book page (not only the home page) should open on the live site.
 - **Not decided:** whether the public shelf RSS feeds are worth adding later for something
   closer to sync. The RSS route is unverified.
 - **Avoid** scraping Goodreads pages or third-party scraper services. They break without
