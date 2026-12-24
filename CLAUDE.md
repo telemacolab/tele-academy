@@ -122,6 +122,8 @@ to see it work.
 
 - **The book content was written from memory** of John C. Maxwell's *The 21 Irrefutable
   Laws of Leadership* and was not checked against a copy. Verify before quoting.
+- **The owner reads the 25th anniversary edition (2022)**, and the book page shows that one. The examples in the notes come from
+  the 2007 edition, and the notes say so.
 - **Numbering follows the 2007 revised edition.** The Law of Addition (5) and the Law of
   the Picture (13) do not appear in the 1998 edition.
 - **All numbers in the interactive models are invented** to illustrate each idea. Each page
