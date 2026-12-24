@@ -28,7 +28,7 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 | *The Field Guide to Understanding 'Human Error'*, third edition, Sidney Dekker | 8 of 8 chapters |
 | *Accelerate*, Nicole Forsgren, Jez Humble and Gene Kim | 16 of 16 chapters |
 | *The Pragmatic Programmer*, second edition, David Thomas and Andrew Hunt | 9 of 9 chapters |
-| *The Phoenix Project*, Gene Kim, Kevin Behr and George Spafford | 10 of 10 ideas |
+| *The Phoenix Project*, 5th anniversary edition, Gene Kim, Kevin Behr and George Spafford | 10 of 10 ideas |
 | *The Unicorn Project*, Gene Kim | 8 of 8 ideas |
 | *The Software Architect Elevator*, Gregor Hohpe | 41 of 41 chapters |
 | *Storytelling with Data*, Cole Nussbaumer Knaflic | 10 of 10 chapters |

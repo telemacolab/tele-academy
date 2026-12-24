@@ -2,7 +2,7 @@
   "book": {
     "title": "The Phoenix Project",
     "author": "Gene Kim, Kevin Behr and George Spafford",
-    "edition": "First published 2013",
+    "edition": "5th anniversary edition, 2018",
     "unit": "ideas",
     "subtitle": "A Novel About IT, DevOps, and Helping Your Business Win",
     "cover": {
@@ -11,19 +11,19 @@
       "colour": "flame"
     },
     "details": {
-      "Published": "January 2013",
+      "Published": "February 2018 (first published January 2013)",
       "Publisher": "IT Revolution",
-      "ISBN": "9780988262508",
+      "ISBN": "9781942788294",
       "Subjects": "IT operations, DevOps, a novel"
     },
     "shelf": 19,
     "scene": "feathers",
     "link": {
       "text": "Find a copy in a library",
-      "url": "https://search.worldcat.org/isbn/9780988262508"
+      "url": "https://search.worldcat.org/isbn/9781942788294"
     }
   },
-  "note": "The chapters of this novel are named after dates, so the notes follow its ideas instead. They mention where an idea comes up, and leave the ending to you. ISBN checked against the owner's copy. Chapter numbers checked against the publisher's reader's guide. The notes are drafts from general knowledge, not checked against the book.",
+  "note": "The chapters of this novel are named after dates, so the notes follow its ideas instead. They mention where an idea comes up, and leave the ending to you. ISBN checked against the publisher's copyright page. Chapter numbers checked against the publisher's reader's guide. The notes are drafts from general knowledge, not checked against the book.",
   "chapters": [
     "The Four Types of Work",
     "Unplanned Work",
