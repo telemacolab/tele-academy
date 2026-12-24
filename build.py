@@ -7,7 +7,7 @@ notes/ is the source and is never modified. A book is any folder in notes/ with
 a book.json. Each edit to a note page must match exactly once, so a page that
 does not follow the shared structure stops the build instead of shipping half-styled.
 """
-import json, re, shutil
+import hashlib, json, re, shutil
 from datetime import date
 from html import escape
 from pathlib import Path
@@ -183,7 +183,7 @@ def recap(b):
     minutes = max(1, round(len(words.split()) / 200))
     time = {1: "one minute", 2: "two minutes", 3: "three minutes"}.get(minutes, f"{minutes} minutes")
     sure = f"Checked against the book, {checked(r)}." if checked(r) else "It leans on published summaries and has not been checked against the book yet."
-    rows = "".join(f'<li><b aria-hidden="true">{p["number"]}</b><div><h3><a href="../notes/{b["slug"]}/{by_number[p["number"]]["file"]}">{escape(by_number[p["number"]]["title"])}</a></h3>'
+    rows = "".join(f'<li value="{p["number"]}"><div><h3><a href="../notes/{b["slug"]}/{by_number[p["number"]]["file"]}">{escape(by_number[p["number"]]["title"])}</a></h3>'
                    f'<p>{escape(p["point"])}</p><p class="use"><strong>Use it:</strong> {escape(p["use"])}</p></div></li>\n' for p in r["points"])
     return '<a class="out" href="#summary">Read the summary</a>', f"""<section class="recap band" id="summary"><div class="wrap">
   <h2>The book in {time}</h2>
@@ -317,7 +317,14 @@ def main():
         if art.exists():
             shutil.copytree(art, OUT / "art" / b["slug"])
     (OUT / "assets" / "search-index.js").write_text(search_index(fields), encoding="utf-8")
+    # Each asset link carries a mark of its content, so a browser never pairs a new page with an old stylesheet it saved.
+    digest = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()[:8]
+    js = OUT / "assets" / "site.js"  # it loads the search index itself, so stamp that first
+    js.write_text(sub1(r"assets/search-index\.js", f"assets/search-index.js?v={digest(js.with_name('search-index.js'))}", js.read_text(encoding="utf-8"), "site.js search index"), encoding="utf-8")
+    mark = {f.name: digest(f) for f in (OUT / "assets").iterdir() if f.suffix in (".css", ".js")}
+    stamp = lambda text: re.sub(r'(assets/)([\w-]+\.(?:css|js))(?=")', lambda m: f"{m[1]}{m[2]}?v={mark[m[2]]}", text)
     for name, text in pages.items():
+        text = stamp(text)
         (OUT / name).parent.mkdir(parents=True, exist_ok=True)
         (OUT / name).write_text(text, encoding="utf-8")
     print(f"built {len(pages)} pages in {OUT}")

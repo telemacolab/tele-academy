@@ -65,6 +65,8 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   the drawing must match the description.
 - `recap` in `book.json` is an optional summary of the whole book, shown on its page: a `thread`, then one `point` and one `use`
   for each chapter, about two minutes to read. It takes a `checked` date too. Keep it in step with the notes.
+- The build adds `?v=` and a mark of the content to every stylesheet and script link, because browsers keep the old ones for
+  ten minutes. If a publish fails, start a new run of the workflow. Re-running a failed one fails again on a second package.
 - `checked` on a note in `book.json` is the date the owner compared it with their copy. The build shows a mark on the note and in
   the chapter list. Set it only when the owner says so, and update the note's own footer line at the same time.
 - A book with `chapters` lists them all and links the ones that have a note; note numbers
