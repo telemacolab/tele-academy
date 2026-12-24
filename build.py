@@ -183,14 +183,15 @@ def recap(b):
     minutes = max(1, round(len(words.split()) / 200))
     time = {1: "one minute", 2: "two minutes", 3: "three minutes"}.get(minutes, f"{minutes} minutes")
     sure = f"Checked against the book, {checked(r)}." if checked(r) else "It leans on published summaries and has not been checked against the book yet."
-    rows = "".join(f'<li value="{p["number"]}"><div><h3><a href="../notes/{b["slug"]}/{by_number[p["number"]]["file"]}">{escape(by_number[p["number"]]["title"])}</a></h3>'
+    h = "h4" if any(p.get("part") for p in r["points"]) else "h3"
+    # "part" on a point starts a named group, for a book with many chapters.
+    rows = "".join((f'</ol>\n  <h3 class="part">{escape(p["part"])}</h3>\n  <ol>\n' if p.get("part") else "") + f'<li value="{p["number"]}"><div><{h}><a href="../notes/{b["slug"]}/{by_number[p["number"]]["file"]}">{escape(by_number[p["number"]]["title"])}</a></{h}>'
                    f'<p>{escape(p["point"])}</p><p class="use"><strong>Use it:</strong> {escape(p["use"])}</p></div></li>\n' for p in r["points"])
+    listed = f"  <ol>\n{rows}  </ol>\n".replace("  <ol>\n</ol>\n", "", 1)
     return '<a class="out" href="#summary">Read the summary</a>', f"""<section class="recap band" id="summary"><div class="wrap">
   <h2>The book in {time}</h2>
   <p class="thread">{escape(r['thread'])}</p>
-  <ol>
-{rows}  </ol>
-  <p class="sure">In our own words. {sure}</p>
+{listed}  <p class="sure">In our own words. {sure}</p>
 </div></section>
 """
 
