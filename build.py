@@ -182,7 +182,7 @@ def recap(b):
     words = " ".join([r["thread"]] + [p["point"] + " " + p["use"] for p in r["points"]])
     minutes = max(1, round(len(words.split()) / 200))
     time = {1: "one minute", 2: "two minutes", 3: "three minutes"}.get(minutes, f"{minutes} minutes")
-    sure = f"Checked against the book, {checked(r)}." if checked(r) else "It leans on published summaries and has not been checked against the book yet."
+    sure = f"Checked against the book, {checked(r)}." if checked(r) else "It was drafted from general knowledge and has not been checked against the book yet."
     h = "h4" if any(p.get("part") for p in r["points"]) else "h3"
     # "part" on a point starts a named group, for a book with many chapters.
     rows = "".join((f'</ol>\n  <h3 class="part">{escape(p["part"])}</h3>\n  <ol>\n' if p.get("part") else "") + f'<li value="{p["number"]}"><div><{h}><a href="../notes/{b["slug"]}/{by_number[p["number"]]["file"]}">{escape(by_number[p["number"]]["title"])}</a></{h}>'

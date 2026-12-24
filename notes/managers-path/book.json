@@ -26,6 +26,59 @@
     }
   },
   "note": "Titles checked against library or publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "recap": {
+    "thread": "Each step up moves you further from the work and closer to the people doing it. First you help one person, then a project, a team, several teams and in the end a whole company. What works stays much the same: talk regularly, say things early, hand over real work, and add only as much structure as you need.",
+    "points": [
+      {
+        "number": 1,
+        "part": "Before you manage",
+        "point": "Being managed well teaches you to manage. Expect regular time alone, honest feedback and help to grow, and bring your own list.",
+        "use": "Give your team what you would want from your own manager, starting with regular time."
+      },
+      {
+        "number": 2,
+        "point": "Mentoring is leading with one person. Listen closely, set clear work and leave room for a way that is not yours.",
+        "use": "When someone is stuck, say \"show me what you tried\" before you reach for the keyboard."
+      },
+      {
+        "number": 3,
+        "part": "Leading a team",
+        "point": "A tech lead is responsible for the project, not only for their own code. The job is seeing the whole, splitting up the work and speaking for the team.",
+        "use": "Start with the part nobody has done before, and give away some of the interesting work."
+      },
+      {
+        "number": 4,
+        "point": "People do well with steady habits: regular one-to-ones, feedback soon after the event, and goals handed over without the steps.",
+        "use": "Say what happened and what it did, in private, the same day or in your next one-to-one."
+      },
+      {
+        "number": 5,
+        "point": "A team has its own health. You see it in how often work gets finished and in whether people can disagree openly.",
+        "use": "Find one thing that slows every release, and fix that before you ask for more effort."
+      },
+      {
+        "number": 6,
+        "part": "Leading through others",
+        "point": "With several teams, your time is the main thing you manage. Choose what to keep, what to hand over and what to refuse.",
+        "use": "Look back over one week of meetings and give away two that did not need you."
+      },
+      {
+        "number": 7,
+        "point": "Once managers report to you, bad news arrives late and softened. Judge a manager by how their team is doing.",
+        "use": "Talk to people two levels down, and take what you hear back to their manager."
+      },
+      {
+        "number": 8,
+        "point": "At senior level the job is direction. You choose with half the facts, put the business first and treat the other leaders as your team.",
+        "use": "Argue inside the room. Once it is decided, explain it as your own decision, with the reasons."
+      },
+      {
+        "number": 9,
+        "point": "Culture is what people do when nobody is checking. Structure should grow with the company, not ahead of it and not long after.",
+        "use": "When the same problem happens twice, add the smallest rule that would have stopped it."
+      }
+    ]
+  },
   "chapters": [
     "Management 101",
     "Mentoring",
