@@ -8,6 +8,7 @@ a book.json. Each edit to a note page must match exactly once, so a page that
 does not follow the shared structure stops the build instead of shipping half-styled.
 """
 import json, re, shutil
+from datetime import date
 from html import escape
 from pathlib import Path
 
@@ -41,7 +42,7 @@ def page(title, body, up, desc):
 <div class="ta-floor"></div>
 <footer class="ta-foot">
   <p>A companion for rereading. The notes are paraphrased and sit beside the book, not in place of it.</p>
-  <p>They were written from memory, so check a copy before you quote one.</p>
+  <p>Most were written from memory. One marked as checked has been compared with the book. Look at a copy before you quote any of them.</p>
 </footer>
 <script src="{up}assets/site.js"></script>
 </body>
@@ -167,6 +168,11 @@ def picture(b, x, up, alt=""):
     return f'<img class="ta-art" src="{up}art/{b["slug"]}/{name}" width="480" height="240" loading="lazy" alt="{escape(alt)}">'
 
 
+def checked(x):
+    """The month the owner compared this note with their copy, from "checked" in book.json, or nothing."""
+    return f"{date.fromisoformat(x['checked']):%B %Y}" if x.get("checked") else ""
+
+
 def book_page(b):
     unit = b.get("unit", "chapters")
     titles = b["chapters"] or [x["title"] for x in b["notes"]]
@@ -179,11 +185,13 @@ def book_page(b):
     one, many, change = scenes.SCENES[b["scene"]][1:]
     home = scenes.draw(b["scene"], [(i, escape(f"{i}. {t}"), href(by_number[i]) if i in by_number else None, f'{b["slug"]}#{i}') for i, t in enumerate(titles, 1)], escape(b["title"]))
     idle = f"{total} {many}, one for each {unit[:-1]}. Finish a note and {change}."
+    done = sum(bool(checked(x)) for x in b["notes"])
+    sure = f" {done} of {n} notes checked against the book." if done else ""
     rows = ""
     for i, t in enumerate(titles, 1):
         x = by_number.get(i)
         rows += (f'<li data-note="{b["slug"]}#{i}"><a href="{href(x)}"><b>{i}</b><div><strong>{escape(t)}</strong>'
-                 f'<span>{escape(x["summary"])}</span><em></em></div>{picture(b, x, "../")}</a></li>\n' if x
+                 f'<span>{escape(x["summary"])}</span>{'<small class="checked">Checked against the book</small>' if checked(x) else ""}<em></em></div>{picture(b, x, "../")}</a></li>\n' if x
                  else f'<li class="soon"><div class="ch"><b>{i}</b><strong>{escape(t)}</strong></div></li>\n')
     return page(b["title"], f"""<main>
 <section class="sky scene {b['cover']['colour']}">
@@ -202,7 +210,7 @@ def book_page(b):
 <section class="facts"><dl class="wrap">{facts}</dl></section>
 <section class="menu band ta-paper"><div class="wrap">
   <h2>In the book</h2>
-  <p>{total} {unit}, {'each with a note' if n == total else f'{n} with a note so far'}.</p>
+  <p>{total} {unit}, {'each with a note' if n == total else f'{n} with a note so far'}.{sure}</p>
   <ol>
 {rows}
   </ol>
@@ -226,6 +234,8 @@ def note_page(b, i):
     keep = f"<style>:root{{{own}}}</style>\n" if own else ""
     src = src.replace(block, keep + '<link rel="stylesheet" href="../../assets/note.css">', 1)
     src = sub1(r"<body>\n", f'<body>\n<nav class="ta-bar" aria-label="Site"><a href="../../index.html">Tele Academy</a><a href="../../books/{b["slug"]}.html">{back}</a><a href="../../index.html#q">Search</a></nav>\n', src, f"{where} body")
+    if checked(x):
+        src = sub1(r"</header>\n", f'  <p class="ta-checked">Checked against the book, {checked(x)}</p>\n</header>\n', src, f"{where} header")
     art = picture(b, x, "../../", x.get("picture", ""))
     if art:
         src = sub1(r"<header>\n", art + "\n<header>\n", src, f"{where} picture")

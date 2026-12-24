@@ -24,3 +24,7 @@ header .eyebrow{font-size:1rem;letter-spacing:0;text-transform:none}
 
 /* Each note's own picture */
 .ta-art{display:block;width:100%;height:auto;border-radius:6px;box-shadow:0 0 0 5px #a9693f,0 7px 0 5px #29160f;margin:8px 0 12px}
+
+/* A note the owner has compared with their copy of the book. */
+.ta-checked{display:flex;align-items:center;gap:.7em;font-weight:600;color:var(--liquid)}
+.ta-checked::before{content:"";flex:none;width:.42em;height:.78em;border:solid currentColor;border-width:0 .17em .17em 0;transform:translateY(-.1em) rotate(42deg)}

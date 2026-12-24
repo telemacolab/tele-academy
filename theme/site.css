@@ -194,3 +194,7 @@ html{scroll-behavior:smooth}
   .found ul,.by-field,.paths{grid-template-columns:minmax(0,1fr)}
   .found{padding:18px 16px 22px}
 }
+
+/* A note the owner has compared with their copy of the book. */
+.menu .checked{display:flex;align-items:center;gap:.7em;margin-top:4px;font-size:.9rem;font-weight:600;color:#1f5f5e}
+.menu .checked::before{content:"";flex:none;width:.42em;height:.78em;border:solid currentColor;border-width:0 .17em .17em 0;transform:translateY(-.1em) rotate(42deg)}

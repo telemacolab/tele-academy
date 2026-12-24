@@ -80,6 +80,6 @@ Then open `site/index.html` in a browser. No server is needed.
 
 ## About the content
 
-The notes were drafted with AI assistance (Claude) from general knowledge. They have not yet been checked against the books, so read them beside the book and not in place of it. *The Psychology of Software Teams* came out in July 2026, so its notes lean on the publisher's outline, reviews and interviews. The notes on *The Burnout Fix* lean on published summaries, and are not medical advice. *The Phoenix Project* and *The Unicorn Project* are novels, so their notes follow the ideas and leave the ending to you. They all paraphrase and do not quote. Numbers inside the models are invented, and each page says so.
+The notes were drafted with AI assistance (Claude) from general knowledge. Most have not yet been checked against the books, so read them beside the book and not in place of it. A note that has been compared with a copy says "Checked against the book". *The Psychology of Software Teams* came out in July 2026, so its notes lean on the publisher's outline, reviews and interviews. The notes on *The Burnout Fix* lean on published summaries, and are not medical advice. *The Phoenix Project* and *The Unicorn Project* are novels, so their notes follow the ideas and leave the ending to you. They all paraphrase and do not quote. Numbers inside the models are invented, and each page says so.
 
 This project is not affiliated with the authors or publishers. The artwork is original. The fonts, Caprasimo and Zilla Slab, come with their licences in `theme/fonts/`.

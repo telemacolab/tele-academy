@@ -63,6 +63,8 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 - A book can also have a picture per note: `art/NN.svg` (480 by 240), with its description in the
   note's `picture` field in `book.json`. Every note has one, and
   the drawing must match the description.
+- `checked` on a note in `book.json` is the date the owner compared it with their copy. The build shows a mark on the note and in
+  the chapter list. Set it only when the owner says so, and update the note's own footer line at the same time.
 - A book with `chapters` lists them all and links the ones that have a note; note numbers
   are chapter numbers. DDIA (second edition) has a draft
   for all 14 chapters, written from general knowledge and not checked against the book.

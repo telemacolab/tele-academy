@@ -25,7 +25,7 @@
       "url": "https://search.worldcat.org/isbn/9780718073992"
     }
   },
-  "note": "Titles checked against library or publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "note": "Titles checked against library or publisher records. The notes are drafts from general knowledge. One with a checked date has been compared with the book by the owner.",
   "chapters": [
     "Influence",
     "Priorities",
@@ -44,6 +44,7 @@
       "title": "Influence",
       "summary": "A title gets the minimum. Influence gets the rest.",
       "file": "01-influence.html",
+      "checked": "2026-12-24",
       "picture": "A person walking ahead with a lantern while three others follow."
     },
     {
