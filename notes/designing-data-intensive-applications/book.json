@@ -2,6 +2,8 @@
   "book": {
     "scene": "jars",
     "shelf": 2,
+    "field": "build",
+    "keywords": "ddia sql nosql replication sharding streaming backend data engineering",
     "title": "Designing Data-Intensive Applications",
     "author": "Martin Kleppmann and Chris Riccomini",
     "edition": "Second edition, 2026",

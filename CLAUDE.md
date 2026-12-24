@@ -44,10 +44,14 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   Keep every link relative, because the site lives under `/tele-academy/`.
 - Look: retro coffee house inside a library tree (a nod to the Library of Ohara; no
   artwork or characters from it). One fixed palette, no light and dark switch.
-- Each window in the front page tree is one book; its ring fills as notes are read. Each book page
+- The front page is a grove for portfolio visitors first (the owner's choice): one tree for each field, then search, then all the
+  books. Fields live in `notes/fields.json` (`start` is the book to begin with, `tree` is `oak`, `pine`, `blossom` or `citrus`,
+  drawn in `trees.py`), and every `book.json` has one `field`. A tree sizes itself to its books. Each field has a page in `fields/`.
+- Search is in `theme/site.js`, over an index the build writes from titles, summaries, `Subjects` and each book's `keywords`
+  (words a visitor might type that the notes do not use). It must keep working from a folder, so the index is a script, not a fetch.
+- Each window in a tree is one book; its ring fills as notes are read. Each book page
   has its own home scene, drawn by `scenes.py` and chosen by `scene` in `book.json`, with one spot per
-  chapter that lights up when its note is read. A new book needs a scene there, and the tree
-  has room for twenty-two books, all taken (`WINDOWS`, with the canopy circles under it, in `build.py`). Marks live in the
+  chapter that lights up when its note is read. A new book needs a scene there. Marks live in the
   browser's localStorage under `tele-academy:stamps`, so they do not follow the owner to
   another device and are lost if site data is cleared.
 - The owner has twenty-two books, entered by hand in `notes/<book>/book.json`. The
@@ -83,6 +87,8 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 CLAUDE.md                              this file
 build.py                               builds the site
 scenes.py                              draws each book's home screen
+trees.py                               draws the tree for each field
+notes/fields.json                      the fields, in the order of the front page
 theme/                                 shared styles, script and self-hosted fonts
 site/                                  build output
 notes/<book>/book.json                 details for each book, and its notes or chapters

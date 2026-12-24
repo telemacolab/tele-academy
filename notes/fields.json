@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "build",
+    "name": "Build software",
+    "line": "Data systems, code and the people who design them.",
+    "start": "designing-data-intensive-applications",
+    "tree": "oak"
+  },
+  {
+    "slug": "teams",
+    "name": "Run teams and delivery",
+    "line": "How good teams are shaped, kept safe and able to ship.",
+    "start": "accelerate",
+    "tree": "pine"
+  },
+  {
+    "slug": "customers",
+    "name": "Understand customers and explain ideas",
+    "line": "Ask better questions, then show what you found.",
+    "start": "the-mom-test",
+    "tree": "blossom"
+  },
+  {
+    "slug": "lead",
+    "name": "Lead yourself and others",
+    "line": "Influence, growth and habits that last.",
+    "start": "21-irrefutable-laws",
+    "tree": "citrus"
+  }
+]

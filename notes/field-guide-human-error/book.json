@@ -16,6 +16,8 @@
       "Subjects": "Safety, accident investigation"
     },
     "shelf": 16,
+    "field": "teams",
+    "keywords": "incident postmortem blameless root cause outage",
     "scene": "screens",
     "link": {
       "text": "Find a copy in a library",

@@ -17,6 +17,8 @@
       "Subjects": "Programming, craft"
     },
     "shelf": 18,
+    "field": "build",
+    "keywords": "coding clean code refactoring testing debugging developer",
     "scene": "toolwall",
     "link": {
       "text": "Find a copy in a library",

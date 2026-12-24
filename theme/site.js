@@ -20,7 +20,7 @@
       const total = +el.dataset.total, done = Object.keys(all[el.dataset.count] || {}).length;
       el.textContent = done === 0 ? el.dataset.none : done >= total ? el.dataset.all : `${done} of ${total} ${el.dataset.some}`;
     });
-    // Front page: a window lights once its book is started, and the ring fills as notes are read.
+    // On a tree, a window lights once its book is started, and the ring fills as notes are read.
     const shelf = [...document.querySelectorAll('[data-shelf]')];
     let begun = 0;
     shelf.forEach(el => {
@@ -28,7 +28,7 @@
       if (done) begun++;
       el.classList.toggle('on', done > 0);
       el.querySelector('.ring').setAttribute('stroke-dasharray', `${Math.min(100, done / total * 100)} 100`);
-      el.setAttribute('aria-label', el.dataset.label + (done ? `, ${done} of ${total} read` : ''));
+      if (el.dataset.label) el.setAttribute('aria-label', el.dataset.label + (done ? `, ${done} of ${total} read` : ''));
     });
     const books = document.querySelector('[data-books]');
     if (books) books.textContent = begun ? `${begun} of ${shelf.length} books started. The ring round a window shows how far you are.` : books.dataset.books;
@@ -56,4 +56,103 @@
   });
   addEventListener('pageshow', draw);
   draw();
+}
+
+/* Search on the front page. The index loads the first time it is needed, and nothing typed here leaves the browser. */
+{
+  const form = document.querySelector('.find'), box = document.getElementById('q');
+  if (form) {
+    const front = document.querySelector('.front'), found = document.getElementById('found'), hits = document.getElementById('hits'), tally = document.getElementById('tally');
+    const SHOW = 12;
+    let rows, loading;
+    const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/['\u2019]/g, '');
+    const split = s => plain(s).split(/[^a-z0-9%.:]+/).map(w => w.replace(/^[.:]+|[.:]+$/g, '')).filter(Boolean);
+    const load = () => loading ??= new Promise((ok, no) => {
+      const el = document.createElement('script');
+      el.src = 'assets/search-index.js';
+      el.onload = ok;
+      el.onerror = () => { loading = null; no(); };
+      document.head.append(el);
+    }).then(() => {
+      rows = [];
+      for (const b of teleIndex) {
+        rows.push({ book: true, url: b.u, title: b.t, sub: `${b.s}. ${b.f}`, main: split(b.t), more: split(`${b.s} ${b.k}`), from: '' });
+        for (const [file, title, summary, n] of b.n) rows.push({ url: b.d + file, title, sub: summary, from: `${b.t}, ${b.w} ${n}`, main: split(title), more: split(summary), last: split(b.t) });
+      }
+    });
+    // A word in the title counts most, then in the text around it, then (for a note) in its book's title. Every word typed must be found.
+    const score = (row, words) => {
+      let sum = 0;
+      for (const w of words) {
+        const s = row.main.includes(w) ? 6 : row.main.some(m => m.startsWith(w)) ? 4 : row.more.includes(w) ? 3 : row.more.some(m => m.startsWith(w)) ? 2 : row.last?.some(m => m.startsWith(w)) ? 1 : 0;
+        if (!s) return 0;
+        sum += s;
+      }
+      return sum + (row.main.join(' ').startsWith(words.join(' ')) ? 3 : 0);
+    };
+    const near = (a, b) => { // one letter wrong, missing, extra, or two swapped
+      if (Math.abs(a.length - b.length) > 1) return false;
+      let i = 0;
+      while (i < a.length && a[i] === b[i]) i++;
+      return a.slice(i + 1) === b.slice(i + 1) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i)
+        || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2));
+    };
+    const find = words => rows.map(row => ({ row, s: score(row, words) })).filter(x => x.s).sort((a, b) => b.s - a.s).map(x => x.row);
+    const mend = words => {
+      const known = new Set(rows.flatMap(r => [...r.main, ...r.more]));
+      return words.map(w => w.length < 4 || [...known].some(k => k.startsWith(w)) ? w : [...known].find(k => near(w, k)) ?? w);
+    };
+    const count = (n, word) => `${n} ${word}${n === 1 ? '' : 's'}`;
+    const list = (name, items, all) => {
+      const part = document.createElement('section'), head = document.createElement('h2'), ul = document.createElement('ul');
+      head.textContent = name;
+      items.slice(0, all ? undefined : SHOW).forEach(r => {
+        const li = document.createElement('li'), a = document.createElement('a'), t = document.createElement('strong'), p = document.createElement('span');
+        a.href = r.url; t.textContent = r.title; p.textContent = r.sub;
+        a.append(t, p);
+        if (r.from) { const f = document.createElement('em'); f.textContent = r.from; a.append(f); }
+        li.append(a); ul.append(li);
+      });
+      part.append(head, ul);
+      if (!all && items.length > SHOW) {
+        const more = document.createElement('button');
+        more.type = 'button'; more.className = 'ta-btn'; more.textContent = `Show all ${items.length} notes`;
+        more.onclick = () => { const full = list(name, items, true); part.replaceWith(full); full.querySelectorAll('a')[SHOW].focus(); };
+        part.append(more);
+      }
+      return part;
+    };
+    const show = async () => {
+      const typed = box.value.trim(), url = new URL(location.href);
+      typed ? url.searchParams.set('q', typed) : url.searchParams.delete('q');
+      try { history.replaceState(null, '', url); } catch {}
+      let words = split(typed);
+      front.classList.toggle('busy', words.length > 0);
+      found.hidden = !words.length;
+      if (!words.length) { hits.replaceChildren(); tally.textContent = ''; return; }
+      try { await load(); } catch { tally.textContent = 'Search could not load. The books are all listed below.'; return; }
+      if (box.value.trim() !== typed) return; // more was typed while the index loaded
+      let got = find(words), said = typed;
+      if (!got.length) {
+        const fixed = mend(words);
+        if (fixed.join() !== words.join()) { got = find(fixed); if (got.length) said = fixed.join(' '); }
+      }
+      const books = got.filter(r => r.book), notes = got.filter(r => !r.book);
+      tally.textContent = !got.length ? `Nothing for "${typed}". Try one word, such as teams, data or habits.`
+        : `${said === typed ? '' : `Nothing for "${typed}". Showing "${said}": `}${[books.length && count(books.length, 'book'), notes.length && count(notes.length, 'note')].filter(Boolean).join(' and ')}`;
+      hits.replaceChildren(...[books.length && list('Books', books, true), notes.length && list('Notes', notes)].filter(Boolean));
+    };
+    form.hidden = false;
+    form.addEventListener('submit', e => { e.preventDefault(); show(); box.blur(); });
+    box.addEventListener('focus', () => load().catch(() => {}), { once: true });
+    box.addEventListener('input', show);
+    box.addEventListener('keydown', e => { if (e.key === 'Escape' && box.value) { e.preventDefault(); box.value = ''; show(); } });
+    const start = () => {
+      const q = new URL(location.href).searchParams.get('q');
+      if (q !== null && !box.value) box.value = q;
+      if (box.value) show();
+      if (location.hash === '#q') box.focus();
+    };
+    addEventListener('pageshow', start);
+  }
 }

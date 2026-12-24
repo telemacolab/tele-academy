@@ -17,6 +17,8 @@
       "Subjects": "IT operations, DevOps, a novel"
     },
     "shelf": 19,
+    "field": "teams",
+    "keywords": "ci cd bottleneck kanban incident",
     "scene": "feathers",
     "link": {
       "text": "Find a copy in a library",

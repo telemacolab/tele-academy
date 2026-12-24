@@ -1,12 +1,14 @@
 # Tele Academy
 
-A reading log drawn as a retro coffee house inside a giant library tree. Each book gets a set of short, interactive notes, made for going back to a book after reading it.
+A reading log drawn as a grove of library trees with a retro coffee house in each one. Each book gets a set of short, interactive notes, made for going back to a book after reading it.
 
 **[Open the live site](https://telemacolab.github.io/tele-academy/)**
 
-![The home page: a tree with one round window for each book, twenty-two in all, above the first shelf of books](docs/home.png)
+![The home page: a search box above four trees on a lake at dusk, one for each field, with a round window for each book](docs/home.png)
 
 ## What is in it
+
+The books grow on four trees, so you can start from what you want to get better at: **Build software**, **Run teams and delivery**, **Understand customers and explain ideas**, and **Lead yourself and others**. Search looks through all 313 notes. It forgives a typo, and what you type stays in your browser.
 
 | Book | Notes |
 |---|---|
@@ -60,6 +62,8 @@ Then open `site/index.html` in a browser. No server is needed.
 ## How it works
 
 - `build.py` uses only the Python standard library. It reads `notes/` and `theme/` and writes a static site to `site/`.
+- `trees.py` draws the trees. Each one makes room for the books in its field. The fields are listed in `notes/fields.json`, and a book names its own in `book.json`.
+- Search is a small index written by the build and loaded the first time someone uses it. No server is involved.
 - `scenes.py` draws each book's home screen. A book picks its scene by name in `book.json`.
 - Each note is one HTML file with its own model in plain JavaScript. The build adds the shared look, navigation and pictures, so notes can be written without thinking about the theme.
 - Book details and note lists live in `notes/<book>/book.json`. Adding a note means adding a file and one entry.
