@@ -391,6 +391,158 @@ def screens(n):
     return 560, 650, back, spots, ""
 
 
+def rockets(n):
+    """Accelerate. Each rocket leaves its pad."""
+    spots = []
+    back = (circle(280, 330, 280, "#1f6c8e") + "".join(circle(x, y, 2.5, CREAM) for x, y in ((30, 40), (150, 16), (290, 30), (420, 14), (540, 60), (8, 240), (552, 300), (142, 330), (420, 340)))
+            + ground(60 + 172 * ((n + 3) // 4), "#0d3f55", "#5aa7c7"))
+    for i in range(n):
+        r, c = divmod(i, 4)
+        x, y = 76 + c * 136, 88 + r * 172
+        def ship(y, body, trim, eye):
+            return (path(f"M{x - 24} {y + 34}L{x - 42} {y + 56}V{y + 18}L{x - 24} {y - 2}zM{x + 24} {y + 34}L{x + 42} {y + 56}V{y + 18}L{x + 24} {y - 2}z", trim)
+                    + path(f"M{x} {y - 74}Q{x + 36} {y - 34} {x + 25} {y + 40}H{x - 25}Q{x - 36} {y - 34} {x} {y - 74}z", body)
+                    + path(f"M{x} {y - 74}Q{x + 20} {y - 54} {x + 26} {y - 28}H{x - 26}Q{x - 20} {y - 54} {x} {y - 74}z", trim) + circle(x, y - 10, 9, eye))
+        pad = rect(x - 46, y + 62, 92, 9, "#0d3f55", 4)
+        a = [RED, TEAL, ORANGE, "#8a2f6a"][(i + r) % 4]
+        fire = path(f"M{x - 17} {y + 26}Q{x} {y + 92} {x + 17} {y + 26}z", ORANGE) + path(f"M{x - 9} {y + 26}Q{x} {y + 70} {x + 9} {y + 26}z", LAMP)
+        smoke = "".join(circle(x + d, y + 60, q, CREAM, 'opacity=".85"') for d, q in ((-36, 11), (-18, 8), (18, 8), (36, 11)))
+        off = ship(y, "#2a7698", "#155069", "#155069") + pad
+        on = fire + smoke + ship(y - 14, CREAM, a, MINT) + pad
+        spots.append((x, y, 112, 150, off, on, x, y + 24, CREAM))
+    return 560, 90 + 172 * ((n + 3) // 4), back, spots, ""
+
+
+def toolwall(n):
+    """A workshop wall. Each tool comes back to its hook."""
+    if n != 9:
+        raise SystemExit("the workshop has nine tools")
+    back = (circle(280, 290, 280, "#94563a") + rect(10, 6, 540, 556, WOOD, 14) + rect(22, 18, 516, 532, WOOD2, 8)
+            + "".join(circle(44 + i * 43, 38 + j * 45, 3, WOOD) for i in range(12) for j in range(12)) + ground(596, "#4c2713", "#c08055"))
+    steel, d = "#c9d2da", "#6b3d25"
+    g = lambda x, y, a, inner: f'<g transform="translate({x} {y}) rotate({a})">{inner}</g>'
+    tools = [
+        lambda x, y, k: g(x, y, 28, rect(-6, -20, 12, 84, k(TAN), 5) + rect(-34, -44, 68, 26, k("#5b6670"), 5)),
+        lambda x, y, k: g(x, y, 0, path("M-34 -16L62 -4V12L-34 26z", k(steel)) + rect(-66, -22, 38, 52, k(ORANGE), 10) + rect(-56, -8, 16, 24, k(WOOD), 6)),
+        lambda x, y, k: g(x, y, -20, rect(-4, 0, 8, 56, k(steel), 2) + rect(-12, -50, 24, 54, k(RED), 9)),
+        lambda x, y, k: g(x, y, 32, rect(-8, -24, 16, 80, k(steel), 6) + path("M-26 -52L-10 -36H10L26 -52Q32 -20 8 -14H-8Q-32 -20 -26 -52z", k(steel))),
+        lambda x, y, k: g(x, y, -8, rect(-68, -14, 136, 32, k(LAMP), 3) + path("".join(f"M{-56 + i * 16} -14v{14 if i % 2 else 9}" for i in range(8)), s=k(DARK), w=3)),
+        lambda x, y, k: g(x, y, 0, path("M-6 -8L-20 54M6 -8L20 54", s=k(TEAL), w=13) + path("M-15 -50L-3 -48V-8L-15 -14zM15 -50L3 -48V-8L15 -14z", k(steel)) + circle(0, -8, 9, k("#5b6670"))),
+        lambda x, y, k: g(x, y, 16, rect(-7, -56, 14, 52, k(ORANGE), 6) + rect(-24, -8, 48, 18, k(steel), 2) + rect(-24, 10, 48, 40, k(TAN), 3)),
+        lambda x, y, k: g(x, y, 0, rect(-36, -34, 72, 32, k("#40805a"), 8) + rect(36, -28, 14, 20, k("#5b6670"), 3) + rect(50, -21, 26, 6, k(steel), 2) + path("M-30 -6H-4L-10 44H-34z", k("#40805a")) + rect(-42, 40, 40, 14, k("#5b6670"), 4)),
+        lambda x, y, k: g(x, y, 0, circle(0, 0, 44, k(LAMP)) + circle(0, 0, 36, k(CREAM)) + rect(-26, -4, 52, 8, k(TEAL), 3) + circle(0, 0, 6, k(RED)))]
+    spots = []
+    for i in range(9):
+        x, y = 104 + (i % 3) * 176, 88 + (i // 3) * 178
+        tag = lambda f: rect(x - 24, y + 64, 48, 30, f, 5)
+        off = tools[i](x, y, lambda c: d) + tag(WOOD)
+        on = tools[i](x, y, lambda c: c) + tag(CREAM)
+        spots.append((x, y + 16, 160, 168, off, on, x, y + 88, CREAM))
+    return 560, 650, back, spots, ""
+
+
+def feathers(n):
+    """The phoenix gets its feathers back, one idea at a time."""
+    if n != 10:
+        raise SystemExit("the phoenix has ten feathers")
+    from math import cos, pi, sin
+    cx, cy = 280, 372
+    back = circle(280, 300, 280, "#b34a22") + ground(560, "#5f1d08", "#e0743f")
+    spots = []
+    for i in range(10):
+        outer = i < 6
+        a = -70 + i * 28 if outer else -48 + (i - 6) * 32
+        base, tip, w, at = (140, 298, 46, 236) if outer else (30, 196, 42, 140)
+        turn = lambda inner: f'<g transform="translate({cx} {cy}) rotate({a})">{inner}</g>'
+        shape = f"M0 {-base}Q{-w} {-(base + tip) / 2 - 20:g} 0 {-tip}Q{w} {-(base + tip) / 2 - 20:g} 0 {-base}z"
+        stem = path(f"M0 -20V{-tip + 40}", s="#5f1d08", w=5)
+        c = [RED, ORANGE, LAMP][i % 3] if outer else [ORANGE, LAMP, RED, ORANGE][i - 6]
+        x, y = cx + at * sin(a * pi / 180), cy - at * cos(a * pi / 180)
+        off = turn(stem + path(shape, "#742509", "#d9683a", 3))
+        on = turn(stem + path(shape, c)) + circle(x, y, 21, CREAM)
+        s = 104 if outer else 72
+        spots.append((round(x, 1), round(y, 1), s, s, off, on, round(x, 1), round(y + 9, 1), CREAM))
+    front = (path("M214 520Q196 440 236 404 232 344 278 338 322 338 326 384L356 396 324 410Q346 470 318 520z", ORANGE) + path("M232 520Q226 452 262 432 300 452 298 520z", LAMP)
+             + path("M322 376L360 396 324 408z", CREAM) + circle(300, 380, 7, DARK) + path("M262 342Q246 312 262 292M278 338Q272 304 292 286M292 340Q298 316 318 308", s=RED, w=8)
+             + "".join(path(f"M{x} 562q{-s} {-s * .3} {-s * .5} {-s * 1.3} {s * .3} {s * .3} {s * .5} {-s * .7} {s} {s * .8} {s * .5} {s * 1.6} {-s * .2} {s * .4} {-s * .5} {s * .4}z", f) for x, s, f in ((196, 44, RED), (250, 50, LAMP), (300, 58, ORANGE), (356, 44, LAMP), (400, 34, RED))))
+    return 560, 600, back, spots, front
+
+
+def carousel(n):
+    """Work can be a joy. Each unicorn on the carousel gets its colours."""
+    if n != 8:
+        raise SystemExit("the carousel has eight unicorns")
+    top = "".join(path(f"M280 -4L{20 + i * 65} 96H{85 + i * 65}z", CREAM if i % 2 else RED) for i in range(8)) + "".join(path(f"M{20 + i * 65} 94h65v14a32 22 0 0 1-65 0z", RED if i % 2 else CREAM) for i in range(8))
+    back = (circle(280, 320, 280, "#984090") + rect(270, 96, 20, 520, ORANGE) + top + circle(280, -2, 12, LAMP) + rect(20, 354, 520, 14, ORANGE, 5) + rect(20, 592, 520, 16, ORANGE, 6) + rect(44, 608, 472, 20, WOOD2, 4)
+            + ground(626, "#511b4e", "#c47abb") + "".join(circle(52 + i * 65, 112, 5, LAMP) for i in range(8)))
+    spots = []
+    for i in range(8):
+        r, c = divmod(i, 4)
+        x, y = 82 + c * 132, 262 + r * 236 + (22 if (c + r) % 2 else -14)
+        lo, hi = (128, 356) if r == 0 else (368, 594)
+        def horse(body, mane, horn, eye):
+            return (path(f"M{x - 36} {y}Q{x - 44} {y - 28} {x - 16} {y - 30}H{x + 12}Q{x + 18} {y - 52} {x + 30} {y - 62}L{x + 42} {y - 60} {x + 58} {y - 44} {x + 52} {y - 36} {x + 38} {y - 40}Q{x + 34} {y - 8} {x + 24} {y}z", body)
+                    + path(f"M{x - 28} {y - 4}L{x - 38} {y + 22}M{x - 14} {y - 4}V{y + 28}M{x + 10} {y - 4}L{x + 4} {y + 28}M{x + 20} {y - 6}L{x + 38} {y + 12} {x + 34} {y + 28}", s=body, w=9)
+                    + path(f"M{x + 34} {y - 60}L{x + 46} {y - 94} {x + 46} {y - 59}z", horn) + path(f"M{x + 28} {y - 62}Q{x + 12} {y - 54} {x + 8} {y - 30}M{x - 38} {y - 16}Q{x - 56} {y - 6} {x - 50} {y + 18}", s=mane, w=10) + circle(x + 42, y - 51, 3, eye))
+        pole = lambda f: rect(x - 4, lo, 8, hi - lo, f)
+        a, m = [(CREAM, "#e59ab8"), ("#f6d7e4", TEAL), (CREAM, ORANGE), (TAN, "#64408c")][i % 4]
+        saddle = path(f"M{x - 20} {y - 32}H{x + 8}L{x + 4} {y - 4}H{x - 16}z", [RED, LAMP, TEAL, ORANGE][i % 4])
+        off = pole("#6a2866") + horse("#6a2866", "#511b4e", "#511b4e", "#c47abb") + rect(x - 22, y + 34, 44, 28, "#511b4e", 6)
+        on = pole(LAMP) + horse(a, m, LAMP, DARK) + saddle + rect(x - 22, y + 34, 44, 28, CREAM, 6)
+        spots.append((x, y - 14, 126, 166, off, on, x, y + 57, CREAM))
+    return 560, 680, back, spots, ""
+
+
+def tower(n):
+    """From the engine room to the penthouse. Each window lights up, and the elevator joins the floors."""
+    if n != 41:
+        raise SystemExit("the tower has forty-one windows")
+    pitch, base = 84, 990
+    back = (circle(280, 520, 280, "#48608f") + rect(20, base - 10 * pitch, 520, 10 * pitch + 30, "#8fa0c6", 6) + rect(150, base - 10 * pitch - 128, 260, 130, "#a9b7d6", 6) + rect(134, base - 10 * pitch - 140, 292, 16, "#25334f", 4)
+            + rect(276, base - 10 * pitch - 206, 6, 68, "#25334f") + path(f"M282 {base - 10 * pitch - 206}h40l-9 12 9 12h-40z", RED) + ground(base + 28, "#25334f", "#8296c4")
+            + rect(244, base - 10 * pitch, 72, 10 * pitch + 28, "#25334f") + path(f"M280 {base - 10 * pitch}V{base - 440}", s="#8b98a3", w=4)
+            + "".join(rect(20, base - k * pitch - 5, 224, 5, "#7384ad") + rect(316, base - k * pitch - 5, 224, 5, "#7384ad") for k in range(1, 10))
+            + rect(250, base - 440, 60, 84, LAMP, 4) + person(280, base - 358, 70, TEAL, SKIN[0], True) + rect(250, base - 440, 60, 8, ORANGE, 3))
+    spots = []
+    for i in range(41):
+        r, c = divmod(i, 4)
+        x, y = (280, base - 10 * pitch - 62) if i == 40 else ([80, 184, 376, 480][c], base - r * pitch - 40)
+        w = 200 if i == 40 else 88
+        h = 84 if i == 40 else 60
+        glass = lambda f: rect(x - w / 2, y - h / 2, w, h, "#25334f", 5) + rect(x - w / 2 + 5, y - h / 2 + 5, w - 10, h - 10, f, 2)
+        k = (i * 5 + r) % 6
+        if i == 40:
+            inside = person(x - 52, y + 37, 66, RED, SKIN[1], True) + person(x + 52, y + 37, 66, TEAL, SKIN[2], True)
+        elif r == 0:
+            inside = "".join(f'<g transform="translate({x + 22} {y + 6}) rotate({a})">{rect(-3, -20, 6, 40, ORANGE, 2)}</g>' for a in (0, 60, 120)) + circle(x + 22, y + 6, 13, ORANGE) + circle(x + 22, y + 6, 5, DARK)
+        elif i % 3 == 2:
+            inside = rect(x + 8, y - 14, 28, 20, DARK, 2) + rect(x + 11, y - 11, 22, 14, MINT, 1) + rect(x + 4, y + 12, 36, 5, WOOD) + rect(x + 19, y + 5, 6, 8, DARK)
+        else:
+            inside = person(x + 22, y + 25, 46, COAT[k], SKIN[(i * 5) % 6], i % 4 == 1)
+        off = glass("#344569")
+        on = glass(LAMP) + inside
+        spots.append((x, y, w + 14, pitch - 4 if i < 40 else 100, off, on, x if i == 40 else x - 18, y + 9, CREAM))
+    return 560, base + 70, back, spots, ""
+
+
+def chart(n):
+    """One bar in a strong colour, the rest in grey: each chapter earns its colour."""
+    if n != 10:
+        raise SystemExit("the charts have ten bars")
+    heights = (70, 104, 88, 138, 120, 82, 112, 96, 146, 178)
+    back = circle(280, 300, 280, "#4a535d")
+    spots = []
+    for i, h in enumerate(heights):
+        r, c = divmod(i, 5)
+        x, y = 76 + c * 104, 270 + r * 294
+        if c == 0:
+            back += rect(14, y, 534, 6, CREAM, 3) + rect(14, y - 216, 6, 220, CREAM, 3) + rect(36, y - 222, 130, 10, CREAM, 4) + rect(36, y - 204, 80, 7, "#8b98a3", 3)
+        bar = lambda f: rect(x - 34, y - h, 68, h, f, 4)
+        fan = person(x, y - h, 62, COAT[(i * 2 + 1) % 6], SKIN[(i * 5) % 6], i % 2 == 1)
+        spots.append((x, y - 100, 98, 204, bar("#6f7a86"), bar(ORANGE) + fan, x, y - 18, CREAM))
+    return 560, 600, back, spots, ""
+
+
 # name: (drawing, what one object is called, what several are called, what happens to it)
 SCENES = {
     "stairs": (stairs, "step", "steps", "someone joins you on its step"),
@@ -408,6 +560,12 @@ SCENES = {
     "hammocks": (hammocks, "hammock", "hammocks", "someone rests in its hammock"),
     "meeting": (meeting, "chair", "chairs", "someone speaks up from its chair"),
     "screens": (screens, "screen", "screens", "its screen comes on"),
+    "rockets": (rockets, "rocket", "rockets", "its rocket takes off"),
+    "toolwall": (toolwall, "tool", "tools", "its tool is back on its hook"),
+    "feathers": (feathers, "feather", "feathers", "its feather burns bright again"),
+    "carousel": (carousel, "unicorn", "unicorns", "its unicorn gets its colours"),
+    "tower": (tower, "window", "windows", "its window lights up"),
+    "chart": (chart, "bar", "bars", "its bar gets its colour"),
     "board": (board, "square", "squares", "its square turns gold"),
 }
 

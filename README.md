@@ -4,7 +4,7 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 
 **[Open the live site](https://telemacolab.github.io/tele-academy/)**
 
-![The home page: a tree with one round window for each book, above shelves holding the same sixteen books](docs/home.png)
+![The home page: a tree with one round window for each book, twenty-two in all, above the first shelf of books](docs/home.png)
 
 ## What is in it
 
@@ -26,10 +26,16 @@ A reading log drawn as a retro coffee house inside a giant library tree. Each bo
 | *The Burnout Fix*, Jacinta M. Jiménez | 7 of 7 chapters |
 | *The Fearless Organization*, Amy C. Edmondson | 8 of 8 chapters |
 | *The Field Guide to Understanding 'Human Error'*, third edition, Sidney Dekker | 8 of 8 chapters |
+| *Accelerate*, Nicole Forsgren, Jez Humble and Gene Kim | 16 of 16 chapters |
+| *The Pragmatic Programmer*, second edition, David Thomas and Andrew Hunt | 9 of 9 chapters |
+| *The Phoenix Project*, Gene Kim, Kevin Behr and George Spafford | 10 of 10 ideas |
+| *The Unicorn Project*, Gene Kim | 8 of 8 ideas |
+| *The Software Architect Elevator*, Gregor Hohpe | 41 of 41 chapters |
+| *Storytelling with Data*, Cole Nussbaumer Knaflic | 10 of 10 chapters |
 
-The last fourteen are next on the reading list, so their notes are waiting for when the reading gets there.
+The last twenty are next on the reading list, so their notes are waiting for when the reading gets there.
 
-Each book has its own home screen, drawn from its cover, where every chapter is something you light up by reading it: stairs for the 21 laws, jars for the data book, lanterns, a road, speech bubbles, plant pots, a game board, boats on a river, a jigsaw, a stage, a market street, a train, hot air balloons, hammocks, a meeting table and a control room.
+Each book has its own home screen, drawn from its cover, where every chapter is something you light up by reading it: stairs for the 21 laws, jars for the data book, lanterns, a road, speech bubbles, plant pots, a game board, boats on a river, a jigsaw, a stage, a market street, a train, hot air balloons, hammocks, a meeting table, a control room, rockets, a tool wall, a phoenix, a carousel, a tower with an elevator and a pair of bar charts.
 
 Every note has a working model you can change, not only text. A few to try:
 
@@ -70,6 +76,6 @@ Then open `site/index.html` in a browser. No server is needed.
 
 ## About the content
 
-The notes were drafted with AI assistance (Claude) from general knowledge. They have not yet been checked against the books, so read them beside the book and not in place of it. *The Psychology of Software Teams* came out in July 2026, so its notes lean on the publisher's outline, reviews and interviews. The notes on *The Burnout Fix* lean on published summaries, and are not medical advice. They all paraphrase and do not quote. Numbers inside the models are invented, and each page says so.
+The notes were drafted with AI assistance (Claude) from general knowledge. They have not yet been checked against the books, so read them beside the book and not in place of it. *The Psychology of Software Teams* came out in July 2026, so its notes lean on the publisher's outline, reviews and interviews. The notes on *The Burnout Fix* lean on published summaries, and are not medical advice. *The Phoenix Project* and *The Unicorn Project* are novels, so their notes follow the ideas and leave the ending to you. They all paraphrase and do not quote. Numbers inside the models are invented, and each page says so.
 
 This project is not affiliated with the authors or publishers. The artwork is original. The fonts, Caprasimo and Zilla Slab, come with their licences in `theme/fonts/`.

@@ -45,14 +45,14 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 - Each window in the front page tree is one book; its ring fills as notes are read. Each book page
   has its own home scene, drawn by `scenes.py` and chosen by `scene` in `book.json`, with one spot per
   chapter that lights up when its note is read. A new book needs a scene there, and the tree
-  has room for sixteen books (`WINDOWS`, with the canopy circles under it, in `build.py`). Marks live in the
+  has room for twenty-two books, all taken (`WINDOWS`, with the canopy circles under it, in `build.py`). Marks live in the
   browser's localStorage under `tele-academy:stamps`, so they do not follow the owner to
   another device and are lost if site data is cleared.
-- The owner has sixteen books, entered by hand in `notes/<book>/book.json`. The
+- The owner has twenty-two books, entered by hand in `notes/<book>/book.json`. The
   Goodreads importer is not built and is not needed yet; it needs their real CSV first.
 - Each book folder has an `art.svg` (480 by 400, original artwork, drawn inline) used on its
   shelf cover and page header, and a `cover` colour in `book.json`:
-  `red`, `teal`, `amber`, `navy`, `olive`, `green`, `plum`, `indigo`, `slate`, `rose`, `sky`, `violet`, `fern`, `night`, `jade` or `bronze`, each defined in `theme/site.css`.
+  `red`, `teal`, `amber`, `navy`, `olive`, `green`, `plum`, `indigo`, `slate`, `rose`, `sky`, `violet`, `fern`, `night`, `jade`, `bronze`, `ocean`, `copper`, `flame`, `orchid`, `steel` or `ink`, each defined in `theme/site.css`.
   Do not use publishers' cover images or O'Reilly's animal.
 - A book can also have a picture per note: `art/NN.svg` (480 by 240), with its description in the
   note's `picture` field in `book.json`. Every note has one, and
@@ -62,10 +62,12 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   for all 14 chapters, written from general knowledge and not checked against the book.
 - `shelf` in `book.json` sets the order on the shelf. `unit` replaces the word "chapters" (48 Laws uses "laws"). `subtitle` is optional
   and is only for the book's real subtitle.
-- Fourteen books are queued and not read yet: Developing the Leader Within You 2.0, The Manager's
+- Twenty books are queued and not read yet: Developing the Leader Within You 2.0, The Manager's
   Path, The Mom Test, Atomic Habits, The 48 Laws of Power, Team Topologies, An Elegant Puzzle, SPIN Selling,
   Staff Engineer (one note per essay, `unit` is "essays"), The 15 Invaluable Laws of Growth, The Burnout Fix (notes lean on
-  published summaries), The Fearless Organization, The Field Guide to Understanding 'Human Error' and The Psychology of
+  published summaries), The Fearless Organization, The Field Guide to Understanding 'Human Error', Accelerate, The Pragmatic Programmer,
+  The Phoenix Project and The Unicorn Project (novels with dated chapters, so one note per idea, `unit` is "ideas", and
+  no spoilers for the ending), The Software Architect Elevator, Storytelling with Data and The Psychology of
   Software Teams (published July 2026; its notes lean on the publisher's outline, reviews and
   interviews, and say so). All their
   notes are drafted from general knowledge and not checked against the books. Notes for 48 Laws say what a law claims, how to spot

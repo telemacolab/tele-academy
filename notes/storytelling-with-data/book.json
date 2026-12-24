@@ -1,0 +1,111 @@
+{
+  "book": {
+    "title": "Storytelling with Data",
+    "author": "Cole Nussbaumer Knaflic",
+    "edition": "First edition, 2015",
+    "subtitle": "A Data Visualization Guide for Business Professionals",
+    "cover": {
+      "mark": "SHOW",
+      "text": "Storytelling with Data",
+      "colour": "ink"
+    },
+    "details": {
+      "Published": "November 2015",
+      "Publisher": "Wiley",
+      "Pages": "288",
+      "ISBN": "9781119002253",
+      "Subjects": "Charts, presenting"
+    },
+    "shelf": 22,
+    "scene": "chart",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781119002253"
+    }
+  },
+  "note": "Chapter titles checked against the publisher's contents. ISBN and dates checked against publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "The importance of context",
+    "choosing an effective visual",
+    "clutter is your enemy!",
+    "focus your audience's attention",
+    "think like a designer",
+    "dissecting model visuals",
+    "lessons in storytelling",
+    "pulling it all together",
+    "case studies",
+    "final thoughts"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "The importance of context",
+      "summary": "Who is it for, and what should they do afterwards?",
+      "file": "01-the-importance-of-context.html",
+      "picture": "A person thinking in front of a blank page, with a chart still lying on the floor."
+    },
+    {
+      "number": 2,
+      "title": "choosing an effective visual",
+      "summary": "Most of the time you need a line, some bars or one big number.",
+      "file": "02-choosing-an-effective-visual.html",
+      "picture": "A person at a table choosing among a line chart, a bar chart and one large number."
+    },
+    {
+      "number": 3,
+      "title": "clutter is your enemy!",
+      "summary": "Everything on the page costs your reader some effort.",
+      "file": "03-clutter-is-your-enemy.html",
+      "picture": "A person sweeping grid lines and labels off a chart with a broom."
+    },
+    {
+      "number": 4,
+      "title": "focus your audience's attention",
+      "summary": "Decide where they look first, and do not leave it to luck.",
+      "file": "04-focus-your-audiences-attention.html",
+      "picture": "A row of grey figures with one bright orange figure in the middle."
+    },
+    {
+      "number": 5,
+      "title": "think like a designer",
+      "summary": "Make it obvious how to read it, and pleasant to look at.",
+      "file": "05-think-like-a-designer.html",
+      "picture": "A teapot with a clear handle next to a teapot with handles on every side."
+    },
+    {
+      "number": 6,
+      "title": "dissecting model visuals",
+      "summary": "Look at good examples and ask why each part is there.",
+      "file": "06-dissecting-model-visuals.html",
+      "picture": "A chart held open like a clock, with its parts laid out in order."
+    },
+    {
+      "number": 7,
+      "title": "lessons in storytelling",
+      "summary": "A beginning, a problem, and an ending that asks for something.",
+      "file": "07-lessons-in-storytelling.html",
+      "picture": "A person telling a story by a fire, with a rising and falling line in the smoke."
+    },
+    {
+      "number": 8,
+      "title": "pulling it all together",
+      "summary": "One bad chart, five steps, one good chart.",
+      "file": "08-pulling-it-all-together.html",
+      "picture": "The same chart drawn five times in a row, each cleaner than the one before."
+    },
+    {
+      "number": 9,
+      "title": "case studies",
+      "summary": "What to do when the simple rules meet a real situation.",
+      "file": "09-case-studies.html",
+      "picture": "A plate of tangled coloured noodles beside three neat separate strands."
+    },
+    {
+      "number": 10,
+      "title": "final thoughts",
+      "summary": "Nobody is born with this. It is practice and other people's eyes.",
+      "file": "10-final-thoughts.html",
+      "picture": "A person hanging a new chart on a wall beside a long row of older ones."
+    }
+  ]
+}

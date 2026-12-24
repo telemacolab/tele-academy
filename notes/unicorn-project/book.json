@@ -1,0 +1,96 @@
+{
+  "book": {
+    "title": "The Unicorn Project",
+    "author": "Gene Kim",
+    "edition": "First edition, 2019",
+    "unit": "ideas",
+    "subtitle": "A Novel about Developers, Digital Disruption, and Thriving in the Age of Data",
+    "cover": {
+      "mark": "JOY",
+      "text": "The Unicorn Project",
+      "colour": "orchid"
+    },
+    "details": {
+      "Published": "November 2019",
+      "Publisher": "IT Revolution",
+      "Pages": "352",
+      "ISBN": "9781942788768",
+      "Subjects": "Developer productivity, a novel"
+    },
+    "shelf": 20,
+    "scene": "carousel",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781942788768"
+    }
+  },
+  "note": "The chapters of this novel are named after dates, so the notes follow its ideas instead. They mention where an idea comes up, and leave the ending to you. Chapter numbers follow a reader's published notes. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "The First Ideal: Locality and Simplicity",
+    "The Second Ideal: Focus, Flow, and Joy",
+    "The Third Ideal: Improvement of Daily Work",
+    "The Fourth Ideal: Psychological Safety",
+    "The Fifth Ideal: Customer Focus",
+    "Technical Debt",
+    "Three Horizons",
+    "Core and Context"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "The First Ideal: Locality and Simplicity",
+      "summary": "To change one thing, you should have to touch one thing.",
+      "file": "01-the-first-ideal-locality-and-simplicity.html",
+      "picture": "A lunch table where one person feeds a small team, next to a crowded queue of forty."
+    },
+    {
+      "number": 2,
+      "title": "The Second Ideal: Focus, Flow, and Joy",
+      "summary": "Good days have long stretches of work without waiting.",
+      "file": "02-the-second-ideal-focus-flow-and-joy.html",
+      "picture": "A person painting happily, with a closed door and a sleeping phone."
+    },
+    {
+      "number": 3,
+      "title": "The Third Ideal: Improvement of Daily Work",
+      "summary": "Improving how you work is more important than the work.",
+      "file": "03-the-third-ideal-improvement-of-daily-work.html",
+      "picture": "A person sharpening an axe beside a half-cut tree while others chop with blunt ones."
+    },
+    {
+      "number": 4,
+      "title": "The Fourth Ideal: Psychological Safety",
+      "summary": "Problems are solved where people dare to mention them.",
+      "file": "04-the-fourth-ideal-psychological-safety.html",
+      "picture": "A person raising a hand beside a smoking machine while others turn to help."
+    },
+    {
+      "number": 5,
+      "title": "The Fifth Ideal: Customer Focus",
+      "summary": "Ask whether the customer would pay for this.",
+      "file": "05-the-fifth-ideal-customer-focus.html",
+      "picture": "A person leaving a desk to stand behind a shop counter beside a customer."
+    },
+    {
+      "number": 6,
+      "title": "Technical Debt",
+      "summary": "Every shortcut joins two things that had nothing to do with each other.",
+      "file": "06-technical-debt.html",
+      "picture": "A person pulling one thread and a whole knitted machine moving with it."
+    },
+    {
+      "number": 7,
+      "title": "Three Horizons",
+      "summary": "Today's income, tomorrow's, and the ideas for the day after.",
+      "file": "07-three-horizons.html",
+      "picture": "Three hills one behind another, with a cow on the first, a calf on the second and an egg on the third."
+    },
+    {
+      "number": 8,
+      "title": "Core and Context",
+      "summary": "Put your best people on what customers choose you for.",
+      "file": "08-core-and-context.html",
+      "picture": "A person handing a stack of heavy grey boxes to a carrier and keeping one glowing one."
+    }
+  ]
+}

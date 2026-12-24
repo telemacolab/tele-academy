@@ -1,0 +1,359 @@
+{
+  "book": {
+    "title": "The Software Architect Elevator",
+    "author": "Gregor Hohpe",
+    "edition": "First edition, 2020",
+    "subtitle": "Redefining the Architect's Role in the Digital Enterprise",
+    "cover": {
+      "mark": "LIFT",
+      "text": "The Software Architect Elevator",
+      "colour": "steel"
+    },
+    "details": {
+      "Published": "April 2020",
+      "Publisher": "O'Reilly",
+      "Pages": "368",
+      "ISBN": "9781492077541",
+      "Subjects": "Architecture, transformation"
+    },
+    "shelf": 21,
+    "scene": "tower",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781492077541"
+    }
+  },
+  "note": "Chapter titles checked against the book's contents. ISBN and dates checked against publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "The Architect Elevator",
+    "Movie-Star Architects",
+    "Architects Live in the First Derivative",
+    "Enterprise Architect or Architect in the Enterprise?",
+    "An Architect Stands on Three Legs",
+    "Making Decisions",
+    "Question Everything",
+    "Is This Architecture?",
+    "Architecture Is Selling Options",
+    "Every System Is Perfect",
+    "Code Fear Not!",
+    "If You Never Kill Anything, You Will Live Among Zombies",
+    "Never Send a Human to Do a Machine's Job",
+    "If Software Eats the World, Better Use Version Control!",
+    "A4 Paper Doesn't Stifle Creativity",
+    "The IT World Is Flat",
+    "Your Coffee Shop Doesn't Use Two-Phase Commit",
+    "Explaining Stuff",
+    "Show the Kids the Pirate Ship!",
+    "Writing for Busy People",
+    "Emphasis Over Completeness",
+    "Diagram-Driven Design",
+    "Drawing the Line",
+    "Sketching Bank Robbers",
+    "Software Is Collaboration",
+    "Reverse-Engineering Organizations",
+    "Control Is an Illusion",
+    "They Don't Build 'Em Quite Like That Anymore",
+    "Black Markets Are Not Efficient",
+    "Scaling an Organization",
+    "Slow Chaos Is Not Order",
+    "Governance Through Inception",
+    "No Pain, No Change!",
+    "Leading Change",
+    "Economies of Speed",
+    "The Infinite Loop",
+    "You Can't Fake IT",
+    "Money Can't Buy Love",
+    "Who Likes Standing in Line?",
+    "Thinking in Four Dimensions",
+    "All I Have to Offer Is the Truth"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "The Architect Elevator",
+      "summary": "Good architects travel between the engine room and the penthouse.",
+      "file": "01-the-architect-elevator.html",
+      "picture": "A cutaway building with an elevator between a boiler room and a rooftop office."
+    },
+    {
+      "number": 2,
+      "title": "Movie-Star Architects",
+      "summary": "Four famous characters, and what each says about the job.",
+      "file": "02-movie-star-architects.html",
+      "picture": "Four film posters: a planner, a gardener, a guide and a wizard."
+    },
+    {
+      "number": 3,
+      "title": "Architects Live in the First Derivative",
+      "summary": "How fast can this change? That is what architecture decides.",
+      "file": "03-architects-live-in-the-first-derivative.html",
+      "picture": "A car on a hill road, with a speed dial larger than the car."
+    },
+    {
+      "number": 4,
+      "title": "Enterprise Architect or Architect in the Enterprise?",
+      "summary": "The title says who you belong to. The work is to join business and IT.",
+      "file": "04-enterprise-architect-or-architect-in-the-enterpr.html",
+      "picture": "A person building a small bridge between a shop and a server room."
+    },
+    {
+      "number": 5,
+      "title": "An Architect Stands on Three Legs",
+      "summary": "Skill, impact and leadership. With only two, you fall over.",
+      "file": "05-an-architect-stands-on-three-legs.html",
+      "picture": "A person standing on a stool with three legs, one of them short."
+    },
+    {
+      "number": 6,
+      "title": "Making Decisions",
+      "summary": "We are bad at it. Knowing how helps.",
+      "file": "06-making-decisions.html",
+      "picture": "A person weighing two boxes while a small devil tips one side."
+    },
+    {
+      "number": 7,
+      "title": "Question Everything",
+      "summary": "Behind every decision is a \"why\". Go and find it.",
+      "file": "07-question-everything.html",
+      "picture": "A person peeling an onion that has a small key in the middle."
+    },
+    {
+      "number": 8,
+      "title": "Is This Architecture?",
+      "summary": "Look for decisions that were not obvious.",
+      "file": "08-is-this-architecture.html",
+      "picture": "Two houses side by side: a plain sketch of a house, and one with a steep roof under snow."
+    },
+    {
+      "number": 9,
+      "title": "Architecture Is Selling Options",
+      "summary": "You pay a little now for the right to decide later.",
+      "file": "09-architecture-is-selling-options.html",
+      "picture": "A person buying a ticket at a small stall, with two paths behind it."
+    },
+    {
+      "number": 10,
+      "title": "Every System Is Perfect",
+      "summary": "It does exactly what it was built to do. Look at the whole.",
+      "file": "10-every-system-is-perfect.html",
+      "picture": "A room with a heater and an open window, joined by curved arrows."
+    },
+    {
+      "number": 11,
+      "title": "Code Fear Not!",
+      "summary": "Settings files are code too, only with worse tools.",
+      "file": "11-code-fear-not.html",
+      "picture": "A person hiding behind a wall of switches from a small friendly page of code."
+    },
+    {
+      "number": 12,
+      "title": "If You Never Kill Anything, You Will Live Among Zombies",
+      "summary": "Old systems that are not alive and not gone eat your time.",
+      "file": "12-if-you-never-kill-anything-you-will-live-among-z.html",
+      "picture": "Three old computers with green hands walking slowly towards a desk."
+    },
+    {
+      "number": 13,
+      "title": "Never Send a Human to Do a Machine's Job",
+      "summary": "Automate it, for reliability more than for savings.",
+      "file": "13-never-send-a-human-to-do-a-machines-job.html",
+      "picture": "A person at a wheel by hand, next to a small machine that turns it calmly."
+    },
+    {
+      "number": 14,
+      "title": "If Software Eats the World, Better Use Version Control!",
+      "summary": "When servers and networks become software, treat them like software.",
+      "file": "14-if-software-eats-the-world-better-use-version-co.html",
+      "picture": "A long shelf of labelled jars, each holding a small copy of the same machine."
+    },
+    {
+      "number": 15,
+      "title": "A4 Paper Doesn't Stifle Creativity",
+      "summary": "Standards in the right place set you free.",
+      "file": "15-a4-paper-doesnt-stifle-creativity.html",
+      "picture": "A child drawing wildly on a sheet of paper that fits neatly into a frame."
+    },
+    {
+      "number": 16,
+      "title": "The IT World Is Flat",
+      "summary": "Every vendor draws a map with itself in the middle. Draw your own.",
+      "file": "16-the-it-world-is-flat.html",
+      "picture": "A person drawing their own map, with several strange maps pinned around it."
+    },
+    {
+      "number": 17,
+      "title": "Your Coffee Shop Doesn't Use Two-Phase Commit",
+      "summary": "Real shops deal with mistakes afterwards, and serve more people.",
+      "file": "17-your-coffee-shop-doesnt-use-two-phase-commit.html",
+      "picture": "A row of paper cups with names on them, between a till and a coffee machine."
+    },
+    {
+      "number": 18,
+      "title": "Explaining Stuff",
+      "summary": "Build a ramp, not a cliff.",
+      "file": "18-explaining-stuff.html",
+      "picture": "A person helping another up a gentle ramp beside a steep wall."
+    },
+    {
+      "number": 19,
+      "title": "Show the Kids the Pirate Ship!",
+      "summary": "Show what it will be, and not the bricks.",
+      "file": "19-show-the-kids-the-pirate-ship.html",
+      "picture": "A toy box with a pirate ship on the lid and loose bricks in front of it."
+    },
+    {
+      "number": 20,
+      "title": "Writing for Busy People",
+      "summary": "They will give you thirty seconds. Use them well.",
+      "file": "20-writing-for-busy-people.html",
+      "picture": "A person reading only the first line of a page while running for a train."
+    },
+    {
+      "number": 21,
+      "title": "Emphasis Over Completeness",
+      "summary": "A diagram that shows everything shows nothing.",
+      "file": "21-emphasis-over-completeness.html",
+      "picture": "A map with one thick red route and everything else in pale grey."
+    },
+    {
+      "number": 22,
+      "title": "Diagram-Driven Design",
+      "summary": "If you cannot draw it well, the design may be at fault.",
+      "file": "22-diagram-driven-design.html",
+      "picture": "A person holding a tangled drawing up to a window, beside a second cleaner one."
+    },
+    {
+      "number": 23,
+      "title": "Drawing the Line",
+      "summary": "The lines matter as much as the boxes.",
+      "file": "23-drawing-the-line.html",
+      "picture": "Two boxes joined by three different lines: thick, dotted and double."
+    },
+    {
+      "number": 24,
+      "title": "Sketching Bank Robbers",
+      "summary": "You can draw a system that you have never seen, if you ask well.",
+      "file": "24-sketching-bank-robbers.html",
+      "picture": "A sketch artist drawing a face while a witness points and shakes their head."
+    },
+    {
+      "number": 25,
+      "title": "Software Is Collaboration",
+      "summary": "Work on documents the way good teams work on code.",
+      "file": "25-software-is-collaboration.html",
+      "picture": "Several hands placing pieces on one shared page on a table."
+    },
+    {
+      "number": 26,
+      "title": "Reverse-Engineering Organizations",
+      "summary": "Behind every strange habit is a belief that once made sense.",
+      "file": "26-reverse-engineering-organizations.html",
+      "picture": "A person examining an old clockwork machine with a tiny person inside it."
+    },
+    {
+      "number": 27,
+      "title": "Control Is an Illusion",
+      "summary": "You have control when you know what happens, not when you give orders.",
+      "file": "27-control-is-an-illusion.html",
+      "picture": "A person at a big wheel that is not connected to anything."
+    },
+    {
+      "number": 28,
+      "title": "They Don't Build 'Em Quite Like That Anymore",
+      "summary": "Pyramids are impressive, and nobody builds them now.",
+      "file": "28-they-dont-build-em-quite-like-that-anymore.html",
+      "picture": "A large stone pyramid with a small crane that has stopped halfway."
+    },
+    {
+      "number": 29,
+      "title": "Black Markets Are Not Efficient",
+      "summary": "When the official way is too slow, people trade favours.",
+      "file": "29-black-markets-are-not-efficient.html",
+      "picture": "Two people in long coats exchanging a server behind a wall of forms."
+    },
+    {
+      "number": 30,
+      "title": "Scaling an Organization",
+      "summary": "Organisations have the same bottlenecks as computer systems.",
+      "file": "30-scaling-an-organization.html",
+      "picture": "A crowd waiting to speak to one person, beside a board that answers everyone at once."
+    },
+    {
+      "number": 31,
+      "title": "Slow Chaos Is Not Order",
+      "summary": "It looks calm because it moves slowly.",
+      "file": "31-slow-chaos-is-not-order.html",
+      "picture": "A slow tangled traffic jam next to a fast and orderly motorway."
+    },
+    {
+      "number": 32,
+      "title": "Governance Through Inception",
+      "summary": "People follow a standard when it seems like their own idea.",
+      "file": "32-governance-through-inception.html",
+      "picture": "A person planting a small seed in a flower pot shaped like a head."
+    },
+    {
+      "number": 33,
+      "title": "No Pain, No Change!",
+      "summary": "People change when staying hurts more than moving.",
+      "file": "33-no-pain-no-change.html",
+      "picture": "A person on a hot rock looking at a cool lake a short jump away."
+    },
+    {
+      "number": 34,
+      "title": "Leading Change",
+      "summary": "Show that another way is possible, on a small scale, here.",
+      "file": "34-leading-change.html",
+      "picture": "A small bright island with a flag, and people on a grey shore looking over."
+    },
+    {
+      "number": 35,
+      "title": "Economies of Speed",
+      "summary": "It used to pay to be big. Now it pays to be quick.",
+      "file": "35-economies-of-speed.html",
+      "picture": "A large slow ship and a small fast boat passing it."
+    },
+    {
+      "number": 36,
+      "title": "The Infinite Loop",
+      "summary": "Whoever goes round the learning loop fastest wins.",
+      "file": "36-the-infinite-loop.html",
+      "picture": "A person running round a loop of track shaped like a lying figure eight."
+    },
+    {
+      "number": 37,
+      "title": "You Can't Fake IT",
+      "summary": "You cannot be digital outside while the inside runs on paper.",
+      "file": "37-you-cant-fake-it.html",
+      "picture": "A shiny shop front with stacks of paper and a fax machine behind it."
+    },
+    {
+      "number": 38,
+      "title": "Money Can't Buy Love",
+      "summary": "You can buy tools. You cannot buy a culture.",
+      "file": "38-money-cant-buy-love.html",
+      "picture": "A person offering a bag of coins to a closed door with a heart on it."
+    },
+    {
+      "number": 39,
+      "title": "Who Likes Standing in Line?",
+      "summary": "Look between the steps. That is where the time goes.",
+      "file": "39-who-likes-standing-in-line.html",
+      "picture": "A long queue of paper people between two machines that are both working."
+    },
+    {
+      "number": 40,
+      "title": "Thinking in Four Dimensions",
+      "summary": "Faster or better? Perhaps you can have both.",
+      "file": "40-thinking-in-four-dimensions.html",
+      "picture": "A flat paper figure looking at a round ball that passes through its page."
+    },
+    {
+      "number": 41,
+      "title": "All I Have to Offer Is the Truth",
+      "summary": "Change begins with an honest look at where you are.",
+      "file": "41-all-i-have-to-offer-is-the-truth.html",
+      "picture": "A person holding out two hands, one with a red and one with a blue sweet."
+    }
+  ]
+}

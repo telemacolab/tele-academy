@@ -1,0 +1,159 @@
+{
+  "book": {
+    "title": "Accelerate",
+    "author": "Nicole Forsgren, Jez Humble and Gene Kim",
+    "edition": "First edition, 2018",
+    "subtitle": "The Science of Lean Software and DevOps: Building and Scaling High Performing Technology Organizations",
+    "cover": {
+      "mark": "FAST",
+      "text": "Accelerate",
+      "colour": "ocean"
+    },
+    "details": {
+      "Published": "March 2018",
+      "Publisher": "IT Revolution",
+      "Pages": "288",
+      "ISBN": "9781942788331",
+      "Subjects": "Software delivery, research"
+    },
+    "shelf": 17,
+    "scene": "rockets",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781942788331"
+    }
+  },
+  "note": "Chapter titles checked against the book's contents as listed online. ISBN and dates checked against publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "Accelerate",
+    "Measuring Performance",
+    "Measuring and Changing Culture",
+    "Technical Practices",
+    "Architecture",
+    "Integrating Infosec into the Delivery Lifecycle",
+    "Management Practices for Software",
+    "Product Development",
+    "Making Work Sustainable",
+    "Employee Satisfaction, Identity, and Engagement",
+    "Leaders and Managers",
+    "The Science Behind This Book",
+    "Introduction to Psychometrics",
+    "Why Use a Survey",
+    "The Data for the Project",
+    "High-Performance Leadership and Management"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Accelerate",
+      "summary": "Measure what a team can do, and not how mature it is.",
+      "file": "01-accelerate.html",
+      "picture": "A rocket climbing past a set of stairs that stops halfway."
+    },
+    {
+      "number": 2,
+      "title": "Measuring Performance",
+      "summary": "Four numbers, two for speed and two for stability.",
+      "file": "02-measuring-performance.html",
+      "picture": "Four round gauges on a panel, with all four needles pointing to the good side."
+    },
+    {
+      "number": 3,
+      "title": "Measuring and Changing Culture",
+      "summary": "Culture can be measured, and it changes when the work changes.",
+      "file": "03-measuring-and-changing-culture.html",
+      "picture": "Three doors in a row: one barred, one covered in stamps, one open with light coming out."
+    },
+    {
+      "number": 4,
+      "title": "Technical Practices",
+      "summary": "Releases become dull when the practice behind them is good.",
+      "file": "04-technical-practices.html",
+      "picture": "A person pressing one button while a conveyor belt carries small boxes to a shelf."
+    },
+    {
+      "number": 5,
+      "title": "Architecture",
+      "summary": "Can your team ship without asking another team?",
+      "file": "05-architecture.html",
+      "picture": "Four small islands, each with its own flag and boat."
+    },
+    {
+      "number": 6,
+      "title": "Integrating Infosec into the Delivery Lifecycle",
+      "summary": "Bring security in at the start, when it is cheap.",
+      "file": "06-integrating-infosec-into-the-delivery-lifecycle.html",
+      "picture": "A lock being passed along a line of people from the first to the last."
+    },
+    {
+      "number": 7,
+      "title": "Management Practices for Software",
+      "summary": "Less work at once, work you can see, and light approvals.",
+      "file": "07-management-practices-for-software.html",
+      "picture": "A board with three columns and only two cards in the middle one."
+    },
+    {
+      "number": 8,
+      "title": "Product Development",
+      "summary": "Small pieces, shown early, to people who can say no.",
+      "file": "08-product-development.html",
+      "picture": "A person offering one small slice of cake to a customer, with the whole cake waiting behind."
+    },
+    {
+      "number": 9,
+      "title": "Making Work Sustainable",
+      "summary": "If you are afraid of release day, that is a measurement.",
+      "file": "09-making-work-sustainable.html",
+      "picture": "A person asleep in bed while a small ship sails calmly past the window."
+    },
+    {
+      "number": 10,
+      "title": "Employee Satisfaction, Identity, and Engagement",
+      "summary": "People stay where their work matters and their tools work.",
+      "file": "10-employee-satisfaction-identity-and-engagement.html",
+      "picture": "A person putting a flag with a heart on top of a building they helped to make."
+    },
+    {
+      "number": 11,
+      "title": "Leaders and Managers",
+      "summary": "Leaders make good practice possible. They cannot do it alone.",
+      "file": "11-leaders-and-managers.html",
+      "picture": "A person holding back a heavy curtain so that a team can walk through."
+    },
+    {
+      "number": 12,
+      "title": "The Science Behind This Book",
+      "summary": "Know what kind of claim you are reading.",
+      "file": "12-the-science-behind-this-book.html",
+      "picture": "A person comparing a small sign with a question mark and a large stone tablet."
+    },
+    {
+      "number": 13,
+      "title": "Introduction to Psychometrics",
+      "summary": "Measure a thing you cannot see by asking several questions.",
+      "file": "13-introduction-to-psychometrics.html",
+      "picture": "Four small lamps pointing at the same hidden shape from different sides."
+    },
+    {
+      "number": 14,
+      "title": "Why Use a Survey",
+      "summary": "Your systems know a lot. They do not know everything.",
+      "file": "14-why-use-a-survey.html",
+      "picture": "A person asking a question while a row of machines prints long paper strips."
+    },
+    {
+      "number": 15,
+      "title": "The Data for the Project",
+      "summary": "Who answered, and who did you never reach?",
+      "file": "15-the-data-for-the-project.html",
+      "picture": "A net drawn through water with some fish inside and many swimming past it."
+    },
+    {
+      "number": 16,
+      "title": "High-Performance Leadership and Management",
+      "summary": "What it looks like when a whole company works this way.",
+      "file": "16-high-performance-leadership-and-management.html",
+      "picture": "A wall full of drawings and notes, with people of all ranks standing in front of it."
+    }
+  ]
+}

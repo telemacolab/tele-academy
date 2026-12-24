@@ -1,0 +1,111 @@
+{
+  "book": {
+    "title": "The Phoenix Project",
+    "author": "Gene Kim, Kevin Behr and George Spafford",
+    "edition": "First published 2013",
+    "unit": "ideas",
+    "subtitle": "A Novel About IT, DevOps, and Helping Your Business Win",
+    "cover": {
+      "mark": "FIRE",
+      "text": "The Phoenix Project",
+      "colour": "flame"
+    },
+    "details": {
+      "Published": "January 2013",
+      "Publisher": "IT Revolution",
+      "ISBN": "9781942788294",
+      "Subjects": "IT operations, DevOps, a novel"
+    },
+    "shelf": 19,
+    "scene": "feathers",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781942788294"
+    }
+  },
+  "note": "The chapters of this novel are named after dates, so the notes follow its ideas instead. They mention where an idea comes up, and leave the ending to you. Chapter numbers checked against the publisher's reader's guide. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "The Four Types of Work",
+    "Unplanned Work",
+    "Work in Progress",
+    "The Constraint",
+    "Make Work Visible",
+    "Wait Time",
+    "Business Goals First",
+    "The First Way: Flow",
+    "The Second Way: Feedback",
+    "The Third Way: Learning and Practice"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "The Four Types of Work",
+      "summary": "You cannot manage work that nobody has named.",
+      "file": "01-the-four-types-of-work.html",
+      "picture": "Four baskets in a row, one of them on fire."
+    },
+    {
+      "number": 2,
+      "title": "Unplanned Work",
+      "summary": "It costs you twice: the hours, and the work it pushed away.",
+      "file": "02-unplanned-work.html",
+      "picture": "A person running with a bucket while neat papers fly off their desk."
+    },
+    {
+      "number": 3,
+      "title": "Work in Progress",
+      "summary": "The more you start, the later everything finishes.",
+      "file": "03-work-in-progress.html",
+      "picture": "A small desk under a tower of open folders, with one person looking up at it."
+    },
+    {
+      "number": 4,
+      "title": "The Constraint",
+      "summary": "Improve the narrowest place first. Anything else is an illusion.",
+      "file": "04-the-constraint.html",
+      "picture": "Many people waiting at a narrow door with one tired person holding it."
+    },
+    {
+      "number": 5,
+      "title": "Make Work Visible",
+      "summary": "If you cannot see it, you cannot limit it.",
+      "file": "05-make-work-visible.html",
+      "picture": "Coloured cards on a wall with people standing in front of it."
+    },
+    {
+      "number": 6,
+      "title": "Wait Time",
+      "summary": "People who are always busy make everyone wait.",
+      "file": "06-wait-time.html",
+      "picture": "A single till with a long queue, and a clock above it."
+    },
+    {
+      "number": 7,
+      "title": "Business Goals First",
+      "summary": "Find out what the company needs, then ask what in IT could stop it.",
+      "file": "07-business-goals-first.html",
+      "picture": "A person following a line on a wall from a server up to a shop with customers."
+    },
+    {
+      "number": 8,
+      "title": "The First Way: Flow",
+      "summary": "Make work move quickly from an idea to a customer.",
+      "file": "08-the-first-way-flow.html",
+      "picture": "A clear stream running down a hill from a house to a village."
+    },
+    {
+      "number": 9,
+      "title": "The Second Way: Feedback",
+      "summary": "Let news travel back quickly, to someone who can act on it.",
+      "file": "09-the-second-way-feedback.html",
+      "picture": "A bell on a long string between a kitchen and a dining room."
+    },
+    {
+      "number": 10,
+      "title": "The Third Way: Learning and Practice",
+      "summary": "Try things, learn from failure, and practise until it is easy.",
+      "file": "10-the-third-way-learning-and-practice.html",
+      "picture": "A team drilling with a ladder and a hose on a sunny day with no fire."
+    }
+  ]
+}

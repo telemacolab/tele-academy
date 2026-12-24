@@ -1,0 +1,103 @@
+{
+  "book": {
+    "title": "The Pragmatic Programmer",
+    "author": "David Thomas and Andrew Hunt",
+    "edition": "Second edition, 2019",
+    "subtitle": "Your Journey to Mastery",
+    "cover": {
+      "mark": "PRAG",
+      "text": "The Pragmatic Programmer",
+      "colour": "copper"
+    },
+    "details": {
+      "Published": "September 2019",
+      "Publisher": "Addison-Wesley",
+      "Pages": "352",
+      "ISBN": "9780135957059",
+      "Subjects": "Programming, craft"
+    },
+    "shelf": 18,
+    "scene": "toolwall",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780135957059"
+    }
+  },
+  "note": "Chapter titles checked against the publisher's contents. ISBN and dates checked against publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "chapters": [
+    "A Pragmatic Philosophy",
+    "A Pragmatic Approach",
+    "The Basic Tools",
+    "Pragmatic Paranoia",
+    "Bend, or Break",
+    "Concurrency",
+    "While You Are Coding",
+    "Before the Project",
+    "Pragmatic Projects"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "A Pragmatic Philosophy",
+      "summary": "You are responsible for your work, and for getting better at it.",
+      "file": "01-a-pragmatic-philosophy.html",
+      "picture": "A person repairing one broken window in a house while the other windows shine."
+    },
+    {
+      "number": 2,
+      "title": "A Pragmatic Approach",
+      "summary": "Good design is easier to change than bad design.",
+      "file": "02-a-pragmatic-approach.html",
+      "picture": "A person moving one block out of a tower without the others falling."
+    },
+    {
+      "number": 3,
+      "title": "The Basic Tools",
+      "summary": "Know a few tools so well that you stop thinking about them.",
+      "file": "03-the-basic-tools.html",
+      "picture": "A workbench with a few well-used tools, each in its own place."
+    },
+    {
+      "number": 4,
+      "title": "Pragmatic Paranoia",
+      "summary": "You cannot write perfect software, so protect yourself from your own.",
+      "file": "04-pragmatic-paranoia.html",
+      "picture": "A person on a rope bridge testing the next board with a stick."
+    },
+    {
+      "number": 5,
+      "title": "Bend, or Break",
+      "summary": "Code that is loosely joined can bend when life changes.",
+      "file": "05-bend-or-break.html",
+      "picture": "A thin green tree bending in the wind next to a stiff pole that has snapped."
+    },
+    {
+      "number": 6,
+      "title": "Concurrency",
+      "summary": "Things happen at the same time. Shared, changeable state is the trouble.",
+      "file": "06-concurrency.html",
+      "picture": "Two people reaching for the last slice of pie in the same glass case."
+    },
+    {
+      "number": 7,
+      "title": "While You Are Coding",
+      "summary": "Keep thinking while you type.",
+      "file": "07-while-you-are-coding.html",
+      "picture": "A person at a keyboard, looking up because a small lizard is waving at them."
+    },
+    {
+      "number": 8,
+      "title": "Before the Project",
+      "summary": "Nobody knows exactly what they want. Help them find out.",
+      "file": "08-before-the-project.html",
+      "picture": "A person digging in soft earth to uncover a hidden shape while another watches."
+    },
+    {
+      "number": 9,
+      "title": "Pragmatic Projects",
+      "summary": "Teams need the same habits as people.",
+      "file": "09-pragmatic-projects.html",
+      "picture": "A small team signing their names on the bottom of a finished boat."
+    }
+  ]
+}

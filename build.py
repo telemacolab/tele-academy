@@ -18,10 +18,13 @@ OUT = ROOT / "site"
 
 # Where the front page tree has its windows, one per book in shelf order (SVG units).
 WINDOWS = [(270, -44), (370, -44), (120, 42), (220, 42), (320, 46), (420, 42), (520, 42), (70, 138), (170, 138), (270, 142),
-           (370, 142), (470, 138), (570, 138), (118, 234), (320, 238), (522, 234)]
+           (370, 142), (470, 138), (570, 138), (118, 234), (320, 238), (522, 234), (170, -48), (470, -48), (220, -140), (320, -144),
+           (420, -140), (320, -240)]
 # The canopy behind them: circles in shade and in light.
-SHADE = [(320, -14, 122), (166, 34, 118), (474, 34, 118), (105, 146, 103), (535, 146, 103), (320, 130, 170), (128, 262, 88), (512, 262, 88)]
-LIGHT = [(314, -34, 104), (156, 22, 98), (466, 22, 96), (94, 134, 86), (532, 134, 86), (312, 118, 118), (122, 254, 68), (508, 254, 68)]
+SHADE = [(320, -186, 124), (214, -120, 112), (426, -120, 112), (140, -14, 112), (500, -14, 112), (105, 146, 103), (535, 146, 103), (320, 110, 190),
+         (320, -40, 150), (128, 262, 88), (512, 262, 88)]
+LIGHT = [(312, -200, 104), (204, -132, 92), (420, -128, 92), (130, -22, 96), (494, -22, 92), (94, 134, 86), (532, 134, 86), (312, -40, 130), (312, 110, 140),
+         (122, 254, 68), (508, 254, 68)]
 
 
 def sub1(pattern, repl, text, what, flags=0, optional=False):
@@ -76,7 +79,7 @@ def tree(books):
                     f'<circle class="pane {b["cover"]["colour"]}" cx="{x}" cy="{y}" r="37"/>'
                     f'<text x="{x}" y="{y + size * .36:g}" text-anchor="middle" font-size="{size}">{escape(mark)}</text></a>\n')
     canopy = lambda circles: "".join(f'<circle cx="{x}" cy="{y}" r="{r}"/>' for x, y, r in circles)
-    shine = "".join(f'<path d="M{x - r * .91:.0f} {y - r * .42:.0f}A{r} {r} 0 0 1 {x + r * .09:.0f} {y - r:.0f}A{r * 1.25:.0f} {r * 1.25:.0f} 0 0 0 {x - r * .91:.0f} {y - r * .42:.0f}z"/>' for x, y, r in LIGHT[:5])
+    shine = "".join(f'<path d="M{x - r * .91:.0f} {y - r * .42:.0f}A{r} {r} 0 0 1 {x + r * .09:.0f} {y - r:.0f}A{r * 1.25:.0f} {r * 1.25:.0f} 0 0 0 {x - r * .91:.0f} {y - r * .42:.0f}z"/>' for x, y, r in LIGHT[:7])
     spines, colours = "", ["#b32d2a", "#1f5f5e", "#fbeccb", "#d98a3a", "#6b8f4e", "#7a2c3c"]
     for row, base in enumerate((516, 548)):
         x, i = 268, row * 2
@@ -85,7 +88,7 @@ def tree(books):
             spines += f'<rect x="{x}" y="{base-h}" width="{w}" height="{h}" fill="{colours[i % 6]}"/>'
             x, i = x + w + 1, i + 1
         spines += f'<path d="M262 {base}h116v4h-116z" fill="#5b3320"/>'
-    return f"""<svg class="tree" viewBox="0 -140 640 812" role="group" aria-label="The library tree. Each window opens a book.">
+    return f"""<svg class="tree" viewBox="0 -322 640 994" role="group" aria-label="The library tree. Each window opens a book.">
 <ellipse cx="320" cy="628" rx="300" ry="30" fill="#174a4d"/>
 <path d="M36 620c30-32 120-46 284-46s254 14 284 46c-40 18-150 24-284 24S76 638 36 620z" fill="#5f8a4c"/>
 <path d="M36 620c40 18 150 24 284 24s244-6 284-24c-14 26-130 42-284 42S50 646 36 620z" fill="#6b3d25"/>

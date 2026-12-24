@@ -19,7 +19,7 @@
 .tree .halo{fill:#ffcf6b;opacity:0}
 .tree a.on .halo{opacity:.42}
 .tree text{font-family:var(--display);fill:#ffcf6b}
-.tree .red{fill:#b32d2a}.tree .teal{fill:#1f5f5e}.tree .amber{fill:#8f4a18}.tree .navy{fill:#27435c}.tree .olive{fill:#5d5a25}.tree .green{fill:#2c5c3f}.tree .plum{fill:#4f2338}.tree .indigo{fill:#3d3a72}.tree .slate{fill:#45535f}.tree .rose{fill:#8a3357}.tree .sky{fill:#2a5f9e}.tree .violet{fill:#64408c}.tree .fern{fill:#456a2a}.tree .night{fill:#232a52}.tree .jade{fill:#14705a}.tree .bronze{fill:#7a5a12}
+.tree .red{fill:#b32d2a}.tree .teal{fill:#1f5f5e}.tree .amber{fill:#8f4a18}.tree .navy{fill:#27435c}.tree .olive{fill:#5d5a25}.tree .green{fill:#2c5c3f}.tree .plum{fill:#4f2338}.tree .indigo{fill:#3d3a72}.tree .slate{fill:#45535f}.tree .rose{fill:#8a3357}.tree .sky{fill:#2a5f9e}.tree .violet{fill:#64408c}.tree .fern{fill:#456a2a}.tree .night{fill:#232a52}.tree .jade{fill:#14705a}.tree .bronze{fill:#7a5a12}.tree .ocean{fill:#17607f}.tree .copper{fill:#7d4426}.tree .flame{fill:#9c3412}.tree .orchid{fill:#84307f}.tree .steel{fill:#3c4f7a}.tree .ink{fill:#3a4149}
 .tree a:hover .frame,.tree a:focus-visible .frame{fill:#b32d2a}
 .tree a:focus-visible,.home a:focus-visible{outline:none}
 .tree a:focus-visible .frame{stroke:#fff4dc;stroke-width:5}
@@ -62,6 +62,12 @@
 .cover.night{--c:#232a52;--spine:#151a36;--edge:#5560a0}
 .cover.jade{--c:#14705a;--spine:#0c4a3b;--edge:#4aa58c}
 .cover.bronze{--c:#7a5a12;--spine:#543d08;--edge:#b48f3a}
+.cover.ocean{--c:#17607f;--spine:#0d3f55;--edge:#5aa7c7}
+.cover.copper{--c:#7d4426;--spine:#4c2713;--edge:#c08055}
+.cover.flame{--c:#9c3412;--spine:#5f1d08;--edge:#e0743f}
+.cover.orchid{--c:#84307f;--spine:#511b4e;--edge:#c47abb}
+.cover.steel{--c:#3c4f7a;--spine:#25334f;--edge:#8296c4}
+.cover.ink{--c:#3a4149;--spine:#22272d;--edge:#7d8996}
 .gap{flex:1;display:flex;align-items:flex-end;gap:5px;height:clamp(120px,20vw,220px);overflow:hidden}
 .gap i{flex:1 1 0;border:2px dashed #966a4b;border-bottom:0;border-radius:3px 3px 0 0}
 .cup{flex:none;width:clamp(74px,12vw,128px);max-width:100%;height:auto;display:block}
@@ -105,7 +111,7 @@
 /* Book page header: each book's own picture on its own colour */
 .scene.red{background:#8a2020}
 .scene.teal{background:#1b5558}
-.scene.amber{background:#8f4a18}.scene.navy{background:#27435c}.scene.olive{background:#5d5a25}.scene.green{background:#2c5c3f}.scene.plum{background:#4f2338}.scene.indigo{background:#3d3a72}.scene.slate{background:#45535f}.scene.rose{background:#8a3357}.scene.sky{background:#2a5f9e}.scene.violet{background:#64408c}.scene.fern{background:#456a2a}.scene.night{background:#232a52}.scene.jade{background:#14705a}.scene.bronze{background:#7a5a12}
+.scene.amber{background:#8f4a18}.scene.navy{background:#27435c}.scene.olive{background:#5d5a25}.scene.green{background:#2c5c3f}.scene.plum{background:#4f2338}.scene.indigo{background:#3d3a72}.scene.slate{background:#45535f}.scene.rose{background:#8a3357}.scene.sky{background:#2a5f9e}.scene.violet{background:#64408c}.scene.fern{background:#456a2a}.scene.night{background:#232a52}.scene.jade{background:#14705a}.scene.bronze{background:#7a5a12}.scene.ocean{background:#17607f}.scene.copper{background:#7d4426}.scene.flame{background:#9c3412}.scene.orchid{background:#84307f}.scene.steel{background:#3c4f7a}.scene.ink{background:#3a4149}
 .scene:not(.teal) .ta-btn{background:var(--lamp);color:#331c12;box-shadow:0 4px 0 #b5791f}
 .scene:not(.teal) .ta-btn:hover{background:#ffdf98}
 .scene .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}
