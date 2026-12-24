@@ -173,6 +173,28 @@ def checked(x):
     return f"{date.fromisoformat(x['checked']):%B %Y}" if x.get("checked") else ""
 
 
+def recap(b):
+    """The whole book on one page, for someone who has read it: "recap" in book.json. Each point links to its note."""
+    r = b["recap"]
+    if not r:
+        return "", ""
+    by_number = {x["number"]: x for x in b["notes"]}
+    words = " ".join([r["thread"]] + [p["point"] + " " + p["use"] for p in r["points"]])
+    minutes = max(1, round(len(words.split()) / 200))
+    time = {1: "one minute", 2: "two minutes", 3: "three minutes"}.get(minutes, f"{minutes} minutes")
+    sure = f"Checked against the book, {checked(r)}." if checked(r) else "It leans on published summaries and has not been checked against the book yet."
+    rows = "".join(f'<li><b aria-hidden="true">{p["number"]}</b><div><h3><a href="../notes/{b["slug"]}/{by_number[p["number"]]["file"]}">{escape(by_number[p["number"]]["title"])}</a></h3>'
+                   f'<p>{escape(p["point"])}</p><p class="use"><strong>Use it:</strong> {escape(p["use"])}</p></div></li>\n' for p in r["points"])
+    return '<a class="out" href="#summary">Read the summary</a>', f"""<section class="recap band" id="summary"><div class="wrap">
+  <h2>The book in {time}</h2>
+  <p class="thread">{escape(r['thread'])}</p>
+  <ol>
+{rows}  </ol>
+  <p class="sure">In our own words. {sure}</p>
+</div></section>
+"""
+
+
 def book_page(b):
     unit = b.get("unit", "chapters")
     titles = b["chapters"] or [x["title"] for x in b["notes"]]
@@ -185,6 +207,7 @@ def book_page(b):
     one, many, change = scenes.SCENES[b["scene"]][1:]
     home = scenes.draw(b["scene"], [(i, escape(f"{i}. {t}"), href(by_number[i]) if i in by_number else None, f'{b["slug"]}#{i}') for i, t in enumerate(titles, 1)], escape(b["title"]))
     idle = f"{total} {many}, one for each {unit[:-1]}. Finish a note and {change}."
+    jump, summary = recap(b)
     done = sum(bool(checked(x)) for x in b["notes"])
     sure = f" {done} of {n} notes checked against the book." if done else ""
     rows = ""
@@ -201,14 +224,14 @@ def book_page(b):
       <h1>{escape(b['title'])}</h1>
       {'<p>' + escape(b['subtitle']) + '</p>' if b.get('subtitle') else ''}
       <p>{escape(b['author'])}. {escape(b['edition'])}.</p>
-      <div class="go">{start}{link}</div>
+      <div class="go">{start}{jump}{link}</div>
       <p class="lit" data-count="{b['slug']}" data-total="{total}" data-none="{idle}" data-some="{unit} read." data-all="All {total} {unit} read.">{idle}</p>
     </div>
     {home}
   </div></div>
 </section>
 <section class="facts"><dl class="wrap">{facts}</dl></section>
-<section class="menu band ta-paper"><div class="wrap">
+{summary}<section class="menu band ta-paper"><div class="wrap">
   <h2>In the book</h2>
   <p>{total} {unit}, {'each with a note' if n == total else f'{n} with a note so far'}.{sure}</p>
   <ol>
@@ -262,7 +285,7 @@ def main():
     books = []
     for f in sorted((ROOT / "notes").glob("*/book.json")):
         d = json.loads(f.read_text(encoding="utf-8"))
-        books.append({**d["book"], "notes": d["notes"], "chapters": d.get("chapters", []), "slug": f.parent.name,
+        books.append({**d["book"], "notes": d["notes"], "recap": d.get("recap"), "chapters": d.get("chapters", []), "slug": f.parent.name,
                       "art": (f.parent / "art.svg").read_text(encoding="utf-8").strip()})
     books.sort(key=lambda b: b.get("shelf", 99))  # left to right on the shelf
     if not books:

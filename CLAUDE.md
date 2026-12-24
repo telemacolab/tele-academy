@@ -63,6 +63,8 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 - A book can also have a picture per note: `art/NN.svg` (480 by 240), with its description in the
   note's `picture` field in `book.json`. Every note has one, and
   the drawing must match the description.
+- `recap` in `book.json` is an optional summary of the whole book, shown on its page: a `thread`, then one `point` and one `use`
+  for each chapter, about two minutes to read. It takes a `checked` date too. Keep it in step with the notes.
 - `checked` on a note in `book.json` is the date the owner compared it with their copy. The build shows a mark on the note and in
   the chapter list. Set it only when the owner says so, and update the note's own footer line at the same time.
 - A book with `chapters` lists them all and links the ones that have a note; note numbers

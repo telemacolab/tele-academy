@@ -198,3 +198,17 @@ html{scroll-behavior:smooth}
 /* A note the owner has compared with their copy of the book. */
 .menu .checked{display:flex;align-items:center;gap:.7em;margin-top:4px;font-size:.9rem;font-weight:600;color:#1f5f5e}
 .menu .checked::before{content:"";flex:none;width:.42em;height:.78em;border:solid currentColor;border-width:0 .17em .17em 0;transform:translateY(-.1em) rotate(42deg)}
+
+/* The whole book on one page, for someone who has read it. */
+.recap{scroll-margin-top:0}
+.recap h2{font-size:clamp(1.9rem,4vw,2.7rem)}
+.recap .thread{font-size:1.15rem;max-width:42em;margin-top:14px}
+.recap ol{list-style:none;margin:26px 0 0;padding:0;columns:2;column-gap:56px}
+.recap li{break-inside:avoid;display:grid;grid-template-columns:1.5em minmax(0,1fr);gap:12px;border-top:1px solid #6b4330;padding:16px 0}
+.recap li>b{font:400 1.5rem/1.1 var(--display);color:#ffd070}
+.recap h3{font-size:1.18rem;margin:0}
+.recap h3 a{display:inline-block;padding:2px 0;color:inherit;text-underline-offset:4px}
+.recap li p{margin:6px 0 0}
+.recap .use strong{color:#ffd070}
+.recap .sure{margin-top:20px;font-size:.95rem;opacity:.85}
+@media(max-width:760px){.recap ol{columns:1}}
