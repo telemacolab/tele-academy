@@ -25,6 +25,54 @@
     }
   },
   "note": "Chapter titles checked against the publisher's contents. ISBN and dates checked against publisher and bookseller records. The notes are drafts from general knowledge, not checked against the book.",
+  "recap": {
+    "thread": "People often know about a problem and keep quiet, because speaking up costs them something today and silence does not. The price comes later, in mistakes, missed ideas and sometimes lives. A leader can change that by asking, listening and reacting well, while keeping the standards high.",
+    "points": [
+      {
+        "number": 1,
+        "part": "The Power of Psychological Safety",
+        "point": "Psychological safety is the shared belief that you can speak up here without being punished or made to feel small. It sits beside high standards and does not replace them.",
+        "use": "Work out which one your team is short of, safety or standards, before you try to fix anything."
+      },
+      {
+        "number": 2,
+        "point": "Better hospital teams seemed to make more mistakes. They were only more willing to report them, and teams that talk about mistakes can learn from them.",
+        "use": "When a number looks better, ask whether fewer problems are happening or fewer are being told."
+      },
+      {
+        "number": 3,
+        "part": "Psychological Safety at Work",
+        "point": "Large failures are often known about for years by the people doing the work. A hard target turns dangerous when nobody can say that it will not be met.",
+        "use": "With every hard target, ask what would make it fail, and thank the first person who answers."
+      },
+      {
+        "number": 4,
+        "point": "When someone sees a danger and says nothing, people can get hurt. Rank, doubt and the calm faces of others all push towards silence.",
+        "use": "Agree on one plain sentence that always means stop and look, before you need it."
+      },
+      {
+        "number": 5,
+        "point": "Open talk can be built into an ordinary week. Show unfinished work, admit what you do not know, and learn from failure where others can see it.",
+        "use": "If you lead the meeting, give your own opinion last."
+      },
+      {
+        "number": 6,
+        "point": "Where the work is dangerous, being safe depends on being heard. Good teams use few words, share the plan and let anyone stop the job.",
+        "use": "Ask the newest person first what looks wrong to them."
+      },
+      {
+        "number": 7,
+        "part": "Creating a Fearless Organization",
+        "point": "A leader does three things again and again: explain what kind of work this is, invite people to speak, and respond well when they do.",
+        "use": "Prepare your first sentence for bad news. \"Thank you for telling me\" is a good one."
+      },
+      {
+        "number": 8,
+        "point": "The work is never finished. New people arrive, pressure rises, and one bad reaction can undo months.",
+        "use": "If you put someone down in front of others, repair it in front of the same people."
+      }
+    ]
+  },
   "chapters": [
     "The Underpinning",
     "The Paper Trail",
