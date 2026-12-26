@@ -1,0 +1,131 @@
+{
+  "book": {
+    "title": "The Motive",
+    "author": "Patrick Lencioni",
+    "edition": "First published 2020",
+    "unit": "ideas",
+    "subtitle": "Why So Many Leaders Abdicate Their Most Important Responsibilities",
+    "cover": {
+      "mark": "WHY",
+      "text": "The Motive",
+      "colour": "cherry"
+    },
+    "details": {
+      "Published": "February 2020",
+      "Publisher": "Jossey-Bass",
+      "Pages": "192",
+      "ISBN": "9781119600459",
+      "Subjects": "Leadership, responsibility, a fable"
+    },
+    "shelf": 35,
+    "field": "lead",
+    "keywords": "lencioni ceo motive reward responsibility difficult conversations hard managing executives repetition chief reminding officer",
+    "scene": "umbrellas",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781119600459"
+    }
+  },
+  "note": "Most of this book is a story, so the notes follow its ideas and leave the ending to you. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "Some lead because they have earned it, others because somebody has to do it. The motive shows in five jobs that are easy to avoid: building the leadership team, managing your people, having the hard conversation, running good meetings, and repeating the message.",
+    "points": [
+      {
+        "number": 1,
+        "point": "Some people see leading as a reward for hard work, and choose the parts they enjoy. Others see it as a duty, and do the parts nobody else can. Everybody has something of both. It matters which one decides.",
+        "use": "Write down the part of your job that you like least and that only you can do. Look at when you last did it."
+      },
+      {
+        "number": 2,
+        "point": "Making the leaders into a team is the job of the person at the top. If you hand it to HR or call it soft, the others will treat it like that too.",
+        "use": "Put an hour on the calendar this month to talk with your leaders about how you work together, and lead it yourself."
+      },
+      {
+        "number": 3,
+        "point": "Your direct reports need to know what is expected, and need somebody who notices how it goes. This is also true of experienced leaders. Knowing what they work on is not micromanaging.",
+        "use": "Ask each of your direct reports what they are working on and where they are stuck. See how much of it is new to you."
+      },
+      {
+        "number": 4,
+        "point": "Leaders have to speak about behaviour that harms the team, also small things and also with people they like. Do it soon, clearly and kindly. If you wait, everybody else pays.",
+        "use": "Think of the talk you are putting off. Choose a day this week, and write down your first sentence."
+      },
+      {
+        "number": 5,
+        "point": "Leaders decide, argue and set the direction in meetings. Whoever finds them a waste of time is saying something about how they lead them. Make them so good that nobody wants to miss one.",
+        "use": "Ask two people after your next meeting: \"What would have made this worth more?\""
+      },
+      {
+        "number": 6,
+        "point": "People have to hear something many times before they believe it. Leaders stop too soon, because they are bored with it themselves. Repeating is not a sign that you have nothing new to say.",
+        "use": "Choose one sentence about what matters most. Say it in every meeting for a month."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Readingraphics' summary",
+        "url": "https://readingraphics.com/book-summary-the-motive"
+      },
+      {
+        "text": "a reader's summary",
+        "url": "https://jsilva.blog/2021/07/26/the-motive-summary"
+      },
+      {
+        "text": "Greatest Hits Blog's notes",
+        "url": "https://greatesthitsblog.com/the-motive-patrick-lencioni"
+      }
+    ]
+  },
+  "chapters": [
+    "Reward or Responsibility",
+    "Build the Leadership Team",
+    "Manage the People Who Report to You",
+    "Have the Hard Conversation",
+    "Run Great Meetings",
+    "Keep Repeating the Message"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Reward or Responsibility",
+      "summary": "Why do you want to lead?",
+      "file": "01-reward-or-responsibility.html",
+      "picture": "A person at a fork in the road. One way leads to a throne, the other to a group with work to do."
+    },
+    {
+      "number": 2,
+      "title": "Build the Leadership Team",
+      "summary": "You can get help with it. You cannot give it away.",
+      "file": "02-build-the-leadership-team.html",
+      "picture": "A leader tuning the strings of a guitar while the band waits, ready to play."
+    },
+    {
+      "number": 3,
+      "title": "Manage the People Who Report to You",
+      "summary": "Trust is no reason to look away.",
+      "file": "03-manage-the-people-who-report-to-you.html",
+      "picture": "A person walking beside a cyclist who is learning to ride, with a hand near the saddle."
+    },
+    {
+      "number": 4,
+      "title": "Have the Hard Conversation",
+      "summary": "Two uncomfortable minutes, or six uncomfortable months.",
+      "file": "04-have-the-hard-conversation.html",
+      "picture": "Two people on a bench. One of them has just put a small stone out of the way between them."
+    },
+    {
+      "number": 5,
+      "title": "Run Great Meetings",
+      "summary": "For a leader, the meeting is the playing field.",
+      "file": "05-run-great-meetings.html",
+      "picture": "A person conducting an orchestra from a small stand."
+    },
+    {
+      "number": 6,
+      "title": "Keep Repeating the Message",
+      "summary": "You are the one who reminds everybody.",
+      "file": "06-keep-repeating-the-message.html",
+      "picture": "A lighthouse keeper polishing the same lamp for yet another night, with many marks on the wall."
+    }
+  ]
+}

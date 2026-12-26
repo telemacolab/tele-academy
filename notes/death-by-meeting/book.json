@@ -1,0 +1,140 @@
+{
+  "book": {
+    "title": "Death by Meeting",
+    "author": "Patrick Lencioni",
+    "edition": "First published 2004",
+    "unit": "ideas",
+    "subtitle": "A Leadership Fable…About Solving the Most Painful Problem in Business",
+    "cover": {
+      "mark": "MEET",
+      "text": "Death by Meeting",
+      "colour": "coal"
+    },
+    "details": {
+      "Published": "March 2004",
+      "Publisher": "Jossey-Bass",
+      "Pages": "272",
+      "ISBN": "9780787968052",
+      "Subjects": "Meetings, decisions, a fable"
+    },
+    "shelf": 34,
+    "field": "teams",
+    "keywords": "lencioni meetings standup daily check-in weekly tactical strategic off-site agenda conflict cadence",
+    "scene": "posters",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780787968052"
+    }
+  },
+  "note": "Most of this book is a story, so the notes follow its ideas and leave the ending to you. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "Meetings are bad because nothing seems to be at stake, and because everything is thrown into the same one. Bring out the real disagreement, and give the day, the week, the month and the quarter a meeting each.",
+    "points": [
+      {
+        "number": 1,
+        "point": "Meetings are dull because nothing seems to be at stake. Show in the first minutes why it matters, and bring out the real disagreement. An argument about something important keeps everybody awake.",
+        "use": "Begin your next meeting with what happens if you get it wrong."
+      },
+      {
+        "number": 2,
+        "point": "The second problem is that everything goes into one weekly meeting: dates, numbers, strategy and holidays. Nobody knows if it is time to be quick or to think. Give each kind of talk its own meeting.",
+        "use": "Take your last agenda. Mark each point with D, W, M or Q: day, week, month, quarter."
+      },
+      {
+        "number": 3,
+        "point": "Everybody says in a few words what they are doing today. No agenda, no chairs, no problem-solving. It saves many small messages, and it keeps people from getting in each other's way.",
+        "use": "Try it for two weeks at the same time each day, and stop after five minutes, finished or not."
+      },
+      {
+        "number": 4,
+        "point": "Do not send an agenda beforehand. Begin with a minute from each person, look at a few numbers, and then decide together what needs talking about. Big subjects go on a list for the strategic meeting.",
+        "use": "Leave out the agenda once. Do the round and the numbers, and write it on the spot."
+      },
+      {
+        "number": 5,
+        "point": "This is the interesting meeting. Take one or two big subjects, prepare them, and give them two to four hours. If something cannot wait, do not wait for the month to end.",
+        "use": "Choose the subject that always gets the last five minutes, and book two hours for it."
+      },
+      {
+        "number": 6,
+        "point": "Every three months, take a day or two away from daily work. Look at the strategy, the people, the competition and how you work as a team. It is work, and not a holiday or a slide show.",
+        "use": "Put one day per quarter into the calendar for the whole of next year, today."
+      },
+      {
+        "number": 7,
+        "point": "Four meetings sound like more time. Lencioni asks you to count the hidden hours too: the mails, the calls and the walks through the corridor to clear up what the meeting left open.",
+        "use": "For one week, note every message you send because a meeting was not clear."
+      }
+    ],
+    "sources": [
+      {
+        "text": "the publisher's outline",
+        "url": "https://www.oreilly.com/library/view/death-by-meeting/9780787968052"
+      },
+      {
+        "text": "Life and Leadership's summary",
+        "url": "https://lifeandleadership.com/book-summaries/lencioni-death-by-meeting"
+      }
+    ]
+  },
+  "chapters": [
+    "Meetings Need Drama",
+    "One Meeting for Everything",
+    "The Daily Check-in",
+    "The Weekly Tactical",
+    "The Monthly Strategic",
+    "The Quarterly Off-site",
+    "Sneaker Time"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Meetings Need Drama",
+      "summary": "A film is longer than your meeting, and nobody falls asleep.",
+      "file": "01-meetings-need-drama.html",
+      "picture": "A meeting on a cinema screen, with people on the edge of their seats and a bucket of popcorn."
+    },
+    {
+      "number": 2,
+      "title": "One Meeting for Everything",
+      "summary": "A soup of small and large that nobody enjoys.",
+      "file": "02-one-meeting-for-everything.html",
+      "picture": "A big pot of soup with a calendar, a clock, a coin and a suitcase floating in it."
+    },
+    {
+      "number": 3,
+      "title": "The Daily Check-in",
+      "summary": "Five minutes, standing up, every day.",
+      "file": "03-the-daily-check-in.html",
+      "picture": "Five people standing in a circle with coffee, and an egg timer on the shelf."
+    },
+    {
+      "number": 4,
+      "title": "The Weekly Tactical",
+      "summary": "First the round, then the score, and only then the agenda.",
+      "file": "04-the-weekly-tactical.html",
+      "picture": "A person writing the agenda on a board while the others call out what matters."
+    },
+    {
+      "number": 5,
+      "title": "The Monthly Strategic",
+      "summary": "One big subject, enough time, and an honest argument.",
+      "file": "05-the-monthly-strategic.html",
+      "picture": "Two people lean over one big map in the light of a single lamp."
+    },
+    {
+      "number": 6,
+      "title": "The Quarterly Off-site",
+      "summary": "Step back, and look at the whole picture.",
+      "file": "06-the-quarterly-off-site.html",
+      "picture": "A small group on a hill looking back at their own office far below."
+    },
+    {
+      "number": 7,
+      "title": "Sneaker Time",
+      "summary": "The hours you spend clearing up after a bad meeting.",
+      "file": "07-sneaker-time.html",
+      "picture": "A person in worn trainers hurrying down a corridor with many doors, dropping notes."
+    }
+  ]
+}

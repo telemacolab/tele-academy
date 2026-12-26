@@ -1,0 +1,157 @@
+{
+  "book": {
+    "title": "The Advantage",
+    "author": "Patrick Lencioni",
+    "edition": "First published 2012",
+    "unit": "ideas",
+    "subtitle": "Why Organizational Health Trumps Everything Else In Business",
+    "cover": {
+      "mark": "CLEAR",
+      "text": "The Advantage",
+      "colour": "harbour"
+    },
+    "details": {
+      "Published": "March 2012",
+      "Publisher": "Jossey-Bass",
+      "Pages": "240",
+      "ISBN": "9780470941522",
+      "Subjects": "Organisations, leadership, culture"
+    },
+    "shelf": 33,
+    "field": "teams",
+    "keywords": "lencioni organizational health organisational clarity values strategy anchors thematic goal rallying cry communication culture playbook priorities",
+    "scene": "windmills",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780470941522"
+    }
+  },
+  "note": "The notes follow the ideas of the book, one each, and not its chapters. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "Most companies are clever enough. Few are healthy. Build a leadership team that works together, agree on six simple answers, repeat them until everybody knows them, and build them into how you hire, review and meet.",
+    "points": [
+      {
+        "number": 1,
+        "point": "Most companies are smart enough. What separates them is health: little politics, little confusion, good morale, and good people who stay. It is open to everybody, and most leaders look past it.",
+        "use": "Count what your leaders talked about last month. How much was about how you work together?"
+      },
+      {
+        "number": 2,
+        "point": "The leaders have to be a team before the company can be one. That means a small group that trusts each other, argues, commits, holds each other to it, and looks at shared results.",
+        "use": "Count the people in your leadership meeting. If there are more than ten, ask what each one is there for."
+      },
+      {
+        "number": 3,
+        "point": "The first question asks why the company exists beyond making money. The second asks for the two or three values that are really yours, and that you would keep even if they cost you something.",
+        "use": "Think of the two people you would most like to have ten more of. What do they share?"
+      },
+      {
+        "number": 4,
+        "point": "Say what the company does so plainly that a grandparent would understand. Then find three anchors: the few choices that every other decision has to fit.",
+        "use": "Ask five colleagues to write one sentence about what the company does. Lay them next to each other."
+      },
+      {
+        "number": 5,
+        "point": "Choose one thing that matters most for the next three to twelve months. Lencioni calls it a thematic goal, or a rallying cry. All leaders own it, whatever their department. Then say who does what.",
+        "use": "Finish this sentence with your team: \"If we achieve only one thing by summer, it has to be...\""
+      },
+      {
+        "number": 6,
+        "point": "People believe a message after they have heard it many times, in different ways, and from different people. The leaders have to leave the meeting with the same message, and pass it on within a day.",
+        "use": "At the end of your next leadership meeting, ask: \"What will we tell our people, and by when?\""
+      },
+      {
+        "number": 7,
+        "point": "Build the answers into everything that touches people: hiring, the first week, reviews, pay, praise and letting people go. Keep it simple. A form nobody respects makes things worse.",
+        "use": "Take your last job advert, and your last review. Can you find your values in either of them?"
+      },
+      {
+        "number": 8,
+        "point": "Everything above happens in meetings, or not at all. Do not mix the small and the big: keep a short daily check-in, a weekly one for the near future, a separate one for each big subject, and time away each quarter.",
+        "use": "Take one big subject off your weekly agenda, and give it its own two hours."
+      }
+    ],
+    "sources": [
+      {
+        "text": "the table of contents",
+        "url": "https://www.oreilly.com/library/view/the-advantage-why/9780470941522/toc.xhtml"
+      },
+      {
+        "text": "Readingraphics' summary",
+        "url": "https://readingraphics.com/book-summary-the-advantage"
+      },
+      {
+        "text": "Life and Leadership's summary",
+        "url": "https://lifeandleadership.com/book-summaries/lencioni-the-advantage-organizational-health"
+      }
+    ]
+  },
+  "chapters": [
+    "Healthy Beats Smart",
+    "Build a Cohesive Team",
+    "Why We Exist, and How We Behave",
+    "What We Do, and How We Will Succeed",
+    "What Matters Most Right Now",
+    "Overcommunicate",
+    "Reinforce It",
+    "Great Meetings"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Healthy Beats Smart",
+      "summary": "Your rivals are clever too. Few of them are healthy.",
+      "file": "01-healthy-beats-smart.html",
+      "picture": "Two machines. The bigger one is stuck and rusty, and the smaller one runs smoothly."
+    },
+    {
+      "number": 2,
+      "title": "Build a Cohesive Team",
+      "summary": "Three to ten people who really work together.",
+      "file": "02-build-a-cohesive-team.html",
+      "picture": "Six people around a small table, close enough to hear each other."
+    },
+    {
+      "number": 3,
+      "title": "Why We Exist, and How We Behave",
+      "summary": "Two answers that hardly ever change.",
+      "file": "03-why-we-exist-and-how-we-behave.html",
+      "picture": "A person digging down past the roots of a tree to find an old chest."
+    },
+    {
+      "number": 4,
+      "title": "What We Do, and How We Will Succeed",
+      "summary": "One plain sentence, and three anchors.",
+      "file": "04-what-we-do-and-how-we-will-succeed.html",
+      "picture": "A boat held firmly by three anchors while the waves go up and down."
+    },
+    {
+      "number": 5,
+      "title": "What Matters Most Right Now",
+      "summary": "If everything is important, nothing is.",
+      "file": "05-what-matters-most-right-now.html",
+      "picture": "A wall of small grey notes with one big golden note in the middle."
+    },
+    {
+      "number": 6,
+      "title": "Overcommunicate",
+      "summary": "When you are tired of saying it, they are beginning to hear it.",
+      "file": "06-overcommunicate.html",
+      "picture": "A drummer beating the same rhythm while more and more people join the march."
+    },
+    {
+      "number": 7,
+      "title": "Reinforce It",
+      "summary": "What you reward is what you really said.",
+      "file": "07-reinforce-it.html",
+      "picture": "A garden stake with a young tree tied to it at several places."
+    },
+    {
+      "number": 8,
+      "title": "Great Meetings",
+      "summary": "Show me your meetings, and I will show you your company.",
+      "file": "08-great-meetings.html",
+      "picture": "Four clocks of different sizes on a wall, from very small to very large."
+    }
+  ]
+}

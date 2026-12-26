@@ -696,6 +696,114 @@ def nests(n):
     return 560, 664, back, spots, ""
 
 
+def blocks(n):
+    """A stepped pyramid, laid from the bottom up. A block you have read is in place."""
+    if n != 8:
+        raise SystemExit("the pyramid has eight blocks")
+    back = circle(280, 320, 280, "#2c665b") + ground(622, "#0f2f2a", "#5b9488") + person(42, 624, 78, ORANGE, SKIN[1], True) + person(520, 624, 78, CREAM, SKIN[3], True)
+    spots, y = [], 622
+    for count, w in ((3, 134), (2, 146), (2, 100), (1, 108)):
+        y -= 128
+        for c in range(count):
+            i = len(spots)
+            x = 280 + (c - (count - 1) / 2) * w
+            box = lambda f, more="": rect(x - w / 2 + 4, y + 4, w - 8, 120, f, 8, more)
+            f = [TEAL, ORANGE, RED, LAMP, LEAF, CREAM, ORANGE, LAMP][i]
+            tag = circle(x, y + 66, 17, "#fff4dc")
+            on = box(f) + rect(x - w / 2 + 4, y + 4, w - 8, 14, "#fff4dc", 7, 'opacity=".45"') + path(f"M{x - w / 2 + 18:g} {y + 104}h{w - 36}", s=DARK, w=3).replace("<path", '<path opacity=".25"')
+            spots.append((x, y + 64, w - 6, 122, box("#17403a", 'stroke="#7fb3a8" stroke-width="3" stroke-dasharray="9 8"') + tag, on + tag, x, y + 74))
+    return 560, 680, back, spots, ""
+
+
+def bicycles(n):
+    """A ride together. A bicycle you have read has someone on it."""
+    if n != 7:
+        raise SystemExit("the ride has seven bicycles")
+    back = circle(430, 96, 62, LAMP) + path("M-1600 190Q-300 90 120 170T560 140Q1100 90 2160 180V800H-1600z", "#47285a")
+    spots, i = [], 0
+    for r, count in enumerate((2, 3, 2)):
+        base = 268 + r * 166
+        back += rect(-1600, base - 8, 3760, 30, "#2f173d") + path("".join(f"M{x} {base + 7}h28" for x in range(-40, 620, 64)), s=TAN, w=3)
+        for c in range(count):
+            x, y = 280 + (c - (count - 1) / 2) * (180 if count == 3 else 250), base - 28
+            wheel = lambda k, s: f'<circle cx="{x + k}" cy="{y}" r="24" fill="none" stroke="{s}" stroke-width="5"/>'
+            bike = lambda f, s: wheel(-38, s) + wheel(38, s) + path(f"M{x - 38} {y}L{x - 14} {y - 38}H{x + 24}L{x + 38} {y}M{x - 14} {y - 38}L{x} {y}H{x - 38}M{x} {y}L{x + 24} {y - 38}M{x + 24} {y - 38}L{x + 20} {y - 54}H{x + 34}M{x - 14} {y - 38}L{x - 17} {y - 48}M{x - 26} {y - 49}H{x - 8}", s=f, w=6)
+            coat, skin = [RED, MINT, ORANGE, LAMP, CREAM, LEAF, RED][i], SKIN[i % 6]
+            rider = (path(f"M{x - 14} {y - 52}L{x + 8} {y - 26}L{x + 2} {y - 2}", s="#33150f", w=8) + path(f"M{x - 16} {y - 54}L{x} {y - 86}", s=coat, w=19) + path(f"M{x + 2} {y - 84}L{x + 28} {y - 58}", s=coat, w=8)
+                     + circle(x + 29, y - 57, 5, skin) + circle(x + 9, y - 106, 12, skin) + path(f"M{x - 5} {y - 108}a14 14 0 0 1 28 0z", [LAMP, RED][i % 2]))
+            tag = circle(x, y + 14, 14, "#fbeccb")
+            spots.append((x, y - 44, 128, 140, bike("#8f78a0", "#8f78a0") + tag, bike(coat, DARK) + rider + tag, x, y + 22))
+            i += 1
+    return 560, 660, back, spots, ""
+
+
+def windmills(n):
+    """Windmills on the hills. The one you have read catches the wind."""
+    if n != 8:
+        raise SystemExit("the hills have eight windmills")
+    back = circle(280, 280, 280, "#3b6a8a") + "".join(path(f"M{x} {y}h70m16 0h22", s="#8fb4cc", w=5) for x, y in ((30, 40), (380, 26), (220, 60)))
+    back += "".join(path(f"M-1600 {y}Q-400 {y - 60} 100 {y - 16}T600 {y - 14}Q1300 {y - 60} 2160 {y}V900H-1600z", f) for y, f in ((214, "#2b6b5a"), (424, "#245a4d"), (634, "#1c483f")))
+    spots = []
+    for i in range(n):
+        r, c = (0, i) if i < 3 else (1, i - 3) if i < 5 else (2, i - 5)
+        count = (3, 2, 3)[r]
+        x, y = 280 + (c - (count - 1) / 2) * (180 if count == 3 else 220), 216 + r * 210
+        hub = y - 100
+        sails = lambda a, b, turn: "".join(f'<g transform="translate({x:g} {hub}) rotate({k * 90 + turn})">' + path("M-3-8L-9-62 10-58 4-8z", a if k % 2 else b) + "</g>" for k in range(4)) + circle(x, hub, 7, DARK)
+        body = lambda f, d: path(f"M{x - 15} {hub}H{x + 15}L{x + 27} {y}H{x - 27}z", f) + path(f"M{x - 17} {hub + 1}Q{x} {hub - 30} {x + 17} {hub + 1}z", d)
+        wind = path(f"M{x + 46} {hub - 46}q16 10 18 30M{x - 46} {hub + 46}q-16-10-18-30", s=MINT, w=4)
+        spots.append((x, y - 84, 150, 178, body("#7e97a8", "#5d7688") + sails("#5d7688", "#6d8798", 0), body(CREAM, [RED, ORANGE][i % 2]) + sails(LAMP, [RED, ORANGE][i % 2], 32) + wind, x, y - 16))
+    return 560, 670, back, spots, ""
+
+
+def posters(n):
+    """The foyer of a cinema. A poster you have read is lit and shows its film."""
+    if n != 7:
+        raise SystemExit("the foyer has seven posters")
+    back = (rect(-1600, -400, 3760, 1040, "#322d2b") + rect(-1600, 606, 3760, 400, "#6d1f2a") + rect(-1600, 600, 3760, 8, "#c4902f")
+            + rect(70, 4, 420, 62, "#6d1f2a", 10) + rect(82, 14, 396, 42, CREAM, 5) + "".join(circle(x, y, 4.5, LAMP) for y in (9, 61) for x in range(90, 480, 27))
+            + path("M150 35h44M206 35h70M288 35h30M330 35h80", s=RED, w=9))
+    films = [lambda x, y: path(f"M{x - 46} {y - 46}h32q-4 50-32 74zM{x + 46} {y - 46}h-32q4 50 32 74z", RED) + circle(x, y - 6, 15, LAMP),
+             lambda x, y: path(f"M{x - 34} {y - 14}h68l-8 40h-52z", "#8b98a3") + circle(x - 14, y - 24, 11, RED) + rect(x + 2, y - 38, 20, 22, CREAM, 3) + rect(x - 40, y - 18, 80, 8, "#c9d2da", 4),
+             lambda x, y: path(f"M{x - 20} {y - 38}h40l-16 32 16 32h-40l16-32z", MINT) + path(f"M{x - 13} {y + 22}l13-18 13 18z", LAMP) + rect(x - 26, y - 44, 52, 7, WOOD2) + rect(x - 26, y + 25, 52, 7, WOOD2),
+             lambda x, y: rect(x - 34, y - 36, 68, 46, "#24312e", 3) + path(f"M{x - 24} {y - 24}h34M{x - 24} {y - 12}h46M{x - 24} {y}h22", s=CREAM, w=4) + path(f"M{x - 20} {y + 10}l-8 20M{x + 20} {y + 10}l8 20", s=WOOD2, w=5),
+             lambda x, y: path(f"M{x - 22} {y - 14}q4-26 22-26t22 26z", LAMP) + path(f"M{x - 20} {y - 12}h40l20 36h-80z", LAMP).replace("<path", '<path opacity=".35"') + rect(x - 38, y + 22, 76, 7, WOOD2, 3),
+             lambda x, y: circle(x - 18, y - 22, 12, LAMP) + path(f"M{x - 46} {y + 28}V{y + 14}Q{x - 6} {y - 34} {x + 46} {y + 10}V{y + 28}z", LEAF) + path(f"M{x + 6} {y - 8}v-26h20l-6 7 6 7h-20", RED, RED, 3),
+             lambda x, y: path(f"M{x - 34} {y + 18}v-34q12 8 22 0l24 18q24 2 24 16z", RED) + rect(x - 36, y + 17, 74, 9, CREAM, 4) + path(f"M{x - 4} {y - 6}l8-7M{x + 6} {y + 1}l8-7", s=CREAM, w=3)]
+    colour = ["#1f5f5e", "#8f4a18", "#27435c", "#7c2436", "#3d3a72", "#2a5f9e", "#2c5c3f"]
+    spots = []
+    for i in range(n):
+        r, c = (0, i) if i < 2 else (1, i - 2) if i < 5 else (2, i - 5)
+        count = (2, 3, 2)[r]
+        x, y = 280 + (c - (count - 1) / 2) * 168, 152 + r * 172
+        frame = lambda f, inside: rect(x - 60, y - 70, 120, 150, f, 5) + rect(x - 53, y - 63, 106, 136, inside, 2)
+        glow = rect(x - 70, y - 80, 140, 170, LAMP, 12, 'opacity=".28"')
+        tag = circle(x, y + 54, 14, "#fff4dc")
+        spots.append((x, y + 5, 130, 160, frame("#6b5b52", "#463f3c") + tag, glow + frame(LAMP, colour[i]) + films[i](x, y - 10) + tag, x, y + 62))
+    return 560, 680, back, spots, ""
+
+
+def umbrellas(n):
+    """A rainy evening. Under an umbrella you have read, somebody stays dry."""
+    if n != 6:
+        raise SystemExit("the street has six umbrellas")
+    back = circle(280, 300, 280, "#8f3449") + "".join(path(f"M{(i * 97) % 640 - 40} {(i * 61) % 560}l-7 20", s="#d99aa8", w=3) for i in range(46))
+    spots = []
+    for r in range(3):
+        back += rect(-1600, 206 + r * 206, 3760, 8, "#c46a7f") + rect(-1600, 214 + r * 206, 3760, 24 if r < 2 else 400, "#4d121f")
+    for i in range(n):
+        r, c = divmod(i, 2)
+        x, y = 156 + c * 248, 206 + r * 206
+        f = [LAMP, MINT, ORANGE, CREAM, LAMP, MINT][i]
+        closed = path(f"M{x} {y - 124}V{y - 10}q0 10-10 8", s="#d9b0b8", w=5) + path(f"M{x} {y - 134}L{x + 17} {y - 50}Q{x} {y - 40} {x - 17} {y - 50}z", "#a8596a")
+        top = y - 104
+        canopy = path(f"M{x - 86} {top}A86 66 0 0 1 {x + 86} {top}q-14-13-28.7 0-14-13-28.7 0-14-13-28.6 0-14-13-28.6 0-14-13-28.7 0-14-13-28.7 0z", f) + path(f"M{x} {top - 66}v-9", s=DARK, w=5)
+        people = path(f"M{x} {top - 8}V{y - 38}", s=DARK, w=5) + person(x - 24, y + 1, 84, [TEAL, RED, TEAL, LEAF, RED, ORANGE][i], SKIN[i % 6]) + person(x + 27, y + 1, 70, [CREAM, ORANGE, LEAF, TEAL, CREAM, TEAL][i], SKIN[(i + 3) % 6])
+        tag = circle(x, y + 18, 14, "#fff4dc")
+        spots.append((x, y - 78, 184, 182, closed + tag, people + canopy + tag, x, y + 26))
+    return 560, 670, back, spots, ""
+
+
 # name: (drawing, what one object is called, what several are called, what happens to it)
 SCENES = {
     "stairs": (stairs, "step", "steps", "someone joins you on its step"),
@@ -728,6 +836,11 @@ SCENES = {
     "backpacks": (backpacks, "backpack", "backpacks", "its backpack is packed"),
     "nests": (nests, "nest", "nests", "a young bird leaves its nest"),
     "board": (board, "square", "squares", "its square turns gold"),
+    "blocks": (blocks, "block", "blocks", "its block is laid"),
+    "bicycles": (bicycles, "bicycle", "bicycles", "someone rides its bicycle"),
+    "windmills": (windmills, "windmill", "windmills", "its windmill catches the wind"),
+    "posters": (posters, "poster", "posters", "its poster lights up"),
+    "umbrellas": (umbrellas, "umbrella", "umbrellas", "its umbrella opens"),
 }
 
 

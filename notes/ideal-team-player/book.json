@@ -1,0 +1,140 @@
+{
+  "book": {
+    "title": "The Ideal Team Player",
+    "author": "Patrick Lencioni",
+    "edition": "First published 2016",
+    "unit": "ideas",
+    "subtitle": "How to Recognize and Cultivate The Three Essential Virtues",
+    "cover": {
+      "mark": "THREE",
+      "text": "The Ideal Team Player",
+      "colour": "grape"
+    },
+    "details": {
+      "Published": "April 2016",
+      "Publisher": "Jossey-Bass",
+      "Pages": "240",
+      "ISBN": "9781119209591",
+      "Subjects": "Hiring, teamwork, a fable"
+    },
+    "shelf": 32,
+    "field": "teams",
+    "keywords": "lencioni humble hungry smart hiring interview character virtues recruiting",
+    "scene": "bicycles",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781119209591"
+    }
+  },
+  "note": "Most of this book is a story, so the notes follow its ideas and leave the ending to you. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "The best colleagues are humble, hungry and smart about people, all at the same time. Hire for all three, help people with the one that is weakest, and notice them aloud in daily work.",
+    "points": [
+      {
+        "number": 1,
+        "point": "The best team players share three things: they are humble, hungry and smart about people. Each one is common. All three in one person is rare, and one that is missing shows.",
+        "use": "Think of the best colleague you ever had. Give them a mark for each of the three."
+      },
+      {
+        "number": 2,
+        "point": "Humility is the most important of the three. Humble people share praise and own their mistakes. Playing yourself down is not humility either: it keeps something useful from the team.",
+        "use": "Give somebody else the credit for something this week, by name and in front of others."
+      },
+      {
+        "number": 3,
+        "point": "Hungry people want to do more, learn more and take responsibility. You rarely need to push them. The healthy kind knows when to stop.",
+        "use": "Look at your team's last month. Who did something useful that nobody had asked for?"
+      },
+      {
+        "number": 4,
+        "point": "Smart means having good sense with people: asking, listening, and noticing how words land. It says nothing about intentions. Smart people can use it for the team, or for themselves.",
+        "use": "After your next meeting, ask one person how something you said came across."
+      },
+      {
+        "number": 5,
+        "point": "With two of the three, somebody is good enough to be hired and not quite right for the team. The hungry and smart one who is not humble is the most dangerous, because it takes the longest to notice.",
+        "use": "Think of the last hire that did not work. Which of the three was missing, and when could you have seen it?"
+      },
+      {
+        "number": 6,
+        "point": "Most interviews test skills and end with a good feeling. Decide in advance what you want to know about each of the three, talk to each other between interviews, and see people outside the meeting room.",
+        "use": "Write one question for each of the three before your next interview."
+      },
+      {
+        "number": 7,
+        "point": "Use the three for the people you already have. Let them assess themselves, help with the weakest one, and mention it often. Most leaders fail by saying it once and hoping.",
+        "use": "Ask each person on your team which of the three is their weakest. Tell them yours first."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Business Summary's summary",
+        "url": "https://businesssummary.com/books/the-ideal-team-player"
+      },
+      {
+        "text": "Out of This World Leadership's notes",
+        "url": "https://outofthisworldleadership.com/the-ideal-team-player-by-patrick-lencioni-continued"
+      }
+    ]
+  },
+  "chapters": [
+    "What Makes a Team Player",
+    "Humble",
+    "Hungry",
+    "Smart",
+    "When One Is Missing",
+    "Hire for All Three",
+    "Help People Grow Into It"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "What Makes a Team Player",
+      "summary": "Humble, hungry and smart. All three at once.",
+      "file": "01-what-makes-a-team-player.html",
+      "picture": "Three overlapping circles, with one person standing where they all meet."
+    },
+    {
+      "number": 2,
+      "title": "Humble",
+      "summary": "Not thinking less of yourself. Thinking of yourself less.",
+      "file": "02-humble.html",
+      "picture": "A person on a small podium hands the trophy down to the people who helped."
+    },
+    {
+      "number": 3,
+      "title": "Hungry",
+      "summary": "They look for the next thing before you ask.",
+      "file": "03-hungry.html",
+      "picture": "A person laces up a big shoe at sunrise, with a packed bag beside them."
+    },
+    {
+      "number": 4,
+      "title": "Smart",
+      "summary": "It is about people, and not about being clever.",
+      "file": "04-smart.html",
+      "picture": "Two people hold one thread. It leaves one of them as a tangle and reaches the other as a straight line."
+    },
+    {
+      "number": 5,
+      "title": "When One Is Missing",
+      "summary": "Two out of three is where it gets interesting.",
+      "file": "05-when-one-is-missing.html",
+      "picture": "A stool with three legs. One of them is missing, and it is tipping over."
+    },
+    {
+      "number": 6,
+      "title": "Hire for All Three",
+      "summary": "Skills get you the interview. Character decides.",
+      "file": "06-hire-for-all-three.html",
+      "picture": "Two people repairing a bicycle together, and one of them is the candidate with a name tag."
+    },
+    {
+      "number": 7,
+      "title": "Help People Grow Into It",
+      "summary": "Say it, help, and keep saying it.",
+      "file": "07-help-people-grow-into-it.html",
+      "picture": "Two people beside a door frame with a row of height marks. The newest mark is the highest."
+    }
+  ]
+}

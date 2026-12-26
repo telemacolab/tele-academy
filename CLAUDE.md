@@ -54,11 +54,11 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   chapter that lights up when its note is read. A new book needs a scene there. Marks live in the
   browser's localStorage under `tele-academy:stamps`, so they do not follow the owner to
   another device and are lost if site data is cleared.
-- The owner has thirty books, entered by hand in `notes/<book>/book.json`. The
+- The owner has thirty-five books, entered by hand in `notes/<book>/book.json`. The
   Goodreads importer is not built and is not needed yet; it needs their real CSV first.
 - Each book folder has an `art.svg` (480 by 400, original artwork, drawn inline) used on its
   shelf cover and page header, and a `cover` colour in `book.json`:
-  `red`, `teal`, `amber`, `navy`, `olive`, `green`, `plum`, `indigo`, `slate`, `rose`, `sky`, `violet`, `fern`, `night`, `jade`, `bronze`, `ocean`, `copper`, `flame`, `orchid`, `steel`, `ink`, `clay`, `moss`, `cobalt`, `wine`, `mustard`, `lagoon`, `mauve` or `umber`, each defined in `theme/site.css`.
+  `red`, `teal`, `amber`, `navy`, `olive`, `green`, `plum`, `indigo`, `slate`, `rose`, `sky`, `violet`, `fern`, `night`, `jade`, `bronze`, `ocean`, `copper`, `flame`, `orchid`, `steel`, `ink`, `clay`, `moss`, `cobalt`, `wine`, `mustard`, `lagoon`, `mauve`, `umber`, `spruce`, `grape`, `harbour`, `coal` or `cherry`, each defined in `theme/site.css`.
   Do not use publishers' cover images or O'Reilly's animal.
 - A book can also have a picture per note: `art/NN.svg` (480 by 240), with its description in the
   note's `picture` field in `book.json`. Every note has one, and
@@ -91,6 +91,10 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   from Audible's chapter list. The notes are drafted from published summaries and general knowledge, and not checked against the books. Success 101
   is the thinnest: chapters 4 to 12 follow the chapter's question and what Maxwell writes elsewhere, and their footers say so. The books overlap with
   each other and with The 21 Laws, so notes point to each other instead of repeating an example.
+- Five books by Patrick Lencioni are on the shelf as 31 to 35: The Five Dysfunctions of a Team, The Ideal Team Player, The Advantage, Death by
+  Meeting and The Motive. Four are fables, so all five have one note per idea (`unit` is "ideas") and no spoilers. The notes are drafted from
+  published summaries, listed in each recap, and not checked against the books. The books overlap: The Advantage repeats the five behaviours and the
+  four meetings in short, and The Motive points to the others.
 - The owner rereads with this, and other people may use it as a reading aid. Each
   visitor's read marks are their own. Notes should support reading the book, not replace it.
 

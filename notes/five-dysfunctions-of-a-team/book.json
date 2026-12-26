@@ -1,0 +1,157 @@
+{
+  "book": {
+    "title": "The Five Dysfunctions of a Team",
+    "author": "Patrick Lencioni",
+    "edition": "First published 2002",
+    "unit": "ideas",
+    "subtitle": "A Leadership Fable",
+    "cover": {
+      "mark": "TEAM",
+      "text": "The Five Dysfunctions of a Team",
+      "colour": "spruce"
+    },
+    "details": {
+      "Published": "April 2002",
+      "Publisher": "Jossey-Bass",
+      "Pages": "256",
+      "ISBN": "9780787960759",
+      "Subjects": "Teamwork, leadership, a fable"
+    },
+    "shelf": 31,
+    "field": "teams",
+    "keywords": "lencioni trust conflict commitment accountability results vulnerability politics first team pyramid",
+    "scene": "blocks",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780787960759"
+    }
+  },
+  "note": "Most of this book is a story, so the notes follow its ideas and leave the ending to you. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "A team fails in five ways, and each one rests on the one below: no trust, no honest conflict, no commitment, no accountability, and in the end nobody looks at the shared result. Repair them from the bottom up, and let the leader go first.",
+    "points": [
+      {
+        "number": 1,
+        "point": "Good people do not make a good team by themselves. Five problems stand in the way. Each one rests on the one below it, so you begin at the bottom.",
+        "use": "Ask yourself which of the five you saw last week. Then look at the one below it."
+      },
+      {
+        "number": 2,
+        "point": "Trust is more than relying on somebody to deliver. It means that people can admit a mistake, a weakness or a need for help, without fearing that it will be used against them.",
+        "use": "In your next meeting, say one thing you got wrong this month, and what you need help with."
+      },
+      {
+        "number": 3,
+        "point": "Without trust, people avoid open disagreement. The meeting is friendly, and the real talk happens in the corridor. Good conflict is about ideas, and it saves time.",
+        "use": "Before the next decision, ask everybody for the best reason against it."
+      },
+      {
+        "number": 4,
+        "point": "People will support a decision they did not want, if they had a real chance to argue. Commitment needs clarity and buy-in, and not agreement from everybody or perfect certainty.",
+        "use": "Close your next meeting by asking what exactly you decided, and let somebody else say it."
+      },
+      {
+        "number": 5,
+        "point": "On a strong team, people speak to each other when somebody falls short. If it is left to the boss, it comes late, and standards sink.",
+        "use": "Tell one colleague today, kindly and clearly, about something that is not working for you."
+      },
+      {
+        "number": 6,
+        "point": "The last problem is people who put themselves, their career or their department ahead of the shared result. The cure is a few clear results that everybody can see, and rewards that follow them.",
+        "use": "Write down the one result your team shares this quarter. Ask two people to do the same, and compare."
+      },
+      {
+        "number": 7,
+        "point": "Leaders belong to two teams: the one they lead, and the one they are part of. The second has to come first, or the leadership team becomes a parliament where each one fights for their own people.",
+        "use": "Ask yourself which team you think of when you say \"my team\". Then ask your colleagues."
+      },
+      {
+        "number": 8,
+        "point": "The leader cannot order trust, but can begin it. On every layer the leader has one job: be open, hold back in arguments, close decisions, step in when nobody does, and keep looking at the result.",
+        "use": "Choose the one of the five jobs that you like least. Do it once this week."
+      }
+    ],
+    "sources": [
+      {
+        "text": "ICMA's review",
+        "url": "https://icma.org/articles/article/building-cohesive-team-review-five-dysfunctions-team"
+      },
+      {
+        "text": "Business Floss's summary",
+        "url": "https://www.businessfloss.com/books/five-dysfunctions-of-a-team"
+      },
+      {
+        "text": "the Table Group's page on the story",
+        "url": "https://fivedysfunctions.tablegroup.com/the-story"
+      }
+    ]
+  },
+  "chapters": [
+    "Teamwork Is the Advantage",
+    "Absence of Trust",
+    "Fear of Conflict",
+    "Lack of Commitment",
+    "Avoidance of Accountability",
+    "Inattention to Results",
+    "The First Team",
+    "The Leader Goes First"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Teamwork Is the Advantage",
+      "summary": "A rare and cheap advantage, and most teams do not have it.",
+      "file": "01-teamwork-is-the-advantage.html",
+      "picture": "Two people building a pyramid of stone blocks. The bottom row is laid first."
+    },
+    {
+      "number": 2,
+      "title": "Absence of Trust",
+      "summary": "Trust here means that you can say \"I was wrong\" out loud.",
+      "file": "02-absence-of-trust.html",
+      "picture": "A person taking off a heavy suit of armour in front of a colleague."
+    },
+    {
+      "number": 3,
+      "title": "Fear of Conflict",
+      "summary": "If nobody disagrees, you are missing something.",
+      "file": "03-fear-of-conflict.html",
+      "picture": "Two people argue across a table, and both of them lean in. A third keeps a hand over their mouth."
+    },
+    {
+      "number": 4,
+      "title": "Lack of Commitment",
+      "summary": "People do not need to win. They need to be heard.",
+      "file": "04-lack-of-commitment.html",
+      "picture": "Five people pulling one rope in the same direction."
+    },
+    {
+      "number": 5,
+      "title": "Avoidance of Accountability",
+      "summary": "The hardest word is the one to a colleague you like.",
+      "file": "05-avoidance-of-accountability.html",
+      "picture": "One colleague kindly pointing out to another that a shoelace is undone."
+    },
+    {
+      "number": 6,
+      "title": "Inattention to Results",
+      "summary": "What does the team look at when nobody asks?",
+      "file": "06-inattention-to-results.html",
+      "picture": "A team looks up at a scoreboard together, while one person admires themselves in a hand mirror."
+    },
+    {
+      "number": 7,
+      "title": "The First Team",
+      "summary": "For a leader, the first team is the one beside you.",
+      "file": "07-the-first-team.html",
+      "picture": "A person standing with one foot in each of two circles, and the circle of leaders is lit up."
+    },
+    {
+      "number": 8,
+      "title": "The Leader Goes First",
+      "summary": "On each layer, there is one thing that only you can do.",
+      "file": "08-the-leader-goes-first.html",
+      "picture": "A leader steps first onto a rope bridge while the team watches from the edge."
+    }
+  ]
+}
