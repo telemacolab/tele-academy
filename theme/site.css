@@ -214,3 +214,13 @@ html{scroll-behavior:smooth}
 @media(max-width:760px){.recap ol{columns:1}}
 .recap .part{font:400 1.55rem/1.2 var(--display);color:#ffd070;margin:34px 0 0}
 .recap .part+ol{margin-top:12px}
+.recap .hint{margin-top:12px}
+.recap .sure a{color:inherit;text-underline-offset:3px}
+.recap.long ol{columns:1;max-width:50em}
+.recap details{margin-top:8px}
+.recap summary{cursor:pointer;color:#ffd070;font-weight:600;padding:10px 0;min-height:44px}
+.recap summary:focus-visible{outline:3px solid #ffd070;outline-offset:2px}
+.recap dl{margin:10px 0 8px;padding-left:16px;border-left:2px solid #6b4330}
+.recap dt{font-weight:600;margin-top:12px}
+.recap dl>dt:first-child{margin-top:0}
+.recap dd{margin:2px 0 0}

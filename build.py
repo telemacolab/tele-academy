@@ -182,16 +182,24 @@ def recap(b):
     words = " ".join([r["thread"]] + [p["point"] + " " + p["use"] for p in r["points"]])
     minutes = max(1, round(len(words.split()) / 200))
     time = {1: "one minute", 2: "two minutes", 3: "three minutes"}.get(minutes, f"{minutes} minutes")
-    sure = f"Checked against the book, {checked(r)}." if checked(r) else "It was drafted from general knowledge and has not been checked against the book yet."
+    # "more" on a point is the longer version, closed until the reader opens it. "sources" names what the recap was written from.
+    extra = [m for p in r["points"] for m in p.get("more", [])]
+    whole = max(1, round((len(words.split()) + sum(len((m["head"] + " " + m["text"]).split()) for m in extra)) / 200))
+    hint = f'  <p class="hint">Short of time? Read the points. For more, open a chapter. All of it takes about {whole} minutes.</p>\n' if extra else ""
+    linked = [f'<a href="{escape(s["url"])}">{escape(s["text"])}</a>' for s in r.get("sources", [])]
+    basis = "written from " + (", ".join(linked[:-1]) + " and " if linked[1:] else "") + linked[-1] if linked else "drafted from general knowledge"
+    sure = f"Checked against the book, {checked(r)}." if checked(r) else f"It was {basis}, and has not been checked against the book yet."
+    title = lambda p: escape(by_number[p["number"]]["title"])
+    more = lambda p: (f'<details><summary>More on {title(p)}</summary><dl>' + "".join(f'<dt>{escape(m["head"])}</dt><dd>{escape(m["text"])}</dd>' for m in p["more"]) + "</dl></details>") if p.get("more") else ""
     h = "h4" if any(p.get("part") for p in r["points"]) else "h3"
     # "part" on a point starts a named group, for a book with many chapters.
     rows = "".join((f'</ol>\n  <h3 class="part">{escape(p["part"])}</h3>\n  <ol>\n' if p.get("part") else "") + f'<li value="{p["number"]}"><div><{h}><a href="../notes/{b["slug"]}/{by_number[p["number"]]["file"]}">{escape(by_number[p["number"]]["title"])}</a></{h}>'
-                   f'<p>{escape(p["point"])}</p><p class="use"><strong>Use it:</strong> {escape(p["use"])}</p></div></li>\n' for p in r["points"])
+                   f'<p>{escape(p["point"])}</p><p class="use"><strong>Use it:</strong> {escape(p["use"])}</p>{more(p)}</div></li>\n' for p in r["points"])
     listed = f"  <ol>\n{rows}  </ol>\n".replace("  <ol>\n</ol>\n", "", 1)
-    return '<a class="out" href="#summary">Read the summary</a>', f"""<section class="recap band" id="summary"><div class="wrap">
+    return '<a class="out" href="#summary">Read the summary</a>', f"""<section class="recap band{" long" if extra else ""}" id="summary"><div class="wrap">
   <h2>The book in {time}</h2>
   <p class="thread">{escape(r['thread'])}</p>
-{listed}  <p class="sure">In our own words. {sure}</p>
+{hint}{listed}  <p class="sure">In our own words. {sure}</p>
 </div></section>
 """
 

@@ -33,49 +33,333 @@
         "number": 1,
         "part": "Before you manage",
         "point": "Being managed well teaches you to manage. Expect regular time alone, honest feedback and help to grow, and bring your own list.",
-        "use": "Give your team what you would want from your own manager, starting with regular time."
+        "use": "Give your team what you would want from your own manager, starting with regular time.",
+        "more": [
+          {
+            "head": "One-to-ones are for people, not status",
+            "text": "They build trust and give private problems somewhere to go. Send progress in writing and keep the meeting for what needs talking about."
+          },
+          {
+            "head": "Feedback works while it is fresh",
+            "text": "Praise is usually best in public and criticism in private, both close to the event. An unwelcome habit is easier to change after a week than after a year."
+          },
+          {
+            "head": "Your career is yours to steer",
+            "text": "A manager can find training, stretching work and the way to a promotion. Only you can say what you want, and most of it has to be asked for."
+          },
+          {
+            "head": "Choose the manager as well as the job",
+            "text": "Someone who knows how things get decided in the company can help you more than someone you only like."
+          }
+        ]
       },
       {
         "number": 2,
         "point": "Mentoring is leading with one person. Listen closely, set clear work and leave room for a way that is not yours.",
-        "use": "When someone is stuck, say \"show me what you tried\" before you reach for the keyboard."
+        "use": "When someone is stuck, say \"show me what you tried\" before you reach for the keyboard.",
+        "more": [
+          {
+            "head": "Have a real project ready",
+            "text": "Give an intern something specific that is not urgent, small enough to take about half of their stay. Break it into steps and let them present the result."
+          },
+          {
+            "head": "Practise three skills",
+            "text": "Listen for what is not being said, explain things more than once and in different ways, and adjust when the person is faster or slower than you expected."
+          },
+          {
+            "head": "Let new starters mend the guide",
+            "text": "They see what everyone else has stopped noticing. Ask them to correct the setup instructions as they follow them."
+          },
+          {
+            "head": "Beware of the alpha geek",
+            "text": "This is the person who has to be the cleverest in the room. People stop asking them questions, which makes them a poor mentor and a worse manager."
+          },
+          {
+            "head": "Mentoring is work",
+            "text": "It takes time and slows the mentor down. Choose people on purpose, say what the pairing is for, and count it as part of the job."
+          }
+        ]
       },
       {
         "number": 3,
         "part": "Leading a team",
         "point": "A tech lead is responsible for the project, not only for their own code. The job is seeing the whole, splitting up the work and speaking for the team.",
-        "use": "Start with the part nobody has done before, and give away some of the interesting work."
+        "use": "Start with the part nobody has done before, and give away some of the interesting work.",
+        "more": [
+          {
+            "head": "A set of duties, not a rank",
+            "text": "The strongest coder is not always the right choice. Look for someone who communicates, sets priorities and can let others do good work."
+          },
+          {
+            "head": "Balance your own code with the team's needs",
+            "text": "Keep blocks of time free for focus, for yourself and for them. Do some of the dull work, and not all of it."
+          },
+          {
+            "head": "Wear several hats",
+            "text": "You turn business needs into a design, split the work up, plan the order, write some of the code and tell people about trouble early."
+          },
+          {
+            "head": "Plan to find the unknowns",
+            "text": "The plan will not survive, and it does not have to. Thinking it through shows what can run in parallel, what might fail and what you could cut."
+          },
+          {
+            "head": "Do not become the process czar",
+            "text": "Process should help people talk and deliver. It cannot remove every surprise, and treating each one as a broken rule wears people out."
+          },
+          {
+            "head": "Look at both paths before you choose",
+            "text": "The senior engineer and the manager each have a dream version and a real one. Management brings more meetings and less control than people expect."
+          }
+        ]
       },
       {
         "number": 4,
         "point": "People do well with steady habits: regular one-to-ones, feedback soon after the event, and goals handed over without the steps.",
-        "use": "Say what happened and what it did, in private, the same day or in your next one-to-one."
+        "use": "Say what happened and what it did, in private, the same day or in your next one-to-one.",
+        "more": [
+          {
+            "head": "Begin with questions",
+            "text": "Ask how they like to be praised, how they want to hear hard things, and what managers have done that they disliked. Then tell them how you work."
+          },
+          {
+            "head": "Agree on the first 90 days",
+            "text": "Write down what good looks like after 30, 60 and 90 days. It makes expectations clear, and shows early if the match is wrong."
+          },
+          {
+            "head": "Fit the one-to-one to the person",
+            "text": "Start weekly and adjust. Some want a list, some want to talk, some need feedback or coaching. Keep shared notes, and do not cancel."
+          },
+          {
+            "head": "Delegate without disappearing",
+            "text": "Trust and control are the real issue. Set the goal, agree on when they should come to you, and look at the tickets and the systems before you ask people for a status."
+          },
+          {
+            "head": "Treat bad news calmly",
+            "text": "If you punish the person who tells you, the next one will hide it. Decide which standards matter and say so in advance."
+          },
+          {
+            "head": "Give feedback all the time",
+            "text": "Know what each person is good at and wants next. Notice something worth praising every week, and coach where you can."
+          },
+          {
+            "head": "Take reviews seriously",
+            "text": "Start early, cover the whole year and use real examples. Spend most of it on strengths, keep the improvements few, and let nothing in it be a surprise."
+          },
+          {
+            "head": "Be open about promotion",
+            "text": "Learn how it works in your company and explain it. If someone is not ready, tell them what is missing and look for work that lets them show it."
+          },
+          {
+            "head": "Letting someone go should not shock them",
+            "text": "Say early, often and in writing when work falls short. A formal improvement plan is a late step, so do not use one as a first warning."
+          }
+        ]
       },
       {
         "number": 5,
         "point": "A team has its own health. You see it in how often work gets finished and in whether people can disagree openly.",
-        "use": "Find one thing that slows every release, and fix that before you ask for more effort."
+        "use": "Find one thing that slows every release, and fix that before you ask for more effort.",
+        "more": [
+          {
+            "head": "Stay close enough to the code",
+            "text": "You no longer need to be the best engineer. Small fixes and reviews still show you the slow builds and painful releases that your team lives with."
+          },
+          {
+            "head": "When nothing ships",
+            "text": "People feel good when they finish small things often. Look at tools, testing and the size of the work before you blame effort."
+          },
+          {
+            "head": "When people are worn out",
+            "text": "If the system is unstable, slow the roadmap and repair it. If it is one hard deadline, help, cut scope and make room to rest afterwards."
+          },
+          {
+            "head": "Shield the team, but tell them the truth",
+            "text": "Keep out noise they can do nothing about. They are adults, and they need to know why the priorities are what they are."
+          },
+          {
+            "head": "Make decisions with facts, then look back",
+            "text": "Learn the product and its customers, think two steps ahead, and check afterwards whether you were right. Run regular retrospectives."
+          },
+          {
+            "head": "Be kind rather than nice",
+            "text": "Avoiding a hard talk keeps today pleasant and lets the problem grow. Voting is not always fair either, so say who decides and how."
+          },
+          {
+            "head": "Three people who break a team",
+            "text": "The brilliant jerk, the one who hides their work, and the one who does not respect you or the team. Act early. It is easier not to hire the first one."
+          },
+          {
+            "head": "Plan with a few rules of thumb",
+            "text": "Count on about ten productive weeks for each person in a quarter. Keep about a fifth for upkeep, double a quick guess, and cut features as the date gets close."
+          }
+        ]
       },
       {
         "number": 6,
         "part": "Leading through others",
         "point": "With several teams, your time is the main thing you manage. Choose what to keep, what to hand over and what to refuse.",
-        "use": "Look back over one week of meetings and give away two that did not need you."
+        "use": "Look back over one week of meetings and give away two that did not need you.",
+        "more": [
+          {
+            "head": "Important is not the same as urgent",
+            "text": "Urgent things are easy to feel. Hiring plans, preparing for meetings and settling trouble between people slip first, and they matter most."
+          },
+          {
+            "head": "Sort work by how often and how hard",
+            "text": "Hand over simple work that comes often. Do the simple, rare things yourself. Use hard, rare work to train future leaders, and grow the team until it can carry the hard, frequent work."
+          },
+          {
+            "head": "Learn the early signs",
+            "text": "A chatty person goes quiet. A lead says that all is well and skips your meetings. The plan changes every week. Nobody has any energy in the room."
+          },
+          {
+            "head": "Say no in a useful way",
+            "text": "Say what a yes would cost, write a policy when you keep repeating yourself, or point to the budget. If the answer is no, do not drag it out."
+          },
+          {
+            "head": "Watch three signals",
+            "text": "How often teams release, how often they check in code, and how often things break. Aim for fewer incidents, not only faster repairs."
+          },
+          {
+            "head": "Do not build a team against the others",
+            "text": "A team that feels better than everybody else is fragile and closed to ideas. Tie it to the purpose of the company, and treat your fellow managers as your first team."
+          },
+          {
+            "head": "Be lazy in the good way",
+            "text": "Ask whether it can be done faster, or needs doing at all. Then go home, because people copy your hours."
+          }
+        ]
       },
       {
         "number": 7,
         "point": "Once managers report to you, bad news arrives late and softened. Judge a manager by how their team is doing.",
-        "use": "Talk to people two levels down, and take what you hear back to their manager."
+        "use": "Talk to people two levels down, and take what you hear back to their manager.",
+        "more": [
+          {
+            "head": "An open door is not enough",
+            "text": "People rarely climb two levels to tell you about a problem. Looking for trouble early is part of the job."
+          },
+          {
+            "head": "Hold skip-level meetings on purpose",
+            "text": "Every quarter, alone or over a group lunch. Ask what stops their best work, what is unclear and who has been doing well."
+          },
+          {
+            "head": "A manager answers for the team",
+            "text": "The roadmap may change and a lead may go wrong. It is still the manager's job to raise it and deal with it."
+          },
+          {
+            "head": "Help the people pleaser say no",
+            "text": "They promise everything, hide problems and wear themselves out. Make refusing safe, and take some decisions out of their hands."
+          },
+          {
+            "head": "New managers need a lot of coaching",
+            "text": "Watch for long hours, old work that was never handed over, and decisions that the team is no longer allowed to make."
+          },
+          {
+            "head": "Hire managers with care",
+            "text": "Act out a one-to-one and a hard talk. Ask how they would repair a struggling team, check that they fit how you work, and always call references."
+          },
+          {
+            "head": "Debug an organization like a system",
+            "text": "Start with a guess. Check the data, sit in on a meeting, ask whether people know the goal, look at how they treat each other, and stay curious."
+          },
+          {
+            "head": "Answer \"why is it taking so long?\"",
+            "text": "Find out what is behind the question. Share estimates, offer smaller pieces and cut scope before quality."
+          },
+          {
+            "head": "Expect the plan to change",
+            "text": "Do not promise the exciting project next year. Keep about a fifth of the time for upkeep, and explain what technical work is worth to the business."
+          }
+        ]
       },
       {
         "number": 8,
         "point": "At senior level the job is direction. You choose with half the facts, put the business first and treat the other leaders as your team.",
-        "use": "Argue inside the room. Once it is decided, explain it as your own decision, with the reasons."
+        "use": "Argue inside the room. Once it is decided, explain it as your own decision, with the reasons.",
+        "more": [
+          {
+            "head": "Four kinds of work",
+            "text": "Fournier borrows these from Andy Grove: gather and share information, nudge people, decide, and be an example."
+          },
+          {
+            "head": "Titles vary, so ask what is needed",
+            "text": "A VP of Engineering usually looks after people and delivery. A CTO is the technical executive that the company needs at this stage, and has to care about the business first."
+          },
+          {
+            "head": "A new priority costs an old one",
+            "text": "Say what will stop or wait. Then repeat it, because once is never enough."
+          },
+          {
+            "head": "Research before strategy",
+            "text": "Learn where the business hurts and where it wants to grow. Then write down how systems and teams should support that, in a form that the board can follow."
+          },
+          {
+            "head": "Give bad news in person",
+            "text": "Talk to people alone or in small groups, be honest about what follows, and do not deliver a message you cannot stand behind."
+          },
+          {
+            "head": "Your words echo",
+            "text": "You are no longer one of the group. A passing remark sounds like an order, and people copy what you do."
+          },
+          {
+            "head": "Lead with trust, not fear",
+            "text": "Get to know people, apologise, be curious when you disagree, and hold people to account without making them bad."
+          }
+        ]
       },
       {
         "number": 9,
         "point": "Culture is what people do when nobody is checking. Structure should grow with the company, not ahead of it and not long after.",
-        "use": "When the same problem happens twice, add the smallest rule that would have stopped it."
+        "use": "When the same problem happens twice, add the smallest rule that would have stopped it.",
+        "more": [
+          {
+            "head": "Structure is a way to learn",
+            "text": "Pretending to have none only hides who holds the power. Write down what success and failure have taught you, so that others can use it."
+          },
+          {
+            "head": "Not too early, not too late",
+            "text": "A small company needs quick decisions it can undo. As it grows, confusion and repeated failures tell you what to add."
+          },
+          {
+            "head": "Use your values, do not only list them",
+            "text": "Put them in the stories you tell, in praise, reviews and interviews. Sharing values is not the same as wanting to be friends."
+          },
+          {
+            "head": "Write the career ladder in detail",
+            "text": "Ask the team to help. Describe each level, link it to pay, give early chances to move up, and split the technical path from the management one."
+          },
+          {
+            "head": "Put the skills a product needs in one team",
+            "text": "Engineers, product and design together move faster. The price can be a less tidy system."
+          },
+          {
+            "head": "Process manages risk",
+            "text": "Keep it light for everyday work and save the heavy kind for what is rare or dangerous. Always say why it exists."
+          },
+          {
+            "head": "Take the person out of the judgement",
+            "text": "Let tools settle style in code review. After an outage, study what happened instead of who did it. Keep architecture review for the big changes."
+          }
+        ]
+      }
+    ],
+    "sources": [
+      {
+        "text": "the publisher's contents list",
+        "url": "https://www.oreilly.com/library/view/the-managers-path/9781491973882/"
+      },
+      {
+        "text": "notes by Geoff Mazeroff",
+        "url": "https://www.geoffmazeroff.com/wp-content/uploads/2019/11/the-managers-path-notes.pdf"
+      },
+      {
+        "text": "Daniel Lebrero",
+        "url": "https://danlebrero.com/2020/07/22/the-managers-path-book-summary"
+      },
+      {
+        "text": "Radu Pana",
+        "url": "https://medium.com/@radupana/the-managers-path-camille-fournier-book-summary-f3b625784f6f"
       }
     ]
   },
