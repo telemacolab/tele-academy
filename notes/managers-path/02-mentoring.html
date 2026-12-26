@@ -43,6 +43,28 @@ header{display:flex;flex-direction:column;gap:10px}
 </header>
 
 <style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">The new starter is stuck</a></li>
+    <li><a href="#s0">What a mentor does</a></li>
+    <li><a href="#s1">Watch out for</a></li>
+    <li><a href="#x0">Mentoring an intern</a></li>
+    <li><a href="#x1">Mentoring a new starter</a></li>
+    <li><a href="#x2">Mentoring for skills or a career</a></li>
+    <li><a href="#x3">Three skills you are practising</a></li>
+    <li><a href="#x4">When you manage the mentor</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+    <li><a href="#case">How long to struggle alone</a></li>
+    <li><a href="#ask">Questions to ask yourself</a></li>
+  </ul>
+</details>
+
+<style>
 .tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .pick{display:grid;gap:6px;border:0;margin:0;padding:0}
 .pick legend{font-weight:600;padding:0;margin-bottom:6px}
@@ -112,6 +134,52 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Mentoring an intern</h2>
+  <p>An internship is short, so the preparation matters more than the brilliance.</p>
+  <dl class="rows">
+    <div><dt>Choose the project first</dt><dd>Make it real, specific and not urgent. Without one the intern drifts.</dd></div>
+    <div><dt>Make it fit half the time</dt><dd>The other half goes on training, mistakes and meeting people.</dd></div>
+    <div><dt>Stay close in the first days</dt><dd>Help them get the tools and the code running. Check in several times a day at first, then less.</dd></div>
+    <div><dt>Finish with a presentation</dt><dd>They end with something to show, and they tell others what it was like to work with you.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Mentoring a new starter</h2>
+  <dl class="rows">
+    <div><dt>Give them the guide and a pen</dt><dd>Ask them to correct the setup instructions as they go. The next person starts faster.</dd></div>
+    <div><dt>Introduce them to people</dt><dd>Knowing whom to ask is worth more than knowing the answer.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Mentoring for skills or a career</h2>
+  <dl class="rows">
+    <div><dt>Say what it is for</dt><dd>Both of you should know what you hope to get, and when it ends.</dd></div>
+    <div><dt>If you are the mentor</dt><dd>Say no if you have no time. A yes you do not keep is worse.</dd></div>
+    <div><dt>If you are being mentored</dt><dd>Come prepared. Some needs are better met by a coach or a therapist.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Three skills you are practising</h2>
+  <dl class="rows">
+    <div><dt>Listening</dt><dd>Watch the face and the pauses. Say back what you heard, and invite the question they are not asking.</dd></div>
+    <div><dt>Explaining</dt><dd>Say it another way, or draw it. Tell them when you expect them to look something up first.</dd></div>
+    <div><dt>Adjusting</dt><dd>They may be quicker than you planned, or slower, or quick and careless. Change the work to suit.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">When you manage the mentor</h2>
+  <p>Someone on your team is mentoring. What do you owe them?</p>
+  <dl class="rows">
+    <div><dt>Room to do it</dt><dd>It takes hours away from their own work. Plan for that and give them credit.</dd></div>
+    <div><dt>A deliberate match</dt><dd>Choose people who want to do it. Being the best engineer is not a reason by itself.</dd></div>
+  </dl>
+</section>
+
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -130,8 +198,32 @@ footer{font-size:.82rem;color:var(--muted)}
   </ol>
 </section>
 
+<style>
+.ask{margin:0;padding-left:1.2em;display:grid;gap:10px}
+</style>
+<section class="card" aria-labelledby="case">
+  <h2 id="case">How long to struggle alone</h2>
+  <p>A new starter spent a day and a half on a problem that you could have cleared in ten minutes.</p>
+  <span class="tag">Worked example, made up</span>
+  <dl class="rows">
+    <div><dt>Too vague</dt><dd>"Just ask if you need anything."</dd></div>
+    <div><dt>Better</dt><dd>"Try for an hour. Write down what you tried. Then come and find me, even if I look busy."</dd></div>
+    <div><dt>Why it works</dt><dd>They learn to search first, and they know exactly when asking is allowed.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="ask">
+  <h2 id="ask">Questions to ask yourself</h2>
+  <ul class="ask">
+    <li>Who was your best mentor, and what did they do differently?</li>
+    <li>Is there a real project ready before your next new starter arrives?</li>
+    <li>When did someone last correct your setup guide?</li>
+    <li>If a mentoring pair is not working, how would you find out?</li>
+  </ul>
+</section>
+
 <footer>
-  <p>A companion to chapter 2 of Camille Fournier, <em>The Manager's Path</em> (2017). Drafted from general knowledge and not yet checked against the book. The example is invented to show one idea.</p>
+  <p>A companion to chapter 2 of Camille Fournier, <em>The Manager's Path</em> (2017). Drafted from general knowledge, the publisher's contents list and readers' published notes, which are linked on the book's page. It is not yet checked against the book. The examples are invented.</p>
 </footer>
 
 </main>

@@ -43,6 +43,30 @@ header{display:flex;flex-direction:column;gap:10px}
 </header>
 
 <style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Give it away or keep it?</a></li>
+    <li><a href="#s0">What to look at from further away</a></li>
+    <li><a href="#s1">Saying no</a></li>
+    <li><a href="#x0">Your time</a></li>
+    <li><a href="#x1">What to hand over</a></li>
+    <li><a href="#x2">Early warning signs</a></li>
+    <li><a href="#x3">More ways to say no</a></li>
+    <li><a href="#x4">Three signs of a healthy team</a></li>
+    <li><a href="#x5">Us against them</a></li>
+    <li><a href="#x6">Lazy and impatient, in a good way</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+    <li><a href="#case">Five tasks on a Monday</a></li>
+    <li><a href="#ask">Questions to ask yourself</a></li>
+  </ul>
+</details>
+
+<style>
 .tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .pick{display:grid;gap:6px;border:0;margin:0;padding:0}
 .pick legend{font-weight:600;padding:0;margin-bottom:6px}
@@ -109,6 +133,73 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Your time</h2>
+  <dl class="rows">
+    <div><dt>Two questions for every task</dt><dd>How important is it, and how urgent? Urgency shouts. Importance has to be looked for.</dd></div>
+    <div><dt>What gets put off</dt><dd>Preparing for meetings, hiring plans, trouble between colleagues, and the shape of the organisation.</dd></div>
+    <div><dt>Meetings still teach you things</dt><dd>If you skip them all, you miss the mood of the team. Go to listen.</dd></div>
+    <div><dt>Keep half a day to make something</dt><dd>Write, prepare a talk or try an idea. It replaces some of what you lose when you stop coding.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">What to hand over</h2>
+  <dl class="rows">
+    <div><dt>Simple and frequent</dt><dd>Give it away soon. Leading the daily meeting or writing the weekly summary.</dd></div>
+    <div><dt>Simple and rare</dt><dd>Do it yourself. Explaining takes longer than doing.</dd></div>
+    <div><dt>Hard and rare</dt><dd>Do it with someone who is growing. Reviews and hiring plans are good practice.</dd></div>
+    <div><dt>Hard and frequent</dt><dd>Hand it over slowly. Project planning, design and handling an outage. The aim is a team that does it without you.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Early warning signs</h2>
+  <dl class="rows">
+    <div><dt>A lively person goes quiet</dt><dd>They leave early and stop joking. Something is wrong at home, or they are about to resign.</dd></div>
+    <div><dt>A lead says that all is well</dt><dd>But they skip your one-to-ones and give no details.</dd></div>
+    <div><dt>Meetings have no energy</dt><dd>Only the product manager and the lead speak.</dd></div>
+    <div><dt>The list changes every week</dt><dd>Nobody knows the goal.</dd></div>
+    <div><dt>Each person guards one part</dt><dd>The team has stopped being one.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">More ways to say no</h2>
+  <dl class="rows">
+    <div><dt>Write a policy</dt><dd>If you keep giving the same no, write down what a yes requires.</dd></div>
+    <div><dt>Point to the budget</dt><dd>Money or people may make it a real "not yet".</dd></div>
+    <div><dt>Ask a peer to help</dt><dd>Sometimes a colleague in product or finance can say it better.</dd></div>
+    <div><dt>Do not drag it out</dt><dd>If it is a no, say so quickly. You will sometimes be wrong, and you can put that right.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Three signs of a healthy team</h2>
+  <dl class="rows">
+    <div><dt>How often it releases</dt><dd>Frequent releases force work to be small. If a team cannot, ask what goes wrong when it tries.</dd></div>
+    <div><dt>How often code is checked in</dt><dd>Long silence often means that a piece is too big or someone is stuck.</dd></div>
+    <div><dt>How often things break</dt><dd>Aim for fewer failures. Do not become so careful that nothing moves.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Us against them</h2>
+  <dl class="rows">
+    <div><dt>Why it is tempting</dt><dd>A common enemy brings a team together quickly.</dd></div>
+    <div><dt>What it costs</dt><dd>The team depends on its leader, refuses ideas from outside and falls apart when plans change.</dd></div>
+    <div><dt>What lasts</dt><dd>A shared purpose that comes from the company. Such a team survives when someone leaves.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Lazy and impatient, in a good way</h2>
+  <dl class="rows">
+    <div><dt>Ask of any work</dt><dd>Can it be done faster? Does it have to be done? What is it worth?</dd></div>
+    <div><dt>Then go home</dt><dd>If you write at midnight, people feel they must answer at midnight.</dd></div>
+  </dl>
+</section>
+
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -127,8 +218,35 @@ footer{font-size:.82rem;color:var(--muted)}
   </ol>
 </section>
 
+<style>
+.ask{margin:0;padding-left:1.2em;display:grid;gap:10px}
+</style>
+<section class="card" aria-labelledby="case">
+  <h2 id="case">Five tasks on a Monday</h2>
+  <p>You have one free hour. Which tasks are yours?</p>
+  <span class="tag">Worked example, made up</span>
+  <dl class="rows">
+    <div><dt>Write the weekly summary</dt><dd>Simple and frequent. Hand it to a team member for good.</dd></div>
+    <div><dt>Book the conference stand</dt><dd>Simple and rare. Do it now. It takes five minutes.</dd></div>
+    <div><dt>Plan next year's hiring</dt><dd>Hard and rare. Do it with your most promising lead.</dd></div>
+    <div><dt>Plan the next project</dt><dd>Hard and frequent. Let the lead do it, and look at the result together.</dd></div>
+    <div><dt>Settle an argument between two leads</dt><dd>Important and not urgent, so it is easy to skip. Spend the hour on this.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="ask">
+  <h2 id="ask">Questions to ask yourself</h2>
+  <ul class="ask">
+    <li>Which regular meeting could happen without you?</li>
+    <li>What was the last hard thing you handed over, and how is it going?</li>
+    <li>When did you last write to someone late at night? Did it have to be then?</li>
+    <li>Does your team talk about other teams as colleagues or as a problem?</li>
+    <li>Which important thing have you put off for a month?</li>
+  </ul>
+</section>
+
 <footer>
-  <p>A companion to chapter 6 of Camille Fournier, <em>The Manager's Path</em> (2017). Drafted from general knowledge and not yet checked against the book. The example is invented to show one idea.</p>
+  <p>A companion to chapter 6 of Camille Fournier, <em>The Manager's Path</em> (2017). Drafted from general knowledge, the publisher's contents list and readers' published notes, which are linked on the book's page. It is not yet checked against the book. The examples are invented.</p>
 </footer>
 
 </main>

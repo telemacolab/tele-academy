@@ -43,6 +43,28 @@ header{display:flex;flex-direction:column;gap:10px}
 </header>
 
 <style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">How much should you still code?</a></li>
+    <li><a href="#s0">The new parts of the job</a></li>
+    <li><a href="#s1">Common traps</a></li>
+    <li><a href="#x0">What the role is, and is not</a></li>
+    <li><a href="#x1">The hats you wear</a></li>
+    <li><a href="#x2">Running a project</a></li>
+    <li><a href="#x3">The process czar</a></li>
+    <li><a href="#x4">Stay technical, or manage?</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+    <li><a href="#case">The client adds one more thing</a></li>
+    <li><a href="#ask">Questions to ask yourself</a></li>
+  </ul>
+</details>
+
+<style>
 .tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .pick{display:grid;gap:6px;border:0;margin:0;padding:0}
 .pick legend{font-weight:600;padding:0;margin-bottom:6px}
@@ -112,6 +134,56 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">What the role is, and is not</h2>
+  <dl class="rows">
+    <div><dt>Duties, not a rank</dt><dd>Senior engineers can take it on for a project and pass it to someone else later.</dd></div>
+    <div><dt>Not always the best coder</dt><dd>Look for someone who communicates well, knows what matters most and gets things finished.</dd></div>
+    <div><dt>Leading without being the boss</dt><dd>You mostly influence people. An argument about fewer night-time alarms wins more support than one about clean code.</dd></div>
+    <div><dt>Still a coder</dt><dd>A reader's note gives at least 30% of the time as the book's figure. The rest goes on the project and the people.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">The hats you wear</h2>
+  <dl class="rows">
+    <div><dt>Architect and analyst</dt><dd>You turn what the business wants into parts of a system, and find out which parts have to change.</dd></div>
+    <div><dt>Planner</dt><dd>You divide the work into pieces, and find those that people can do at the same time.</dd></div>
+    <div><dt>Developer and team leader</dt><dd>You write some of it, hand on the rest, and report trouble early instead of trying to save the project alone at night.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Running a project</h2>
+  <p>Short sprints do not replace this. Anything with several unknowns and a real deadline needs it.</p>
+  <dl class="rows">
+    <div><dt>Break it down</dt><dd>Go from big pieces to small ones. Ask about whatever you do not understand, and start what can be started.</dd></div>
+    <div><dt>Push through the unknowns</dt><dd>This part is tiring. Stop when more detail no longer teaches you anything.</dd></div>
+    <div><dt>Adjust as you go</dt><dd>Something will slip. Show people the milestones and where you are.</dd></div>
+    <div><dt>Use the plan when wishes change</dt><dd>It lets you say what a new request would cost and what could be dropped.</dd></div>
+    <div><dt>Look again near the end</dt><dd>Decide what is good enough. Write down how you will launch, and how you will go back if it fails.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">The process czar</h2>
+  <dl class="rows">
+    <div><dt>Who they are</dt><dd>Careful, organised people who believe that the right method would cure everything. Their care is valuable.</dd></div>
+    <div><dt>Where it goes wrong</dt><dd>They police the rules and measure what is easy to count. Surprises are treated as someone's failure.</dd></div>
+    <div><dt>What to do instead</dt><dd>Let tools enforce the small rules, make it safe to fail, and ask whether a process helps people talk.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Stay technical, or manage?</h2>
+  <p>Both paths look better from outside.</p>
+  <dl class="rows">
+    <div><dt>The senior engineer</dt><dd>Imagined: deep, new problems and people who listen. Often: persuading others, looking for a good project, and slower promotion.</dd></div>
+    <div><dt>The manager</dt><dd>Imagined: control and gratitude. Often: many meetings, goals that move, and people who leave without saying why.</dd></div>
+    <div><dt>Try before you decide</dt><dd>Leading a project shows you some of both.</dd></div>
+  </dl>
+</section>
+
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -130,8 +202,32 @@ footer{font-size:.82rem;color:var(--muted)}
   </ol>
 </section>
 
+<style>
+.ask{margin:0;padding-left:1.2em;display:grid;gap:10px}
+</style>
+<section class="card" aria-labelledby="case">
+  <h2 id="case">The client adds one more thing</h2>
+  <p>In week six of ten, the client asks for a new report.</p>
+  <span class="tag">Worked example, made up</span>
+  <dl class="rows">
+    <div><dt>Too eager</dt><dd>"Sure, we'll fit it in."</dd></div>
+    <div><dt>Better</dt><dd>"We can. It takes about a week, so either the export moves to the next release or the date moves. Which matters more to you?"</dd></div>
+    <div><dt>Why it works</dt><dd>The plan has turned a wish into a choice, and the client makes it with the facts.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="ask">
+  <h2 id="ask">Questions to ask yourself</h2>
+  <ul class="ask">
+    <li>What does your company expect from a tech lead, and is it written down?</li>
+    <li>Who was the best one you worked with? What did they do?</li>
+    <li>Are you ready to spend part of your week away from the code?</li>
+    <li>Which interesting piece of work could you give away this month?</li>
+  </ul>
+</section>
+
 <footer>
-  <p>A companion to chapter 3 of Camille Fournier, <em>The Manager's Path</em> (2017). Drafted from general knowledge and not yet checked against the book. The example is invented to show one idea.</p>
+  <p>A companion to chapter 3 of Camille Fournier, <em>The Manager's Path</em> (2017). Drafted from general knowledge, the publisher's contents list and readers' published notes, which are linked on the book's page. It is not yet checked against the book. The examples are invented.</p>
 </footer>
 
 </main>

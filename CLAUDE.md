@@ -111,6 +111,7 @@ to see it work.
 
 - Every page has the same structure: header, one interactive section, one or two
   reference sections, a "what it means in practice" list, a footer.
+  The Manager's Path pages are longer: an "On this page" list, more reference sections in the dense chapters, then a worked example and questions.
 - They share one set of CSS tokens in `:root` (`--bg`, `--surface`, `--ink`, `--muted`,
   `--line`, `--liquid`, `--lost`, `--display`, `--body`) with light and dark values.
   Lift these into a shared stylesheet when you build the site shell.

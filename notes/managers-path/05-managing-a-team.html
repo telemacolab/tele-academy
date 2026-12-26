@@ -43,6 +43,30 @@ header{display:flex;flex-direction:column;gap:10px}
 </header>
 
 <style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">What is wrong with this team?</a></li>
+    <li><a href="#s0">Staying technical</a></li>
+    <li><a href="#s1">Good conflict</a></li>
+    <li><a href="#x0">Why this is a different job</a></li>
+    <li><a href="#x1">Repairing a team</a></li>
+    <li><a href="#x2">The shield</a></li>
+    <li><a href="#x3">Making good decisions</a></li>
+    <li><a href="#x4">Handling conflict</a></li>
+    <li><a href="#x5">People who break a team</a></li>
+    <li><a href="#x6">Planning rules of thumb</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+    <li><a href="#case">Can five people do it by the end of March?</a></li>
+    <li><a href="#ask">Questions to ask yourself</a></li>
+  </ul>
+</details>
+
+<style>
 .tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 .pick{display:grid;gap:6px;border:0;margin:0;padding:0}
 .pick legend{font-weight:600;padding:0;margin-bottom:6px}
@@ -108,6 +132,81 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Why this is a different job</h2>
+  <dl class="rows">
+    <div><dt>You remove obstacles</dt><dd>Find what slows the team, keep the size of the work under control and fill the empty roles.</dd></div>
+    <div><dt>Others may know more</dt><dd>Someone on the team may be the better engineer. You are there to support them.</dd></div>
+    <div><dt>Managing people who were your peers</dt><dd>It is awkward, so say so. Do not show off the new power, and give away some of your old technical work.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Repairing a team</h2>
+  <p>Look for the cause before you ask for more effort.</p>
+  <dl class="rows">
+    <div><dt>Nothing ships</dt><dd>Releases that hurt are put off, and then they hurt more. Look at slow builds, missing tests and work that is too big.</dd></div>
+    <div><dt>Drama between people</dt><dd>Speak to the person quickly and privately. One loud negative voice can set the mood for everyone.</dd></div>
+    <div><dt>Overwork from an unstable system</dt><dd>Slow down the new features and spend the time on repairs.</dd></div>
+    <div><dt>Overwork from one deadline</dt><dd>Cut features, move the date if you can, and pitch in. Give people time to recover, then find out why it happened.</dd></div>
+    <div><dt>Trouble with another team</dt><dd>Meet its manager regularly. Support them in public, even when you are annoyed.</dd></div>
+    <div><dt>Trouble inside the team</dt><dd>Give people time together that is not about work.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">The shield</h2>
+  <dl class="rows">
+    <div><dt>What it is good for</dt><dd>It keeps out gossip and politics that the team can do nothing about.</dd></div>
+    <div><dt>Where it fails</dt><dd>A team that knows nothing cannot make good choices, and it hears the news from somebody else.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Making good decisions</h2>
+  <p>The product manager leads on what to build, the tech lead on how, and you on how the team gets there. You are judged on all of it.</p>
+  <dl class="rows">
+    <div><dt>Use numbers</dt><dd>About the customers, and about the team's own work.</dd></div>
+    <div><dt>Learn the product</dt><dd>Know who uses it and what they are trying to do.</dd></div>
+    <div><dt>Look ahead</dt><dd>Ask what is likely next year, on the product side and the technical side.</dd></div>
+    <div><dt>Check afterwards</dt><dd>Did the project do what you hoped? Few teams ask.</dd></div>
+    <div><dt>Hold retrospectives</dt><dd>Talk regularly about what to keep and what to change.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Handling conflict</h2>
+  <dl class="rows">
+    <div><dt>Do not lean only on votes</dt><dd>People do not all know the same things or carry the same consequences. Some decisions are yours.</dd></div>
+    <div><dt>Agree on the method</dt><dd>Set the goal, the risks and the questions first. Then it is less about who wins.</dd></div>
+    <div><dt>Do not wait</dt><dd>A small irritation is easier to talk about than a large one.</dd></div>
+    <div><dt>Do not blame other teams</dt><dd>It feels loyal, and it teaches your team to do the same.</dd></div>
+    <div><dt>Kind is not the same as nice</dt><dd>Nice avoids the talk. Kind tells the person what they need to know.</dd></div>
+    <div><dt>Get curious about your fear</dt><dd>Is this person really difficult, or are you afraid that they will stop liking you?</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">People who break a team</h2>
+  <p>A team works well when people feel safe to take risks and admit mistakes.</p>
+  <dl class="rows">
+    <div><dt>The brilliant jerk</dt><dd>Best not hired. If they behave badly in public, say in public that it is not acceptable. You can talk about the details in private.</dd></div>
+    <div><dt>The one who hides their work</dt><dd>Say soon that it has to change, and find out what they are afraid of.</dd></div>
+    <div><dt>The one with no respect</dt><dd>For you or for the team. Talk plainly. If it does not change, they need to work somewhere else.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Planning rules of thumb</h2>
+  <p>These are for rough planning. They do not replace the team's own short cycles.</p>
+  <dl class="rows">
+    <div><dt>Ten weeks out of thirteen</dt><dd>That is about what one person has in a quarter, after meetings, reviews, outages and helping new people.</dd></div>
+    <div><dt>Double the quick guess</dt><dd>For anything larger, ask for time to plan it properly.</dd></div>
+    <div><dt>Near the date, say no</dt><dd>Drop features before you drop quality.</dd></div>
+    <div><dt>Do not ask the team to estimate everything</dt><dd>Each question interrupts them. Handle the unlikely ideas yourself.</dd></div>
+  </dl>
+</section>
+
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -126,8 +225,34 @@ footer{font-size:.82rem;color:var(--muted)}
   </ol>
 </section>
 
+<style>
+.ask{margin:0;padding-left:1.2em;display:grid;gap:10px}
+</style>
+<section class="card" aria-labelledby="case">
+  <h2 id="case">Can five people do it by the end of March?</h2>
+  <p>A client wants a project that your team sized at 36 weeks of work for one person.</p>
+  <span class="tag">Worked example, made up</span>
+  <dl class="rows">
+    <div><dt>The hopeful sum</dt><dd>5 people × 13 weeks = 65 weeks. Easy.</dd></div>
+    <div><dt>The honest sum</dt><dd>5 people × 10 weeks = 50. Take away a fifth for upkeep and 40 remain.</dd></div>
+    <div><dt>What it means</dt><dd>The project fits, with four weeks to spare. A second one does not.</dd></div>
+    <div><dt>What to tell the client</dt><dd>"Yes, by the end of March, if we take on nothing else. If something is added, we will tell you what moves."</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="ask">
+  <h2 id="ask">Questions to ask yourself</h2>
+  <ul class="ask">
+    <li>How often does your team finish something?</li>
+    <li>When did you last cut something from a project, and how did you choose it?</li>
+    <li>Are one or two people causing most of the bad mood? What is your plan?</li>
+    <li>Does everybody know why this project matters?</li>
+    <li>When did you last look back at a finished project to see if it worked?</li>
+  </ul>
+</section>
+
 <footer>
-  <p>A companion to chapter 5 of Camille Fournier, <em>The Manager's Path</em> (2017). Drafted from general knowledge and not yet checked against the book. The example is invented to show one idea.</p>
+  <p>A companion to chapter 5 of Camille Fournier, <em>The Manager's Path</em> (2017). Drafted from general knowledge, the publisher's contents list and readers' published notes, which are linked on the book's page. It is not yet checked against the book. The examples are invented.</p>
 </footer>
 
 </main>
