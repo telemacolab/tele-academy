@@ -1,0 +1,155 @@
+{
+  "book": {
+    "title": "Self-Improvement 101",
+    "author": "John C. Maxwell",
+    "edition": "First published 2009",
+    "subtitle": "What Every Leader Needs to Know",
+    "cover": {
+      "mark": "GROW",
+      "text": "Self-Improvement 101",
+      "colour": "moss"
+    },
+    "details": {
+      "Published": "November 2009",
+      "Publisher": "HarperCollins Leadership",
+      "Pages": "128",
+      "ISBN": "9781400280247",
+      "Collection": "The Complete 101 Collection, book 2 of 8",
+      "Subjects": "Growth, learning"
+    },
+    "shelf": 24,
+    "field": "lead",
+    "keywords": "complete 101 collection maxwell self improvement habits mentor strengths reflection teachable",
+    "scene": "tents",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781400280247"
+    }
+  },
+  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "Growth does not come with age. Choose it, plan it, stay teachable and learn from people who are ahead of you. Put your effort where you are strong, look back often, and accept that each step costs you something you like.",
+    "points": [
+      {
+        "number": 1,
+        "part": "Laying a Foundation for Self-Improvement",
+        "point": "Growth is a choice, and it has a price. Start today, plan it, keep learning, and use what you learn, because knowing something is not the same as doing it.",
+        "use": "Put one hour of learning in the calendar this week, with the subject written in the title."
+      },
+      {
+        "number": 2,
+        "point": "A title you are chasing takes your eye off the work you could be learning from now. The better you are today, the more people listen, the more you are worth, and the more you can still become.",
+        "use": "Ask of each day: what did I learn, whom did I talk to about it, and what did I practise?"
+      },
+      {
+        "number": 3,
+        "point": "You stay teachable by wanting to be. Pride is the main thing in the way. Listen more, act, look for the mistake, and act again.",
+        "use": "At the end of a meeting, count how many questions you asked and how many answers you gave."
+      },
+      {
+        "number": 4,
+        "point": "You cannot see yourself clearly, so you need others for that. Look for people who are ahead of you, bring good questions, and act on the answers before you come back.",
+        "use": "Before you ask someone for their time, write down three questions that only they could answer."
+      },
+      {
+        "number": 5,
+        "part": "The Ongoing Process of Improvement",
+        "point": "People get far by building on their strengths. Work on a weakness only until it stops hurting you, and give most of your effort to what you do unusually well.",
+        "use": "Look at last week's calendar. Mark the hours in which you did something few others on the team could do."
+      },
+      {
+        "number": 6,
+        "point": "Growth meets resistance, and that is normal. What stops you can also build you, if you ask what it is teaching you and change something.",
+        "use": "Name the one thing that stopped your last attempt to learn something, and plan around it before you start again."
+      },
+      {
+        "number": 7,
+        "point": "Experience is not the best teacher. Experience that you have thought about is. Write it down, look back often, and turn a feeling into something you can use.",
+        "use": "Spend ten minutes on Friday with two questions: what worked, and what would I do differently?"
+      },
+      {
+        "number": 8,
+        "point": "You cannot keep everything and also move on. Growth asks you to trade what is good now for what is better later, such as praise for results or comfort for meaning.",
+        "use": "Name one thing that you do well, enjoy, and should stop doing this quarter."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Audible's chapter list for the collection",
+        "url": "https://www.audible.com/pd/B00W354Y98"
+      },
+      {
+        "text": "Bookey's chapter summaries",
+        "url": "https://www.bookey.app/book/self-improvement-101"
+      }
+    ]
+  },
+  "chapters": [
+    "What Will It Take for Me to Improve?",
+    "How Can I Grow In My Career?",
+    "How Do I Maintain a Teachable Attitude?",
+    "What Role Do Others Play in My Growth?",
+    "Where Should I Focus My Time and Energy?",
+    "How Do I Overcome Obstacles to Self-Improvement?",
+    "What Role Does Experience Play?",
+    "What Am I Willing to Give Up to Keep Growing?"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "What Will It Take for Me to Improve?",
+      "summary": "Getting older happens by itself. Getting better has to be chosen.",
+      "file": "01-what-will-it-take-for-me-to-improve.html",
+      "picture": "A cellist practising at night, with many crossed-off days on the wall."
+    },
+    {
+      "number": 2,
+      "title": "How Can I Grow In My Career?",
+      "summary": "Aim for the next skill, and let the next title find you.",
+      "file": "02-how-can-i-grow-in-my-career.html",
+      "picture": "A person at a workbench cleaning a small lamp, with a ladder left standing behind them."
+    },
+    {
+      "number": 3,
+      "title": "How Do I Maintain a Teachable Attitude?",
+      "summary": "Nobody can teach a person who already knows.",
+      "file": "03-how-do-i-maintain-a-teachable-attitude.html",
+      "picture": "A full cup that overflows, beside an empty cup that is being filled."
+    },
+    {
+      "number": 4,
+      "title": "What Role Do Others Play in My Growth?",
+      "summary": "You grow faster beside people who are ahead of you, if you come prepared.",
+      "file": "04-what-role-do-others-play-in-my-growth.html",
+      "picture": "Three climbers on one rope. The one above reaches down and the one below looks up."
+    },
+    {
+      "number": 5,
+      "title": "Where Should I Focus My Time and Energy?",
+      "summary": "Build what you are already good at, and find others for the rest.",
+      "file": "05-where-should-i-focus-my-time-and-energy.html",
+      "picture": "A gardener watering one tall sunflower in a row of small ones."
+    },
+    {
+      "number": 6,
+      "title": "How Do I Overcome Obstacles to Self-Improvement?",
+      "summary": "What gets in the way is often the lesson.",
+      "file": "06-how-do-i-overcome-obstacles-to-self-improvement.html",
+      "picture": "A hiker using a fallen tree as a bridge."
+    },
+    {
+      "number": 7,
+      "title": "What Role Does Experience Play?",
+      "summary": "Experience teaches only the people who stop to look at it.",
+      "file": "07-what-role-does-experience-play.html",
+      "picture": "A person writing in a notebook, with a clock and a pile of old calendars beside them."
+    },
+    {
+      "number": 8,
+      "title": "What Am I Willing to Give Up to Keep Growing?",
+      "summary": "Growing is a series of trades, and the good ones hurt a little.",
+      "file": "08-what-am-i-willing-to-give-up-to-keep-growing.html",
+      "picture": "A person at a market stall handing over a trophy and getting a small seedling."
+    }
+  ]
+}

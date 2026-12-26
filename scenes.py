@@ -543,6 +543,159 @@ def chart(n):
     return 560, 600, back, spots, ""
 
 
+def kites(n):
+    """Attitude decides how high it flies. A kite you have read catches the wind."""
+    if n != 8:
+        raise SystemExit("the sky has eight kites")
+    at = [(84, 104), (222, 62), (360, 92), (488, 58), (92, 262), (232, 226), (372, 256), (490, 222)]
+    cloud = lambda x, y, s: f'<g opacity=".3" transform="translate({x} {y}) scale({s})">' + circle(-26, 0, 18, CREAM) + circle(0, -12, 25, CREAM) + circle(28, 0, 18, CREAM) + rect(-40, 0, 82, 18, CREAM, 9) + "</g>"
+    back = circle(280, 300, 280, "#9c5a48") + cloud(150, 150, 1.1) + cloud(420, 170, 1.4) + cloud(300, 350, 1) + path("M-1600 640V560Q-200 470 180 540T620 520 2160 540V700H-1600z", "#5f3226") + ground(612, "#4a241b", "#c08470")
+    flyers = [52, 124, 196, 268, 334, 400, 462, 520]
+    spots = []
+    for i, (x, y) in enumerate(at):
+        c = [RED, LAMP, TEAL, ORANGE, MINT, CREAM, LEAF, LAMP][i]
+        body = lambda f, tint: path(f"M{x} {y - 56}L{x + 42} {y}L{x} {y + 66}L{x - 42} {y}z", f) + path(f"M{x} {y - 56}L{x + 42} {y}H{x}zM{x - 42} {y}H{x}V{y + 66}z", tint).replace("<path", '<path opacity=".2"')
+        fx = flyers[i]
+        line = path(f"M{x} {y + 64}Q{(x + fx) / 2 + 24:g} {y + 190} {fx + 9} 550", s=CREAM, w=2)
+        bows = "".join(path(f"M{x + d} {y + 82 + k * 16}l-9-6v12zM{x + d} {y + 82 + k * 16}l9-6v12z", c) for k, d in enumerate((3, 7)))
+        spots.append((x, y, 104, 136, body("#a98c80", DARK) + circle(x, y, 19, CREAM), line + bows + body(c, DARK) + circle(x, y, 19, CREAM) + person(fx, 612, 66, COAT[i % 6], SKIN[(i * 5) % 6], True), x, y + 9))
+    return 560, 650, back, spots, ""
+
+
+def tents(n):
+    """A climb with a camp at every stage. Reading a chapter lights its tent."""
+    at = [(96, 588), (296, 596), (462, 560), (330, 468), (168, 430), (292, 346), (396, 262), (268, 196)]
+    way = "M96 590Q220 640 296 598T462 562Q440 480 330 470T168 432Q200 350 292 348T396 264Q380 200 268 198 250 130 282 92"
+    back = (circle(430, 96, 58, LAMP) + path("M-1600 660V560Q-400 420 -80 520L282 62 470 300 560 240 800 560 2160 520V700H-1600z", "#5f7440") + path("M282 62L350 148 312 140 284 166 252 138 216 146z", CREAM)
+            + path(way, s=TAN, w=5).replace("<path", '<path stroke-dasharray="2 13"') + rect(280, 10, 5, 56, DARK) + path("M284 12h40l-11 12 11 12h-40z", RED)
+            + "".join(path(f"M{x} {y}V{y - 24}", s=WOOD, w=6) + path(f"M{x - 20} {y - 16}L{x} {y - 62}L{x + 20} {y - 16}z", LEAF) for x, y in ((28, 560), (212, 540), (540, 500), (70, 470), (450, 420))) + ground(640, "#28331a", "#8a9c6c"))
+    spots = []
+    for i, (x, y) in enumerate(at[:n]):
+        tent = lambda f, door: path(f"M{x - 50} {y}L{x} {y - 74}L{x + 50} {y}z", f) + path(f"M{x - 24} {y}L{x} {y - 50}L{x + 24} {y}z", door) + path(f"M{x} {y - 74}l-6-10M{x} {y - 74}l6-10", s=WOOD, w=4)
+        glow = circle(x, y - 28, 62, LAMP, 'opacity=".25"')
+        spots.append((x, y - 34, 112, 100, tent("#7f8a6c", "#28331a"), glow + tent([ORANGE, RED, TEAL][i % 3], LAMP) + person(x + 58, y + 3, 44, COAT[(i + 1) % 6], SKIN[i % 6]), x, y - 10, CREAM))
+    return 560, 676, back, spots, ""
+
+
+def lighthouses(n):
+    """The higher the light, the further it reaches. A lighthouse you have read shines."""
+    if n != 10:
+        raise SystemExit("the coast has ten lighthouses")
+    back = circle(280, 300, 280, "#3a61a8") + "".join(rect(-1600, 214 + r * 200, 3760, 210, c) for r, c in enumerate(("#1f6f92", "#1a5f80", "#154f6c")))
+    back += "".join(path(f"M{x} {y}q12-8 24 0t24 0", s=MINT, w=3) for x, y in ((20, 244), (300, 250), (470, 238), (130, 448), (400, 452), (30, 640), (300, 634), (500, 644)))
+    spots = []
+    for i in range(n):
+        r, c = (0, i) if i < 3 else (1, i - 3) if i < 6 else (2, i - 6)
+        count = (3, 3, 4)[r]
+        x, y = 280 + (c - (count - 1) / 2) * (132 if count == 4 else 176), 214 + r * 200
+        h = 118 + (i * 7) % 22
+        rock = path(f"M{x - 52} {y + 16}Q{x - 40} {y - 12} {x} {y - 10}T{x + 52} {y + 16}z", "#5c6a78")
+        house = lambda wall, band, glass: (path(f"M{x - 27} {y - 6}L{x - 17} {y - h}H{x + 17}L{x + 27} {y - 6}z", wall) + path(f"M{x - 21} {y - h * .62:g}L{x - 18} {y - h * .9:g}H{x + 18}L{x + 21} {y - h * .62:g}z", band)
+                                           + rect(x - 18, y - h - 22, 36, 22, glass, 2) + path(f"M{x - 24} {y - h - 21}L{x} {y - h - 42}L{x + 24} {y - h - 21}z", band))
+        beam = path(f"M{x} {y - h - 11}L{x - 82} {y - h - 40}V{y - h + 18}zM{x} {y - h - 11}L{x + 82} {y - h - 40}V{y - h + 18}z", LAMP).replace("<path", '<path opacity=".55"')
+        spots.append((x, y - 76, 112, 176, house("#93a5bd", "#5f7391", "#2b3f63") + rock, beam + house(CREAM, [RED, ORANGE][i % 2], LAMP) + rock, x, y - 22))
+    return 560, 660, back, spots, ""
+
+
+def tables(n):
+    """A small coffee house. Two people sit down at every table you have read about."""
+    if n != 8:
+        raise SystemExit("the coffee house has eight tables")
+    back = (rect(-1600, 92, 3760, 700, "#57182a") + rect(-1600, 88, 3760, 8, "#a85a70") + "".join(path(f"M{x} -14V26", s=DARK, w=4) + path(f"M{x - 34} 52Q{x - 28} 24 {x} 24T{x + 34} 52z", LAMP) for x in (100, 280, 460))
+            + "".join(circle(x, 62, 40, LAMP, 'opacity=".16"') for x in (100, 280, 460)))
+    spots = []
+    for i in range(n):
+        r, c = divmod(i, 2)
+        x, y = 146 + c * 268, 196 + r * 146
+        chair = lambda s: rect(x + s * 84 - 18, y + 14, 36, 8, "#8a5230", 3) + rect(x + s * 100 - 4, y - 32, 8, 50, "#8a5230", 3) + path(f"M{x + s * 72} {y + 22}V{y + 48}M{x + s * 98} {y + 22}V{y + 48}", s="#8a5230", w=5)
+        top = lambda f: rect(x - 5, y + 4, 10, 40, WOOD) + rect(x - 24, y + 42, 48, 7, WOOD, 3) + f'<ellipse cx="{x}" cy="{y}" rx="52" ry="15" fill="{f}"/>'
+        a, b = COAT[i % 6], COAT[(i + 3) % 6]
+        cups = "".join(rect(x + d - 8, y - 22, 16, 14, f, 4) for d, f in ((-36, CREAM), (36, LAMP)))
+        spots.append((x, y - 4, 240, 126, chair(-1) + chair(1) + top("#9a7f86"), chair(-1) + chair(1) + person(x - 82, y + 48, 96, a, SKIN[i % 6]) + person(x + 82, y + 48, 96, b, SKIN[(i + 2) % 6]) + top(CREAM) + cups, x, y + 9))
+    return 560, 700, back + ground(690, "#3a0f1b", "#a85a70"), spots, ""
+
+
+def postcards(n):
+    """A journey with twelve stops. Reading a chapter brings a postcard home."""
+    if n != 12:
+        raise SystemExit("the wall has twelve postcards")
+    back = rect(6, 8, 548, 640, WOOD2, 8) + rect(20, 22, 520, 612, "#c9a274", 4) + path("M104 104Q200 40 280 100T456 110Q540 200 440 260T280 250 104 270Q40 360 130 410T280 400 456 420Q520 500 440 560T280 550 104 566", s=RED, w=4).replace("<path", '<path stroke-dasharray="3 11"')
+    hills = lambda x, y, sky, land, sun: rect(x - 54, y - 50, 108, 62, sky, 2) + circle(x + 26, y - 26, 11, sun) + path(f"M{x - 54} {y + 12}V{y - 12}Q{x - 24} {y - 38} {x + 4} {y - 14}T{x + 54} {y - 16}V{y + 12}z", land)
+    extra = [lambda x, y: path(f"M{x - 22} {y - 4}V{y - 24}", s=WOOD, w=5) + circle(x - 22, y - 28, 12, LEAF), lambda x, y: rect(x - 34, y - 26, 20, 22, CREAM) + path(f"M{x - 38} {y - 25}l14-13 14 13z", RED),
+             lambda x, y: path(f"M{x - 36} {y + 2}h36l-7 9h-22z", RED) + path(f"M{x - 18} {y}V{y - 26}l16 20h-16z", CREAM), lambda x, y: path(f"M{x - 46} {y - 2}L{x - 22} {y - 40}L{x + 2} {y - 2}z", "#8b98a3") + path(f"M{x - 31} {y - 26}L{x - 22} {y - 40}L{x - 13} {y - 26}z", CREAM)]
+    spots = []
+    for i in range(n):
+        r, c = divmod(i, 3)
+        x, y = 104 + c * 176, 106 + r * 150
+        turn = (-4, 3, -2, 4, -3, 2, 3, -4, 2, -2, 4, -3)[i]
+        card = lambda f, art: f'<g transform="rotate({turn} {x} {y})">' + rect(x - 62, y - 58, 124, 112, f, 3) + art + circle(x, y - 60, 6, RED) + "</g>"
+        blank = "".join(rect(x - 46, y - 34 + k * 14, 92 - k * 16, 4, "#a08f78", 2) for k in range(3))
+        sky, land = (("#8fc7d9", LEAF), (ORANGE, "#5b3320"), ("#f3c98a", TEAL), ("#5a70a3", "#2c5c3f"))[(i * 3 + r) % 4]
+        spots.append((x, y, 132, 126, card("#ddd0b4", blank), card(CREAM, hills(x, y, sky, land, LAMP) + extra[i % 4](x, y)), x, y + 44))
+    return 560, 660, back, spots, ""
+
+
+def rowers(n):
+    """Two long boats. A seat you have read about gets its rower, and the oar goes in."""
+    if n != 10:
+        raise SystemExit("the two boats have ten seats")
+    back = circle(280, 40, 66, LAMP, 'opacity=".9"') + path("M-1600 120Q-300 50 120 96T460 90Q900 40 2160 110V260H-1600z", "#2f5a46") + rect(-1600, 150, 3760, 600, "#1b7378") + rect(-1600, 400, 3760, 400, "#156267")
+    back += "".join(path(f"M{x} {y}q14-9 28 0t28 0", s=MINT, w=4) for x, y in ((20, 190), (240, 176), (470, 196), (60, 420), (300, 432), (480, 416), (20, 640), (230, 652), (450, 638)))
+    spots = []
+    for i in range(n):
+        r, c = divmod(i, 5)
+        x, y = 84 + c * 98, 300 + r * 236
+        if c == 0:
+            back += path(f"M-6 {y}H566L522 {y + 62}H38z", [RED, ORANGE][r]) + rect(-10, y - 8, 580, 12, WOOD, 4)
+        tag = circle(x, y + 30, 21, CREAM)
+        seat = rect(x - 26, y - 22, 52, 14, WOOD2, 3)
+        coat, skin = COAT[(i * 2 + r) % 6], SKIN[(i * 5 + r) % 6]
+        oar = path(f"M{x + 26} {y - 40}L{x - 30} {y + 84}", s=TAN, w=7) + path(f"M{x - 24} {y + 72}L{x - 40} {y + 106}", s=TAN, w=15)
+        rower = (path(f"M{x - 22} {y - 8}V{y - 44}Q{x - 22} {y - 62} {x} {y - 62}T{x + 22} {y - 44}V{y - 8}z", coat) + circle(x, y - 80, 17, skin) + path(f"M{x - 17} {y - 79}a17 17 0 0 1 34 0q-12 -9 -34 0z", "#33150f")
+                 + path(f"M{x + 12} {y - 48}L{x + 24} {y - 36}", s=coat, w=11) + circle(x + 24, y - 36, 7, skin))
+        rest = path(f"M{x + 30} {y - 12}L{x - 4} {y - 116}", s="#7fa09c", w=6) + path(f"M{x - 2} {y - 104}l-9-28", s="#7fa09c", w=13)
+        spots.append((x, y - 20, 98, 196, seat + rest + tag, seat + rower + oar + tag, x, y + 39))
+    return 560, 660, back, spots, ""
+
+
+def backpacks(n):
+    """Seven pegs before a long walk. A backpack you have read about is packed and ready."""
+    if n != 7:
+        raise SystemExit("the wall has seven pegs")
+    back = circle(280, 300, 280, "#7d5880") + "".join(rect(14, 62 + r * 196, 532, 16, WOOD2, 4) + rect(14, 78 + r * 196, 532, 5, WOOD) for r in range(3))
+    back += ground(640, "#3d2740", "#a683aa") + path("M60 640v-34q14 8 24 0l26 18q22 2 22 16zM466 640v-34q14 8 24 0l26 18q22 2 22 16z", RED)
+    spots = []
+    for i in range(n):
+        r, c = (0, i) if i < 2 else (1, i - 2) if i < 5 else (2, i - 5)
+        count = (2, 3, 2)[r]
+        x, y = 280 + (c - (count - 1) / 2) * 172, 220 + r * 196
+        peg = path(f"M{x} {y - 144}v22", s=DARK, w=7) + path(f"M{x - 16} {y - 92}Q{x - 16} {y - 122} {x} {y - 122}T{x + 16} {y - 92}", s=DARK, w=5)
+        c2 = [RED, ORANGE, TEAL, LEAF, "#2a5f9e", RED, ORANGE][i]
+        flat = path(f"M{x - 36} {y}Q{x - 48} {y - 60} {x - 26} {y - 92}H{x + 26}Q{x + 48} {y - 60} {x + 36} {y}z", "#9c8a9e") + path(f"M{x - 32} {y - 58}Q{x - 30} {y - 92} {x} {y - 92}T{x + 32} {y - 58}z", "#7c6a7e")
+        stuff = rect(x - 40, y - 132, 18, 60, LAMP, 4) + rect(x + 12, y - 140, 14, 60, CREAM, 3) + path(f"M{x + 34} {y - 76}V{y - 142}", s=WOOD2, w=6) + path(f"M{x + 28} {y - 138}l6-14 6 14z", CREAM)
+        full = rect(x - 56, y - 98, 112, 98, c2, 24) + path(f"M{x - 56} {y - 58}Q{x - 56} {y - 102} {x} {y - 102}T{x + 56} {y - 58}V{y - 48}H{x - 56}z", WOOD) + rect(x - 8, y - 58, 16, 18, LAMP, 3)
+        tag = circle(x, y - 22, 19, CREAM)
+        spots.append((x, y - 66, 134, 168, peg + flat + tag, peg + stuff + full + tag, x, y - 13))
+    return 560, 680, back, spots, ""
+
+
+def nests(n):
+    """One old tree, eight nests. When a chapter is read, a young bird flies past its teacher."""
+    at = [(124, 520), (424, 500), (110, 384), (446, 364), (164, 256), (402, 236), (214, 130), (352, 116)]
+    back = (circle(280, 250, 280, "#7c644b") + ground(626, "#30241a", "#9c8264") + path("M236 630Q262 420 254 100H306Q300 420 328 630z", WOOD)
+            + "".join(path(f"M280 {y + 62}Q{(280 + x) / 2:g} {y + 52} {x + (-34 if x < 280 else 34)} {y + 24}", s=WOOD, w=17) for x, y in at)
+            + "".join(circle(x, y, r, f) for x, y, r, f in ((280, 40, 62, "#40805a"), (220, 66, 44, "#356b4b"), (342, 62, 46, "#356b4b"), (40, 404, 30, LEAF), (524, 386, 32, LEAF), (66, 530, 28, LEAF), (500, 520, 28, LEAF), (84, 270, 30, LEAF), (482, 252, 30, LEAF))))
+    spots = []
+    for i, (x, y) in enumerate(at[:n]):
+        nest = path(f"M{x - 50} {y}H{x + 50}Q{x + 42} {y + 44} {x} {y + 44}T{x - 50} {y}z", "#a9693f") + path(f"M{x - 46} {y + 7}q46 16 92 0", s=TAN, w=4)
+        egg = f'<ellipse cx="{x - 17}" cy="{y - 5}" rx="13" ry="17" fill="#d8cdb8"/><ellipse cx="{x + 15}" cy="{y - 5}" rx="13" ry="17" fill="#d8cdb8"/>'
+        c = [RED, LAMP, MINT, ORANGE][i % 4]
+        side = 1 if x < 280 else -1
+        bird = (f'<g transform="translate({x + side * 6} {y - 34}) scale({side * .95:g} .95)">' + path("M-22 0Q-18-20 4-18 12-30 24-20L34-16 24-10Q22 8-2 8-14 8-34 2z", c) + path("M-6-8Q-22-36-34-30-28-10-8 2z", CREAM) + circle(19, -17, 2.6, DARK) + "</g>")
+        spots.append((x, y - 6, 116, 108, egg + nest, bird + nest, x, y + 34))
+    return 560, 664, back, spots, ""
+
+
 # name: (drawing, what one object is called, what several are called, what happens to it)
 SCENES = {
     "stairs": (stairs, "step", "steps", "someone joins you on its step"),
@@ -566,6 +719,14 @@ SCENES = {
     "carousel": (carousel, "unicorn", "unicorns", "its unicorn gets its colours"),
     "tower": (tower, "window", "windows", "its window lights up"),
     "chart": (chart, "bar", "bars", "its bar gets its colour"),
+    "kites": (kites, "kite", "kites", "its kite catches the wind"),
+    "tents": (tents, "tent", "tents", "its tent lights up"),
+    "lighthouses": (lighthouses, "lighthouse", "lighthouses", "its lighthouse shines"),
+    "tables": (tables, "table", "tables", "two people sit down at its table"),
+    "postcards": (postcards, "postcard", "postcards", "its postcard gets a picture"),
+    "rowers": (rowers, "seat", "seats", "a rower takes its seat"),
+    "backpacks": (backpacks, "backpack", "backpacks", "its backpack is packed"),
+    "nests": (nests, "nest", "nests", "a young bird leaves its nest"),
     "board": (board, "square", "squares", "its square turns gold"),
 }
 

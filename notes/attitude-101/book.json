@@ -1,0 +1,156 @@
+{
+  "book": {
+    "title": "Attitude 101",
+    "author": "John C. Maxwell",
+    "edition": "First published 2003",
+    "subtitle": "What Every Leader Needs to Know",
+    "cover": {
+      "mark": "WIND",
+      "text": "Attitude 101",
+      "colour": "clay"
+    },
+    "details": {
+      "Published": "January 2003",
+      "Publisher": "HarperCollins Leadership",
+      "Pages": "112",
+      "ISBN": "9780785263500",
+      "Collection": "The Complete 101 Collection, book 1 of 8",
+      "Subjects": "Attitude, leadership"
+    },
+    "shelf": 23,
+    "field": "lead",
+    "keywords": "complete 101 collection maxwell mindset positive resilience outlook mood optimism",
+    "scene": "kites",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780785263500"
+    }
+  },
+  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "A team rises or falls with its attitudes, and so do you. An attitude is formed early, but it is not fixed. You can change it by choosing again each day, and it decides what you do with trouble, failure and success.",
+    "points": [
+      {
+        "number": 1,
+        "part": "The Impact of Attitude",
+        "point": "A team can be full of talent and still lose, because attitudes spread. Good ones lift the people around them, bad ones travel faster, and a leader who waits is letting them travel.",
+        "use": "Name one attitude that is spreading in your team now, good or bad, and decide what you will do about it this week."
+      },
+      {
+        "number": 2,
+        "point": "Your attitude shapes how you see life, how you get on with people and how a hard job ends. Between two people of equal skill, it is often the only difference.",
+        "use": "Before the next hard task, notice what you expect from it. You are already halfway to getting that."
+      },
+      {
+        "number": 3,
+        "part": "The Formation of Attitude",
+        "point": "Personality, home, the words people said to you, friends, looks and work all leave a mark on attitude. Knowing where yours came from makes it easier to choose the next one.",
+        "use": "When someone reacts more strongly than the moment deserves, ask what it might remind them of."
+      },
+      {
+        "number": 4,
+        "point": "An attitude can be changed, but wishing does not do it. Look at the one you have, write down the one you want, change the thought and then the habit, and expect the middle to be the hard part.",
+        "use": "Choose one situation, and not your whole character. Write down how you want to act in it, and read that before it happens."
+      },
+      {
+        "number": 5,
+        "point": "Trying, failing and trying again teaches more than planning the perfect attempt. Trouble builds staying power and maturity, and opens doors that comfort keeps closed.",
+        "use": "Take one thing you are still planning, and make a rough version this week."
+      },
+      {
+        "number": 6,
+        "part": "The Future with the Right Attitude",
+        "point": "Failure is part of getting somewhere. People who come back treat it as temporary, limited to one thing and separate from who they are.",
+        "use": "Next time something fails, write three lines: what happened, what it does not mean, and what you will try differently."
+      },
+      {
+        "number": 7,
+        "point": "Success is knowing what you are here for, growing towards the most you can be, and sowing seeds that help other people. You can do that today, whatever your job title is.",
+        "use": "Check your week against the three: did I know why, did I grow, did it help anyone?"
+      },
+      {
+        "number": 8,
+        "point": "Leading costs something, and it costs more the higher you go. You give up time, comfort and some of your own rights, and not just once.",
+        "use": "Write down what your present role already costs you. Then ask what the next one would cost, before you ask for it."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Audible's chapter list for the collection",
+        "url": "https://www.audible.com/pd/B00W354Y98"
+      },
+      {
+        "text": "Bookey's chapter summaries",
+        "url": "https://www.bookey.app/book/attitude-101"
+      }
+    ]
+  },
+  "chapters": [
+    "How Does Attitude Impact Leadership?",
+    "How Does Attitude Impact an Individual?",
+    "What Shapes a Person's Attitude?",
+    "Can an Attitude Be Changed?",
+    "Can Obstacles Actually Enhance an Attitude?",
+    "What Is Failure?",
+    "What Is Success?",
+    "How Can a Leader Keep Climbing?"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "How Does Attitude Impact Leadership?",
+      "summary": "Talent sets what a team could do. Attitude decides how much of it you get.",
+      "file": "01-how-does-attitude-impact-leadership.html",
+      "picture": "A basketball team in which one player sits and sulks while the others reach for the ball."
+    },
+    {
+      "number": 2,
+      "title": "How Does Attitude Impact an Individual?",
+      "summary": "You do not choose what happens. You do choose how you meet it.",
+      "file": "02-how-does-attitude-impact-an-individual.html",
+      "picture": "Two people at the same half-built bridge, one with folded arms and one carrying a plank."
+    },
+    {
+      "number": 3,
+      "title": "What Shapes a Person's Attitude?",
+      "summary": "Attitudes are built up in layers, and other people laid many of them.",
+      "file": "03-what-shapes-a-persons-attitude.html",
+      "picture": "A clay pot on a wheel, with many different hands reaching in to touch it."
+    },
+    {
+      "number": 4,
+      "title": "Can an Attitude Be Changed?",
+      "summary": "Yes, but slowly, by choosing it again on ordinary days.",
+      "file": "04-can-an-attitude-be-changed.html",
+      "picture": "A person turning a big ship's wheel while the track of the boat slowly bends."
+    },
+    {
+      "number": 5,
+      "title": "Can Obstacles Actually Enhance an Attitude?",
+      "summary": "Trouble teaches what comfort cannot, if you go back and look at it.",
+      "file": "05-can-obstacles-actually-enhance-an-attitude.html",
+      "picture": "One unfinished vase alone on a shelf, and below it a long row of pots that get better."
+    },
+    {
+      "number": 6,
+      "title": "What Is Failure?",
+      "summary": "Failure is a price you pay on the way, and only final if you stop.",
+      "file": "06-what-is-failure.html",
+      "picture": "A person standing on a broken block, reaching for the next stepping stone."
+    },
+    {
+      "number": 7,
+      "title": "What Is Success?",
+      "summary": "Not a place you arrive at, but three things you can do on any day.",
+      "file": "07-what-is-success.html",
+      "picture": "A path with no finish line. A person walks along it and drops seeds that sprout behind them."
+    },
+    {
+      "number": 8,
+      "title": "How Can a Leader Keep Climbing?",
+      "summary": "Every step up asks you to put something down.",
+      "file": "08-how-can-a-leader-keep-climbing.html",
+      "picture": "A climber letting go of a heavy bag to reach the next ledge."
+    }
+  ]
+}

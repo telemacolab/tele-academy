@@ -1,0 +1,147 @@
+{
+  "book": {
+    "title": "Equipping 101",
+    "author": "John C. Maxwell",
+    "edition": "First published 2004",
+    "subtitle": "What Every Leader Needs to Know",
+    "cover": {
+      "mark": "PACK",
+      "text": "Equipping 101",
+      "colour": "mauve"
+    },
+    "details": {
+      "Published": "January 2004",
+      "Publisher": "HarperCollins Leadership",
+      "Pages": "112",
+      "ISBN": "9780785263524",
+      "Collection": "The Complete 101 Collection, book 7 of 8",
+      "Subjects": "Delegation, developing leaders"
+    },
+    "shelf": 29,
+    "field": "lead",
+    "keywords": "complete 101 collection maxwell training delegation equip potential leaders authority accountability handover",
+    "scene": "backpacks",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780785263524"
+    }
+  },
+  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "You cannot carry it alone, so make other people able to. Choose those who make others better, know the signs of a leader, train them in five steps, and give responsibility, authority and accountability together. Believe in them first, and put them where they are strong.",
+    "points": [
+      {
+        "number": 1,
+        "part": "Equipping for Success",
+        "point": "You cannot do anything great alone, so you have to make other people able to do it. What stops us is ego, insecurity, not seeing how big it is, or simply our nature.",
+        "use": "List what only you can do in your company. Choose one item, and one person to learn it by the end of the month."
+      },
+      {
+        "number": 2,
+        "point": "A team grows if you put something in. Decide to do it, choose good people, give them time and real authority, and put your extra effort where there is growth.",
+        "use": "Look at the ten investments and mark the two you have not made this quarter."
+      },
+      {
+        "number": 3,
+        "part": "Equipping the Right People",
+        "point": "You cannot equip everybody at the same depth, and you will become like the people closest to you. Look first at what is needed, then at what you have, and then at who is able, willing and gets things done.",
+        "use": "For your next opening, answer the five questions below before you look at any names."
+      },
+      {
+        "number": 4,
+        "point": "Potential leaders already show it: character, influence, a good attitude and a way with people come first. Then come gifts, results, confidence, discipline, clear speech and some impatience with how things are.",
+        "use": "Choose somebody on your team and write one real example for each of the ten. The empty lines tell you what to talk about."
+      },
+      {
+        "number": 5,
+        "point": "Equipping takes more than instruction. Know the person, share the dream, agree on goals, and train in five steps: I model, I mentor, I monitor, I motivate, I multiply. Give responsibility, authority and accountability together.",
+        "use": "Take one task you are handing over and ask which of the five steps you skipped."
+      },
+      {
+        "number": 6,
+        "part": "Equipping for the Next Level",
+        "point": "Some leaders make people bigger. They believe in them before it is earned, serve them before they are served, and add something before they ask for anything.",
+        "use": "Do one thing for somebody today that helps them and does nothing for you."
+      },
+      {
+        "number": 7,
+        "point": "People shine in the right place. Know the team, the situation and the person, and begin with finding your own place.",
+        "use": "Ask each person: which part of your work would you do more of if you could?"
+      }
+    ],
+    "sources": [
+      {
+        "text": "Audible's chapter list for the collection",
+        "url": "https://www.audible.com/pd/B00W354Y98"
+      },
+      {
+        "text": "a BusinessSummaries digest",
+        "url": "https://www.scribd.com/doc/12237094/Equipping-101"
+      },
+      {
+        "text": "a reader's chapter notes",
+        "url": "https://www.goodreads.com/book/show/457639.Equipping_101"
+      }
+    ]
+  },
+  "chapters": [
+    "Why Do I Need to Equip Others?",
+    "How Can I Adopt a Team Mind-Set?",
+    "Whom Should I Equip?",
+    "What Does a Potential Leader Look Like?",
+    "What Does It Take to Equip a Leader?",
+    "How Can a Leader Inspire Others to Excel?",
+    "How Can I Help Others Fulfill Their Potential?"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Why Do I Need to Equip Others?",
+      "summary": "What you can do alone is too small.",
+      "file": "01-why-do-i-need-to-equip-others.html",
+      "picture": "A person with a tiny backpack in front of a mountain of boxes and bags."
+    },
+    {
+      "number": 2,
+      "title": "How Can I Adopt a Team Mind-Set?",
+      "summary": "Think of your team as something you invest in, not something you use up.",
+      "file": "02-how-can-i-adopt-a-team-mind-set.html",
+      "picture": "A piggy bank with a clock being put in at the top."
+    },
+    {
+      "number": 3,
+      "title": "Whom Should I Equip?",
+      "summary": "Choose the people who will make others better.",
+      "file": "03-whom-should-i-equip.html",
+      "picture": "A person at a workbench choosing between small seedlings of different kinds."
+    },
+    {
+      "number": 4,
+      "title": "What Does a Potential Leader Look Like?",
+      "summary": "Ten signs, and most of them show before the title.",
+      "file": "04-what-does-a-potential-leader-look-like.html",
+      "picture": "A lantern hidden under a table, with light coming out at the sides and a person bending to look."
+    },
+    {
+      "number": 5,
+      "title": "What Does It Take to Equip a Leader?",
+      "summary": "Show it, share it, watch it, let go, and have them teach the next one.",
+      "file": "05-what-does-it-take-to-equip-a-leader.html",
+      "picture": "Five hands in a row passing on a paintbrush, with a picture that grows at each step."
+    },
+    {
+      "number": 6,
+      "title": "How Can a Leader Inspire Others to Excel?",
+      "summary": "Believe first, serve first, add first.",
+      "file": "06-how-can-a-leader-inspire-others-to-excel.html",
+      "picture": "A person blowing gently on a small flame in someone else's lantern."
+    },
+    {
+      "number": 7,
+      "title": "How Can I Help Others Fulfill Their Potential?",
+      "summary": "Put people where they are strong, and watch what happens.",
+      "file": "07-how-can-i-help-others-fulfill-their-potential.html",
+      "picture": "A person putting the last piece into a puzzle made of people."
+    }
+  ]
+}

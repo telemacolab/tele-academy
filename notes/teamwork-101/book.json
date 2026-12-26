@@ -1,0 +1,181 @@
+{
+  "book": {
+    "title": "Teamwork 101",
+    "author": "John C. Maxwell",
+    "edition": "First published 2009",
+    "subtitle": "What Every Leader Needs to Know",
+    "cover": {
+      "mark": "CREW",
+      "text": "Teamwork 101",
+      "colour": "lagoon"
+    },
+    "details": {
+      "Published": "November 2009",
+      "Publisher": "HarperCollins Leadership",
+      "Pages": "128",
+      "ISBN": "9781400280254",
+      "Collection": "The Complete 101 Collection, book 6 of 8",
+      "Subjects": "Teamwork, team building"
+    },
+    "shelf": 28,
+    "field": "lead",
+    "keywords": "complete 101 collection maxwell collaboration weak link competition creativity ideas bench",
+    "scene": "rowers",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781400280254"
+    }
+  },
+  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "One person is too few for anything great. The team has to fit the dream, so build it, invest in it and help the weakest link before it costs you the rest. In a good team people complete each other, and the best idea wins.",
+    "points": [
+      {
+        "number": 1,
+        "part": "The Power of Teamwork",
+        "point": "Nobody does anything great alone. Behind every lone hero there is a team, and what keeps us from asking for one is mostly ego, fear or not knowing how big the job is.",
+        "use": "Take the thing you carry alone and ask one person for help with a clear part of it."
+      },
+      {
+        "number": 2,
+        "point": "Teamwork divides the effort and multiplies the effect. It costs time at the start and pays it back many times, because people who trust each other add to each other.",
+        "use": "Ask in the next team meeting: where did we work next to each other this week, and not together?"
+      },
+      {
+        "number": 3,
+        "point": "The team has to fit the size of the dream. If it does not, make the team stronger or the dream smaller, but do not pretend.",
+        "use": "Write down what your biggest goal needs from a team. Then compare it with the team you have, one skill at a time."
+      },
+      {
+        "number": 4,
+        "point": "A team lasts when it keeps bringing up new leaders. The person at the top has to build the place where that happens: respect, real chances, safety for ideas and few walls.",
+        "use": "Choose one of the twelve daily habits below that you have not done this month, and do it tomorrow."
+      },
+      {
+        "number": 5,
+        "part": "The Dynamics of Teamwork",
+        "point": "In a good team people care for each other, know what matters, talk to each other, grow together and know their place. They put the team before their own rights, and there is somebody on the bench.",
+        "use": "Read the list below to your team and ask which one is weakest. Do not say yours first."
+      },
+      {
+        "number": 6,
+        "point": "A real team player is unselfish: generous, loyal, no games behind the scenes, and happy to depend on others. A team cannot do without it.",
+        "use": "Do something this week that helps somebody on the team, and tell nobody."
+      },
+      {
+        "number": 7,
+        "point": "A leader's investment in a team pays off. Decide to build one, find the best people, spend time together, give real responsibility, share the praise and check what comes of it.",
+        "use": "Look at last month: how many hours went into making the team better, and how many into getting work out of it?"
+      },
+      {
+        "number": 8,
+        "point": "One person who cannot or will not keep up costs the team more than their own part. First help and train them. If that does not work, act, because the others are watching you.",
+        "use": "If you thought of a name while reading this, plan the talk for this week."
+      },
+      {
+        "number": 9,
+        "point": "Some competition wakes people up, too much of it breaks trust. Put completing your teammates before beating them, and point the competition outwards.",
+        "use": "Take one thing your team competes over and ask who loses when somebody wins."
+      },
+      {
+        "number": 10,
+        "point": "Ideas keep an organisation alive. Listen to all of them, never stop at one, protect the strange ones, and be ready to give up your own when another is better.",
+        "use": "In the next discussion, speak last. Then add to somebody's idea before you mention yours."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Audible's chapter list for the collection",
+        "url": "https://www.audible.com/pd/B00W354Y98"
+      },
+      {
+        "text": "SoBrief's summary",
+        "url": "https://sobrief.com/books/teamwork-101"
+      }
+    ]
+  },
+  "chapters": [
+    "Why Is Teamwork So Important?",
+    "What Is the Impact of Good Teamwork?",
+    "How Do I Know If My Team Can Accomplish the Dream?",
+    "How Do I Develop a Team That Lasts?",
+    "What Are the Characteristics of a Good Team?",
+    "What Does It Mean to Be a Team Player?",
+    "How Do I Go About Building a Winning Team?",
+    "How Does a Weak Player Impact the Team?",
+    "How Do I Create Positive Energy on the Team?",
+    "How Can I Harness the Team's Creativity?"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Why Is Teamwork So Important?",
+      "summary": "One is too small a number for anything great.",
+      "file": "01-why-is-teamwork-so-important.html",
+      "picture": "One person holding up the end of a huge beam while others run to help."
+    },
+    {
+      "number": 2,
+      "title": "What Is the Impact of Good Teamwork?",
+      "summary": "Talent wins a game. A team wins the season.",
+      "file": "02-what-is-the-impact-of-good-teamwork.html",
+      "picture": "A crew of rowers pulling together, leaving behind a boat with one big rower."
+    },
+    {
+      "number": 3,
+      "title": "How Do I Know If My Team Can Accomplish the Dream?",
+      "summary": "The higher the mountain, the better the team has to be.",
+      "file": "03-how-do-i-know-if-my-team-can-accomplish-the-drea.html",
+      "picture": "A small group with one rope at the foot of a very high mountain."
+    },
+    {
+      "number": 4,
+      "title": "How Do I Develop a Team That Lasts?",
+      "summary": "Make a place where leaders grow by themselves.",
+      "file": "04-how-do-i-develop-a-team-that-lasts.html",
+      "picture": "A greenhouse in which small trees push open the roof."
+    },
+    {
+      "number": 5,
+      "title": "What Are the Characteristics of a Good Team?",
+      "summary": "Good teams look different and feel the same.",
+      "file": "05-what-are-the-characteristics-of-a-good-team.html",
+      "picture": "Five people passing a bucket along a line towards a small fire."
+    },
+    {
+      "number": 6,
+      "title": "What Does It Mean to Be a Team Player?",
+      "summary": "The best players put the team first.",
+      "file": "06-what-does-it-mean-to-be-a-team-player.html",
+      "picture": "A player passing the ball in front of an open goal to someone who is better placed."
+    },
+    {
+      "number": 7,
+      "title": "How Do I Go About Building a Winning Team?",
+      "summary": "Invest in people, and it comes back with interest.",
+      "file": "07-how-do-i-go-about-building-a-winning-team.html",
+      "picture": "A person watering a row of plants that have coins for flowers."
+    },
+    {
+      "number": 8,
+      "title": "How Does a Weak Player Impact the Team?",
+      "summary": "The team moves at the pace of its weakest link, and everyone knows it.",
+      "file": "08-how-does-a-weak-player-impact-the-team.html",
+      "picture": "A chain lifting a heavy load, with one link made of paper."
+    },
+    {
+      "number": 9,
+      "title": "How Do I Create Positive Energy on the Team?",
+      "summary": "Complete one another first. Compete for fun.",
+      "file": "09-how-do-i-create-positive-energy-on-the-team.html",
+      "picture": "Two runners holding hands and pulling each other along the same track."
+    },
+    {
+      "number": 10,
+      "title": "How Can I Harness the Team's Creativity?",
+      "summary": "The best idea wins, whoever has it.",
+      "file": "10-how-can-i-harness-the-teams-creativity.html",
+      "picture": "A table full of small lamps. One is much brighter, and everyone is looking at it."
+    }
+  ]
+}

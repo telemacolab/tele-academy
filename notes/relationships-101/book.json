@@ -1,0 +1,156 @@
+{
+  "book": {
+    "title": "Relationships 101",
+    "author": "John C. Maxwell",
+    "edition": "First published 2004",
+    "subtitle": "What Every Leader Needs to Know",
+    "cover": {
+      "mark": "US",
+      "text": "Relationships 101",
+      "colour": "wine"
+    },
+    "details": {
+      "Published": "January 2004",
+      "Publisher": "HarperCollins Leadership",
+      "Pages": "112",
+      "ISBN": "9780785263517",
+      "Collection": "The Complete 101 Collection, book 4 of 8",
+      "Subjects": "Relationships, trust"
+    },
+    "shelf": 26,
+    "field": "lead",
+    "keywords": "complete 101 collection maxwell people skills listening encouragement family integrity servant leadership",
+    "scene": "tables",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780785263517"
+    }
+  },
+  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "Relationships are what holds a team together. Learn how others see things, believe in them early, listen, and keep your word in small matters. Put the people at home first, and see your position as a way to serve.",
+    "points": [
+      {
+        "number": 1,
+        "part": "The Nature of Relationships",
+        "point": "Relationships hold a team together. They need five things: respect, shared experiences, trust, give and take, and some enjoyment of each other.",
+        "use": "Choose one work relationship that matters and ask which of the five is missing."
+      },
+      {
+        "number": 2,
+        "point": "Most trouble between people comes from not seeing how the other one sees it. Fear, thinking about yourself, and forgetting both what differs and what you share all get in the way.",
+        "use": "Before your next hard conversation, finish this sentence for the other person: \"From here, it looks like...\""
+      },
+      {
+        "number": 3,
+        "part": "The Building Blocks of Relationships",
+        "point": "People go further when someone believes in them first. Do it before they succeed, point to what they have already done, and give them a first win they can really reach.",
+        "use": "Tell one person what exactly you saw them do well, and what you think they could try next."
+      },
+      {
+        "number": 4,
+        "point": "People move when they feel seen, and facts alone rarely do it. Even with a crowd, talk to it as single people, and take the first step towards them yourself.",
+        "use": "Open your next presentation with something that matters to the people in the room, and leave yourself for later."
+      },
+      {
+        "number": 5,
+        "point": "Listening shows respect, builds loyalty and brings you ideas you would never have had. It takes effort: look, do not interrupt, hold back your judgement, and say back what you heard.",
+        "use": "In your next one-to-one, wait two full seconds before every answer."
+      },
+      {
+        "number": 6,
+        "part": "The Growth of Relationships",
+        "point": "Trust rests on integrity: your words and your actions match, also when nobody is watching. It is built in small choices, long before a crisis tests it.",
+        "use": "Look back over the week for one thing you said and did not do. Put it right today."
+      },
+      {
+        "number": 7,
+        "point": "Success that costs you the people at home is not worth having. Put the time for them in the calendar first, because work takes whatever space is left.",
+        "use": "Before you plan next month, enter the birthdays, the school events and one evening for two. Then add the work."
+      },
+      {
+        "number": 8,
+        "point": "You can lead and serve together. Leaders who serve see a need, act without being asked, share their power and put the other person first.",
+        "use": "Ask one person on your team: what is the most annoying thing in your way? Then remove it yourself."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Audible's chapter list for the collection",
+        "url": "https://www.audible.com/pd/B00W354Y98"
+      },
+      {
+        "text": "SoBrief's summary",
+        "url": "https://sobrief.com/books/relationships-101"
+      }
+    ]
+  },
+  "chapters": [
+    "Why Are Relationships Important to Success?",
+    "What Do I Need to Know About Others?",
+    "How Can I Encourage Others?",
+    "How Can I Connect with People?",
+    "How Can I Become a Better Listener?",
+    "How Can I Build Trust with Others?",
+    "What Is My Most Important Relationship?",
+    "How Can I Serve and Lead People at the Same Time?"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Why Are Relationships Important to Success?",
+      "summary": "Relationships are the glue. Skill only works where it sticks.",
+      "file": "01-why-are-relationships-important-to-success.html",
+      "picture": "A broken cup that has been put together again with golden glue."
+    },
+    {
+      "number": 2,
+      "title": "What Do I Need to Know About Others?",
+      "summary": "See it from their side first. Then decide what to say.",
+      "file": "02-what-do-i-need-to-know-about-others.html",
+      "picture": "Two people on opposite sides of the same figure on the floor. One sees a six, the other a nine."
+    },
+    {
+      "number": 3,
+      "title": "How Can I Encourage Others?",
+      "summary": "Lend people your confidence until they have their own.",
+      "file": "03-how-can-i-encourage-others.html",
+      "picture": "A person holding a ladder while someone climbs towards a shelf of small trophies."
+    },
+    {
+      "number": 4,
+      "title": "How Can I Connect with People?",
+      "summary": "Touch the heart before you ask for a hand.",
+      "file": "04-how-can-i-connect-with-people.html",
+      "picture": "A speaker who has come down from the stage to talk with the people in the front row."
+    },
+    {
+      "number": 5,
+      "title": "How Can I Become a Better Listener?",
+      "summary": "Listen to understand, and not to answer.",
+      "file": "05-how-can-i-become-a-better-listener.html",
+      "picture": "A person leaning in with a large ear trumpet towards someone who is talking."
+    },
+    {
+      "number": 6,
+      "title": "How Can I Build Trust with Others?",
+      "summary": "Decide who you are on quiet days, so that it holds on loud ones.",
+      "file": "06-how-can-i-build-trust-with-others.html",
+      "picture": "A person looking into a mirror, where the reflection matches them exactly."
+    },
+    {
+      "number": 7,
+      "title": "What Is My Most Important Relationship?",
+      "summary": "The people at home come first, and that has to be in the calendar.",
+      "file": "07-what-is-my-most-important-relationship.html",
+      "picture": "A calendar with a big heart on one evening and small grey notes on the other days."
+    },
+    {
+      "number": 8,
+      "title": "How Can I Serve and Lead People at the Same Time?",
+      "summary": "Serving is an attitude. Rank has nothing to do with it.",
+      "file": "08-how-can-i-serve-and-lead-people-at-the-same-time.html",
+      "picture": "A captain's hat hanging on a hook while the captain carries boxes with the team."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "book": {
+    "title": "Leadership 101",
+    "author": "John C. Maxwell",
+    "edition": "First published 2002",
+    "subtitle": "What Every Leader Needs to Know",
+    "cover": {
+      "mark": "LEAD",
+      "text": "Leadership 101",
+      "colour": "cobalt"
+    },
+    "details": {
+      "Published": "September 2002",
+      "Publisher": "HarperCollins Leadership",
+      "Pages": "110",
+      "ISBN": "9780785264194",
+      "Collection": "The Complete 101 Collection, book 3 of 8",
+      "Subjects": "Leadership, influence"
+    },
+    "shelf": 25,
+    "field": "lead",
+    "keywords": "complete 101 collection maxwell trust vision priorities discipline delegation succession five levels",
+    "scene": "lighthouses",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9780785264194"
+    }
+  },
+  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "How well you lead is the limit on what you can do. You grow in it every day, beginning with yourself: discipline, priorities, trust and vision. Leading is influence and not a title, and the best leaders give theirs away and leave others who can go on.",
+    "points": [
+      {
+        "number": 1,
+        "part": "The Development of a Leader",
+        "point": "How well you lead sets a limit on what you can get done. You can work harder under that ceiling, but raising it gives you more.",
+        "use": "Give yourself a mark from 1 to 10 for leading, and ask two people for theirs. The gap is the first thing to work on."
+      },
+      {
+        "number": 2,
+        "point": "Leaders grow through four stages: you do not know what you are missing, you know it, you work at it until it shows, and in the end it comes naturally. The daily work happens long before anyone watches.",
+        "use": "Choose one leadership skill and practise it a little every day for a month."
+      },
+      {
+        "number": 3,
+        "part": "The Traits of a Leader",
+        "point": "Nobody follows for long a leader who cannot lead themselves. Decide your priorities, stop accepting your own excuses, and leave the reward until the work is done.",
+        "use": "Catch your most common excuse and write down the answer to it."
+      },
+      {
+        "number": 4,
+        "point": "About a fifth of what you do gives most of what you get. Ask what is required of you, what gives the best return and what you find rewarding, and be ready to let good things go for the best ones.",
+        "use": "Look at your ten tasks for this week, choose two, and do them before anything else."
+      },
+      {
+        "number": 5,
+        "point": "Trust is what holds a team to its leader, and it comes from skill, care and character. People forgive mistakes in skill. A break in character costs far more.",
+        "use": "Make one small promise today that you can certainly keep, and then keep it."
+      },
+      {
+        "number": 6,
+        "point": "A vision starts inside you, grows out of your own history, and has to be good for others as well. It gives direction and pulls in the people and the means it needs.",
+        "use": "Describe what you are building in two sentences, to someone outside the company. Then ask them to say it back to you."
+      },
+      {
+        "number": 7,
+        "part": "The Impact of a Leader",
+        "point": "Leadership is influence, and nothing else. A title, knowledge, being first or running a business can help, but none of them makes people follow.",
+        "use": "Ask yourself who would still come to you for advice if you lost your title tomorrow."
+      },
+      {
+        "number": 8,
+        "point": "Influence has five levels: position, permission, production, developing people, and personhood. You begin with people who have to follow you, and end with people who follow because of who you are.",
+        "use": "Write the names of your team and give each one a level. You will find that they are not all on the same one."
+      },
+      {
+        "number": 9,
+        "point": "To reach further you need others who can act without you. Look at their knowledge, skill and wish to do it, show them, give them real authority in public, and then let go.",
+        "use": "Choose one decision you make every week. Give it to somebody by Friday, and tell the team it is theirs."
+      },
+      {
+        "number": 10,
+        "point": "A leader's lasting value shows in succession. Leave behind people who lead, and an organisation that works without you.",
+        "use": "Name the person who would take over if you were ill for a month. If there is no name, you have found your next project."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Audible's chapter list for the collection",
+        "url": "https://www.audible.com/pd/B00W354Y98"
+      },
+      {
+        "text": "Bookey's chapter summaries",
+        "url": "https://www.bookey.app/book/leadership-101"
+      }
+    ]
+  },
+  "chapters": [
+    "Why Should I Grow As a Leader?",
+    "How Can I Grow As a Leader?",
+    "How Can I Become Disciplined?",
+    "How Should I Prioritize My Life?",
+    "How Do I Develop Trust?",
+    "How Can I Effectively Cast Vision?",
+    "Why Is Influence Important?",
+    "How Does Influence Work?",
+    "How Can I Extend My Influence?",
+    "How Can I Make My Leadership Last?"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Why Should I Grow As a Leader?",
+      "summary": "Your leadership is the ceiling on everything else you are good at.",
+      "file": "01-why-should-i-grow-as-a-leader.html",
+      "picture": "A small lighthouse and a tall one. The tall one lights far more sea."
+    },
+    {
+      "number": 2,
+      "title": "How Can I Grow As a Leader?",
+      "summary": "Leadership is built daily, in four stages, and the first is not knowing.",
+      "file": "02-how-can-i-grow-as-a-leader.html",
+      "picture": "A boxer training alone in front of rows of empty seats."
+    },
+    {
+      "number": 3,
+      "title": "How Can I Become Disciplined?",
+      "summary": "The first person you lead is yourself.",
+      "file": "03-how-can-i-become-disciplined.html",
+      "picture": "A runner climbing a steep hill alone while others rest in the shade below."
+    },
+    {
+      "number": 4,
+      "title": "How Should I Prioritize My Life?",
+      "summary": "A few things give most of the result. Do those first.",
+      "file": "04-how-should-i-prioritize-my-life.html",
+      "picture": "A pair of scales on which two small gold weights outweigh a heap of paper."
+    },
+    {
+      "number": 5,
+      "title": "How Do I Develop Trust?",
+      "summary": "Trust is pocket change: you earn it in small coins and can spend it all in one day.",
+      "file": "05-how-do-i-develop-trust.html",
+      "picture": "A hand adding one coin to a jar that is nearly full of small change."
+    },
+    {
+      "number": 6,
+      "title": "How Can I Effectively Cast Vision?",
+      "summary": "People need to see it before they can walk towards it.",
+      "file": "06-how-can-i-effectively-cast-vision.html",
+      "picture": "A person in an empty field drawing a castle in the air with one finger."
+    },
+    {
+      "number": 7,
+      "title": "Why Is Influence Important?",
+      "summary": "If nobody follows, you are only taking a walk.",
+      "file": "07-why-is-influence-important.html",
+      "picture": "A person in a big hat marching ahead alone, and another without a hat walking with a group."
+    },
+    {
+      "number": 8,
+      "title": "How Does Influence Work?",
+      "summary": "Five levels, and you climb them separately with each person.",
+      "file": "08-how-does-influence-work.html",
+      "picture": "Five broad steps, with fewer people on each one going up."
+    },
+    {
+      "number": 9,
+      "title": "How Can I Extend My Influence?",
+      "summary": "You get more power by giving it away.",
+      "file": "09-how-can-i-extend-my-influence.html",
+      "picture": "A person handing a lit torch to someone, with a row of unlit torches waiting."
+    },
+    {
+      "number": 10,
+      "title": "How Can I Make My Leadership Last?",
+      "summary": "You will be judged by how things go after you leave.",
+      "file": "10-how-can-i-make-my-leadership-last.html",
+      "picture": "A gardener walking away from a tree that others are watering."
+    }
+  ]
+}

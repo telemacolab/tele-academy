@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What Does a Potential Leader Look Like?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one small model, then the reference cards. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Equipping 101, chapter 4</p>
+  <h1>What Does a Potential Leader Look Like?</h1>
+  <p class="lede">You will not find a finished leader waiting for you. Maxwell gives ten qualities to look for, and he puts character first. The rest can be taught more easily.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.out{display:grid;gap:8px;list-style:none;margin:0;padding:0}.out li{display:flex;justify-content:space-between;gap:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.out b{text-align:right;color:var(--ink)}.out .good{color:var(--liquid)}.out .bad{color:var(--lost)}
+.bars{display:grid;gap:12px;list-style:none;margin:0;padding:0}.bars div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.bars i{display:block;height:16px;margin-top:4px;border-radius:4px;background:linear-gradient(var(--liquid),var(--liquid)) 0/var(--w) 100% no-repeat var(--bg)}.bars i.bad{background-image:linear-gradient(var(--lost),var(--lost))}
+.dots{display:grid;gap:4px;max-width:420px}.dots i{aspect-ratio:1;border-radius:4px;background:var(--bg);border:1.5px solid var(--line)}.dots .g{background:var(--liquid);border-color:var(--liquid)}.dots .b{background:var(--lost);border-color:var(--lost)}.dots .m{background:var(--line)}
+.plot{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}.plot text{font:500 14px var(--body);fill:var(--muted)}
+@media(max-width:560px){.plot text{font-size:25px}}
+.sort{list-style:none;margin:0;padding:0;display:grid;gap:12px}.sort li{background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:10px}.sort div{display:flex;flex-wrap:wrap;gap:8px}
+.sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
+.sort small{font-size:.94rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="try">
+  <h2 id="try">What did you just see?</h2>
+  <p>Seven small scenes. Is it a sign of a leader, or something that only looks like one?</p>
+  <span class="tag">Example moments</span>
+  <ul class="sort" id="sort"></ul>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+  <div class="stats">
+    <div class="stat"><b class="num" id="sD"></b><span>Answered</span></div>
+    <div class="stat"><b class="num" id="sR"></b><span>Matched our answer</span></div>
+  </div>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Ten qualities</h2>
+  <dl class="rows">
+    <div><dt>Character</dt><dd>If it is missing, the rest makes it worse.</dd></div>
+    <div><dt>Influence</dt><dd>Others go along with them.</dd></div>
+    <div><dt>A positive attitude</dt><dd>It shows when things go wrong, and not when they go well.</dd></div>
+    <div><dt>Very good with people</dt><dd>They care, and they understand others.</dd></div>
+    <div><dt>Gifts that you can see</dt><dd>Is it the right job for what they are good at?</dd></div>
+    <div><dt>A record of getting things done</dt><dd>With a few mistakes in it, or they have never tried.</dd></div>
+    <div><dt>Confidence</dt><dd>Of the kind that passes on to others.</dd></div>
+    <div><dt>Self-discipline</dt><dd>They do the dull part too, and on time.</dd></div>
+    <div><dt>They speak clearly</dt><dd>And notice whether they were understood.</dd></div>
+    <div><dt>Not satisfied with how things are</dt><dd>People who love things as they are do not lead for long.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Before you decide</h2>
+  <dl class="rows">
+    <div><dt>Nobody has all ten</dt><dd>Look for character, and three or four of the rest.</dd></div>
+    <div><dt>Give them a small thing to lead</dt><dd>It shows you more than an interview.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Look at the quiet ones.</strong> Being loud and leading are often mixed up.</span></li>
+    <li><b>2</b><span><strong>Tell them that you see it.</strong> Many potential leaders have no idea.</span></li>
+    <li><b>3</b><span><strong>Do not promote people away from what they love.</strong> Leading is one good path. A great specialist is another.</span></li>
+  </ol>
+</section>
+
+<footer>
+  <p>A companion to chapter 4 of John C. Maxwell, <em>Equipping 101</em> (2004). Drafted from published summaries and general knowledge, and not yet checked against the book. The example is invented to show one idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  var C=["A sign", "Only looks like it"],I=[["They talk the most in every meeting", 1, "Speaking a lot is not influence. See whether anyone changes their mind."], ["Two others went along to the dull workshop because this person was going", 0, "Influence: they are going somewhere, and somebody comes with them."], ["They said \"I got that wrong\" in front of a client", 0, "Character, on a bad day."], ["They complain about the process every week", 1, "Being unhappy is not yet wanting change."], ["They complained once, and brought a better version on Thursday", 0, "Unhappy with how things are, and doing something about it."], ["They have been here the longest", 1, "It gives them knowledge. Leading is something else."], ["They finish what they start, also when nobody asks", 0, "Discipline and results. It is quiet, so look for it."]],A={};
+  $('sort').innerHTML=I.map(function(x,i){return '<li><p id="q'+i+'">'+x[0]+'</p><div role="group" aria-labelledby="q'+i+'">'+C.map(function(c,j){return '<button type="button" data-i="'+i+'" data-j="'+j+'" aria-pressed="false">'+c+'</button>'}).join('')+'</div><small id="w'+i+'" aria-live="polite"></small></li>'}).join('');
+  function say(){var k=Object.keys(A),r=k.filter(function(i){return A[i]===I[i][1]}).length;$('sD').textContent=k.length+' of '+I.length;$('sR').textContent=r;
+    $('verdict').textContent=k.length<I.length?"Pick an answer for each one. The reason appears underneath.":"You will notice that the signs are quieter than the others. That is why they get missed."}
+  $('sort').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i,j=+b.dataset.j,ok=I[i][1]===j;A[i]=j;
+    b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b);x.className=x===b&&!ok?'no':''});$('w'+i).textContent=(ok?'Yes. ':'Not quite. ')+I[i][2];say()});
+  say();
+})();
+</script>
+</body>
+</html>

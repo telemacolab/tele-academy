@@ -1,0 +1,160 @@
+{
+  "book": {
+    "title": "Mentoring 101",
+    "author": "John C. Maxwell",
+    "edition": "First published 2008",
+    "subtitle": "What Every Leader Needs to Know",
+    "cover": {
+      "mark": "WINGS",
+      "text": "Mentoring 101",
+      "colour": "umber"
+    },
+    "details": {
+      "Published": "September 2008",
+      "Publisher": "HarperCollins Leadership",
+      "Pages": "128",
+      "ISBN": "9781400280223",
+      "Collection": "The Complete 101 Collection, book 8 of 8",
+      "Subjects": "Mentoring, developing people"
+    },
+    "shelf": 30,
+    "field": "lead",
+    "keywords": "complete 101 collection maxwell coaching one-to-one feedback growth environment career",
+    "scene": "nests",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781400280223"
+    }
+  },
+  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "Your success shows in the people who do well without you. Pick a few, get to know them, expect a lot and stand next to them while they learn. Clear the way, help them to grow as people, and be the first to celebrate when they pass you.",
+    "points": [
+      {
+        "number": 1,
+        "part": "Getting Ready to Mentor Others",
+        "point": "Your success is measured by the people who can do well without you. Before you mentor, make it a priority, keep it to a few people, get to know them, and do not expect anything back.",
+        "use": "Name the one or two people you will really mentor this year. The others get your help, and these get your time."
+      },
+      {
+        "number": 2,
+        "point": "Mentoring begins in your own head. Believe that people have something in them, see helping them as part of your success, and keep growing yourself, because you cannot give what you do not have.",
+        "use": "Before your next talk with somebody you mentor, decide what you want them to discover without you saying it."
+      },
+      {
+        "number": 3,
+        "part": "Engaging in the Mentoring Process",
+        "point": "Choose people who already make things happen, who help others, and who will develop others in turn. Someone who only collects followers stops with them.",
+        "use": "Look for the person who already teaches others without being asked. Begin there."
+      },
+      {
+        "number": 4,
+        "point": "Expect good things from people and put them where they are strong. Your belief can carry them for a while, until their own is strong enough.",
+        "use": "Tell one person what you think they will be able to do in two years, and why you think so."
+      },
+      {
+        "number": 5,
+        "point": "People learn a job next to someone who does it. Show them, help them, watch them, step back, and have them teach the next one. Give clear goals, authority and honest feedback.",
+        "use": "The next time you hand something over, stay for the first time they do it alone, and keep your hands behind your back."
+      },
+      {
+        "number": 6,
+        "point": "People need belief, encouragement, sharing and trust. They also need you to clear away unclear direction, red tape, isolation, busywork and half truths.",
+        "use": "Ask somebody you mentor which of the five obstacles they met this week."
+      },
+      {
+        "number": 7,
+        "part": "Taking People Higher",
+        "point": "Development takes longer than training and stays with people for life. Find out what they want, lead everyone a little differently, use the needs of the work, and have the hard talks.",
+        "use": "Ask one person: what do you want to be able to do in three years that has nothing to do with this job?"
+      },
+      {
+        "number": 8,
+        "point": "When someone you mentored goes further than you, you have succeeded. Celebrate it openly, also when a small voice in you is jealous.",
+        "use": "Think of somebody who has overtaken you. Send them one sentence about what they did well."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Audible's chapter list for the collection",
+        "url": "https://www.audible.com/pd/B00W354Y98"
+      },
+      {
+        "text": "SoBrief's summary",
+        "url": "https://sobrief.com/books/mentoring-101"
+      },
+      {
+        "text": "Lanre Dahunsi's notes",
+        "url": "https://lanredahunsi.com/book-summary-mentoring-101-what-every-leader-needs-to-know-by-john-c-maxwell/"
+      }
+    ]
+  },
+  "chapters": [
+    "What Do I Need to Know Before I Start?",
+    "How Do I Adopt a Mentor's Mind-set?",
+    "Whom Should I Mentor?",
+    "How Can I Set Them Up for Success?",
+    "How Do I Help Them Do Better Work?",
+    "How Do I Create the Right Environment?",
+    "How Do I Help Them Become Better People?",
+    "What Should I Do If They Pass Me By?"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "What Do I Need to Know Before I Start?",
+      "summary": "Start with the relationship, give without counting, and choose a few.",
+      "file": "01-what-do-i-need-to-know-before-i-start.html",
+      "picture": "Two chairs at a small table, and one candle lighting another."
+    },
+    {
+      "number": 2,
+      "title": "How Do I Adopt a Mentor's Mind-set?",
+      "summary": "Teach what you know. What you pass on is who you are.",
+      "file": "02-how-do-i-adopt-a-mentors-mind-set.html",
+      "picture": "One small tree whose shadow is a whole forest."
+    },
+    {
+      "number": 3,
+      "title": "Whom Should I Mentor?",
+      "summary": "Look at what people do, and choose those who will pass it on.",
+      "file": "03-whom-should-i-mentor.html",
+      "picture": "A person handing out seeds, and someone who passes half of theirs on."
+    },
+    {
+      "number": 4,
+      "title": "How Can I Set Them Up for Success?",
+      "summary": "See the person they could be, and treat them like that today.",
+      "file": "04-how-can-i-set-them-up-for-success.html",
+      "picture": "A child whose shadow on the wall is a tall person in a cape."
+    },
+    {
+      "number": 5,
+      "title": "How Do I Help Them Do Better Work?",
+      "summary": "Stand beside them until they do not need you, and then let them teach.",
+      "file": "05-how-do-i-help-them-do-better-work.html",
+      "picture": "Two people at a loom. One weaves, the other watches with hands on hips."
+    },
+    {
+      "number": 6,
+      "title": "How Do I Create the Right Environment?",
+      "summary": "People grow where somebody believes in them, and has cleared the path.",
+      "file": "06-how-do-i-create-the-right-environment.html",
+      "picture": "A gardener lifting a stone out of the bed where a young plant is growing."
+    },
+    {
+      "number": 7,
+      "title": "How Do I Help Them Become Better People?",
+      "summary": "Equipping teaches the job. Developing changes the person.",
+      "file": "07-how-do-i-help-them-become-better-people.html",
+      "picture": "Two people walking and talking, with plants growing where they have stepped."
+    },
+    {
+      "number": 8,
+      "title": "What Should I Do If They Pass Me By?",
+      "summary": "Celebrate. This is what you were working for.",
+      "file": "08-what-should-i-do-if-they-pass-me-by.html",
+      "picture": "A young bird flying high above the nest while an older bird watches from it."
+    }
+  ]
+}

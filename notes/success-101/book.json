@@ -1,0 +1,207 @@
+{
+  "book": {
+    "title": "Success 101",
+    "author": "John C. Maxwell",
+    "edition": "First published 2008",
+    "subtitle": "What Every Leader Needs to Know",
+    "cover": {
+      "mark": "ROAD",
+      "text": "Success 101",
+      "colour": "mustard"
+    },
+    "details": {
+      "Published": "September 2008",
+      "Publisher": "HarperCollins Leadership",
+      "ISBN": "9781400280230",
+      "Collection": "The Complete 101 Collection, book 5 of 8",
+      "Subjects": "Success, character"
+    },
+    "shelf": 27,
+    "field": "lead",
+    "keywords": "complete 101 collection maxwell purpose dream failure starting tenacity competence next level career",
+    "scene": "postcards",
+    "link": {
+      "text": "Find a copy in a library",
+      "url": "https://search.worldcat.org/isbn/9781400280230"
+    }
+  },
+  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. Little has been published about chapters 4 to 12, so those notes lean on what Maxwell writes elsewhere. They are drafts, not checked against the book.",
+  "recap": {
+    "thread": "Success is a road and not a place: know your purpose, grow towards your potential, and sow seeds that help others. A dream gives you direction, failure is part of the price, and a few solid qualities keep you going until others can go further because of you.",
+    "points": [
+      {
+        "number": 1,
+        "part": "The Right Picture of Success",
+        "point": "Success is knowing your purpose, growing to your full potential and sowing seeds that help others. It looks different for each person, and the principles are the same.",
+        "use": "Write one line for each of the three: my purpose, my growth, my seeds. Leave no line empty."
+      },
+      {
+        "number": 2,
+        "point": "A dream gives you direction, shows what you could become, sets your priorities, and adds meaning to dull work. It does not promise success, but it makes it more likely.",
+        "use": "Say your dream in one sentence. Then find one thing in this month's calendar that does not fit it."
+      },
+      {
+        "number": 3,
+        "point": "Failure is part of the price. Those who succeed do not avoid it. They fail early, learn quickly, and try not to pay twice for the same mistake.",
+        "use": "Keep a list of mistakes with one line on what each one bought you. Look for the ones that appear twice."
+      },
+      {
+        "number": 4,
+        "point": "The start is the hardest part, and waiting makes it harder. Take the first small step, with what you have and where you are, and let the plan grow while you go.",
+        "use": "What is the first step that takes less than an hour? Do it before you close this page."
+      },
+      {
+        "number": 5,
+        "part": "The Core Qualities for Success",
+        "point": "Nearly everything worth doing needs other people. Being good with them is a skill you can learn, and it rests on how you see them.",
+        "use": "Think of the person you find hardest to work with. Write down one thing they do better than you."
+      },
+      {
+        "number": 6,
+        "point": "The question is about what others see. People judge you by what you did when it was hard, and they hold back until they are sure.",
+        "use": "Ask one colleague: is there something you would not tell me? Then only say thank you."
+      },
+      {
+        "number": 7,
+        "point": "Being competent earns you a hearing. Turn up every day, keep improving, finish what you start and do a little more than was asked.",
+        "use": "Take the next thing you hand over and spend ten more minutes on it, where the other person will feel it."
+      },
+      {
+        "number": 8,
+        "point": "Keeping going beats talent that gives up. Give what you have, count on work and not on luck, and stop when the job is done, not when you are tired.",
+        "use": "Before you give something up, name what you know today that you did not know when you began. If it is nothing new, go on."
+      },
+      {
+        "number": 9,
+        "point": "What brought you here will not keep you here. Stay a beginner in something, give up your pride, and look for the lesson in every person and every day.",
+        "use": "Finish this sentence: \"Until last month I believed that...\" If you cannot, you know what to do this month."
+      },
+      {
+        "number": 10,
+        "part": "Success at the Next Level",
+        "point": "Hard, dull and unseen jobs teach you the most and earn the most respect. Those who take them are the ones people trust with more.",
+        "use": "In the next meeting, when a task is met with silence, say: \"I will do that one.\""
+      },
+      {
+        "number": 11,
+        "point": "Being very good at your present level does not make you ready for the next. Look at what it asks for, let go of what no longer helps, and begin to work that way before you have the title.",
+        "use": "Ask somebody one level up what surprised them most when they got there."
+      },
+      {
+        "number": 12,
+        "point": "Real success is passed on. You are ready to lead at a higher level when you want others to do well, and when they do better for having worked with you.",
+        "use": "Name two people who are better at their work because of you. If you find only one, you know who comes next."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Audible's chapter list for the collection",
+        "url": "https://www.audible.com/pd/B00W354Y98"
+      },
+      {
+        "text": "the publisher's page",
+        "url": "https://www.harpercollinsleadership.com/9781400280230/success-101"
+      }
+    ]
+  },
+  "chapters": [
+    "What Is Success?",
+    "What Direction Should I Go?",
+    "What Role Does Failure Play in Success?",
+    "How Do I Get Started?",
+    "How Well Do I Work with People?",
+    "Do Others Find Me Trustworthy?",
+    "How Skilled Am I in My Work?",
+    "Do I Keep Going When Others Don't?",
+    "Am I Striving to Keep Learning?",
+    "Am I Willing to Do the Tough Jobs?",
+    "Am I Ready to Step Up My Game?",
+    "Am I Ready to Lead at the Next Level?"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "What Is Success?",
+      "summary": "A journey with three habits, and not a hotel at the end.",
+      "file": "01-what-is-success.html",
+      "picture": "A suitcase covered in stickers beside a road that goes on over the hills."
+    },
+    {
+      "number": 2,
+      "title": "What Direction Should I Go?",
+      "summary": "A dream is a compass. It tells you what to say no to.",
+      "file": "02-what-direction-should-i-go.html",
+      "picture": "A person at a crossroads with a glowing compass, while the signs point everywhere."
+    },
+    {
+      "number": 3,
+      "title": "What Role Does Failure Play in Success?",
+      "summary": "The people who get far fail more often, and sooner.",
+      "file": "03-what-role-does-failure-play-in-success.html",
+      "picture": "A wall of crossed-out sketches, and one in a frame at the end."
+    },
+    {
+      "number": 4,
+      "title": "How Do I Get Started?",
+      "summary": "Nobody feels ready. Begin with the part you can do today.",
+      "file": "04-how-do-i-get-started.html",
+      "picture": "A person drawing the first short piece of road on an empty map."
+    },
+    {
+      "number": 5,
+      "title": "How Well Do I Work with People?",
+      "summary": "Your skill gets you in. How you treat people decides how far you go.",
+      "file": "05-how-well-do-i-work-with-people.html",
+      "picture": "Two people carrying a long table at a narrow door."
+    },
+    {
+      "number": 6,
+      "title": "Do Others Find Me Trustworthy?",
+      "summary": "Not whether you are. Whether they find you so.",
+      "file": "06-do-others-find-me-trustworthy.html",
+      "picture": "A person crossing a rope bridge that others are holding at both ends."
+    },
+    {
+      "number": 7,
+      "title": "How Skilled Am I in My Work?",
+      "summary": "Good intentions are nice. People also need you to be good at it.",
+      "file": "07-how-skilled-am-i-in-my-work.html",
+      "picture": "A carpenter running a hand along a finished table, with worn tools beside them."
+    },
+    {
+      "number": 8,
+      "title": "Do I Keep Going When Others Don't?",
+      "summary": "Most people stop shortly before it works.",
+      "file": "08-do-i-keep-going-when-others-dont.html",
+      "picture": "A person still digging by lamplight, just short of a glowing seam in the rock."
+    },
+    {
+      "number": 9,
+      "title": "Am I Striving to Keep Learning?",
+      "summary": "The day you know enough is the day you start to fall behind.",
+      "file": "09-am-i-striving-to-keep-learning.html",
+      "picture": "An old captain at a small school desk among children, with a hand raised."
+    },
+    {
+      "number": 10,
+      "title": "Am I Willing to Do the Tough Jobs?",
+      "summary": "Take what nobody wants, and people will remember who did.",
+      "file": "10-am-i-willing-to-do-the-tough-jobs.html",
+      "picture": "A person with raised arms facing a huge tangled knot while two others turn away."
+    },
+    {
+      "number": 11,
+      "title": "Am I Ready to Step Up My Game?",
+      "summary": "The next level asks for other habits, not only for more of the same.",
+      "file": "11-am-i-ready-to-step-up-my-game.html",
+      "picture": "A pawn on the last row of a chess board with a crown waiting above it."
+    },
+    {
+      "number": 12,
+      "title": "Am I Ready to Lead at the Next Level?",
+      "summary": "You are ready when others grow because of you.",
+      "file": "12-am-i-ready-to-lead-at-the-next-level.html",
+      "picture": "A mountain guide handing the map to the next person on the rope."
+    }
+  ]
+}

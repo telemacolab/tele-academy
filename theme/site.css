@@ -19,7 +19,7 @@
 .tree .halo{fill:#ffcf6b;opacity:0}
 .tree .on .halo{opacity:.42}
 .tree text{font-family:var(--display);fill:#ffcf6b}
-.tree .red{fill:#b32d2a}.tree .teal{fill:#1f5f5e}.tree .amber{fill:#8f4a18}.tree .navy{fill:#27435c}.tree .olive{fill:#5d5a25}.tree .green{fill:#2c5c3f}.tree .plum{fill:#4f2338}.tree .indigo{fill:#3d3a72}.tree .slate{fill:#45535f}.tree .rose{fill:#8a3357}.tree .sky{fill:#2a5f9e}.tree .violet{fill:#64408c}.tree .fern{fill:#456a2a}.tree .night{fill:#232a52}.tree .jade{fill:#14705a}.tree .bronze{fill:#7a5a12}.tree .ocean{fill:#17607f}.tree .copper{fill:#7d4426}.tree .flame{fill:#9c3412}.tree .orchid{fill:#84307f}.tree .steel{fill:#3c4f7a}.tree .ink{fill:#3a4149}
+.tree .red{fill:#b32d2a}.tree .teal{fill:#1f5f5e}.tree .amber{fill:#8f4a18}.tree .navy{fill:#27435c}.tree .olive{fill:#5d5a25}.tree .green{fill:#2c5c3f}.tree .plum{fill:#4f2338}.tree .indigo{fill:#3d3a72}.tree .slate{fill:#45535f}.tree .rose{fill:#8a3357}.tree .sky{fill:#2a5f9e}.tree .violet{fill:#64408c}.tree .fern{fill:#456a2a}.tree .night{fill:#232a52}.tree .jade{fill:#14705a}.tree .bronze{fill:#7a5a12}.tree .ocean{fill:#17607f}.tree .copper{fill:#7d4426}.tree .flame{fill:#9c3412}.tree .orchid{fill:#84307f}.tree .steel{fill:#3c4f7a}.tree .ink{fill:#3a4149}.tree .clay{fill:#8a4b3c}.tree .moss{fill:#4b5b34}.tree .cobalt{fill:#274b8f}.tree .wine{fill:#6b1f33}.tree .mustard{fill:#6b5f10}.tree .lagoon{fill:#0f6468}.tree .mauve{fill:#6c4a6f}.tree .umber{fill:#5a4632}
 .tree a:hover .frame,.tree a:focus-visible .frame{fill:#b32d2a}
 .tree a:focus-visible,.home a:focus-visible{outline:none}
 .tree a:focus-visible .frame{stroke:#fff4dc;stroke-width:5}
@@ -68,6 +68,14 @@
 .cover.orchid{--c:#84307f;--spine:#511b4e;--edge:#c47abb}
 .cover.steel{--c:#3c4f7a;--spine:#25334f;--edge:#8296c4}
 .cover.ink{--c:#3a4149;--spine:#22272d;--edge:#7d8996}
+.cover.clay{--c:#8a4b3c;--spine:#5a2e24;--edge:#c08470}
+.cover.moss{--c:#4b5b34;--spine:#303b20;--edge:#8a9c6c}
+.cover.cobalt{--c:#274b8f;--spine:#18305e;--edge:#6a8bcc}
+.cover.wine{--c:#6b1f33;--spine:#451221;--edge:#a85a70}
+.cover.mustard{--c:#6b5f10;--spine:#473f08;--edge:#a99b3c}
+.cover.lagoon{--c:#0f6468;--spine:#084245;--edge:#4a9ca0}
+.cover.mauve{--c:#6c4a6f;--spine:#47304a;--edge:#a683aa}
+.cover.umber{--c:#5a4632;--spine:#3a2c1e;--edge:#9c8264}
 .gap{flex:1;display:flex;align-items:flex-end;gap:5px;height:clamp(120px,20vw,220px);overflow:hidden}
 .gap i{flex:1 1 0;border:2px dashed #966a4b;border-bottom:0;border-radius:3px 3px 0 0}
 .cup{flex:none;width:clamp(74px,12vw,128px);max-width:100%;height:auto;display:block}
@@ -111,7 +119,7 @@
 /* Book page header: each book's own picture on its own colour */
 .scene.red{background:#8a2020}
 .scene.teal{background:#1b5558}
-.scene.amber{background:#8f4a18}.scene.navy{background:#27435c}.scene.olive{background:#5d5a25}.scene.green{background:#2c5c3f}.scene.plum{background:#4f2338}.scene.indigo{background:#3d3a72}.scene.slate{background:#45535f}.scene.rose{background:#8a3357}.scene.sky{background:#2a5f9e}.scene.violet{background:#64408c}.scene.fern{background:#456a2a}.scene.night{background:#232a52}.scene.jade{background:#14705a}.scene.bronze{background:#7a5a12}.scene.ocean{background:#17607f}.scene.copper{background:#7d4426}.scene.flame{background:#9c3412}.scene.orchid{background:#84307f}.scene.steel{background:#3c4f7a}.scene.ink{background:#3a4149}
+.scene.amber{background:#8f4a18}.scene.navy{background:#27435c}.scene.olive{background:#5d5a25}.scene.green{background:#2c5c3f}.scene.plum{background:#4f2338}.scene.indigo{background:#3d3a72}.scene.slate{background:#45535f}.scene.rose{background:#8a3357}.scene.sky{background:#2a5f9e}.scene.violet{background:#64408c}.scene.fern{background:#456a2a}.scene.night{background:#232a52}.scene.jade{background:#14705a}.scene.bronze{background:#7a5a12}.scene.ocean{background:#17607f}.scene.copper{background:#7d4426}.scene.flame{background:#9c3412}.scene.orchid{background:#84307f}.scene.steel{background:#3c4f7a}.scene.ink{background:#3a4149}.scene.clay{background:#8a4b3c}.scene.moss{background:#4b5b34}.scene.cobalt{background:#274b8f}.scene.wine{background:#6b1f33}.scene.mustard{background:#6b5f10}.scene.lagoon{background:#0f6468}.scene.mauve{background:#6c4a6f}.scene.umber{background:#5a4632}
 .scene:not(.teal) .ta-btn{background:var(--lamp);color:#331c12;box-shadow:0 4px 0 #b5791f}
 .scene:not(.teal) .ta-btn:hover{background:#ffdf98}
 .scene .book{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px 48px;align-items:end}

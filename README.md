@@ -8,7 +8,7 @@ A reading log drawn as a grove of library trees with a retro coffee house in eac
 
 ## What is in it
 
-The books grow on four trees, so you can start from what you want to get better at: **Build software**, **Run teams and delivery**, **Understand customers and explain ideas**, and **Lead yourself and others**. Search looks through all 313 notes. It forgives a typo, and what you type stays in your browser.
+The books grow on four trees, so you can start from what you want to get better at: **Build software**, **Run teams and delivery**, **Understand customers and explain ideas**, and **Lead yourself and others**. Search looks through all 384 notes. It forgives a typo, and what you type stays in your browser.
 
 | Book | Notes |
 |---|---|
@@ -34,10 +34,18 @@ The books grow on four trees, so you can start from what you want to get better 
 | *The Unicorn Project*, Gene Kim | 8 of 8 ideas |
 | *The Software Architect Elevator*, Gregor Hohpe | 41 of 41 chapters |
 | *Storytelling with Data*, Cole Nussbaumer Knaflic | 10 of 10 chapters |
+| *Attitude 101*, John C. Maxwell | 8 of 8 chapters |
+| *Self-Improvement 101*, John C. Maxwell | 8 of 8 chapters |
+| *Leadership 101*, John C. Maxwell | 10 of 10 chapters |
+| *Relationships 101*, John C. Maxwell | 8 of 8 chapters |
+| *Success 101*, John C. Maxwell | 12 of 12 chapters |
+| *Teamwork 101*, John C. Maxwell | 10 of 10 chapters |
+| *Equipping 101*, John C. Maxwell | 7 of 7 chapters |
+| *Mentoring 101*, John C. Maxwell | 8 of 8 chapters |
 
 The last twenty are next on the reading list, so their notes are waiting for when the reading gets there.
 
-Each book has its own home screen, drawn from its cover, where every chapter is something you light up by reading it: stairs for the 21 laws, jars for the data book, lanterns, a road, speech bubbles, plant pots, a game board, boats on a river, a jigsaw, a stage, a market street, a train, hot air balloons, hammocks, a meeting table, a control room, rockets, a tool wall, a phoenix, a carousel, a tower with an elevator and a pair of bar charts.
+Each book has its own home screen, drawn from its cover, where every chapter is something you light up by reading it: stairs for the 21 laws, jars for the data book, lanterns, a road, speech bubbles, plant pots, a game board, boats on a river, a jigsaw, a stage, a market street, a train, hot air balloons, hammocks, a meeting table, a control room, rockets, a tool wall, a phoenix, a carousel, a tower with an elevator, a pair of bar charts, kites, a mountain camp, lighthouses, a coffee house, postcards, two rowing boats, backpacks and birds leaving their nests.
 
 Every note has a working model you can change, not only text. A few to try:
 
@@ -80,6 +88,6 @@ Then open `site/index.html` in a browser. No server is needed.
 
 ## About the content
 
-The notes were drafted with AI assistance (Claude) from general knowledge. Most have not yet been checked against the books, so read them beside the book and not in place of it. A note that has been compared with a copy says "Checked against the book". *The Psychology of Software Teams* came out in July 2026, so its notes lean on the publisher's outline, reviews and interviews. The notes on *The Burnout Fix* lean on published summaries, and are not medical advice. *The Phoenix Project* and *The Unicorn Project* are novels, so their notes follow the ideas and leave the ending to you. They all paraphrase and do not quote. Numbers inside the models are invented, and each page says so.
+The notes were drafted with AI assistance (Claude) from general knowledge. Most have not yet been checked against the books, so read them beside the book and not in place of it. A note that has been compared with a copy says "Checked against the book". *The Psychology of Software Teams* came out in July 2026, so its notes lean on the publisher's outline, reviews and interviews. The notes on *The Burnout Fix* lean on published summaries, and are not medical advice. The eight books of *The Complete 101 Collection* lean on published summaries too, and say so where little was available. *The Phoenix Project* and *The Unicorn Project* are novels, so their notes follow the ideas and leave the ending to you. They all paraphrase and do not quote. Numbers inside the models are invented, and each page says so.
 
 This project is not affiliated with the authors or publishers. The artwork is original. The fonts, Caprasimo and Zilla Slab, come with their licences in `theme/fonts/`.

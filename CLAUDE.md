@@ -54,11 +54,11 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   chapter that lights up when its note is read. A new book needs a scene there. Marks live in the
   browser's localStorage under `tele-academy:stamps`, so they do not follow the owner to
   another device and are lost if site data is cleared.
-- The owner has twenty-two books, entered by hand in `notes/<book>/book.json`. The
+- The owner has thirty books, entered by hand in `notes/<book>/book.json`. The
   Goodreads importer is not built and is not needed yet; it needs their real CSV first.
 - Each book folder has an `art.svg` (480 by 400, original artwork, drawn inline) used on its
   shelf cover and page header, and a `cover` colour in `book.json`:
-  `red`, `teal`, `amber`, `navy`, `olive`, `green`, `plum`, `indigo`, `slate`, `rose`, `sky`, `violet`, `fern`, `night`, `jade`, `bronze`, `ocean`, `copper`, `flame`, `orchid`, `steel` or `ink`, each defined in `theme/site.css`.
+  `red`, `teal`, `amber`, `navy`, `olive`, `green`, `plum`, `indigo`, `slate`, `rose`, `sky`, `violet`, `fern`, `night`, `jade`, `bronze`, `ocean`, `copper`, `flame`, `orchid`, `steel`, `ink`, `clay`, `moss`, `cobalt`, `wine`, `mustard`, `lagoon`, `mauve` or `umber`, each defined in `theme/site.css`.
   Do not use publishers' cover images or O'Reilly's animal.
 - A book can also have a picture per note: `art/NN.svg` (480 by 240), with its description in the
   note's `picture` field in `book.json`. Every note has one, and
@@ -86,6 +86,11 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   interviews, and say so). All their
   notes are drafted from general knowledge and not checked against the books. Notes for 48 Laws say what a law claims, how to spot
   it being used on you, and what is worth keeping; they do not coach manipulation.
+- The owner is listening to The Complete 101 Collection by John C. Maxwell (Audible B00W354Y98). Its eight books are on the shelf as 23 to 30,
+  in Audible's order: Attitude, Self-Improvement, Leadership, Relationships, Success, Teamwork, Equipping and Mentoring 101. Chapter titles come
+  from Audible's chapter list. The notes are drafted from published summaries and general knowledge, and not checked against the books. Success 101
+  is the thinnest: chapters 4 to 12 follow the chapter's question and what Maxwell writes elsewhere, and their footers say so. The books overlap with
+  each other and with The 21 Laws, so notes point to each other instead of repeating an example.
 - The owner rereads with this, and other people may use it as a reading aid. Each
   visitor's read marks are their own. Notes should support reading the book, not replace it.
 
