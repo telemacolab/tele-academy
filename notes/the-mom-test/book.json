@@ -19,13 +19,13 @@
     },
     "shelf": 5,
     "field": "customers",
-    "keywords": "user interviews product discovery validation startup",
+    "keywords": "user interviews product discovery validation startup customer conversations questions compliments fluff commitment wizards segment",
     "link": {
       "text": "Find a copy in a library",
       "url": "https://search.worldcat.org/isbn/9781492180746"
     }
   },
-  "note": "Titles checked against library or publisher records. The notes are drafts from general knowledge, not checked against the book.",
+  "note": "Titles checked against library or publisher records. The notes lean on published summaries. They are drafts, not checked against the book.",
   "chapters": [
     "The Mom Test",
     "Avoiding Bad Data",
@@ -93,5 +93,72 @@
       "file": "08-running-the-process.html",
       "picture": "A team around a wall of sticky notes sorting them into columns."
     }
-  ]
+  ],
+  "recap": {
+    "thread": "People will be kind to you about your idea, and kindness can cost you years. It is not their job to tell you the truth. It is your job to ask questions that kindness cannot spoil: about their life, their past and their problem.",
+    "points": [
+      {
+        "number": 1,
+        "point": "Ask about people's lives, ask what they did in the past, and listen more than you talk. If you never mention your idea, even your mum cannot flatter it.",
+        "use": "Before your next customer call, write three questions. Cross out any that could be answered with \"sounds great\"."
+      },
+      {
+        "number": 2,
+        "point": "Compliments, vague talk and feature ideas all feel like evidence. Turn the compliment aside, ask when it last happened, and find out why they want the feature.",
+        "use": "Read the notes from your last call, and underline only the facts. See how much is left."
+      },
+      {
+        "number": 3,
+        "point": "Every conversation needs one question whose answer could end the plan. Prepare your three biggest, start broad, and be glad of bad news.",
+        "use": "Imagine the project has failed a year from now. Write down the most likely reason, and ask about that first."
+      },
+      {
+        "number": 4,
+        "point": "A short chat often teaches you more than a booked interview. Five minutes can tell you whether a problem is real.",
+        "use": "Keep one question ready for the next time you meet someone from that world."
+      },
+      {
+        "number": 5,
+        "point": "Once you show a product, look for what people give up: time, reputation or money. A meeting ends with a next step, or it has failed.",
+        "use": "Before the next demo, decide what you will ask for at the end. Then ask, and stop talking."
+      },
+      {
+        "number": 6,
+        "point": "Cold messages only start things off, and each good talk should lead to the next. Ask for help in five parts: vision, framing, weakness, pedestal, ask.",
+        "use": "Write one message with the five parts, and send it to one person who really knows the problem."
+      },
+      {
+        "number": 7,
+        "point": "If the answers point in every direction, your group is too broad. Slice it until you can say who they are and where to find them.",
+        "use": "Write your customer as a who and a where. If the where is missing, slice again."
+      },
+      {
+        "number": 8,
+        "point": "Prepare together, write down exact words, and go over them as a team. Learning that stays in one head cannot help the others decide.",
+        "use": "Take someone who builds the product to the next customer call, and give them the notebook."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Bionic Julia's notes, chapter by chapter",
+        "url": "https://bionicjulia.com/books/the-mom-test"
+      },
+      {
+        "text": "Petr Kubelka's notes, for the questions, signs and note marks",
+        "url": "https://pkubelka.cz/posts/books/moms_test"
+      },
+      {
+        "text": "Khanna Law's notes, for the timings and the ways to ask",
+        "url": "https://www.khanna.law/notes/the-mom-test"
+      },
+      {
+        "text": "A slide summary, for the ways a meeting can end",
+        "url": "https://koutian.is-a.dev/the-mom-test/index.html"
+      },
+      {
+        "text": "Bookey's chapter summaries",
+        "url": "https://www.bookey.app/book/the-mom-test"
+      }
+    ]
+  }
 }

@@ -76,7 +76,7 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   for all 14 chapters, written from general knowledge and not checked against the book.
 - `shelf` in `book.json` sets the order on the shelf. `unit` replaces the word "chapters" (48 Laws uses "laws"). `subtitle` is optional
   and is only for the book's real subtitle.
-- Twenty books are queued and not read yet: Developing the Leader Within You 2.0, The Manager's
+- Twenty books were added before the owner read them: Developing the Leader Within You 2.0, The Manager's
   Path, The Mom Test, Atomic Habits, The 48 Laws of Power, Team Topologies, An Elegant Puzzle, SPIN Selling,
   Staff Engineer (one note per essay, `unit` is "essays"), The 15 Invaluable Laws of Growth, The Burnout Fix (notes lean on
   published summaries), The Fearless Organization, The Field Guide to Understanding 'Human Error', Accelerate, The Pragmatic Programmer,
@@ -86,6 +86,8 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   interviews, and say so). All their
   notes are drafted from general knowledge and not checked against the books. Notes for 48 Laws say what a law claims, how to spot
   it being used on you, and what is worth keeping; they do not coach manipulation.
+- The Mom Test: the lists in all eight chapters and the recap follow published summaries and readers' notes, listed in the recap. The meeting example in
+  chapter 6 is ours. The owner is reading it now and has not checked it yet.
 - Developing the Leader Within You 2.0: the numbered lists in chapters 3 to 10 follow published summaries (Bookey's long summary, Maxwell Leadership's page
   for the eight questions in chapter 7). Sections marked "ours" are ours. The owner has checked its recap and chapters 1 and 2, and not these lists.
 - The owner is listening to The Complete 101 Collection by John C. Maxwell (Audible B00W354Y98). Its eight books are on the shelf as 23 to 30,
