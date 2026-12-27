@@ -19,7 +19,7 @@
     },
     "shelf": 25,
     "field": "lead",
-    "keywords": "complete 101 collection maxwell trust vision priorities discipline delegation succession five levels",
+    "keywords": "complete 101 collection maxwell trust vision priorities discipline delegation succession five levels managing versus leading management difference",
     "scene": "lighthouses",
     "link": {
       "text": "Find a copy in a library",
@@ -65,7 +65,7 @@
       {
         "number": 7,
         "part": "The Impact of a Leader",
-        "point": "Leadership is influence, and nothing else. A title, knowledge, being first or running a business can help, but none of them makes people follow.",
+        "point": "Leadership is influence, and nothing else. A title, knowledge, being first or running a business can help, but none of them makes people follow. Managing keeps the direction, and leading changes it.",
         "use": "Ask yourself who would still come to you for advice if you lost your title tomorrow."
       },
       {
@@ -92,6 +92,10 @@
       {
         "text": "Bookey's chapter summaries",
         "url": "https://www.bookey.app/book/leadership-101"
+      },
+      {
+        "text": "EntreGurus on the five myths, for chapter 7",
+        "url": "https://entregurus.com/leadership-debunking-5-myths"
       }
     ]
   },
