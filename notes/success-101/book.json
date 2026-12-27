@@ -18,14 +18,14 @@
     },
     "shelf": 27,
     "field": "lead",
-    "keywords": "complete 101 collection maxwell purpose dream failure starting tenacity competence next level career tenacious perseverance never quit ten lessons dues obscurity difficult people excuses",
+    "keywords": "complete 101 collection maxwell purpose dream failure starting tenacity competence next level career tenacious perseverance never quit ten lessons dues obscurity difficult people excuses self-management emotions time energy thinking go-to pressure volunteers",
     "scene": "postcards",
     "link": {
       "text": "Find a copy in a library",
       "url": "https://search.worldcat.org/isbn/9781400280230"
     }
   },
-  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. Little has been published about chapters 4 to 12, so those notes lean on what Maxwell writes elsewhere. They are drafts, not checked against the book.",
+  "note": "Chapter titles and their order checked against Audible's listing of The Complete 101 Collection. ISBN and dates checked against publisher records. Little has been published about chapters 4 to 12, so those notes follow lists Maxwell also uses in other books. Chapter 6 is the least certain. They are drafts, not checked against the book.",
   "recap": {
     "thread": "Success is a road and not a place: know your purpose, grow towards your potential, and sow seeds that help others. A dream gives you direction, failure is part of the price, and a few solid qualities keep you going until others can go further because of you.",
     "points": [
@@ -47,13 +47,13 @@
       },
       {
         "number": 4,
-        "point": "The start is the hardest part, and waiting makes it harder. Take the first small step, with what you have and where you are, and let the plan grow while you go.",
+        "point": "Take the first small step, and begin with yourself. Manage seven things: your emotions, time, priorities, energy, thinking, words and personal life.",
         "use": "What is the first step that takes less than an hour? Do it before you close this page."
       },
       {
         "number": 5,
         "part": "The Core Qualities for Success",
-        "point": "Nearly everything worth doing needs other people. Being good with them is a skill you can learn, and it rests on how you see them.",
+        "point": "Nearly everything worth doing needs other people. Some people add, some subtract, some multiply and some divide. Which one you are depends on how you see others.",
         "use": "Think of the person you find hardest to work with. Write down one thing they do better than you."
       },
       {
@@ -73,7 +73,7 @@
       },
       {
         "number": 9,
-        "point": "What brought you here will not keep you here. Stay a beginner in something, give up your pride, and look for the lesson in every person and every day.",
+        "point": "What brought you here will not keep you here. Stay teachable: never think you have arrived, get over your success, give up shortcuts and pride, and do not pay twice for the same mistake.",
         "use": "Finish this sentence: \"Until last month I believed that...\" If you cannot, you know what to do this month."
       },
       {
@@ -84,12 +84,12 @@
       },
       {
         "number": 11,
-        "point": "Being very good at your present level does not make you ready for the next. Look at what it asks for, let go of what no longer helps, and begin to work that way before you have the title.",
+        "point": "Be the one who delivers when it is hard: under pressure, with little to work with, when nothing moves, when the load is heavy, when the leader is away and when time is short.",
         "use": "Ask somebody one level up what surprised them most when they got there."
       },
       {
         "number": 12,
-        "point": "Real success is passed on. You are ready to lead at a higher level when you want others to do well, and when they do better for having worked with you.",
+        "point": "Lead well where you are, and the next level tends to come. The skills are the same in a harder league, big responsibilities follow small ones, and your work today is your application.",
         "use": "Name two people who are better at their work because of you. If you find only one, you know who comes next."
       }
     ],
@@ -109,6 +109,14 @@
       {
         "text": "an outline of The 360 Degree Leader, for chapter 10",
         "url": "https://www.slideshare.net/slideshow/leadership-by-maxwell-9188095/9188095"
+      },
+      {
+        "text": "Sources of Insight's notes, for chapters 4 and 5",
+        "url": "https://sourcesofinsight.com/lessons-learned-from-john-maxwell"
+      },
+      {
+        "text": "Ishan Girdhar's notes on The 360 Degree Leader, for chapters 11 and 12",
+        "url": "https://ishangirdhar.com/the-360-degree-leader"
       }
     ]
   },
