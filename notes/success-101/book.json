@@ -18,7 +18,7 @@
     },
     "shelf": 27,
     "field": "lead",
-    "keywords": "complete 101 collection maxwell purpose dream failure starting tenacity competence next level career",
+    "keywords": "complete 101 collection maxwell purpose dream failure starting tenacity competence next level career tenacious perseverance never quit",
     "scene": "postcards",
     "link": {
       "text": "Find a copy in a library",
@@ -68,7 +68,7 @@
       },
       {
         "number": 8,
-        "point": "Keeping going beats talent that gives up. Give what you have, count on work and not on luck, and stop when the job is done, not when you are tired.",
+        "point": "Be tenacious. Give all you have and not more, work with determination and do not wait for luck, and stop when the job is done, not when you are tired.",
         "use": "Before you give something up, name what you know today that you did not know when you began. If it is nothing new, go on."
       },
       {
@@ -101,6 +101,10 @@
       {
         "text": "the publisher's page",
         "url": "https://www.harpercollinsleadership.com/9781400280230/success-101"
+      },
+      {
+        "text": "Bookey's summary of The 17 Essential Qualities of a Team Player, for chapter 8",
+        "url": "https://www.bookey.app/book/17-essential-qualities-of-a-team-player"
       }
     ]
   },
@@ -171,7 +175,7 @@
     {
       "number": 8,
       "title": "Do I Keep Going When Others Don't?",
-      "summary": "Most people stop shortly before it works.",
+      "summary": "Be tenacious: most people stop shortly before it works.",
       "file": "08-do-i-keep-going-when-others-dont.html",
       "picture": "A person still digging by lamplight, just short of a glowing seam in the rock."
     },
