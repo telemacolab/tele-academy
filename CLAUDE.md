@@ -90,7 +90,8 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   in Audible's order: Attitude, Self-Improvement, Leadership, Relationships, Success, Teamwork, Equipping and Mentoring 101. Chapter titles come
   from Audible's chapter list. The notes are drafted from published summaries and general knowledge, and not checked against the books. Success 101
   is the thinnest: chapters 4 to 12 follow the chapter's question and what Maxwell writes elsewhere, and their footers say so. The owner asked for the
-  tenacious section in chapter 8; it follows summaries of The 17 Essential Qualities of a Team Player. The books overlap with
+  tenacious section in chapter 8; it follows summaries of The 17 Essential Qualities of a Team Player. The ten
+  lessons in chapter 10 follow outlines of The 360 Degree Leader. The books overlap with
   each other and with The 21 Laws, so notes point to each other instead of repeating an example.
 - Five books by Patrick Lencioni are on the shelf as 31 to 35: The Five Dysfunctions of a Team, The Ideal Team Player, The Advantage, Death by
   Meeting and The Motive. Four are fables, so all five have one note per idea (`unit` is "ideas") and no spoilers. The notes are drafted from

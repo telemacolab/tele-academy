@@ -18,7 +18,7 @@
     },
     "shelf": 27,
     "field": "lead",
-    "keywords": "complete 101 collection maxwell purpose dream failure starting tenacity competence next level career tenacious perseverance never quit",
+    "keywords": "complete 101 collection maxwell purpose dream failure starting tenacity competence next level career tenacious perseverance never quit ten lessons dues obscurity difficult people excuses",
     "scene": "postcards",
     "link": {
       "text": "Find a copy in a library",
@@ -79,7 +79,7 @@
       {
         "number": 10,
         "part": "Success at the Next Level",
-        "point": "Hard, dull and unseen jobs teach you the most and earn the most respect. Those who take them are the ones people trust with more.",
+        "point": "Do what others will not. Ten lessons: take the tough jobs, pay your dues, work unseen, get on with difficult people, risk something yourself, admit faults without excuses, do more than expected, be first to help, do what is not your job, and see your own work through.",
         "use": "In the next meeting, when a task is met with silence, say: \"I will do that one.\""
       },
       {
@@ -105,6 +105,10 @@
       {
         "text": "Bookey's summary of The 17 Essential Qualities of a Team Player, for chapter 8",
         "url": "https://www.bookey.app/book/17-essential-qualities-of-a-team-player"
+      },
+      {
+        "text": "an outline of The 360 Degree Leader, for chapter 10",
+        "url": "https://www.slideshare.net/slideshow/leadership-by-maxwell-9188095/9188095"
       }
     ]
   },
@@ -189,7 +193,7 @@
     {
       "number": 10,
       "title": "Am I Willing to Do the Tough Jobs?",
-      "summary": "Take what nobody wants, and people will remember who did.",
+      "summary": "Ten lessons on taking what nobody wants.",
       "file": "10-am-i-willing-to-do-the-tough-jobs.html",
       "picture": "A person with raised arms facing a huge tangled knot while two others turn away."
     },
