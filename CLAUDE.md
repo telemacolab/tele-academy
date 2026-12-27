@@ -86,6 +86,8 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   interviews, and say so). All their
   notes are drafted from general knowledge and not checked against the books. Notes for 48 Laws say what a law claims, how to spot
   it being used on you, and what is worth keeping; they do not coach manipulation.
+- Developing the Leader Within You 2.0: the numbered lists in chapters 3 to 10 follow published summaries (Bookey's long summary, Maxwell Leadership's page
+  for the eight questions in chapter 7). Sections marked "ours" are ours. The owner has checked its recap and chapters 1 and 2, and not these lists.
 - The owner is listening to The Complete 101 Collection by John C. Maxwell (Audible B00W354Y98). Its eight books are on the shelf as 23 to 30,
   in Audible's order: Attitude, Self-Improvement, Leadership, Relationships, Success, Teamwork, Equipping and Mentoring 101. Chapter titles come
   from Audible's chapter list. The notes are drafted from published summaries and general knowledge, and not checked against the books. Success 101

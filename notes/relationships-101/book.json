@@ -19,7 +19,7 @@
     },
     "shelf": 26,
     "field": "lead",
-    "keywords": "complete 101 collection maxwell people skills listening encouragement family integrity servant leadership",
+    "keywords": "complete 101 collection maxwell people skills listening encouragement family integrity servant leadership nine steps ten questions integrity",
     "scene": "tables",
     "link": {
       "text": "Find a copy in a library",
@@ -54,7 +54,7 @@
       },
       {
         "number": 5,
-        "point": "Listening shows respect, builds loyalty and brings you ideas you would never have had. It takes effort: look, do not interrupt, hold back your judgement, and say back what you heard.",
+        "point": "Listening shows respect, builds loyalty and brings you ideas you would never have had. It takes nine steps, from looking at the speaker and not interrupting to summing up and asking questions.",
         "use": "In your next one-to-one, wait two full seconds before every answer."
       },
       {
@@ -82,6 +82,14 @@
       {
         "text": "SoBrief's summary",
         "url": "https://sobrief.com/books/relationships-101"
+      },
+      {
+        "text": "Mark Cole's version of the listening steps, for chapter 5",
+        "url": "https://www.maxwellleadership.com/blog/mark-cole-the-value-of-listening"
+      },
+      {
+        "text": "Preston Poore on the ten integrity questions, for chapter 6",
+        "url": "https://prestonpoore.com/integrity-the-better-the-person-the-better-the-leader"
       }
     ]
   },
