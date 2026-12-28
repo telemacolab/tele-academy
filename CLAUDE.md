@@ -86,8 +86,10 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   interviews, and say so). All their
   notes are drafted from general knowledge and not checked against the books. Notes for 48 Laws say what a law claims, how to spot
   it being used on you, and what is worth keeping; they do not coach manipulation.
+- An Elegant Puzzle: the lists and the recap follow readers' notes and Larson's own essays on lethain.com, listed in the recap. The owner is
+  reading it now and has not checked it yet. Pages have an "On this page" list, as in The Manager's Path.
 - The Mom Test: the lists in all eight chapters and the recap follow published summaries and readers' notes, listed in the recap. The meeting example in
-  chapter 6 is ours. The owner is reading it now and has not checked it yet.
+  chapter 6 is ours. The owner has not checked it yet.
 - Developing the Leader Within You 2.0: the numbered lists in chapters 3 to 10 follow published summaries (Bookey's long summary, Maxwell Leadership's page
   for the eight questions in chapter 7). Sections marked "ours" are ours. The owner has checked its recap and chapters 1 and 2, and not these lists.
 - The owner is listening to The Complete 101 Collection by John C. Maxwell (Audible B00W354Y98). Its eight books are on the shelf as 23 to 30,

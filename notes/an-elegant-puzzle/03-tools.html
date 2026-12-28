@@ -74,6 +74,34 @@ header{display:flex;flex-direction:column;gap:10px}
 .sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
 .sort small{font-size:.94rem;color:var(--muted)}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Finish the migration</a></li>
+    <li><a href="#x0">Systems thinking</a></li>
+    <li><a href="#x1">Product work in three rounds</a></li>
+    <li><a href="#x2">Strategy and vision</a></li>
+    <li><a href="#x3">Goals and guardrails</a></li>
+    <li><a href="#x4">Leading change with numbers</a></li>
+    <li><a href="#x5">Running a migration</a></li>
+    <li><a href="#x6">Running a reorganisation</a></li>
+    <li><a href="#x7">Agreeing how closely to work</a></li>
+    <li><a href="#x8">Your career in writing</a></li>
+    <li><a href="#x9">Three rules for the press</a></li>
+    <li><a href="#x10">Model, document, share</a></li>
+    <li><a href="#x11">Groups that decide for everyone</a></li>
+    <li><a href="#x12">Presenting to senior leaders</a></li>
+    <li><a href="#x13">Managing your time</a></li>
+    <li><a href="#x14">Learning together</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Finish the migration</h2>
   <p>Forty teams must leave an old system. Larson says migrations are worth it only when they are finished. Tick what you do.</p>
@@ -94,22 +122,186 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">Tools worth learning first</h2>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Systems thinking</h2>
+  <p>Problems seem to arrive all at once. Usually something has been piling up.</p>
   <dl class="rows">
-    <div><dt>Stocks and flows</dt><dd>Draw what piles up (open bugs) and what fills or drains it (found, fixed). Then look for the pipe worth changing.</dd></div>
-    <div><dt>Strategy and vision</dt><dd>A strategy says what you will do about a real problem, with its trade-offs. A vision describes where you want to be in a few years.</dd></div>
-    <div><dt>A goal with four parts</dt><dd>Where it is now, where you want it, by when, and which way it is moving.</dd></div>
-    <div><dt>Guardrails</dt><dd>Pair each goal with a number that must not get worse.</dd></div>
+    <div><dt>Stock</dt><dd>A quantity that builds up. Open bugs, or trained managers.</dd></div>
+    <div><dt>Flow</dt><dd>A rate that fills or drains it. Bugs found each week, bugs fixed each week.</dd></div>
+    <div><dt>Link</dt><dd>When the size of a stock changes the speed of a flow. More open bugs, slower work.</dd></div>
+    <div><dt>Four numbers worth drawing</dt><dd>From <em>Accelerate</em>: how long code takes to reach users, how often you release, how often a release fails, and how long a repair takes.</dd></div>
+    <div><dt>Find the real limit</dt><dd>If nothing is waiting to be released, releasing faster helps nobody.</dd></div>
   </dl>
 </section>
 
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">Before a reorganisation</h2>
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Product work in three rounds</h2>
+  <p>Larson describes it as a tournament. Most ideas should be knocked out.</p>
   <dl class="rows">
-    <div><dt>Is it a structure problem?</dt><dd>Moving boxes does not fix a poor relationship.</dd></div>
-    <div><dt>Can you name who leads each team?</dt><dd>If not, you are not ready.</dd></div>
-    <div><dt>Explain it in person</dt><dd>Why, who is affected, and what happens on Monday.</dd></div>
+    <div><dt>1. Discover problems</dt><dd>Look at what hurts users, what they are trying to do, how you compare with others, what you are good at, what others cannot copy, and what small work pays back again and again.</dd></div>
+    <div><dt>2. Choose one</dt><dd>Does it help us survive this round, survive the next, or win? Where is the industry going? What is the return? People who disagree are often thinking of different time frames.</dd></div>
+    <div><dt>3. Check the answer cheaply</dt><dd>Write the letter announcing it to customers. See who has solved it before. Find the first users. Try things more than you analyse them. Ask what it costs people to switch.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Strategy and vision</h2>
+  <p>Two documents that people often mix up.</p>
+  <dl class="rows">
+    <div><dt>A strategy is about one hard problem</dt><dd>It has three parts: the diagnosis, the policies, and the actions.</dd></div>
+    <div><dt>Diagnosis</dt><dd>What is the problem, and what limits you?</dd></div>
+    <div><dt>Policies</dt><dd>The general approach. A good one takes a side.</dd></div>
+    <div><dt>Actions</dt><dd>The steps. Good ones feel uncomfortable and hopeful.</dd></div>
+    <div><dt>A vision is about the future</dt><dd>It helps people who rarely meet to make choices that fit together.</dd></div>
+    <div><dt>What goes in a vision</dt><dd>One or two sentences of aim, what it does for users and the company, what you will be able to do, which limits will be gone, which will remain, and a one-page story.</dd></div>
+    <div><dt>The test</dt><dd>People quote it when they decide. And have one vision for each area. Two is worse than none.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Goals and guardrails</h2>
+  <dl class="rows">
+    <div><dt>Target</dt><dd>Where you want to be.</dd></div>
+    <div><dt>Baseline</dt><dd>Where you are now.</dd></div>
+    <div><dt>Trend</dt><dd>How fast it is moving, and which way.</dd></div>
+    <div><dt>Time frame</dt><dd>By when.</dd></div>
+    <div><dt>About three things to improve</dt><dd>Any more, and none of them is a goal.</dd></div>
+    <div><dt>Several things to protect</dt><dd>Numbers that must not get worse while you chase the others.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Leading change with numbers</h2>
+  <p>Useful when you are not in charge of the teams who must change.</p>
+  <dl class="rows">
+    <div><dt>1. Explore</dt><dd>Find out what really moves the number.</dd></div>
+    <div><dt>2. Go deeper</dt><dd>Work with the teams who matter most.</dd></div>
+    <div><dt>3. Say whose it is</dt><dd>Show each team its own part.</dd></div>
+    <div><dt>4. Give context</dt><dd>Compare it with similar teams.</dd></div>
+    <div><dt>5. Nudge</dt><dd>Write to the teams whose number has just changed.</dd></div>
+    <div><dt>6. Agree a level to keep</dt><dd>If nudges do not work. It also helps those teams defend the time.</dd></div>
+    <div><dt>7. Review</dt><dd>Look at it regularly with those in charge.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Running a migration</h2>
+  <p>For Larson, the only repair for technical debt that works at scale.</p>
+  <dl class="rows">
+    <div><dt>1. Lower the risk</dt><dd>Write the design and share it. Then build it beside the one or two hardest teams, and move them first.</dd></div>
+    <div><dt>2. Make it easy</dt><dd>Do not begin with tickets. Build tools that move the simple nine tenths, then write guides for the rest.</dd></div>
+    <div><dt>3. Finish</dt><dd>Make sure all new work uses the new way, so that time is on your side. Then track who is left. Do the last pieces yourself.</dd></div>
+    <div><dt>Celebrate at the end</dt><dd>Not at the start. A half-finished one makes people distrust the next.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Running a reorganisation</h2>
+  <dl class="rows">
+    <div><dt>1. Is it the right tool?</dt><dd>Use it for a structural problem that exists today. Never use it to avoid a hard talk with one person.</dd></div>
+    <div><dt>2. Look a year ahead</dt><dd>How many people will you have, going by how fast you have hired?</dd></div>
+    <div><dt>3. Work out the managers</dt><dd>Use the sizes from chapter 2.</dd></div>
+    <div><dt>4. Define the teams</dt><dd>For each: its purpose in a sentence, what it owns, and how others deal with it. Put teams that work together close, above all if they do it badly. Name what nobody owns.</dd></div>
+    <div><dt>5. Place the people</dt><dd>Forgetting someone is the worst mistake you can make here.</dd></div>
+    <div><dt>6. Commit</dt><dd>It is very hard to go back.</dd></div>
+    <div><dt>7. Tell people</dt><dd>Those most affected first, in private. Then managers. Then a message to all: why, and what it means for each person. Then be there to talk.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Agreeing how closely to work</h2>
+  <p>You guide other leaders through metrics, visions, strategies, the shape of the organisation, roadmaps and reviews. For each, agree how involved you will be.</p>
+  <dl class="rows">
+    <div><dt>I will do it</dt><dd>Say so clearly.</dd></div>
+    <div><dt>Preview</dt><dd>Show me early, and often.</dd></div>
+    <div><dt>Review</dt><dd>Show me before it goes out.</dd></div>
+    <div><dt>Notes</dt><dd>Send me a summary.</dd></div>
+    <div><dt>No surprises</dt><dd>Tell me enough to keep my picture correct.</dd></div>
+    <div><dt>Tell me if it goes wrong</dt><dd>Otherwise, go ahead.</dd></div>
+    <div><dt>Then look at the spread</dt><dd>Mostly the first two? You are too close.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x8">
+  <h2 id="x8">Your career in writing</h2>
+  <dl class="rows">
+    <div><dt>The trap</dt><dd>Most people chase the same few promotions, so the competition is partly invented.</dd></div>
+    <div><dt>1. Take an hour</dt><dd>List as many goals as you can for the next one to five years.</dd></div>
+    <div><dt>2. Choose a few</dt><dd>For the next three to six months.</dd></div>
+    <div><dt>3. Take them to your manager</dt><dd>They know what the company needs. Look for where the two meet.</dd></div>
+    <div><dt>4. Go back to it each quarter</dt><dd>If you do not write it, probably nobody is steering.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x9">
+  <h2 id="x9">Three rules for the press</h2>
+  <dl class="rows">
+    <div><dt>1. Answer the question you wish they had asked</dt><dd>Turn a hard one into one you can answer well.</dd></div>
+    <div><dt>2. Stay positive</dt><dd>Find a good way to put it, and keep to it.</dd></div>
+    <div><dt>3. Speak in threes</dt><dd>Three short points, repeated.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x10">
+  <h2 id="x10">Model, document, share</h2>
+  <p>For spreading a good habit when you cannot give orders.</p>
+  <dl class="rows">
+    <div><dt>1. Model</dt><dd>Try it with your own team, as a short experiment. Measure before and after. Be ready to stop.</dd></div>
+    <div><dt>2. Document</dt><dd>The problem, what you learned, and how another team would do it.</dd></div>
+    <div><dt>3. Share</dt><dd>One short message. Do not campaign.</dd></div>
+    <div><dt>When to give an order instead</dt><dd>When a fairly good answer now is better than a great one later.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x11">
+  <h2 id="x11">Groups that decide for everyone</h2>
+  <p>A central group gives some freedom and takes some away.</p>
+  <dl class="rows">
+    <div><dt>Freedom to</dt><dd>Choose the tool you like.</dd></div>
+    <div><dt>Freedom from</dt><dd>Having to support a tool that someone else likes.</dd></div>
+    <div><dt>Design it on purpose</dt><dd>How it influences, how people reach it, its size (six or fewer can become a team), the time it takes, whether members see it as their job, how they are chosen, for how long, and whom they stand for.</dd></div>
+    <div><dt>Fixed terms</dt><dd>A good default. People may stand again.</dd></div>
+    <div><dt>Four ways it fails</dt><dd>It gives orders without feeling the results. It becomes a queue. Membership becomes a badge. Or it does nothing.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x12">
+  <h2 id="x12">Presenting to senior leaders</h2>
+  <dl class="rows">
+    <div><dt>1. Tie it to what the business values</dt><dd>Why should anyone here care?</dd></div>
+    <div><dt>2. Tell the story</dt><dd>How it is going, how you got here, and what comes next. Two to four sentences.</dd></div>
+    <div><dt>3. Say what you want from them</dt><dd>At the start.</dd></div>
+    <div><dt>4. Show the data</dt><dd>Enough of it for them to check your thinking.</dd></div>
+    <div><dt>5. Give your principles</dt><dd>How do you decide?</dd></div>
+    <div><dt>6. Say what happens next, and when</dt><dd>The actions should follow from the principles.</dd></div>
+    <div><dt>7. Ask again</dt><dd>End where you began.</dd></div>
+    <div><dt>In the room</dt><dd>Begin with the conclusion. Answer directly, even when it is bad news. Expect detours. Prepare a lot, and rehearse a little.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x13">
+  <h2 id="x13">Managing your time</h2>
+  <dl class="rows">
+    <div><dt>Look back each quarter</dt><dd>Where did it really go?</dd></div>
+    <div><dt>Put the long term first</dt><dd>Even when today suffers a little for it.</dd></div>
+    <div><dt>Finish small things that free up time</dt><dd>Each one makes the next easier.</dd></div>
+    <div><dt>Stop doing things, out loud</dt><dd>Never drop something quietly.</dd></div>
+    <div><dt>Work so that someone can take over</dt><dd>Leave a path as you go.</dd></div>
+    <div><dt>Trust the system you built</dt><dd>Hand over the exceptions too. If you keep them, you keep the work.</dd></div>
+    <div><dt>Being there is not the same as being useful</dt><dd>Leave meetings that do not need you.</dd></div>
+    <div><dt>Hire a little before you need to</dt><dd>And block out time for your own work.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x14">
+  <h2 id="x14">Learning together</h2>
+  <p>How to run a group where people learn from each other.</p>
+  <dl class="rows">
+    <div><dt>Guide it, do not lecture</dt><dd>People would rather hear from each other.</dd></div>
+    <div><dt>Five minutes of talk, then a longer discussion</dt><dd>In small groups, then all together.</dd></div>
+    <div><dt>Choose something they already do</dt><dd>One-to-ones, for example.</dd></div>
+    <div><dt>Bring the experienced people</dt><dd>They have the most to share.</dd></div>
+    <div><dt>Make reading optional</dt><dd>And begin by asking how everyone is.</dd></div>
   </dl>
 </section>
 
@@ -131,7 +323,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 3 of Will Larson, <em>An Elegant Puzzle</em> (2019). Drafted from general knowledge and not yet checked against the book. The example is invented to show one idea.</p>
+  <p>A companion to chapter 3 of Will Larson, <em>An Elegant Puzzle</em> (2019). The added sections follow published summaries, in our words. The seven steps for leading change with numbers are our reading of them. Not yet checked against the book. The example is invented to show one idea.</p>
 </footer>
 
 </main>

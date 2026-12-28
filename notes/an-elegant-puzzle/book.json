@@ -18,14 +18,14 @@
     },
     "shelf": 9,
     "field": "teams",
-    "keywords": "engineering manager organisation hiring migrations technical debt",
+    "keywords": "engineering manager organisation hiring migrations technical debt succession planning reorganisation strategy vision presenting interview performance calibration exceptions sprint roadmap",
     "scene": "puzzle",
     "link": {
       "text": "Find a copy in a library",
       "url": "https://search.worldcat.org/isbn/9781732265189"
     }
   },
-  "note": "Chapter titles checked against published reviews, ISBN against bookseller records. The notes are drafts from general knowledge, not checked against the book.",
+  "note": "Chapter titles checked against published reviews, ISBN against bookseller records. The notes lean on published summaries and the author's own essays. They are drafts, not checked against the book.",
   "chapters": [
     "Introduction",
     "Organizations",
@@ -85,5 +85,67 @@
       "file": "07-appendix.html",
       "picture": "A bookshelf with labelled drawers and a person picking one of them."
     }
-  ]
+  ],
+  "recap": {
+    "thread": "Good management is less about heroic people and more about the system they work in. Find what keeps the problem coming back, choose a fix that fits, give it time to work, and treat people fairly while it does.",
+    "points": [
+      {
+        "number": 1,
+        "point": "Management problems are puzzles. When the same one keeps coming back, look for the system behind it before you look at the person.",
+        "use": "Name one problem that has come back three times. Write down what the three had in common."
+      },
+      {
+        "number": 2,
+        "point": "Teams of six to eight work best. A struggling team is falling behind, treading water or repaying debt, and each state has its own slow fix. Move work between teams, not people.",
+        "use": "Decide which state your team is in. Then ask the team, and see if they agree."
+      },
+      {
+        "number": 3,
+        "point": "Change is easier with the right tool: draw the system, set a target beside a guardrail, move the hardest teams first, and finish every migration.",
+        "use": "Take one move that is half done. Plan its last step, or stop it."
+      },
+      {
+        "number": 4,
+        "point": "Work on the policy and not on the exceptions. Say no by explaining your limits. For each problem: close it, solve it, or hand it to someone.",
+        "use": "Go through this week's problems and mark each one: close, solve or delegate."
+      },
+      {
+        "number": 5,
+        "point": "People need access to good work, and a place where they belong. Both come from fair, repeated process. Heroes are a sign that something is broken.",
+        "use": "List your last five project leads. If it is the same two names, announce the next one in writing."
+      },
+      {
+        "number": 6,
+        "point": "Hiring, reviews and careers are systems you can measure. Write down what good looks like first, and be kind to people on the way through.",
+        "use": "Count your last ten candidates at each step, and fix the step where you lose the most good ones."
+      },
+      {
+        "number": 7,
+        "point": "Add routines as you grow, one at a time. Start with short rounds of planning, then a managers' meeting, then a few shared numbers. Hand the old ones down.",
+        "use": "Ask someone outside the team if they can see what it is working on, and what comes next."
+      }
+    ],
+    "sources": [
+      {
+        "text": "Ted Neward's notes, section by section",
+        "url": "https://research.tedneward.com/management/elegant-puzzle.html"
+      },
+      {
+        "text": "Mrkannah's summary",
+        "url": "https://mrkannah.com/blog/Books/elegantPuzzle/"
+      },
+      {
+        "text": "Book Marginalia's highlights",
+        "url": "https://bookmarginalia.substack.com/p/an-elegant-puzzle-systems-of-engineering"
+      },
+      {
+        "text": "Will Larson's essay on tools for a growing organization",
+        "url": "https://lethain.com/tools-for-operating-a-growing-org/"
+      },
+      {
+        "text": "his essay on how managers get stuck",
+        "url": "https://lethain.com/ways-engineering-managers-get-stuck/"
+      }
+    ]
+  }
 }

@@ -71,6 +71,27 @@ header{display:flex;flex-direction:column;gap:10px}
 .sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
 .sort small{font-size:.94rem;color:var(--muted)}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Match the fix to the state</a></li>
+    <li><a href="#x0">Sizing teams</a></li>
+    <li><a href="#x1">Starting a new team</a></li>
+    <li><a href="#x2">The four states, in full</a></li>
+    <li><a href="#x3">Why you should not keep moving people around</a></li>
+    <li><a href="#x4">Why fast growth slows you down</a></li>
+    <li><a href="#x5">Where the time goes, and how to get it back</a></li>
+    <li><a href="#x6">Problems you cannot fix yet</a></li>
+    <li><a href="#x7">Planning for the day you leave</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Match the fix to the state</h2>
   <p>Choose what you see, then choose what you do about it.</p>
@@ -101,21 +122,96 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">Sizes that tend to work</h2>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Sizing teams</h2>
+  <p>Larson's rules of thumb.</p>
   <dl class="rows">
-    <div><dt>Six to eight engineers for each manager</dt><dd>Fewer and the manager drifts back to coding. More and there is no time for each person.</dd></div>
-    <div><dt>Four to six managers for each manager of managers</dt><dd>The same reasoning, one level up.</dd></div>
-    <div><dt>Never fewer than four in a team</dt><dd>Below that it behaves like a few individuals, and one holiday stops it.</dd></div>
+    <div><dt>Six to eight engineers for each manager</dt><dd>With fewer than four, the manager is really a tech lead who also manages, and that role is hard to grow from. With more than eight, there is only time to be a safety net.</dd></div>
+    <div><dt>Four to six managers for each manager of managers</dt><dd>Fewer can be right while someone is learning. With more, you can only help with problems.</dd></div>
+    <div><dt>Eight engineers to share being on call</dt><dd>Enough for two layers of cover, day and night. Sharing it with another team means being woken for systems you do not know.</dd></div>
+    <div><dt>Fewer than four is not a team</dt><dd>One holiday, or one person leaving, and it stops.</dd></div>
+    <div><dt>Keep new work and upkeep together</dt><dd>Split them, and you get inventors on one side and cleaners on the other.</dd></div>
   </dl>
 </section>
 
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">When the company is growing fast</h2>
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Starting a new team</h2>
   <dl class="rows">
-    <div><dt>Fix one team at a time</dt><dd>Bring one team fully up to strength. Spreading new people thinly helps no one.</dd></div>
-    <div><dt>Move work, not people</dt><dd>A team that works well took a long time to build. Give it more to do before you break it up.</dd></div>
-    <div><dt>Systems wear out</dt><dd>What works for ten people breaks at a hundred. Expect to rebuild it.</dd></div>
+    <div><dt>1. Grow an old one first</dt><dd>Bring a team up to eight or ten people.</dd></div>
+    <div><dt>2. Then split it</dt><dd>Two teams of four or five, who already know how to work together.</dd></div>
+    <div><dt>3. Never create an empty team</dt><dd>A manager with nobody, and a promise to hire, is not a team.</dd></div>
+    <div><dt>4. Never leave a manager with more than eight</dt><dd>Split before it gets there.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">The four states, in full</h2>
+  <p>Each has a lasting fix, which is slow, and something you do to help in the meantime.</p>
+  <dl class="rows">
+    <div><dt>Falling behind</dt><dd>The fix: hire until the team can keep up. Meanwhile: be honest with users about what to expect, find easy wins, and keep hope alive.</dd></div>
+    <div><dt>Treading water</dt><dd>The fix: finish more by starting less. Meanwhile: help people care about what the team finishes, more than what they finish.</dd></div>
+    <div><dt>Repaying debt</dt><dd>The fix: give it time, because each repair frees time for the next. Meanwhile: keep giving users something, or they will lose patience and pull the team back.</dd></div>
+    <div><dt>Innovating</dt><dd>The fix: keep some slack, so that quality holds. Meanwhile: make sure others value the work. A team seen as playing with science projects loses its funding.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Why you should not keep moving people around</h2>
+  <p>One team is ahead and one is behind. Moving a person looks fair. Larson argues against it.</p>
+  <dl class="rows">
+    <div><dt>Teams take time to form</dt><dd>Break up a good one and you lose more than one person's work.</dd></div>
+    <div><dt>Most of a team's work is fixed</dt><dd>Support and upkeep stay the same size. Take one person away, and a team that was ahead can fall behind.</dd></div>
+    <div><dt>Slack is useful</dt><dd>The nearer a team is to being full, the longer each new thing waits. Spare time also goes into improvements nobody had to ask for.</dd></div>
+    <div><dt>Move the work instead</dt><dd>The team stays whole, and it is easy to undo.</dd></div>
+    <div><dt>Or lend someone for a fixed time</dt><dd>They still belong to their own team. It also shows you how much slack that team really had.</dd></div>
+    <div><dt>Help one team at a time</dt><dd>Hire into one until it is well, let it settle, and then go to the next.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Why fast growth slows you down</h2>
+  <dl class="rows">
+    <div><dt>New people need teaching</dt><dd>And the people who teach them are the ones who were getting work done.</dd></div>
+    <div><dt>Interviews take hours</dt><dd>From the same people.</dd></div>
+    <div><dt>More people means more of everything</dt><dd>More teams to coordinate, more releases, and so more things that break.</dd></div>
+    <div><dt>Systems last about one big step of growth</dt><dd>Most cope with ten times the load, not a hundred. Double every six months, and you reach ten times in under two years.</dd></div>
+    <div><dt>The move costs more than the rewrite</dt><dd>One team builds the new system. Every team has to move to it.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Where the time goes, and how to get it back</h2>
+  <dl class="rows">
+    <div><dt>Hiring and training</dt><dd>Take turns, so that nobody does it all year.</dd></div>
+    <div><dt>Interruptions</dt><dd>Send them to one place, with one person on duty. Then automate what you can. Keep a list of who owns what.</dd></div>
+    <div><dt>Meetings that turn up</dt><dd>Block out a few long stretches each week.</dd></div>
+    <div><dt>The same questions, again</dt><dd>Good documents, which people really read. Larson says he has rarely seen this done well.</dd></div>
+    <div><dt>People who guard a gate</dt><dd>Build the system so that most actions are safe, and a mistake stays small. Treat a person giving approvals as a fault to fix.</dd></div>
+    <div><dt>Work that never ends</dt><dd>A project gives you nothing until it is finished. Make sure some of them finish.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Problems you cannot fix yet</h2>
+  <p>There will always be some. Unfair pay, a struggling leader, a team that is always in a rush.</p>
+  <dl class="rows">
+    <div><dt>Choose a few</dt><dd>Make real progress on those, and allow yourself to do the rest badly.</dd></div>
+    <div><dt>Agree it in writing</dt><dd>With your own manager: what you will work on, and what good progress looks like.</dd></div>
+    <div><dt>Keep the unsolved ones yourself</dt><dd>Only hand over a problem that the other person can solve.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Planning for the day you leave</h2>
+  <p>Succession planning, step by step.</p>
+  <dl class="rows">
+    <div><dt>1. Write down what you do</dt><dd>Go through your calendar, the last six months of repeated work, your messages, your to-do list, and the outside contacts you hold.</dd></div>
+    <div><dt>2. Notice the quiet parts</dt><dd>Who do you help, and with what? What do you do in a meeting that nobody asked you to?</dd></div>
+    <div><dt>3. Cross out what others could do now</dt><dd>Put a name beside each one.</dd></div>
+    <div><dt>4. Name who could learn the rest</dt><dd>A few possible people for each.</dd></div>
+    <div><dt>5. Sort the gaps</dt><dd>The easy ones need a page of notes or an introduction, and less than four hours. The risky ones need a skill nobody else has, and take months.</dd></div>
+    <div><dt>6. Close all the easy ones, and one or two risky ones</dt><dd>Make it one of your goals.</dd></div>
+    <div><dt>7. Test it</dt><dd>Take two or three weeks off, and see what falls.</dd></div>
   </dl>
 </section>
 
@@ -137,7 +233,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 2 of Will Larson, <em>An Elegant Puzzle</em> (2019). Drafted from general knowledge and not yet checked against the book. The example is invented to show one idea.</p>
+  <p>A companion to chapter 2 of Will Larson, <em>An Elegant Puzzle</em> (2019). The added sections follow published summaries, in our words. Not yet checked against the book. The example is invented to show one idea.</p>
 </footer>
 
 </main>

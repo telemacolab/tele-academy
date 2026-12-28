@@ -73,6 +73,25 @@ header{display:flex;flex-direction:column;gap:10px}
 .sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
 .sort small{font-size:.94rem;color:var(--muted)}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">How many managers do you need?</a></li>
+    <li><a href="#x0">Before you add any routine</a></li>
+    <li><a href="#x1">For one team</a></li>
+    <li><a href="#x2">For several teams</a></li>
+    <li><a href="#x3">For a large group</a></li>
+    <li><a href="#x4">Four books to read next</a></li>
+    <li><a href="#s1">Reading lists, his and yours</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">How many managers do you need?</h2>
   <p>Using the sizes from chapter 2, set how many engineers you have and see what the structure needs.</p>
@@ -90,12 +109,56 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">Add a routine when you need it</h2>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Before you add any routine</h2>
   <dl class="rows">
-    <div><dt>For one team</dt><dd>One-to-ones, a plan everyone can see, and a regular look back.</dd></div>
-    <div><dt>For several teams</dt><dd>A meeting where managers help each other, and a short written strategy.</dd></div>
-    <div><dt>For a large group</dt><dd>Regular reviews of the same few numbers, and open question times.</dd></div>
+    <div><dt>One at a time</dt><dd>People can only take in so much. Wait until they are glad to use the last one.</dd></div>
+    <div><dt>Fit it to your place</dt><dd>Do not copy it whole from somewhere else.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">For one team</h2>
+  <p>Around three engineers, start planning in short rounds.</p>
+  <dl class="rows">
+    <div><dt>Is it working? Ask about the team</dt><dd>Do they know what to work on, why it matters, when it is finished, and how to find the next thing?</dd></div>
+    <div><dt>Ask about everyone else</dt><dd>Can others see what the team is doing, what comes next, and how to influence it?</dd></div>
+    <div><dt>A backlog</dt><dd>The list where you agree what comes first. "Which of these two?" is a better question than "is this worth doing?"</dd></div>
+    <div><dt>A roadmap</dt><dd>The next three to twelve months, for people outside the team. As short as you can make it.</dd></div>
+    <div><dt>Daily numbers</dt><dd>To see when something breaks.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">For several teams</h2>
+  <p>Two to five managers now report to you. Step back from the daily work.</p>
+  <dl class="rows">
+    <div><dt>Understand the request behind the request</dt><dd>And learn what other groups are doing.</dd></div>
+    <div><dt>A weekly meeting with your managers</dt><dd>A minute or two of news each, then one shared topic. This is where they learn.</dd></div>
+    <div><dt>A vision for each team</dt><dd>When teams begin to build the same thing twice. Writing it is painful, because it shows what nobody clearly owns.</dd></div>
+    <div><dt>One-to-ones with their people</dt><dd>A second way to hear. Bad news should have reached you already, but no channel works every time.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">For a large group</h2>
+  <p>Your managers now have managers.</p>
+  <dl class="rows">
+    <div><dt>A few numbers for each team</dt><dd>On one page everybody can find. Some for the long term, some for daily health. For each: now, goal, and trend.</dd></div>
+    <div><dt>Begin your meeting there</dt><dd>Spend time on what is going very well or badly, and not a little on everything.</dd></div>
+    <div><dt>A short update from each team</dt><dd>Every two to four weeks: what, why, and what next. It lets teams coordinate without you.</dd></div>
+    <div><dt>Hand the older routines down</dt><dd>The old problems still exist. Someone else has them now.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Four books to read next</h2>
+  <p>From those a reader noted down from Larson's references.</p>
+  <dl class="rows">
+    <div><dt><em>Thinking in Systems</em>, Donella Meadows</dt><dd>Stocks and flows, properly explained.</dd></div>
+    <div><dt><em>Good Strategy/Bad Strategy</em>, Richard Rumelt</dt><dd>Where diagnosis, policy and action come from.</dd></div>
+    <div><dt><em>Peopleware</em>, Tom DeMarco and Timothy Lister</dt><dd>Why projects fail for human reasons.</dd></div>
+    <div><dt><em>The Mythical Man-Month</em>, Frederick Brooks</dt><dd>Why adding people to a late project makes it later.</dd></div>
   </dl>
 </section>
 
@@ -126,7 +189,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 7 of Will Larson, <em>An Elegant Puzzle</em> (2019). Drafted from general knowledge and not yet checked against the book. The example is invented to show one idea.</p>
+  <p>A companion to chapter 7 of Will Larson, <em>An Elegant Puzzle</em> (2019). The routines follow Larson's essay "Tools for operating a growing organization", in our words. Not yet checked against the book. The example is invented to show one idea.</p>
 </footer>
 
 </main>
