@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Application Layer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one small model, then the reference cards. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Computer Networking, chapter 2</p>
+  <h1>Application Layer</h1>
+  <p class="lede">The top layer, where programs talk. The Web, email, DNS, file sharing and video each show a different way to split the work between machines.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.tick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.out{display:grid;gap:8px;list-style:none;margin:0;padding:0}.out li{display:flex;justify-content:space-between;gap:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.out b{text-align:right;color:var(--ink)}.out .good{color:var(--liquid)}.out .bad{color:var(--lost)}
+.bars{display:grid;gap:12px;list-style:none;margin:0;padding:0}.bars div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.bars i{display:block;height:16px;margin-top:4px;border-radius:4px;background:linear-gradient(var(--liquid),var(--liquid)) 0/var(--w) 100% no-repeat var(--bg)}.bars i.bad{background-image:linear-gradient(var(--lost),var(--lost))}
+.dots{display:grid;gap:4px;max-width:420px}.dots i{aspect-ratio:1;border-radius:4px;background:var(--bg);border:1.5px solid var(--line)}.dots .g{background:var(--liquid);border-color:var(--liquid)}.dots .b{background:var(--lost);border-color:var(--lost)}.dots .m{background:var(--line)}
+.plot{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}.plot text{font:500 14px var(--body);fill:var(--muted)}
+@media(max-width:560px){.plot text{font-size:25px}}
+.sort{list-style:none;margin:0;padding:0;display:grid;gap:12px}.sort li{background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:10px}.sort div{display:flex;flex-wrap:wrap;gap:8px}
+.sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
+.sort small{font-size:.94rem;color:var(--muted)}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+</style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">How many round trips does a page cost?</a></li>
+    <li><a href="#x0">What an application needs to decide</a></li>
+    <li><a href="#x1">HTTP</a></li>
+    <li><a href="#x2">HTTP/2 and HTTP/3</a></li>
+    <li><a href="#x3">Email</a></li>
+    <li><a href="#x4">DNS</a></li>
+    <li><a href="#x5">Peer-to-peer file sharing</a></li>
+    <li><a href="#x6">Video and content networks</a></li>
+    <li><a href="#x7">Sockets: writing it yourself</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+    <li><a href="#more">Watch and try</a></li>
+  </ul>
+</details>
+
+<section class="card" aria-labelledby="try">
+  <h2 id="try">How many round trips does a page cost?</h2>
+  <p>A page and its small files come from a secure server. We count only waiting for round trips, with TLS 1.3.</p>
+  <span class="tag">Simplified model</span>
+  <fieldset class="pick">
+    <legend>How the browser asks</legend>
+    <label><input type="radio" name="m" id="m-0" value="0" checked><span>A new connection for every file, one after the other</span></label>
+    <label><input type="radio" name="m" id="m-1" value="1"><span>One connection, one file at a time</span></label>
+    <label><input type="radio" name="m" id="m-2" value="2"><span>HTTP/2: one connection, all files at once</span></label>
+    <label><input type="radio" name="m" id="m-3" value="3"><span>HTTP/3: the same, over QUIC</span></label>
+  </fieldset>
+  <div class="slide"><label for="n">Files on the page: <span class="num"><span data-of="n">20</span></span></label><input type="range" id="n" min="5" max="50" step="5" value="20"></div>
+  <div class="slide"><label for="t">One round trip: <span class="num"><span data-of="t">80</span> ms</span></label><input type="range" id="t" min="10" max="200" step="10" value="80"></div>
+  <div id="view" style="display:grid;gap:12px"></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">What an application needs to decide</h2>
+  <dl class="rows">
+    <div><dt>Client-server</dt><dd>A server that is always on, with a fixed address. Simple to reason about, and costly to grow.</dd></div>
+    <div><dt>Peer-to-peer</dt><dd>Users serve each other. It grows by itself, and is hard to secure and rely on.</dd></div>
+    <div><dt>Process and socket</dt><dd>Programs talk through a socket, the door between the program and the network. An IP address finds the machine, a port number finds the program.</dd></div>
+    <div><dt>Four things to ask of the network</dt><dd>Reliable delivery, throughput, timing and security.</dd></div>
+    <div><dt>What you really get</dt><dd>TCP: reliable, in order, with flow and congestion control. UDP: almost nothing. Neither promises speed or timing. TLS adds security on top of TCP.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">HTTP</h2>
+  <p>The Web's protocol. A request, then a response.</p>
+  <dl class="rows">
+    <div><dt>It has no memory</dt><dd>The server keeps nothing about earlier requests. That is why it is simple.</dd></div>
+    <div><dt>Connections</dt><dd>A new one for each file costs two round trips every time. A persistent one is used again.</dd></div>
+    <div><dt>Methods</dt><dd>GET, POST, HEAD, PUT and DELETE.</dd></div>
+    <div><dt>Status codes to know</dt><dd>200 fine, 301 moved, 400 bad request, 404 not found, 505 version not supported.</dd></div>
+    <div><dt>Cookies</dt><dd>Give memory back: a line in the response, a line in later requests, a file in the browser, and a record at the site. Useful for a basket, and for tracking people.</dd></div>
+    <div><dt>Web cache</dt><dd>Keeps copies close by. Faster for the user, and less traffic on the paid link. A conditional GET asks whether the copy is still good. The answer 304 means yes.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">HTTP/2 and HTTP/3</h2>
+  <p>New in this edition.</p>
+  <dl class="rows">
+    <div><dt>The problem</dt><dd>On one HTTP/1.1 connection, a large file holds up the small ones behind it (head-of-line blocking). Browsers opened many connections to get round it.</dd></div>
+    <div><dt>HTTP/2</dt><dd>Cuts messages into frames and mixes them. It adds priorities, and lets a server send files before they are asked for. Browsers have since mostly dropped that last part.</dd></div>
+    <div><dt>What was left</dt><dd>One lost TCP packet still stops every file.</dd></div>
+    <div><dt>HTTP/3</dt><dd>Runs on QUIC over UDP, where each stream recovers by itself.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Email</h2>
+  <dl class="rows">
+    <div><dt>Three parts</dt><dd>The mail program, the mail servers and SMTP between them.</dd></div>
+    <div><dt>SMTP pushes</dt><dd>The sender's server delivers to the receiver's server over TCP, and tries again later if it is down.</dd></div>
+    <div><dt>Reading is different</dt><dd>SMTP cannot fetch mail. Your program uses IMAP or HTTP for that.</dd></div>
+    <div><dt>Message format</dt><dd>Header lines such as From, To and Subject, then an empty line, then the text.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">DNS</h2>
+  <p>Turns names into addresses. A very large database, spread over the world.</p>
+  <dl class="rows">
+    <div><dt>More than names</dt><dd>It also gives short aliases to hosts and mail servers, and spreads load over several addresses.</dd></div>
+    <div><dt>Three levels</dt><dd>Root servers, top-level domain servers (com, org, jp), and the authoritative servers of each organisation. Your local DNS server asks them for you.</dd></div>
+    <div><dt>Two ways to ask</dt><dd>Recursive: find it for me. Iterative: tell me whom to ask next.</dd></div>
+    <div><dt>Caching</dt><dd>Answers are kept for as long as their time to live (TTL) allows. That is why a change can take hours to be seen.</dd></div>
+    <div><dt>Records</dt><dd>A: name to address. NS: who is responsible for a domain. CNAME: the real name behind an alias. MX: the mail server.</dd></div>
+    <div><dt>Why not one big server?</dt><dd>One point of failure, too much traffic, too far away, and impossible to maintain.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Peer-to-peer file sharing</h2>
+  <dl class="rows">
+    <div><dt>The sums</dt><dd>With one server, the time to give everyone a file grows with the number of people. With peers, each new person also brings upload capacity.</dd></div>
+    <div><dt>BitTorrent</dt><dd>A file is cut into chunks. A tracker helps you find others.</dd></div>
+    <div><dt>Rarest first</dt><dd>Fetch the chunks that the fewest people have, so that none disappear.</dd></div>
+    <div><dt>Tit for tat</dt><dd>Send to the four peers who give you the most, and try a random one now and then.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Video and content networks</h2>
+  <dl class="rows">
+    <div><dt>The size of it</dt><dd>Video is most of the traffic on the Internet.</dd></div>
+    <div><dt>DASH</dt><dd>The video is stored in several qualities, cut into pieces, with a list of them (the manifest). The player chooses the next piece by the speed it sees.</dd></div>
+    <div><dt>Content distribution network (CDN)</dt><dd>Copies in many places. Enter deep: many small sites inside access networks. Bring home: fewer large ones at exchange points.</dd></div>
+    <div><dt>How you reach the right copy</dt><dd>Often through DNS, which answers with the address of a suitable server.</dd></div>
+    <div><dt>Three cases</dt><dd>Netflix sends from its own boxes, placed with providers. YouTube uses Google's network. Kankan mixed servers with peers.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Sockets: writing it yourself</h2>
+  <dl class="rows">
+    <div><dt>With UDP</dt><dd>No connection. You put an address on every packet.</dd></div>
+    <div><dt>With TCP</dt><dd>The server has a welcoming socket, and gets a new socket for each client. After that you read and write a stream.</dd></div>
+    <div><dt>The trap</dt><dd>TCP gives a stream of bytes, not messages. Your protocol has to say where one ends.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Count the round trips.</strong> For a slow page this often says more than the size of the files.</span></li>
+    <li><b>2</b><span><strong>Lower the TTL before you move a service.</strong> Do it a day ahead, and tell the client when the change will be seen everywhere.</span></li>
+    <li><b>3</b><span><strong>Ask what the user loses when a packet is late.</strong> A missing word in a call is fine. A missing digit in a payment is not.</span></li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="more">
+  <h2 id="more">Watch and try</h2>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/2">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p>In the book: Wireshark labs: HTTP and DNS. You look at real packets from your own computer.</p>
+</section>
+
+<footer>
+  <p>A companion to chapter 2 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var F=function(s){var k=[3*(s.n+1),3+s.n,4,3][s.m],ms=k*s.t,b=3*(s.n+1),f=function(x){return x<1000?x+' ms':(x/1000).toFixed(1)+' s'};
+    return {bars:[['Waiting, compared with the slowest way',k/b*100,f(ms),s.m==0]],rows:[['Round trips',''+k],['Of those, to set up connections',''+[2*(s.n+1),2,2,1][s.m]]],
+    v:['Two thirds of the wait is for setting up connections. Real browsers soften this by opening several at the same time.','Setup is paid once. Now every file waits for the one before it.','All requests leave together, so the number of files hardly matters. A closer server is the next step.','QUIC sets up the connection and its security in one trip. A lost packet holds up only the file it belongs to.'][s.m]}};
+  function st(){var s={};document.querySelectorAll('.card input').forEach(function(e){if(e.type==='radio'){if(e.checked)s[e.name]=e.value}else s[e.id]=e.type==='checkbox'?e.checked:+e.value});return s}
+  function render(){var s=st(),o=F(s),h='';
+    document.querySelectorAll('[data-of]').forEach(function(e){e.textContent=s[e.dataset.of]});
+    if(o.svg)h+=o.svg;
+    if(o.plot){var P=o.plot,m=P.max||Math.max.apply(null,[].concat.apply([],P.l.map(function(l){return l.p})))*1.08||1;
+      h+='<svg class="plot" viewBox="0 0 560 256" role="img" aria-label="'+P.alt+'"><path d="M30 215H545" stroke="var(--ink)" stroke-width="2"/>'+P.l.map(function(l){return '<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="'+(l.b?'var(--lost)':'var(--liquid)')+'"'+(l.d?' stroke-dasharray="3 11"':'')+' d="'+l.p.map(function(v,i){return (i?'L':'M')+(34+i/(l.p.length-1)*506).toFixed(1)+' '+(215-Math.min(v,m)/m*195).toFixed(1)}).join('')+'"/>'}).join('')+'<text x="30" y="243">'+P.x[0]+'</text><text x="545" y="243" text-anchor="end">'+P.x[1]+'</text></svg>'}
+    if(o.dots)h+='<div class="dots" role="img" aria-label="'+o.dots.alt+'" style="grid-template-columns:repeat('+o.dots.c+',minmax(0,1fr))">'+o.dots.a.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('')+'</div>';
+    if(o.bars)h+='<ul class="bars">'+o.bars.map(function(b){return '<li><div><span>'+b[0]+'</span><b>'+(b[2]===undefined?Math.round(b[1])+'%':b[2])+'</b></div><i'+(b[3]?' class="bad"':'')+' style="--w:'+Math.max(0,Math.min(100,b[1]))+'%"></i></li>'}).join('')+'</ul>';
+    if(o.rows)h+='<ul class="out">'+o.rows.map(function(r){var c=r[1][0],k=c==='+'?'good':c==='-'?'bad':'';return '<li><span>'+r[0]+'</span><b class="'+k+'">'+(k||c==='~'?r[1].slice(1):r[1])+'</b></li>'}).join('')+'</ul>';
+    $('view').innerHTML=h;$('verdict').textContent=o.v}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

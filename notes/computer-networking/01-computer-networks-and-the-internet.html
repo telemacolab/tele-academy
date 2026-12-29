@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computer Networks and the Internet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one small model, then the reference cards. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Computer Networking, chapter 1</p>
+  <h1>Computer Networks and the Internet</h1>
+  <p class="lede">A tour of the whole Internet before the details: what it is made of, how data crosses it in small packets, why that takes time, and how the work is split into layers.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.tick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.out{display:grid;gap:8px;list-style:none;margin:0;padding:0}.out li{display:flex;justify-content:space-between;gap:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.out b{text-align:right;color:var(--ink)}.out .good{color:var(--liquid)}.out .bad{color:var(--lost)}
+.bars{display:grid;gap:12px;list-style:none;margin:0;padding:0}.bars div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.bars i{display:block;height:16px;margin-top:4px;border-radius:4px;background:linear-gradient(var(--liquid),var(--liquid)) 0/var(--w) 100% no-repeat var(--bg)}.bars i.bad{background-image:linear-gradient(var(--lost),var(--lost))}
+.dots{display:grid;gap:4px;max-width:420px}.dots i{aspect-ratio:1;border-radius:4px;background:var(--bg);border:1.5px solid var(--line)}.dots .g{background:var(--liquid);border-color:var(--liquid)}.dots .b{background:var(--lost);border-color:var(--lost)}.dots .m{background:var(--line)}
+.plot{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}.plot text{font:500 14px var(--body);fill:var(--muted)}
+@media(max-width:560px){.plot text{font-size:25px}}
+.sort{list-style:none;margin:0;padding:0;display:grid;gap:12px}.sort li{background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:10px}.sort div{display:flex;flex-wrap:wrap;gap:8px}
+.sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
+.sort small{font-size:.94rem;color:var(--muted)}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+</style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Where does the time go?</a></li>
+    <li><a href="#x0">What the Internet is</a></li>
+    <li><a href="#x1">The edge: getting connected</a></li>
+    <li><a href="#x2">The core: two ways to share a network</a></li>
+    <li><a href="#x3">A network of networks</a></li>
+    <li><a href="#x4">Four delays, and loss</a></li>
+    <li><a href="#x5">Five layers</a></li>
+    <li><a href="#x6">Networks under attack</a></li>
+    <li><a href="#x7">A short history</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+    <li><a href="#more">Watch and try</a></li>
+  </ul>
+</details>
+
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Where does the time go?</h2>
+  <p>One packet of 1,500 bytes crosses one link. Change the link and see which delay is the largest.</p>
+  <span class="tag">Simplified model</span>
+  <fieldset class="pick">
+    <legend>Speed of the link</legend>
+    <label><input type="radio" name="r" id="r-0" value="0" checked><span>10 Mbps</span></label>
+    <label><input type="radio" name="r" id="r-1" value="1"><span>100 Mbps</span></label>
+    <label><input type="radio" name="r" id="r-2" value="2"><span>1 Gbps</span></label>
+  </fieldset>
+  <fieldset class="pick">
+    <legend>Length of the link</legend>
+    <label><input type="radio" name="d" id="d-0" value="0"><span>10 km, across town</span></label>
+    <label><input type="radio" name="d" id="d-1" value="1" checked><span>1,000 km, across a country</span></label>
+    <label><input type="radio" name="d" id="d-2" value="2"><span>10,000 km, across an ocean</span></label>
+  </fieldset>
+  <div class="slide"><label for="a">How busy the link is: <span class="num"><span data-of="a">50</span>%</span></label><input type="range" id="a" min="10" max="100" step="5" value="50"></div>
+  <div id="view" style="display:grid;gap:12px"></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">What the Internet is</h2>
+  <p>Two ways to describe the same thing.</p>
+  <dl class="rows">
+    <div><dt>By its parts</dt><dd>Billions of devices (hosts), joined by links and packet switches (routers and link-layer switches). Internet providers run the pieces.</dd></div>
+    <div><dt>By what it does</dt><dd>A platform that lets programs on different machines send data to each other.</dd></div>
+    <div><dt>Protocol</dt><dd>The agreed format and order of messages, and what each side does when one is sent or received. Like asking for the time: greeting, question, answer.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">The edge: getting connected</h2>
+  <p>Where your devices meet the network.</p>
+  <dl class="rows">
+    <div><dt>At home</dt><dd>DSL over the phone line, cable, fibre to the home, or fixed wireless over 5G. Cable is shared with the neighbours. DSL is a line of your own to the provider.</dd></div>
+    <div><dt>At work</dt><dd>Ethernet by wire and Wi-Fi by radio.</dd></div>
+    <div><dt>On the move</dt><dd>4G and 5G.</dd></div>
+    <div><dt>Guided media</dt><dd>Twisted copper pairs, coaxial cable and optical fibre. Fibre is fast, carries far, and is hard to tap.</dd></div>
+    <div><dt>Unguided media</dt><dd>Radio on the ground, and satellites. A geostationary satellite adds about 280 ms from ground to ground.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">The core: two ways to share a network</h2>
+  <dl class="rows">
+    <div><dt>Packet switching</dt><dd>Data is cut into packets. A router receives the whole packet before it sends it on (store and forward). Nothing is reserved, so a packet may wait or be lost.</dd></div>
+    <div><dt>Circuit switching</dt><dd>A path is reserved for the whole call, by frequency (FDM) or by time slots (TDM). Steady, but wasted when nobody speaks.</dd></div>
+    <div><dt>Why packets won</dt><dd>A classic comparison: a 1 Mbps link, and users who need 100 kbps for a tenth of the time. Circuits fit 10 users. Packets fit 35, and more than 10 are active at once only about 4 times in 10,000.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">A network of networks</h2>
+  <dl class="rows">
+    <div><dt>Access providers</dt><dd>Connect homes and companies.</dd></div>
+    <div><dt>Regional and tier-1 providers</dt><dd>Carry traffic between them. A customer pays its provider.</dd></div>
+    <div><dt>Peering</dt><dd>Two networks of similar size exchange traffic directly, usually without paying.</dd></div>
+    <div><dt>Internet exchange point</dt><dd>A building where many networks meet and peer.</dd></div>
+    <div><dt>Multi-homing</dt><dd>Buying from two providers, so that one failure does not cut you off.</dd></div>
+    <div><dt>Content networks</dt><dd>Google and others run private networks and connect close to the user, partly to pay the big providers less.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Four delays, and loss</h2>
+  <p>At every router on the way.</p>
+  <dl class="rows">
+    <div><dt>Processing</dt><dd>Checking the packet and choosing where it goes. Very short.</dd></div>
+    <div><dt>Queueing</dt><dd>Waiting for the link. Depends on how busy it is, and changes from packet to packet.</dd></div>
+    <div><dt>Transmission</dt><dd>Packet size divided by link speed (L/R). Distance does not matter.</dd></div>
+    <div><dt>Propagation</dt><dd>Distance divided by the speed of the signal (d/s). Packet size does not matter.</dd></div>
+    <div><dt>Traffic intensity</dt><dd>Arriving bits divided by what the link can send (La/R). Never design for more than 1. Close to 1, waiting rises steeply.</dd></div>
+    <div><dt>Loss</dt><dd>Queues have a limit. When one is full, packets are dropped.</dd></div>
+    <div><dt>Throughput</dt><dd>The rate that really arrives. The slowest link on the path sets it, the bottleneck.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Five layers</h2>
+  <p>Each layer uses the one below and serves the one above. The book goes through them from the top.</p>
+  <dl class="rows">
+    <div><dt>Application</dt><dd>HTTP, SMTP, DNS. The unit is a message.</dd></div>
+    <div><dt>Transport</dt><dd>TCP and UDP, from program to program. The unit is a segment.</dd></div>
+    <div><dt>Network</dt><dd>IP, from host to host. The unit is a datagram.</dd></div>
+    <div><dt>Link</dt><dd>Ethernet, Wi-Fi, one step at a time. The unit is a frame.</dd></div>
+    <div><dt>Physical</dt><dd>The bits themselves on the wire, glass or air.</dd></div>
+    <div><dt>Encapsulation</dt><dd>Each layer wraps what it gets from above and adds its own header. The other side unwraps it.</dd></div>
+    <div><dt>The price of layers</dt><dd>Two layers may do the same job, and one may need to know something only another can see.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Networks under attack</h2>
+  <p>The Internet was designed for people who trusted each other.</p>
+  <dl class="rows">
+    <div><dt>Malware</dt><dd>Gets into a device and may enrol it in a botnet. A virus needs the user to do something. A worm does not.</dd></div>
+    <div><dt>Denial of service</dt><dd>Uses a flaw, floods the link, or opens so many connections that there is no room for real users.</dd></div>
+    <div><dt>Packet sniffing</dt><dd>Copying what passes by, above all on shared media and Wi-Fi.</dd></div>
+    <div><dt>IP spoofing</dt><dd>Sending with a false source address.</dd></div>
+    <div><dt>What helps</dt><dd>Chapter 8.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">A short history</h2>
+  <dl class="rows">
+    <div><dt>1961 to 1972</dt><dd>Packet switching is worked out by Kleinrock, Baran and Davies. The ARPAnet starts in 1969.</dd></div>
+    <div><dt>1972 to 1980</dt><dd>Many separate networks. Cerf and Kahn describe how to join them.</dd></div>
+    <div><dt>1980 to 1990</dt><dd>The ARPAnet moves to TCP/IP on 1 January 1983. DNS arrives, and TCP learns to slow down for congestion.</dd></div>
+    <div><dt>The 1990s</dt><dd>The Web, and the Internet leaves the laboratory.</dd></div>
+    <div><dt>Since 2000</dt><dd>Broadband, Wi-Fi, smartphones, social networks, and services in the cloud.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Ask which delay it is before you buy speed.</strong> More bandwidth shortens transmission. It does nothing about distance.</span></li>
+    <li><b>2</b><span><strong>Leave room.</strong> A link, a server or a team at 95% has long queues. The same curve holds for all three.</span></li>
+    <li><b>3</b><span><strong>Tell a client in one sentence.</strong> "Your users are far from the server, so a faster line will not help, and a copy close to them will."</span></li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="more">
+  <h2 id="more">Watch and try</h2>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/1">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p>In the book: Wireshark lab: Getting Started. You look at real packets from your own computer.</p>
+</section>
+
+<footer>
+  <p>A companion to chapter 1 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var F=function(s){var R=[1e7,1e8,1e9][s.r],t=12000/R*1e3,p=[.05,5,50][s.d],a=s.a/100,q=a<1?t*a/(1-a):Infinity,f=function(x){return x===Infinity?'no limit':(x<.1?x.toFixed(3):x<10?x.toFixed(2):x.toFixed(0))+' ms'},m=a<1?Math.max(t,p,q):1;
+    var w=function(x){return a<1?x/m*100:(x===Infinity?100:2)};
+    return {bars:[['Waiting in the queue',w(q),f(q),a>=.8],['Putting the bits on the link',w(t),f(t)],['Travelling along the link',w(p),f(p)]],rows:[['Total for this link',(a>=1?'-':'')+f(q+t+p)]],
+    v:a>=1?'Work arrives as fast as the link can send it. With uneven arrivals, the queue grows without end. Real routers then drop packets.':q>t&&q>p?'The queue is now the largest delay. A little less traffic helps more than you would expect.':p>=t&&p>=q?'Distance decides here. A faster link would hardly help. Moving the data closer would.':'The link itself is the slow part. A faster one would help.'}};
+  function st(){var s={};document.querySelectorAll('.card input').forEach(function(e){if(e.type==='radio'){if(e.checked)s[e.name]=e.value}else s[e.id]=e.type==='checkbox'?e.checked:+e.value});return s}
+  function render(){var s=st(),o=F(s),h='';
+    document.querySelectorAll('[data-of]').forEach(function(e){e.textContent=s[e.dataset.of]});
+    if(o.svg)h+=o.svg;
+    if(o.plot){var P=o.plot,m=P.max||Math.max.apply(null,[].concat.apply([],P.l.map(function(l){return l.p})))*1.08||1;
+      h+='<svg class="plot" viewBox="0 0 560 256" role="img" aria-label="'+P.alt+'"><path d="M30 215H545" stroke="var(--ink)" stroke-width="2"/>'+P.l.map(function(l){return '<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="'+(l.b?'var(--lost)':'var(--liquid)')+'"'+(l.d?' stroke-dasharray="3 11"':'')+' d="'+l.p.map(function(v,i){return (i?'L':'M')+(34+i/(l.p.length-1)*506).toFixed(1)+' '+(215-Math.min(v,m)/m*195).toFixed(1)}).join('')+'"/>'}).join('')+'<text x="30" y="243">'+P.x[0]+'</text><text x="545" y="243" text-anchor="end">'+P.x[1]+'</text></svg>'}
+    if(o.dots)h+='<div class="dots" role="img" aria-label="'+o.dots.alt+'" style="grid-template-columns:repeat('+o.dots.c+',minmax(0,1fr))">'+o.dots.a.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('')+'</div>';
+    if(o.bars)h+='<ul class="bars">'+o.bars.map(function(b){return '<li><div><span>'+b[0]+'</span><b>'+(b[2]===undefined?Math.round(b[1])+'%':b[2])+'</b></div><i'+(b[3]?' class="bad"':'')+' style="--w:'+Math.max(0,Math.min(100,b[1]))+'%"></i></li>'}).join('')+'</ul>';
+    if(o.rows)h+='<ul class="out">'+o.rows.map(function(r){var c=r[1][0],k=c==='+'?'good':c==='-'?'bad':'';return '<li><span>'+r[0]+'</span><b class="'+k+'">'+(k||c==='~'?r[1].slice(1):r[1])+'</b></li>'}).join('')+'</ul>';
+    $('view').innerHTML=h;$('verdict').textContent=o.v}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

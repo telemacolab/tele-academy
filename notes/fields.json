@@ -2,7 +2,7 @@
   {
     "slug": "build",
     "name": "Build software",
-    "line": "Data systems, code and the people who design them.",
+    "line": "Data, networks, code and the people who design them.",
     "start": "designing-data-intensive-applications",
     "tree": "oak"
   },

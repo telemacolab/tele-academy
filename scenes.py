@@ -783,6 +783,34 @@ def posters(n):
     return 560, 680, back, spots, ""
 
 
+def phones(n):
+    """Eight old telephones on one exchange. The one you have read is ringing, and its line is live."""
+    if n != 8:
+        raise SystemExit("the exchange has eight telephones")
+    back, spots = circle(280, 300, 280, "#1b6679"), []
+    for r in range(3):
+        back += rect(-1600, 196 + r * 206, 3760, 13, WOOD2) + rect(-1600, 209 + r * 206, 3760, 5, "#0a3441")
+        back += path(f"M-1600 {34 + r * 206}H2160", s="#0a3441", w=4)
+    for i in range(n):
+        r, c = (0, i) if i < 3 else (1, i - 3) if i < 5 else (2, i - 5)
+        count = (3, 2, 3)[r]
+        x, y = 280 + (c - (count - 1) / 2) * (180 if count == 3 else 220), 196 + r * 206
+
+        def phone(body, dark, dial, lift, line):
+            top = y - 82 - lift
+            holes = "".join(circle(x + dx, y - 38 + dy, 3, dark) for dx, dy in ((0, -18), (13, -13), (18, 0), (-13, -13), (-18, 0), (-13, 13), (13, 13)))
+            return (path(f"M{x} {y - 162}V{top - 8}", s=line, w=4) + circle(x, y - 162, 6, line)
+                    + path(f"M{x - 56} {y - 6}Q{x - 54} {y - 54} {x - 30} {y - 68}H{x + 30}Q{x + 54} {y - 54} {x + 56} {y - 6}z", body) + rect(x - 60, y - 11, 120, 11, dark, 5)
+                    + rect(x - 27, y - 80, 9, 14, dark) + rect(x + 18, y - 80, 9, 14, dark)
+                    + path(f"M{x - 60} {top + 10}q-3-28 24-28h72q27 0 24 28-1 5-9 5h-15q-7 0-8-7-1-6-7-6h-42q-6 0-7 6-1 7-8 7h-15q-8 0-9-5z", dark)
+                    + circle(x, y - 38, 26, dial) + holes)
+        f, d = [(RED, "#7a1c1a"), (MINT, "#2f6f5c"), (ORANGE, "#8f4a18"), (CREAM, "#8a5230"), (LAMP, "#9a5b1c"), (MINT, "#2f6f5c"), (RED, "#7a1c1a"), (ORANGE, "#8f4a18")][i]
+        rings = path(f"M{x - 68} {y - 96}q-9 9-7 22M{x - 80} {y - 104}q-14 14-11 34M{x + 68} {y - 96}q9 9 7 22M{x + 80} {y - 104}q14 14 11 34", s=LAMP, w=4)
+        tag = circle(x, y - 38, 15, "#fff4dc")
+        spots.append((x, y - 70, 160, 172, phone("#3c6f7d", "#234f5c", "#6f9ca8", 0, "#4f8797") + tag, phone(f, d, "#fff4dc", 12, LAMP) + rings + tag, x, y - 30))
+    return 560, 670, back, spots, ""
+
+
 def umbrellas(n):
     """A rainy evening. Under an umbrella you have read, somebody stays dry."""
     if n != 6:
@@ -840,6 +868,7 @@ SCENES = {
     "bicycles": (bicycles, "bicycle", "bicycles", "someone rides its bicycle"),
     "windmills": (windmills, "windmill", "windmills", "its windmill catches the wind"),
     "posters": (posters, "poster", "posters", "its poster lights up"),
+    "phones": (phones, "telephone", "telephones", "its telephone rings"),
     "umbrellas": (umbrellas, "umbrella", "umbrellas", "its umbrella opens"),
 }
 

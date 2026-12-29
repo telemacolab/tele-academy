@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Network Layer: Data Plane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one small model, then the reference cards. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Computer Networking, chapter 4</p>
+  <h1>The Network Layer: Data Plane</h1>
+  <p class="lede">The network layer has two halves. This one is local and fast: a packet comes in, the router looks at a table, and the packet goes out.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.tick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.out{display:grid;gap:8px;list-style:none;margin:0;padding:0}.out li{display:flex;justify-content:space-between;gap:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.out b{text-align:right;color:var(--ink)}.out .good{color:var(--liquid)}.out .bad{color:var(--lost)}
+.bars{display:grid;gap:12px;list-style:none;margin:0;padding:0}.bars div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.bars i{display:block;height:16px;margin-top:4px;border-radius:4px;background:linear-gradient(var(--liquid),var(--liquid)) 0/var(--w) 100% no-repeat var(--bg)}.bars i.bad{background-image:linear-gradient(var(--lost),var(--lost))}
+.dots{display:grid;gap:4px;max-width:420px}.dots i{aspect-ratio:1;border-radius:4px;background:var(--bg);border:1.5px solid var(--line)}.dots .g{background:var(--liquid);border-color:var(--liquid)}.dots .b{background:var(--lost);border-color:var(--lost)}.dots .m{background:var(--line)}
+.plot{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}.plot text{font:500 14px var(--body);fill:var(--muted)}
+@media(max-width:560px){.plot text{font-size:25px}}
+.sort{list-style:none;margin:0;padding:0;display:grid;gap:12px}.sort li{background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:10px}.sort div{display:flex;flex-wrap:wrap;gap:8px}
+.sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
+.sort small{font-size:.94rem;color:var(--muted)}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+</style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Which way does the router send it?</a></li>
+    <li><a href="#x0">Two planes</a></li>
+    <li><a href="#x1">Inside a router</a></li>
+    <li><a href="#x2">Where packets wait</a></li>
+    <li><a href="#x3">Who goes next</a></li>
+    <li><a href="#x4">The IPv4 packet</a></li>
+    <li><a href="#x5">Addresses</a></li>
+    <li><a href="#x6">NAT and IPv6</a></li>
+    <li><a href="#x7">Match plus action</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+    <li><a href="#more">Watch and try</a></li>
+  </ul>
+</details>
+
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Which way does the router send it?</h2>
+  <p>The router compares the address with every rule. If several match, the longest one wins.</p>
+  <span class="tag">Simplified model</span>
+  <fieldset class="pick">
+    <legend>The packet is for</legend>
+    <label><input type="radio" name="d" id="d-0" value="0" checked><span>10.1.9.20</span></label>
+    <label><input type="radio" name="d" id="d-1" value="1"><span>10.1.10.7</span></label>
+    <label><input type="radio" name="d" id="d-2" value="2"><span>10.1.40.3</span></label>
+    <label><input type="radio" name="d" id="d-3" value="3"><span>203.0.113.5</span></label>
+  </fieldset>
+  <label class="tick"><input type="checkbox" id="x"><span>Remove the rule 10.1.9.0/24</span></label>
+  <div id="view" style="display:grid;gap:12px"></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Two planes</h2>
+  <dl class="rows">
+    <div><dt>Forwarding, the data plane</dt><dd>Move a packet from the way in to the right way out. In hardware, in nanoseconds.</dd></div>
+    <div><dt>Routing, the control plane</dt><dd>Work out the whole path from end to end. Usually in software, in milliseconds to seconds. Chapter 5.</dd></div>
+    <div><dt>In a car</dt><dd>Forwarding is driving through one junction. Routing is planning the trip.</dd></div>
+    <div><dt>Best effort</dt><dd>What IP promises: nothing. No guarantee of arrival, order, timing or speed. It has turned out to be good enough.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Inside a router</h2>
+  <dl class="rows">
+    <div><dt>Input ports</dt><dd>Receive the packet and look up its way out, using a copy of the table on each port.</dd></div>
+    <div><dt>Switching fabric</dt><dd>Carries it across: through memory, over a shared bus, or through a network of crossings that can move several at once.</dd></div>
+    <div><dt>Output ports</dt><dd>Hold packets until the link is free, and send them.</dd></div>
+    <div><dt>Routing processor</dt><dd>Runs the control plane.</dd></div>
+    <div><dt>Longest prefix match</dt><dd>Tables hold ranges, not single addresses. The most exact range wins. Special memory (TCAM) finds it in one step.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Where packets wait</h2>
+  <dl class="rows">
+    <div><dt>At the input</dt><dd>When the fabric is too slow. A packet can be stuck behind another one that waits for a busy output (head-of-line blocking).</dd></div>
+    <div><dt>At the output</dt><dd>When several inputs send to one output. This is where packets are lost.</dd></div>
+    <div><dt>Which one to drop</dt><dd>The new one (drop-tail), or some earlier, as a signal to slow down (active queue management).</dd></div>
+    <div><dt>How much buffer is right</dt><dd>The old rule was one round trip times the link speed. With many flows, much less is enough. Too much means long waits without loss, known as bufferbloat.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Who goes next</h2>
+  <p>Packet scheduling.</p>
+  <dl class="rows">
+    <div><dt>First come, first served</dt><dd>Simple and fair in a plain way.</dd></div>
+    <div><dt>Priority</dt><dd>Important ones first. The others may wait for ever.</dd></div>
+    <div><dt>Round robin</dt><dd>One from each class in turn.</dd></div>
+    <div><dt>Weighted fair queueing</dt><dd>In turn, with a guaranteed share for each class.</dd></div>
+    <div><dt>Net neutrality</dt><dd>Whether a provider may use these tools to favour some traffic is a question of law and values, not only of technology.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">The IPv4 packet</h2>
+  <dl class="rows">
+    <div><dt>A header of 20 bytes</dt><dd>Version, length, time to live, protocol above, checksum, and the two addresses.</dd></div>
+    <div><dt>Time to live</dt><dd>Goes down by one at each router. At zero the packet is dropped, so nothing circles for ever.</dd></div>
+    <div><dt>Fragmentation</dt><dd>A packet too large for a link can be cut, and is put together at the destination.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Addresses</h2>
+  <dl class="rows">
+    <div><dt>One for each interface</dt><dd>Not for each machine. A router has several.</dd></div>
+    <div><dt>Subnet</dt><dd>Devices that reach each other without a router. They share the first part of the address.</dd></div>
+    <div><dt>CIDR</dt><dd>10.1.8.0/22 means that the first 22 bits name the network. The other 10 leave 1,024 addresses.</dd></div>
+    <div><dt>Aggregation</dt><dd>A provider announces one short prefix for all of its customers. This keeps the world's tables small.</dd></div>
+    <div><dt>DHCP</dt><dd>Gives a new device its address: discover, offer, request, ACK. Also the first router and the DNS server.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">NAT and IPv6</h2>
+  <dl class="rows">
+    <div><dt>NAT</dt><dd>Many devices behind one public address. The router rewrites addresses and ports, and keeps a table.</dd></div>
+    <div><dt>The objections</dt><dd>Ports were meant for programs, and a device behind NAT is hard to reach from outside.</dd></div>
+    <div><dt>IPv6</dt><dd>Addresses of 128 bits, a fixed header of 40 bytes, no checksum, and no cutting of packets by routers.</dd></div>
+    <div><dt>Moving over</dt><dd>IPv6 packets travel inside IPv4 ones where needed (tunnelling). It is slow. Changing the network layer is like changing the foundations of a house.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Match plus action</h2>
+  <p>One idea behind many boxes.</p>
+  <dl class="rows">
+    <div><dt>Match</dt><dd>On any header fields: addresses, ports, protocol, VLAN.</dd></div>
+    <div><dt>Action</dt><dd>Forward, drop, change a field, or ask the controller.</dd></div>
+    <div><dt>What you can build</dt><dd>A router, a switch, a firewall, NAT or a load balancer. OpenFlow is the standard example.</dd></div>
+    <div><dt>Middleboxes</dt><dd>Everything on the path that does more than forward: NAT, firewalls, caches, load balancers. More and more of them are software on ordinary servers.</dd></div>
+    <div><dt>The shape of the Internet</dt><dd>An hourglass. Many applications above, many links below, and one IP in the middle. Keep the middle simple, and put the cleverness at the edges.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Look for the longer prefix.</strong> When traffic goes a strange way, a more exact rule somewhere is a common reason. Cloud route tables work the same way.</span></li>
+    <li><b>2</b><span><strong>Plan address ranges before you connect to a client.</strong> Two networks that both use 10.0.0.0/16 cannot simply be joined. It is a five-minute question at the start and weeks of work later.</span></li>
+    <li><b>3</b><span><strong>Keep a rule for "everything else".</strong> Know where it leads, and who sees it when something lands there.</span></li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="more">
+  <h2 id="more">Watch and try</h2>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/4">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p>In the book: Wireshark lab: IP. You look at real packets from your own computer.</p>
+</section>
+
+<footer>
+  <p>A companion to chapter 4 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var F=function(s){var ip=[[10,1,9,20],[10,1,10,7],[10,1,40,3],[203,0,113,5]][s.d],n=function(a){return a[0]*16777216+a[1]*65536+a[2]*256+a[3]},T=[[[10,1,0,0],16,'the warehouse'],[[10,1,8,0],22,'the shop'],[[10,1,9,0],24,'the till'],[[0,0,0,0],0,'the Internet']],best=-1,o=[];
+    T.forEach(function(r,i){if(s.x&&i===2)return;var z=Math.pow(2,32-r[1]),m=Math.floor(n(ip)/z)===Math.floor(n(r[0])/z);if(m&&(best<0||r[1]>T[best][1]))best=i;o.push([i,r,m])});
+    var hits=o.filter(function(q){return q[2]}).length;
+    return {rows:o.map(function(q){return [q[1][0].join('.')+'/'+q[1][1]+', to '+q[1][2],q[0]===best?'+Wins':q[2]?'~Matches':'No']}),
+    v:hits===1?'Only the default rule matches, so it goes to '+T[best][2]+'. The default route catches everything nobody else claims.':hits+' rules match. The longest is /'+T[best][1]+', so the packet goes to '+T[best][2]+'.'+(s.x&&s.d==0?' Without its own rule, the till quietly gets its packets through the shop.':'')}};
+  function st(){var s={};document.querySelectorAll('.card input').forEach(function(e){if(e.type==='radio'){if(e.checked)s[e.name]=e.value}else s[e.id]=e.type==='checkbox'?e.checked:+e.value});return s}
+  function render(){var s=st(),o=F(s),h='';
+    document.querySelectorAll('[data-of]').forEach(function(e){e.textContent=s[e.dataset.of]});
+    if(o.svg)h+=o.svg;
+    if(o.plot){var P=o.plot,m=P.max||Math.max.apply(null,[].concat.apply([],P.l.map(function(l){return l.p})))*1.08||1;
+      h+='<svg class="plot" viewBox="0 0 560 256" role="img" aria-label="'+P.alt+'"><path d="M30 215H545" stroke="var(--ink)" stroke-width="2"/>'+P.l.map(function(l){return '<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="'+(l.b?'var(--lost)':'var(--liquid)')+'"'+(l.d?' stroke-dasharray="3 11"':'')+' d="'+l.p.map(function(v,i){return (i?'L':'M')+(34+i/(l.p.length-1)*506).toFixed(1)+' '+(215-Math.min(v,m)/m*195).toFixed(1)}).join('')+'"/>'}).join('')+'<text x="30" y="243">'+P.x[0]+'</text><text x="545" y="243" text-anchor="end">'+P.x[1]+'</text></svg>'}
+    if(o.dots)h+='<div class="dots" role="img" aria-label="'+o.dots.alt+'" style="grid-template-columns:repeat('+o.dots.c+',minmax(0,1fr))">'+o.dots.a.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('')+'</div>';
+    if(o.bars)h+='<ul class="bars">'+o.bars.map(function(b){return '<li><div><span>'+b[0]+'</span><b>'+(b[2]===undefined?Math.round(b[1])+'%':b[2])+'</b></div><i'+(b[3]?' class="bad"':'')+' style="--w:'+Math.max(0,Math.min(100,b[1]))+'%"></i></li>'}).join('')+'</ul>';
+    if(o.rows)h+='<ul class="out">'+o.rows.map(function(r){var c=r[1][0],k=c==='+'?'good':c==='-'?'bad':'';return '<li><span>'+r[0]+'</span><b class="'+k+'">'+(k||c==='~'?r[1].slice(1):r[1])+'</b></li>'}).join('')+'</ul>';
+    $('view').innerHTML=h;$('verdict').textContent=o.v}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

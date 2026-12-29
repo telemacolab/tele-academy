@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security in Computer Networks</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one small model, then the reference cards. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Computer Networking, chapter 8</p>
+  <h1>Security in Computer Networks</h1>
+  <p class="lede">The book's three characters are Alice, Bob and Trudy, who listens in and interferes. Each tool stops one thing that Trudy can do, and only that.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.tick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.out{display:grid;gap:8px;list-style:none;margin:0;padding:0}.out li{display:flex;justify-content:space-between;gap:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.out b{text-align:right;color:var(--ink)}.out .good{color:var(--liquid)}.out .bad{color:var(--lost)}
+.bars{display:grid;gap:12px;list-style:none;margin:0;padding:0}.bars div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.bars i{display:block;height:16px;margin-top:4px;border-radius:4px;background:linear-gradient(var(--liquid),var(--liquid)) 0/var(--w) 100% no-repeat var(--bg)}.bars i.bad{background-image:linear-gradient(var(--lost),var(--lost))}
+.dots{display:grid;gap:4px;max-width:420px}.dots i{aspect-ratio:1;border-radius:4px;background:var(--bg);border:1.5px solid var(--line)}.dots .g{background:var(--liquid);border-color:var(--liquid)}.dots .b{background:var(--lost);border-color:var(--lost)}.dots .m{background:var(--line)}
+.plot{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}.plot text{font:500 14px var(--body);fill:var(--muted)}
+@media(max-width:560px){.plot text{font-size:25px}}
+.sort{list-style:none;margin:0;padding:0;display:grid;gap:12px}.sort li{background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:10px}.sort div{display:flex;flex-wrap:wrap;gap:8px}
+.sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
+.sort small{font-size:.94rem;color:var(--muted)}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+</style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">What can Trudy still do?</a></li>
+    <li><a href="#x0">What secure means</a></li>
+    <li><a href="#x1">Keeping it secret</a></li>
+    <li><a href="#x2">Unchanged, and by whom</a></li>
+    <li><a href="#x3">Who is there?</a></li>
+    <li><a href="#x4">Email and TLS</a></li>
+    <li><a href="#x5">IPsec and VPNs</a></li>
+    <li><a href="#x6">Wi-Fi and mobile networks</a></li>
+    <li><a href="#x7">Guarding your own network</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+    <li><a href="#more">Watch and try</a></li>
+  </ul>
+</details>
+
+<section class="card" aria-labelledby="try">
+  <h2 id="try">What can Trudy still do?</h2>
+  <p>Alice sends her bank an order to pay. Switch on one protection at a time.</p>
+  <span class="tag">Simplified model</span>
+  <label class="tick"><input type="checkbox" id="e"><span>Encrypt the message</span></label>
+  <label class="tick"><input type="checkbox" id="m"><span>Add an integrity check (MAC)</span></label>
+  <label class="tick"><input type="checkbox" id="c"><span>Check the bank's certificate</span></label>
+  <label class="tick"><input type="checkbox" id="n"><span>Use fresh numbers (nonces)</span></label>
+  <div id="view" style="display:grid;gap:12px"></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">What secure means</h2>
+  <dl class="rows">
+    <div><dt>Confidentiality</dt><dd>Only the two of you understand it.</dd></div>
+    <div><dt>Message integrity</dt><dd>It was not changed on the way.</dd></div>
+    <div><dt>End-point authentication</dt><dd>The other side is who it claims to be.</dd></div>
+    <div><dt>Operational security</dt><dd>Keeping attackers out of your own network.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Keeping it secret</h2>
+  <dl class="rows">
+    <div><dt>Symmetric keys</dt><dd>Both sides use the same key. Fast. AES is the standard, with keys of 128, 192 or 256 bits. DES, with 56, is far too short.</dd></div>
+    <div><dt>Block chaining (CBC)</dt><dd>Mixes each block with the one before. Otherwise equal blocks look equal, and give things away.</dd></div>
+    <div><dt>The open question</dt><dd>How do you agree on a key with somebody you never met?</dd></div>
+    <div><dt>Public keys</dt><dd>One key to lock, which everybody may have, and one to open, which only you have. RSA is the classic. It rests on how hard it is to split a very large number into its two prime factors.</dd></div>
+    <div><dt>Both together</dt><dd>Public keys are slow. So use them once to agree on a session key, and use that for the data.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Unchanged, and by whom</h2>
+  <dl class="rows">
+    <div><dt>Hash function</dt><dd>A short fingerprint of a message. It must be practically impossible to find another message with the same one. MD5 and SHA-1 are broken for this. Use SHA-256 or newer.</dd></div>
+    <div><dt>MAC</dt><dd>A fingerprint that includes a shared secret. Proves that nothing changed. HMAC is the usual form.</dd></div>
+    <div><dt>Digital signature</dt><dd>Sign the fingerprint with your private key. Anybody can check it, and you cannot deny it later.</dd></div>
+    <div><dt>Certificate</dt><dd>An authority confirms that this public key belongs to this name. Without it, Trudy just gives you her own key.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Who is there?</h2>
+  <p>The book tries one idea after another, and breaks each.</p>
+  <dl class="rows">
+    <div><dt>"I am Alice"</dt><dd>Anybody can say that.</dd></div>
+    <div><dt>Her IP address</dt><dd>Can be faked.</dd></div>
+    <div><dt>A password</dt><dd>Can be overheard.</dd></div>
+    <div><dt>An encrypted password</dt><dd>Can be recorded and played back.</dd></div>
+    <div><dt>A nonce</dt><dd>Bob sends a number that he uses only once. Alice returns it, encrypted with the key they share. This proves that she is there now.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Email and TLS</h2>
+  <dl class="rows">
+    <div><dt>Secure email</dt><dd>Sign with your private key, encrypt with a session key, and lock that with the receiver's public key. PGP works like this.</dd></div>
+    <div><dt>TLS, the handshake</dt><dd>Agree on methods, check the certificate, make a shared secret.</dd></div>
+    <div><dt>Then several keys</dt><dd>Separate ones for encryption and integrity, and for each direction.</dd></div>
+    <div><dt>Then the data</dt><dd>In records, each with a check that includes a number, so that none can be removed or reordered.</dd></div>
+    <div><dt>Closing properly</dt><dd>A special record. Otherwise Trudy could cut the conversation short.</dd></div>
+    <div><dt>The name</dt><dd>The chapter still says SSL. Today it is TLS 1.3, and SSL should be switched off.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">IPsec and VPNs</h2>
+  <dl class="rows">
+    <div><dt>The idea</dt><dd>Protect every packet between two networks, whatever the application.</dd></div>
+    <div><dt>VPN</dt><dd>Offices use the public Internet like a private line.</dd></div>
+    <div><dt>ESP and AH</dt><dd>ESP gives secrecy, integrity and authentication. AH gives no secrecy, so ESP is the usual choice.</dd></div>
+    <div><dt>Security association</dt><dd>The agreement for one direction: which keys, which methods.</dd></div>
+    <div><dt>Tunnel mode</dt><dd>The whole original packet is hidden inside a new one.</dd></div>
+    <div><dt>IKE</dt><dd>Agrees on the keys automatically.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Wi-Fi and mobile networks</h2>
+  <dl class="rows">
+    <div><dt>The four steps in Wi-Fi</dt><dd>Find out what both support. Authenticate each other and make a shared key. Hand out keys. Then encrypt.</dd></div>
+    <div><dt>The four-way handshake</dt><dd>Both prove that they know the secret without sending it, with nonces.</dd></div>
+    <div><dt>WPA3</dt><dd>Makes it much harder to guess a weak password from recorded traffic.</dd></div>
+    <div><dt>4G</dt><dd>The SIM and your home network share a secret. The device also checks the network.</dd></div>
+    <div><dt>5G</dt><dd>Your home network makes the final decision, and your permanent identity is sent encrypted.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Guarding your own network</h2>
+  <dl class="rows">
+    <div><dt>Packet filter</dt><dd>Decides for each packet by addresses, ports and flags.</dd></div>
+    <div><dt>Stateful filter</dt><dd>Also remembers connections, so an answer passes only if there was a question.</dd></div>
+    <div><dt>Application gateway</dt><dd>Looks into the application, for example at which user it is.</dd></div>
+    <div><dt>Limits</dt><dd>Addresses can be faked, a gateway can become a bottleneck, and everything that is allowed can be misused.</dd></div>
+    <div><dt>Detection (IDS)</dt><dd>Raises an alarm. A prevention system (IPS) also blocks.</dd></div>
+    <div><dt>Two ways to detect</dt><dd>By known patterns, which misses new attacks. Or by unusual behaviour, which gives false alarms.</dd></div>
+    <div><dt>Demilitarised zone</dt><dd>Public servers stand in an area of their own, away from the internal network.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Say which promise you mean.</strong> "Is it secure?" has no answer. "Who can read it, who can change it, and how do we know who sent it?" has three.</span></li>
+    <li><b>2</b><span><strong>Never write your own cryptography.</strong> Use TLS and known libraries, and keep them up to date. The mistakes are in the details.</span></li>
+    <li><b>3</b><span><strong>Put it in the contract talk early.</strong> With health or payment data, clients ask about encryption, access and logs. Have the answers before the security questionnaire arrives.</span></li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="more">
+  <h2 id="more">Watch and try</h2>
+  <p>The authors list no lectures for this chapter yet. The other chapters are on <a href="https://gaia.cs.umass.edu/kurose_ross/lectures.php">their lectures page</a>.</p>
+  <p>In the book: Wireshark labs: SSL and IPsec. You look at real packets from your own computer.</p>
+</section>
+
+<footer>
+  <p>A companion to chapter 8 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var F=function(s){var n=[s.e,s.m,s.c,s.n].filter(Boolean).length,read=!s.e||!s.c,chg=!s.m||!s.c,rep=!(s.n&&s.m&&s.c);
+    var y=function(b){return b?'-Yes':'+No'};
+    return {rows:[['Read the message',y(read)],['Change the amount unnoticed',y(chg)],['Pretend to be the bank',y(!s.c)],['Send an old order again',y(rep)]],
+    v:n===4?'All four doors are closed. TLS does all of this for you. The rest is up to the two ends: stolen passwords, and faults in the program.':n===0?'Everything is open. This is how the Internet was at the start.':!s.c?(s.e||s.m||s.n?'You protect the line and do not know who is at the other end. If it is Trudy, she holds the keys too.':''):!s.m&&s.e?'She cannot read it, but she can still damage it or send it again. Encryption alone does not prove that nothing changed.':!s.e?'You know who it is, and everybody can read along.':'Nobody can read or change it. But a recorded order can be sent twice, and the bank pays twice.'}};
+  function st(){var s={};document.querySelectorAll('.card input').forEach(function(e){if(e.type==='radio'){if(e.checked)s[e.name]=e.value}else s[e.id]=e.type==='checkbox'?e.checked:+e.value});return s}
+  function render(){var s=st(),o=F(s),h='';
+    document.querySelectorAll('[data-of]').forEach(function(e){e.textContent=s[e.dataset.of]});
+    if(o.svg)h+=o.svg;
+    if(o.plot){var P=o.plot,m=P.max||Math.max.apply(null,[].concat.apply([],P.l.map(function(l){return l.p})))*1.08||1;
+      h+='<svg class="plot" viewBox="0 0 560 256" role="img" aria-label="'+P.alt+'"><path d="M30 215H545" stroke="var(--ink)" stroke-width="2"/>'+P.l.map(function(l){return '<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="'+(l.b?'var(--lost)':'var(--liquid)')+'"'+(l.d?' stroke-dasharray="3 11"':'')+' d="'+l.p.map(function(v,i){return (i?'L':'M')+(34+i/(l.p.length-1)*506).toFixed(1)+' '+(215-Math.min(v,m)/m*195).toFixed(1)}).join('')+'"/>'}).join('')+'<text x="30" y="243">'+P.x[0]+'</text><text x="545" y="243" text-anchor="end">'+P.x[1]+'</text></svg>'}
+    if(o.dots)h+='<div class="dots" role="img" aria-label="'+o.dots.alt+'" style="grid-template-columns:repeat('+o.dots.c+',minmax(0,1fr))">'+o.dots.a.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('')+'</div>';
+    if(o.bars)h+='<ul class="bars">'+o.bars.map(function(b){return '<li><div><span>'+b[0]+'</span><b>'+(b[2]===undefined?Math.round(b[1])+'%':b[2])+'</b></div><i'+(b[3]?' class="bad"':'')+' style="--w:'+Math.max(0,Math.min(100,b[1]))+'%"></i></li>'}).join('')+'</ul>';
+    if(o.rows)h+='<ul class="out">'+o.rows.map(function(r){var c=r[1][0],k=c==='+'?'good':c==='-'?'bad':'';return '<li><span>'+r[0]+'</span><b class="'+k+'">'+(k||c==='~'?r[1].slice(1):r[1])+'</b></li>'}).join('')+'</ul>';
+    $('view').innerHTML=h;$('verdict').textContent=o.v}
+  on(render);render();
+})();
+</script>
+</body>
+</html>

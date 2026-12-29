@@ -8,7 +8,7 @@ A reading log drawn as a grove of library trees with a retro coffee house in eac
 
 ## What is in it
 
-The books grow on four trees, so you can start from what you want to get better at: **Build software**, **Run teams and delivery**, **Understand customers and explain ideas**, and **Lead yourself and others**. Search looks through all 420 notes. It forgives a typo, and what you type stays in your browser.
+The books grow on four trees, so you can start from what you want to get better at: **Build software**, **Run teams and delivery**, **Understand customers and explain ideas**, and **Lead yourself and others**. Search looks through all 428 notes. It forgives a typo, and what you type stays in your browser.
 
 | Book | Notes |
 |---|---|
@@ -47,10 +47,11 @@ The books grow on four trees, so you can start from what you want to get better 
 | *The Advantage*, Patrick Lencioni | 8 of 8 ideas |
 | *Death by Meeting*, Patrick Lencioni | 7 of 7 ideas |
 | *The Motive*, Patrick Lencioni | 6 of 6 ideas |
+| *Computer Networking: A Top-Down Approach*, 8th edition, James F. Kurose and Keith W. Ross | 8 of 8 chapters |
 
 Most of these are next on the reading list, so their notes are waiting for when the reading gets there.
 
-Each book has its own home screen, drawn from its cover, where every chapter is something you light up by reading it: stairs for the 21 laws, jars for the data book, lanterns, a road, speech bubbles, plant pots, a game board, boats on a river, a jigsaw, a stage, a market street, a train, hot air balloons, hammocks, a meeting table, a control room, rockets, a tool wall, a phoenix, a carousel, a tower with an elevator, a pair of bar charts, kites, a mountain camp, lighthouses, a coffee house, postcards, two rowing boats, backpacks, birds leaving their nests, a pyramid of blocks, bicycles, windmills, a cinema foyer and umbrellas in the rain.
+Each book has its own home screen, drawn from its cover, where every chapter is something you light up by reading it: stairs for the 21 laws, jars for the data book, lanterns, a road, speech bubbles, plant pots, a game board, boats on a river, a jigsaw, a stage, a market street, a train, hot air balloons, hammocks, a meeting table, a control room, rockets, a tool wall, a phoenix, a carousel, a tower with an elevator, a pair of bar charts, kites, a mountain camp, lighthouses, a coffee house, postcards, two rowing boats, backpacks, birds leaving their nests, a pyramid of blocks, bicycles, windmills, a cinema foyer, umbrellas in the rain and a wall of old telephones.
 
 Every note has a working model you can change, not only text. A few to try:
 

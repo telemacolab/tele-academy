@@ -1,0 +1,152 @@
+{
+  "book": {
+    "title": "Computer Networking",
+    "author": "James F. Kurose and Keith W. Ross",
+    "edition": "8th edition, 2020",
+    "subtitle": "A Top-Down Approach",
+    "cover": {
+      "mark": "NET",
+      "text": "Computer Networking",
+      "colour": "petrol"
+    },
+    "details": {
+      "Published": "2020 (copyright 2021)",
+      "Publisher": "Pearson",
+      "Pages": "764",
+      "ISBN": "9780136681557",
+      "Subjects": "Computer networks, the Internet"
+    },
+    "shelf": 36,
+    "field": "build",
+    "keywords": "kurose ross computer networks top down approach 8e internet protocol osi tcp udp ip http https dns quic tls ssl vpn ipsec wifi wi-fi 802.11 bluetooth 4g 5g lte ethernet switch router routing ospf bgp sdn nat dhcp ipv4 ipv6 subnet cidr vlan arp mac firewall cdn latency bandwidth congestion encryption cryptography certificate wireshark socket load balancer",
+    "scene": "phones",
+    "link": {
+      "text": "Visit the authors' website",
+      "url": "https://gaia.cs.umass.edu/kurose_ross/index.php"
+    }
+  },
+  "note": "Chapter and section titles from the authors' table of contents for the 8th edition. ISBN and page count (US print edition) from library and bookshop records. The authors have since published a 9th edition (2025). All eight notes are drafts from general knowledge, not checked against the book.",
+  "recap": {
+    "thread": "Start with what people use, then take off one layer at a time: the application, the transport, the network, the link. Each layer hides a mess from the one above. The same few ideas come back everywhere: confirm, retry, share, wait, and separate the plan from the work.",
+    "points": [
+      {
+        "number": 1,
+        "point": "The Internet carries data in packets that share the links. Delay has four parts, and the queue is the one that explodes when a link is nearly full. The work is split into five layers.",
+        "use": "Pick one slow thing in your product. Is it distance, a thin link, or a queue?"
+      },
+      {
+        "number": 2,
+        "point": "Programs talk through sockets, and each protocol fits its job: HTTP for the Web, SMTP for email, DNS for names. Fewer round trips and closer copies make things fast.",
+        "use": "Open the network tab of your browser on your own site and count the round trips before the first text appears."
+      },
+      {
+        "number": 3,
+        "point": "Reliable delivery is built from checksums, numbers, confirmations, timers and a window. TCP then tests how much the network can take, and halves when something is lost.",
+        "use": "Look at how your services retry. Do they wait longer each time?"
+      },
+      {
+        "number": 4,
+        "point": "A router matches the address with a table, takes the longest match, and sends the packet on. Matching more fields and doing more than forwarding gives firewalls, NAT and load balancers.",
+        "use": "Draw your address ranges on one page, before the next network is connected."
+      },
+      {
+        "number": 5,
+        "point": "Paths come from routers that work together, or from one controller. OSPF finds cheap paths inside a network. BGP joins networks, and there policy counts for more than distance.",
+        "use": "Run traceroute to your own service from two places, and see where the paths differ."
+      },
+      {
+        "number": 6,
+        "point": "On one link, devices must share. They divide it, take turns, or listen and try again. Switches learn who is where, and ARP connects the two kinds of address.",
+        "use": "Tell somebody what happens between typing an address and seeing the page. Note where you get stuck."
+      },
+      {
+        "number": 7,
+        "point": "Radio is noisy, and devices may not hear each other, so Wi-Fi avoids collisions instead of detecting them. 4G and 5G keep you reachable while you move, with tunnels and a home network.",
+        "use": "Use your product for ten minutes on a bad connection. Write down what breaks."
+      },
+      {
+        "number": 8,
+        "point": "Secret, unchanged and really from you are three promises, and each needs its own tool. TLS combines them. Firewalls and detection guard the network itself.",
+        "use": "For one important data flow, write down who can read it, who can change it, and how you know who sent it."
+      }
+    ],
+    "sources": [
+      {
+        "text": "general knowledge, following the authors' table of contents",
+        "url": "https://gaia.cs.umass.edu/kurose_ross/Kurose_Ross_TOC_8E.pdf"
+      },
+      {
+        "text": "their page on what is new in the 8th edition",
+        "url": "https://gaia.cs.umass.edu/kurose_ross/eighth.php"
+      }
+    ]
+  },
+  "chapters": [
+    "Computer Networks and the Internet",
+    "Application Layer",
+    "Transport Layer",
+    "The Network Layer: Data Plane",
+    "The Network Layer: Control Plane",
+    "The Link Layer and LANs",
+    "Wireless and Mobile Networks",
+    "Security in Computer Networks"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Computer Networks and the Internet",
+      "summary": "Packets share the road. Most waiting happens in the queue.",
+      "file": "01-computer-networks-and-the-internet.html",
+      "picture": "Parcels wait in a long line on a belt in front of a narrow gate. One has got through."
+    },
+    {
+      "number": 2,
+      "title": "Application Layer",
+      "summary": "Every round trip counts. HTTP, DNS, email, video and sockets.",
+      "file": "02-application-layer.html",
+      "picture": "A guest asks at a café counter, and a waiter brings what was asked for on a tray."
+    },
+    {
+      "number": 3,
+      "title": "Transport Layer",
+      "summary": "Make a reliable channel from an unreliable one, and share it fairly.",
+      "file": "03-transport-layer.html",
+      "picture": "Two people on either side of a river, with numbered parcels on a line between them. One hook is empty."
+    },
+    {
+      "number": 4,
+      "title": "The Network Layer: Data Plane",
+      "summary": "What one router does with one packet, in billionths of a second.",
+      "file": "04-the-network-layer-data-plane.html",
+      "picture": "A clerk at a sorting desk, with one parcel in hand and three chutes to choose from."
+    },
+    {
+      "number": 5,
+      "title": "The Network Layer: Control Plane",
+      "summary": "How the paths are chosen: by every router, or by one controller.",
+      "file": "05-the-network-layer-control-plane.html",
+      "picture": "A person in front of a wall map of towns and roads. One route is marked in red."
+    },
+    {
+      "number": 6,
+      "title": "The Link Layer and LANs",
+      "summary": "One step at a time, and how to share one wire.",
+      "file": "06-the-link-layer-and-lans.html",
+      "picture": "Four people around one table. One of them talks, and the others wait."
+    },
+    {
+      "number": 7,
+      "title": "Wireless and Mobile Networks",
+      "summary": "Radio is shared, noisy, and you keep moving.",
+      "file": "07-wireless-and-mobile-networks.html",
+      "picture": "A person walks with a phone, from the reach of one radio mast into the reach of the next."
+    },
+    {
+      "number": 8,
+      "title": "Security in Computer Networks",
+      "summary": "Secret, unchanged, and really from you. Three different promises.",
+      "file": "08-security-in-computer-networks.html",
+      "picture": "A sealed letter with a padlock on a table. A curious person with a magnifying glass sees only the outside."
+    }
+  ]
+}

@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Network Layer: Control Plane</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one narrow column; one small model, then the reference cards. */
+:root{--bg:#edf1f4;--surface:#ffffff;--ink:#15202b;--muted:#566574;--line:#c9d2da;--liquid:#16857f;--lost:#c97a14;
+  --display:"Bricolage Grotesque","Avenir Next","Segoe UI",sans-serif;--body:"IBM Plex Sans","Segoe UI",system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0f151b;--surface:#18212a;--ink:#e7edf2;--muted:#9aa9b6;--line:#2d3944;--liquid:#3dbdb3;--lost:#e6a23c}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--body)}
+main{max-width:620px;margin:0 auto;padding:28px 18px 48px;display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+h2{font-size:1.3rem}
+p{margin:0}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:16px}
+.muted{color:var(--muted)}
+.num{font-variant-numeric:tabular-nums}
+:focus-visible{outline:3px solid var(--liquid);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+
+<style>
+.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--liquid)}
+h1{font-size:clamp(2.1rem,9vw,3rem);letter-spacing:-.02em}
+.lede{font-size:1.08rem;max-width:34em}
+header{display:flex;flex-direction:column;gap:10px}
+</style>
+<header>
+  <p class="eyebrow">Computer Networking, chapter 5</p>
+  <h1>The Network Layer: Control Plane</h1>
+  <p class="lede">The other half of the network layer. Who fills in the tables? Routers can work it out together, or a central controller can do it for them.</p>
+</header>
+
+<style>
+.tag{align-self:flex-start;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
+.pick{display:grid;gap:6px;border:0;margin:0;padding:0}
+.pick legend{font-weight:600;padding:0;margin-bottom:6px}
+.pick label{display:flex;gap:12px;align-items:flex-start;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;font-weight:600}
+.pick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.pick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.cap{font-size:.9rem;color:var(--muted);text-align:center}
+.btn{font:500 .95rem var(--body);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer}
+.btn:hover{border-color:var(--ink)}
+.btn.main{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:default}
+.acts{display:flex;flex-wrap:wrap;gap:8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--bg);border-radius:10px;padding:10px 12px}
+.stat b{display:block;white-space:nowrap;font:700 clamp(1.25rem,5.6vw,1.7rem)/1.2 var(--display)}
+.stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
+.verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
+.tick{display:flex;gap:12px;align-items:flex-start;font-weight:600;cursor:pointer}
+.tick input{width:20px;height:20px;margin:2px 0 0;accent-color:var(--liquid);flex:none}
+.tick small{display:block;font-weight:400;font-size:.88rem;color:var(--muted)}
+.out{display:grid;gap:8px;list-style:none;margin:0;padding:0}.out li{display:flex;justify-content:space-between;gap:14px;background:var(--bg);border-radius:8px;padding:10px 12px}
+.out b{text-align:right;color:var(--ink)}.out .good{color:var(--liquid)}.out .bad{color:var(--lost)}
+.bars{display:grid;gap:12px;list-style:none;margin:0;padding:0}.bars div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.bars i{display:block;height:16px;margin-top:4px;border-radius:4px;background:linear-gradient(var(--liquid),var(--liquid)) 0/var(--w) 100% no-repeat var(--bg)}.bars i.bad{background-image:linear-gradient(var(--lost),var(--lost))}
+.dots{display:grid;gap:4px;max-width:420px}.dots i{aspect-ratio:1;border-radius:4px;background:var(--bg);border:1.5px solid var(--line)}.dots .g{background:var(--liquid);border-color:var(--liquid)}.dots .b{background:var(--lost);border-color:var(--lost)}.dots .m{background:var(--line)}
+.plot{display:block;width:100%;height:auto;background:var(--bg);border-radius:10px}.plot text{font:500 14px var(--body);fill:var(--muted)}
+@media(max-width:560px){.plot text{font-size:25px}}
+.sort{list-style:none;margin:0;padding:0;display:grid;gap:12px}.sort li{background:var(--bg);border-radius:10px;padding:12px;display:grid;gap:10px}.sort div{display:flex;flex-wrap:wrap;gap:8px}
+.sort button{font:600 .95rem var(--body);min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--liquid);background:var(--surface);color:var(--liquid);cursor:pointer}.sort button[aria-pressed=true]{background:var(--liquid);color:var(--surface)}.sort button.no[aria-pressed=true]{background:var(--lost);border-color:var(--lost)}
+.sort small{font-size:.94rem;color:var(--muted)}
+.slide label{display:block;font-weight:600;margin-bottom:4px}
+.slide input{width:100%;height:32px;margin:0;accent-color:var(--liquid)}
+</style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Which way from A to D?</a></li>
+    <li><a href="#x0">Two ways to run it</a></li>
+    <li><a href="#x1">Link state</a></li>
+    <li><a href="#x2">Distance vector</a></li>
+    <li><a href="#x3">Comparing the two</a></li>
+    <li><a href="#x4">Inside one network: OSPF</a></li>
+    <li><a href="#x5">Between networks: BGP</a></li>
+    <li><a href="#x6">Software-defined networking</a></li>
+    <li><a href="#x7">ICMP and network management</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+    <li><a href="#more">Watch and try</a></li>
+  </ul>
+</details>
+
+<section class="card" aria-labelledby="try">
+  <h2 id="try">Which way from A to D?</h2>
+  <p>Each link has a cost. Low is good. Change one cost, or break a link.</p>
+  <span class="tag">Simplified model</span>
+  <div class="slide"><label for="x">Cost of the link B to C: <span class="num"><span data-of="x">1</span></span></label><input type="range" id="x" min="1" max="9" step="1" value="1"></div>
+  <label class="tick"><input type="checkbox" id="k"><span>The link A to B is down</span></label>
+  <div id="view" style="display:grid;gap:12px"></div>
+  <p class="verdict" id="verdict" aria-live="polite"></p>
+</section>
+
+<style>
+.rows{margin:0;display:flex;flex-direction:column;gap:14px}
+.rows>div{border-top:1px solid var(--line);padding-top:14px}
+.rows>div:first-child{border-top:0;padding-top:0}
+.rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+.rows dd{margin:0}
+.rows dd+dd{margin-top:6px;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Two ways to run it</h2>
+  <dl class="rows">
+    <div><dt>Every router for itself</dt><dd>Each runs the routing software and talks with the others. The traditional way.</dd></div>
+    <div><dt>One controller</dt><dd>Software in the middle works out all tables and sends them to the routers. This is software-defined networking (SDN).</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Link state</h2>
+  <p>Everybody knows the whole map.</p>
+  <dl class="rows">
+    <div><dt>How</dt><dd>Each router tells all others about its own links. Then each runs Dijkstra's algorithm.</dd></div>
+    <div><dt>Dijkstra</dt><dd>Take the nearest router that you have not finished yet. See whether going through it shortens other paths. Repeat.</dd></div>
+    <div><dt>Watch out</dt><dd>If the cost depends on traffic, all may jump to the same quiet link at once, and back again.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Distance vector</h2>
+  <p>Everybody knows only what the neighbours say.</p>
+  <dl class="rows">
+    <div><dt>How</dt><dd>Cost to a neighbour, plus what the neighbour says it costs from there. Take the lowest. This is the Bellman-Ford equation.</dd></div>
+    <div><dt>Good news travels fast</dt><dd>A cheaper link is known everywhere after a few rounds.</dd></div>
+    <div><dt>Bad news travels slowly</dt><dd>Two routers can each believe that the other still has a path, and count upwards for a long time (count to infinity).</dd></div>
+    <div><dt>Poisoned reverse</dt><dd>"I go through you, so for you my distance is infinite." Helps with loops of two, and not with larger ones.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Comparing the two</h2>
+  <dl class="rows">
+    <div><dt>Messages</dt><dd>Link state sends to everybody. Distance vector only to neighbours.</dd></div>
+    <div><dt>Speed</dt><dd>Link state settles fast. Distance vector varies and can have loops meanwhile.</dd></div>
+    <div><dt>One faulty router</dt><dd>In link state it spoils mostly its own table. In distance vector the mistake is passed on.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Inside one network: OSPF</h2>
+  <dl class="rows">
+    <div><dt>Autonomous system (AS)</dt><dd>A group of routers under one management. Each has a number.</dd></div>
+    <div><dt>OSPF</dt><dd>Link state inside an AS. The operator sets the costs.</dd></div>
+    <div><dt>Useful extras</dt><dd>Signed messages, several equal paths at once, and areas joined by a backbone, so that large networks stay manageable.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Between networks: BGP</h2>
+  <p>The protocol that holds the Internet together.</p>
+  <dl class="rows">
+    <div><dt>What it does</dt><dd>Says "I exist, and you can reach me here", and carries this from network to network.</dd></div>
+    <div><dt>Two kinds</dt><dd>eBGP between networks, iBGP to spread the news inside one.</dd></div>
+    <div><dt>What a route carries</dt><dd>AS-PATH, the networks it passed (also used to spot loops), and NEXT-HOP, where to leave.</dd></div>
+    <div><dt>How a route is chosen</dt><dd>In this order: local preference, which is policy. The shortest AS-PATH. The nearest exit (hot potato). Then a tie-break.</dd></div>
+    <div><dt>Policy beats distance</dt><dd>A network usually carries traffic only to or from its own customers. Nobody works for free for others.</dd></div>
+    <div><dt>IP anycast</dt><dd>The same address announced from many places. You reach a near one. The DNS root servers use it.</dd></div>
+    <div><dt>Getting on the Internet</dt><dd>Get a provider and addresses, register a name, set up DNS. The provider announces your range with BGP.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Software-defined networking</h2>
+  <dl class="rows">
+    <div><dt>Four ideas</dt><dd>Forward on any header field. Separate data and control. Put the control outside the switches. Make the network programmable.</dd></div>
+    <div><dt>The controller</dt><dd>Talks to the switches below, keeps the state of the whole network, and offers it to programs above.</dd></div>
+    <div><dt>When a link fails</dt><dd>The switch tells the controller, the routing program works out new paths, and the controller updates the tables.</dd></div>
+    <div><dt>Is one controller a risk?</dt><dd>It looks like one, but is not one. It runs on several servers, with the problems of any distributed system.</dd></div>
+    <div><dt>Who uses it</dt><dd>Large data centres first, and now 4G and 5G networks as well.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">ICMP and network management</h2>
+  <dl class="rows">
+    <div><dt>ICMP</dt><dd>Messages about the network itself, such as "destination unreachable".</dd></div>
+    <div><dt>Ping</dt><dd>Asks for an echo.</dd></div>
+    <div><dt>Traceroute</dt><dd>Sends packets with a time to live of 1, 2, 3 and so on. Each router that drops one gives itself away.</dd></div>
+    <div><dt>SNMP</dt><dd>Read counters from devices, and let devices raise an alarm. Used more for watching than for changing.</dd></div>
+    <div><dt>NETCONF and YANG</dt><dd>YANG describes what the settings should look like. NETCONF applies them safely, also to many devices as one change that works or is undone.</dd></div>
+  </dl>
+</section>
+
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="mean">
+  <h2 id="mean">What it means in practice</h2>
+  <ol class="take">
+    <li><b>1</b><span><strong>Separate the plan from the work.</strong> One part decides, another part carries out, fast. Kubernetes, API gateways and teams are built like this too.</span></li>
+    <li><b>2</b><span><strong>Ask how long it takes until everybody knows.</strong> After a change there is always a time when parts of the system disagree. Say to the client how long it is.</span></li>
+    <li><b>3</b><span><strong>Use ping, then traceroute, before you blame the application.</strong> Two minutes, and you know which half of the path to look at. Some networks block both, so silence proves little.</span></li>
+  </ol>
+</section>
+
+<section class="card" aria-labelledby="more">
+  <h2 id="more">Watch and try</h2>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/5">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p>In the book: Wireshark lab: ICMP. You look at real packets from your own computer.</p>
+</section>
+
+<footer>
+  <p>A companion to chapter 5 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+</footer>
+
+</main>
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  function val(q){return document.querySelector('input[name='+q+']:checked').value}
+  function on(f){document.querySelectorAll('input').forEach(function(x){x.addEventListener('input',f)})}
+  var F=function(s){var x=+s.x,P=[['A, B, D',s.k?Infinity:9,'AB BD'],['A, C, D',7,'AC CD'],['A, B, C, D',s.k?Infinity:4+x,'AB BC CD'],['A, C, B, D',12+x,'AC BC BD']],m=Math.min.apply(null,P.map(function(p){return p[1]})),w=P.filter(function(p){return p[1]===m}),on=w[0][2];
+    var X={A:[60,120],B:[270,48],C:[270,192],D:[490,120]},E=[['A','B',2,150,62],['A','C',5,150,192],['B','C',x,300,130],['B','D',7,398,62],['C','D',2,398,192]],h='';
+    E.forEach(function(e){var k=e[0]+e[1],off=k==='AB'&&s.k;h+='<path d="M'+X[e[0]].join(' ')+'L'+X[e[1]].join(' ')+'" stroke-linecap="round" stroke-width="'+(on.indexOf(k)>=0?9:4)+'" stroke="var('+(off?'--lost':on.indexOf(k)>=0?'--liquid':'--line')+')"'+(off?' stroke-dasharray="4 14"':'')+'/><text x="'+e[3]+'" y="'+e[4]+'" text-anchor="middle">'+(off?'down':e[2])+'</text>'});
+    for(var q in X)h+='<circle cx="'+X[q][0]+'" cy="'+X[q][1]+'" r="24" fill="var(--ink)"/><text x="'+X[q][0]+'" y="'+(X[q][1]+7)+'" text-anchor="middle" style="fill:var(--surface);font-weight:700">'+q+'</text>';
+    return {svg:'<svg class="plot" viewBox="0 0 560 240" role="img" aria-label="Four routers. The cheapest path is '+w[0][0]+', at a cost of '+m+'.">'+h+'</svg>',rows:P.map(function(p){return [p[0],p[1]===Infinity?'-Down':(p[1]===m?'+':'')+p[1]]}),
+    v:s.k?'Every router learns that the link is gone and works out its paths again. That time is called convergence.':w.length>1?'Two paths cost the same. OSPF may use both and share the traffic.':w[0][0]==='A, B, C, D'?'The path with the most steps is the cheapest. Cost decides, not the number of routers.':'The middle link is now too expensive, so A goes through C.'}};
+  function st(){var s={};document.querySelectorAll('.card input').forEach(function(e){if(e.type==='radio'){if(e.checked)s[e.name]=e.value}else s[e.id]=e.type==='checkbox'?e.checked:+e.value});return s}
+  function render(){var s=st(),o=F(s),h='';
+    document.querySelectorAll('[data-of]').forEach(function(e){e.textContent=s[e.dataset.of]});
+    if(o.svg)h+=o.svg;
+    if(o.plot){var P=o.plot,m=P.max||Math.max.apply(null,[].concat.apply([],P.l.map(function(l){return l.p})))*1.08||1;
+      h+='<svg class="plot" viewBox="0 0 560 256" role="img" aria-label="'+P.alt+'"><path d="M30 215H545" stroke="var(--ink)" stroke-width="2"/>'+P.l.map(function(l){return '<path fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke="'+(l.b?'var(--lost)':'var(--liquid)')+'"'+(l.d?' stroke-dasharray="3 11"':'')+' d="'+l.p.map(function(v,i){return (i?'L':'M')+(34+i/(l.p.length-1)*506).toFixed(1)+' '+(215-Math.min(v,m)/m*195).toFixed(1)}).join('')+'"/>'}).join('')+'<text x="30" y="243">'+P.x[0]+'</text><text x="545" y="243" text-anchor="end">'+P.x[1]+'</text></svg>'}
+    if(o.dots)h+='<div class="dots" role="img" aria-label="'+o.dots.alt+'" style="grid-template-columns:repeat('+o.dots.c+',minmax(0,1fr))">'+o.dots.a.split('').map(function(c){return '<i class="'+c+'"></i>'}).join('')+'</div>';
+    if(o.bars)h+='<ul class="bars">'+o.bars.map(function(b){return '<li><div><span>'+b[0]+'</span><b>'+(b[2]===undefined?Math.round(b[1])+'%':b[2])+'</b></div><i'+(b[3]?' class="bad"':'')+' style="--w:'+Math.max(0,Math.min(100,b[1]))+'%"></i></li>'}).join('')+'</ul>';
+    if(o.rows)h+='<ul class="out">'+o.rows.map(function(r){var c=r[1][0],k=c==='+'?'good':c==='-'?'bad':'';return '<li><span>'+r[0]+'</span><b class="'+k+'">'+(k||c==='~'?r[1].slice(1):r[1])+'</b></li>'}).join('')+'</ul>';
+    $('view').innerHTML=h;$('verdict').textContent=o.v}
+  on(render);render();
+})();
+</script>
+</body>
+</html>
