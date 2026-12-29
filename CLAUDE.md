@@ -104,8 +104,11 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   Meeting and The Motive. Four are fables, so all five have one note per idea (`unit` is "ideas") and no spoilers. The notes are drafted from
   published summaries, listed in each recap, and not checked against the books. The books overlap: The Advantage repeats the five behaviours and the
   four meetings in short, and The Motive points to the others.
-- Computer Networking: A Top-Down Approach (8th edition, Kurose and Ross) is on the shelf as 36, in the build field. Its sections follow the authors'
-  published table of contents. The text is general knowledge, not checked against the book. A 9th edition came out in 2025; keep the notes on the 8th.
+- Computer Networking: A Top-Down Approach (Kurose and Ross) is on the shelf as 36, in the build field, with a switch between the 9th edition (2025, the
+  owner's copy and the default) and the 8th. Sections follow the published contents of each. The text is general knowledge, not checked against either book.
+- `editions` in `book.json` gives a book that switch, the default first. A later edition lists only what differs (`edition`, `details`). In a note,
+  `data-in="8"` on an element shows it only in the 8th; without it, it shows in all. The choice is kept in localStorage under `tele-academy:editions`.
+  Read marks are shared by the editions. If the owner checks a note, say in its footer which edition it was.
 - The owner rereads with this, and other people may use it as a reading aid. Each
   visitor's read marks are their own. Notes should support reading the book, not replace it.
 

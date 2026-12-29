@@ -90,9 +90,10 @@ header{display:flex;flex-direction:column;gap:10px}
     <li><a href="#x2">Unchanged, and by whom</a></li>
     <li><a href="#x3">Who is there?</a></li>
     <li><a href="#x4">Email and TLS</a></li>
-    <li><a href="#x5">IPsec and VPNs</a></li>
-    <li><a href="#x6">Wi-Fi and mobile networks</a></li>
-    <li><a href="#x7">Guarding your own network</a></li>
+    <li data-in="9"><a href="#x5">TLS 1.3</a></li>
+    <li><a href="#x6">IPsec and VPNs</a></li>
+    <li><a href="#x7">Wi-Fi and mobile networks</a></li>
+    <li><a href="#x8">Guarding your own network</a></li>
     <li><a href="#mean">What it means in practice</a></li>
     <li><a href="#more">Watch and try</a></li>
   </ul>
@@ -120,6 +121,7 @@ header{display:flex;flex-direction:column;gap:10px}
 </style>
 <section class="card" aria-labelledby="x0">
   <h2 id="x0">What secure means</h2>
+  <p class="ta-ref">Section 8.1</p>
   <dl class="rows">
     <div><dt>Confidentiality</dt><dd>Only the two of you understand it.</dd></div>
     <div><dt>Message integrity</dt><dd>It was not changed on the way.</dd></div>
@@ -130,6 +132,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">Keeping it secret</h2>
+  <p class="ta-ref">Section 8.2</p>
   <dl class="rows">
     <div><dt>Symmetric keys</dt><dd>Both sides use the same key. Fast. AES is the standard, with keys of 128, 192 or 256 bits. DES, with 56, is far too short.</dd></div>
     <div><dt>Block chaining (CBC)</dt><dd>Mixes each block with the one before. Otherwise equal blocks look equal, and give things away.</dd></div>
@@ -141,6 +144,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">Unchanged, and by whom</h2>
+  <p class="ta-ref">Section 8.3</p>
   <dl class="rows">
     <div><dt>Hash function</dt><dd>A short fingerprint of a message. It must be practically impossible to find another message with the same one. MD5 and SHA-1 are broken for this. Use SHA-256 or newer.</dd></div>
     <div><dt>MAC</dt><dd>A fingerprint that includes a shared secret. Proves that nothing changed. HMAC is the usual form.</dd></div>
@@ -151,6 +155,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x3">
   <h2 id="x3">Who is there?</h2>
+  <p class="ta-ref">Section 8.4</p>
   <p>The book tries one idea after another, and breaks each.</p>
   <dl class="rows">
     <div><dt>"I am Alice"</dt><dd>Anybody can say that.</dd></div>
@@ -163,18 +168,34 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">Email and TLS</h2>
+  <p class="ta-ref">Sections 8.5 and 8.6</p>
   <dl class="rows">
     <div><dt>Secure email</dt><dd>Sign with your private key, encrypt with a session key, and lock that with the receiver's public key. PGP works like this.</dd></div>
     <div><dt>TLS, the handshake</dt><dd>Agree on methods, check the certificate, make a shared secret.</dd></div>
     <div><dt>Then several keys</dt><dd>Separate ones for encryption and integrity, and for each direction.</dd></div>
     <div><dt>Then the data</dt><dd>In records, each with a check that includes a number, so that none can be removed or reordered.</dd></div>
     <div><dt>Closing properly</dt><dd>A special record. Otherwise Trudy could cut the conversation short.</dd></div>
-    <div><dt>The name</dt><dd>The chapter still says SSL. Today it is TLS 1.3, and SSL should be switched off.</dd></div>
+    <div data-in="8"><dt>The name</dt><dd>The chapter still says SSL. Today it is TLS 1.3, and SSL should be switched off.</dd></div>
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x5">
-  <h2 id="x5">IPsec and VPNs</h2>
+<section class="card" aria-labelledby="x5" data-in="9">
+  <h2 id="x5">TLS 1.3</h2>
+  <p class="ta-ref">Section 8.6.2 <b class="ta-new">Added for the 9th</b></p>
+  <p>The version in use today, and now the one in the chapter.</p>
+  <dl class="rows">
+    <div><dt>Faster</dt><dd>One round trip before the first data. TLS 1.2 needed two.</dd></div>
+    <div><dt>Fewer choices</dt><dd>Old and weak methods are gone, so nobody can be talked into using them.</dd></div>
+    <div><dt>A fresh secret each time</dt><dd>Both sides make it together (Diffie-Hellman). Somebody who steals the server's key later still cannot read what was recorded (forward secrecy).</dd></div>
+    <div><dt>Encrypt and check in one step</dt><dd>One method does both (AEAD), which leaves less room for mistakes.</dd></div>
+    <div><dt>Coming back</dt><dd>A known client may send data at once. That data can be replayed, so use it only for requests that are safe to repeat.</dd></div>
+    <div><dt>In HTTP/3</dt><dd>The same handshake is built into QUIC.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">IPsec and VPNs</h2>
+  <p class="ta-ref">Section 8.7</p>
   <dl class="rows">
     <div><dt>The idea</dt><dd>Protect every packet between two networks, whatever the application.</dd></div>
     <div><dt>VPN</dt><dd>Offices use the public Internet like a private line.</dd></div>
@@ -185,19 +206,22 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x6">
-  <h2 id="x6">Wi-Fi and mobile networks</h2>
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Wi-Fi and mobile networks</h2>
+  <p class="ta-ref">Section 8.8</p>
   <dl class="rows">
     <div><dt>The four steps in Wi-Fi</dt><dd>Find out what both support. Authenticate each other and make a shared key. Hand out keys. Then encrypt.</dd></div>
     <div><dt>The four-way handshake</dt><dd>Both prove that they know the secret without sending it, with nonces.</dd></div>
     <div><dt>WPA3</dt><dd>Makes it much harder to guess a weak password from recorded traffic.</dd></div>
-    <div><dt>4G</dt><dd>The SIM and your home network share a secret. The device also checks the network.</dd></div>
+    <div data-in="8"><dt>4G</dt><dd>The SIM and your home network share a secret. The device also checks the network.</dd></div>
     <div><dt>5G</dt><dd>Your home network makes the final decision, and your permanent identity is sent encrypted.</dd></div>
+    <div data-in="9"><dt>How 5G signs you in <b class="ta-new">Added for the 9th</b></dt><dd>Your SIM and your home network share a secret, and each proves that it knows it. The visited network learns only whether you passed, and gets keys made for this visit.</dd></div>
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x7">
-  <h2 id="x7">Guarding your own network</h2>
+<section class="card" aria-labelledby="x8">
+  <h2 id="x8">Guarding your own network</h2>
+  <p class="ta-ref">Section 8.9</p>
   <dl class="rows">
     <div><dt>Packet filter</dt><dd>Decides for each packet by addresses, ports and flags.</dd></div>
     <div><dt>Stateful filter</dt><dd>Also remembers connections, so an answer passes only if there was a question.</dd></div>
@@ -228,12 +252,12 @@ footer{font-size:.82rem;color:var(--muted)}
 
 <section class="card" aria-labelledby="more">
   <h2 id="more">Watch and try</h2>
-  <p>The authors list no lectures for this chapter yet. The other chapters are on <a href="https://gaia.cs.umass.edu/kurose_ross/lectures.php">their lectures page</a>.</p>
-  <p>In the book: Wireshark labs: SSL and IPsec. You look at real packets from your own computer.</p>
+  <p>The authors list no lectures for this chapter yet. The other chapters are on <a href="https://gaia.cs.umass.edu/kurose_ross/lectures.php">their lectures page</a>. Their <a href="https://gaia.cs.umass.edu/kurose_ross/ppt.php">slides</a> are free too, for both editions.</p>
+  <p>In the book: <span data-in="9">Wireshark lab: TLS</span><span data-in="8">Wireshark labs: SSL and IPsec</span>. You look at real packets from your own computer.</p>
 </section>
 
 <footer>
-  <p>A companion to chapter 8 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+  <p>A companion to chapter 8 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, <span data-in="9">9th edition</span><span data-in="8">8th edition</span>. The sections follow the published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
 </footer>
 
 </main>

@@ -47,7 +47,7 @@ The books grow on four trees, so you can start from what you want to get better 
 | *The Advantage*, Patrick Lencioni | 8 of 8 ideas |
 | *Death by Meeting*, Patrick Lencioni | 7 of 7 ideas |
 | *The Motive*, Patrick Lencioni | 6 of 6 ideas |
-| *Computer Networking: A Top-Down Approach*, 8th edition, James F. Kurose and Keith W. Ross | 8 of 8 chapters |
+| *Computer Networking: A Top-Down Approach*, 9th and 8th editions, James F. Kurose and Keith W. Ross | 8 of 8 chapters |
 
 Most of these are next on the reading list, so their notes are waiting for when the reading gets there.
 
@@ -81,6 +81,7 @@ Then open `site/index.html` in a browser. No server is needed.
 - `scenes.py` draws each book's home screen. A book picks its scene by name in `book.json`.
 - Each note is one HTML file with its own model in plain JavaScript. The build adds the shared look, navigation and pictures, so notes can be written without thinking about the theme.
 - Book details and note lists live in `notes/<book>/book.json`. Adding a note means adding a file and one entry.
+- A book can have two editions, with a switch on its pages. *Computer Networking* shows the 9th or the 8th, with the section numbers of each.
 - "Mark as read" is kept in the visitor's own browser. There are no accounts and no tracking.
 - The site works from 360 pixels wide. Fonts are included, so pages make no outside requests.
 

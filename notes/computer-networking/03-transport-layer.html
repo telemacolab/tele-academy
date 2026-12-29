@@ -91,8 +91,9 @@ header{display:flex;flex-direction:column;gap:10px}
     <li><a href="#x3">TCP connections</a></li>
     <li><a href="#x4">Congestion: too much for the network</a></li>
     <li><a href="#x5">How TCP decides its speed</a></li>
-    <li><a href="#x6">Fairness</a></li>
-    <li><a href="#x7">QUIC</a></li>
+    <li data-in="9"><a href="#x6">Loss or delay: two ways to sense trouble</a></li>
+    <li><a href="#x7">Fairness</a></li>
+    <li><a href="#x8">QUIC</a></li>
     <li><a href="#mean">What it means in practice</a></li>
     <li><a href="#more">Watch and try</a></li>
   </ul>
@@ -123,6 +124,7 @@ header{display:flex;flex-direction:column;gap:10px}
 </style>
 <section class="card" aria-labelledby="x0">
   <h2 id="x0">From host to program</h2>
+  <p class="ta-ref">Sections 3.1 and 3.2</p>
   <p>IP brings data to a machine. The transport layer brings it to the right program.</p>
   <dl class="rows">
     <div><dt>Multiplexing</dt><dd>Collect data from many sockets and send it out with port numbers.</dd></div>
@@ -134,6 +136,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">UDP</h2>
+  <p class="ta-ref">Section 3.3</p>
   <p>Ports, a checksum, and little else.</p>
   <dl class="rows">
     <div><dt>Why choose it</dt><dd>You decide what is sent and when. No connection to set up, nothing to remember, and a header of 8 bytes. TCP has 20 or more.</dd></div>
@@ -144,6 +147,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">Building reliable delivery</h2>
+  <p class="ta-ref">Section 3.4</p>
   <p>The book adds one tool for each problem.</p>
   <dl class="rows">
     <div><dt>Damaged bits</dt><dd>A checksum finds them. The receiver confirms (ACK) or refuses (NAK).</dd></div>
@@ -157,6 +161,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x3">
   <h2 id="x3">TCP connections</h2>
+  <p class="ta-ref">Section 3.5</p>
   <dl class="rows">
     <div><dt>Three-way handshake</dt><dd>SYN, SYN and ACK, ACK. Both sides agree on where their numbers start.</dd></div>
     <div><dt>Numbers count bytes</dt><dd>Not packets. An ACK says which byte is expected next, and covers everything before it.</dd></div>
@@ -170,6 +175,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">Congestion: too much for the network</h2>
+  <p class="ta-ref">Section 3.6</p>
   <p>Not the same as flow control. This protects the network.</p>
   <dl class="rows">
     <div><dt>First cost</dt><dd>Long queues as you come close to the limit.</dd></div>
@@ -181,6 +187,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x5">
   <h2 id="x5">How TCP decides its speed</h2>
+  <p class="ta-ref"><span data-in="9">Sections 3.7.1 to 3.7.3</span><span data-in="8">Sections 3.7.1 and 3.7.2</span></p>
   <dl class="rows">
     <div><dt>Slow start</dt><dd>From a small window, double every round trip.</dd></div>
     <div><dt>Congestion avoidance</dt><dd>From half the last trouble point, add one segment for each round trip.</dd></div>
@@ -188,26 +195,42 @@ header{display:flex;flex-direction:column;gap:10px}
     <div><dt>AIMD</dt><dd>Add a little, cut by half. This gives the saw-tooth shape.</dd></div>
     <div><dt>CUBIC</dt><dd>Climbs quickly back to near the last limit, then carefully past it. The default in Linux.</dd></div>
     <div><dt>ECN</dt><dd>A router marks packets before it has to drop them.</dd></div>
-    <div><dt>Delay-based</dt><dd>Watch the round trip grow, and slow down before loss. BBR, from Google, follows this idea.</dd></div>
+    <div data-in="8"><dt>Delay-based</dt><dd>Watch the round trip grow, and slow down before loss. BBR, from Google, follows this idea.</dd></div>
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x6">
-  <h2 id="x6">Fairness</h2>
+<section class="card" aria-labelledby="x6" data-in="9">
+  <h2 id="x6">Loss or delay: two ways to sense trouble</h2>
+  <p class="ta-ref">Section 3.7.2 <b class="ta-new">Added for the 9th</b></p>
+  <p>The 9th edition gives both the same weight.</p>
+  <dl class="rows">
+    <div><dt>Loss-based</dt><dd>Reno and CUBIC speed up until a packet is lost. That fills the queues first, so everybody waits.</dd></div>
+    <div><dt>Delay-based</dt><dd>Send just enough to keep the slowest link busy, and no more. The queue stays short.</dd></div>
+    <div><dt>What BBR measures</dt><dd>The best delivery rate it has seen lately, and the shortest round trip. Together they say how much should be on its way.</dd></div>
+    <div><dt>How it keeps up to date</dt><dd>Now and then it sends a little faster to look for more room, and a little slower to see the true round trip.</dd></div>
+    <div><dt>The open question</dt><dd>Whether BBR and CUBIC share a link fairly depends on the buffers and the version.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Fairness</h2>
+  <p class="ta-ref"><span data-in="9">Section 3.7.4</span><span data-in="8">Section 3.7.3</span></p>
   <dl class="rows">
     <div><dt>Two TCP connections</dt><dd>On the same bottleneck they move towards equal shares.</dd></div>
     <div><dt>Not always</dt><dd>A shorter round trip gets more. UDP does not have to give way. And a program with ten connections gets ten shares.</dd></div>
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x7">
-  <h2 id="x7">QUIC</h2>
+<section class="card" aria-labelledby="x8">
+  <h2 id="x8">QUIC</h2>
+  <p class="ta-ref">Section 3.8</p>
   <p>Where the transport layer is going.</p>
   <dl class="rows">
     <div><dt>Built in the application</dt><dd>On top of UDP, so it can change without a new operating system.</dd></div>
     <div><dt>One handshake</dt><dd>For the connection and its security.</dd></div>
     <div><dt>Streams</dt><dd>Each is reliable and in order. A loss in one does not stop the others.</dd></div>
     <div><dt>Same lessons</dt><dd>Its loss and congestion control follow TCP's.</dd></div>
+    <div data-in="9"><dt>Never the same number twice <b class="ta-new">Added for the 9th</b></dt><dd>A packet that is sent again gets a new number. So it is always clear which copy was confirmed, and the round trip is measured correctly.</dd></div>
   </dl>
 </section>
 
@@ -230,12 +253,12 @@ footer{font-size:.82rem;color:var(--muted)}
 
 <section class="card" aria-labelledby="more">
   <h2 id="more">Watch and try</h2>
-  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/3">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/3">The authors' free lectures for this chapter</a>, on their own site. <span data-in="9">They were made for the 8th edition and are being updated, so some parts may be older than your book.</span><span data-in="8">They are being updated for the 9th edition, so some parts may be newer than your book.</span> Their <a href="https://gaia.cs.umass.edu/kurose_ross/ppt.php">slides</a> are free too, for both editions.</p>
   <p>In the book: Wireshark labs: TCP and UDP. You look at real packets from your own computer.</p>
 </section>
 
 <footer>
-  <p>A companion to chapter 3 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+  <p>A companion to chapter 3 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, <span data-in="9">9th edition</span><span data-in="8">8th edition</span>. The sections follow the published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
 </footer>
 
 </main>

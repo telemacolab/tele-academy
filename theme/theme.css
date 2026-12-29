@@ -37,3 +37,11 @@ p{margin:0}
 .ta-floor{height:56px;background:repeating-conic-gradient(#fbeccb 0 25%,#1f5f5e 0 50%) 0 0/56px 56px}
 .ta-foot{background:#29160f;padding:28px max(18px,calc(50vw - 590px)) 36px;color:var(--muted);font-size:.95rem}
 .ta-foot p{max-width:62ch}.ta-foot p+p{margin-top:6px}
+
+/* A switch between two editions of one book, and the marks that go with it. */
+.ta-ed{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ta-ed span{margin-right:4px}
+.ta-ed button{min-height:44px;min-width:64px;padding:6px 18px;border:2px solid #fbeccb;border-radius:999px;background:transparent;color:#fbeccb;font:600 1.05rem var(--body);cursor:pointer}
+.ta-ed button[aria-pressed=true]{background:var(--lamp);border-color:var(--lamp);color:#29160f}
+.ta-ref{color:var(--muted);margin-top:-8px}
+.ta-new{display:inline-block;margin-left:6px;padding:1px 9px;border-radius:999px;background:var(--teal);color:#fff4dc;font:600 .82rem/1.5 var(--body);vertical-align:.12em}

@@ -86,12 +86,22 @@ header{display:flex;flex-direction:column;gap:10px}
   <ul>
     <li><a href="#try">They cannot hear each other</a></li>
     <li><a href="#x0">The pieces</a></li>
-    <li><a href="#x1">Why radio is harder than wire</a></li>
-    <li><a href="#x2">Wi-Fi (802.11)</a></li>
-    <li><a href="#x3">Bluetooth</a></li>
-    <li><a href="#x4">4G and 5G</a></li>
-    <li><a href="#x5">Staying reachable while moving</a></li>
-    <li><a href="#x6">What it does to the layers above</a></li>
+    <li data-in="8"><a href="#x1">Why radio is harder than wire</a></li>
+    <li data-in="9"><a href="#x2">How a radio signal behaves</a></li>
+    <li data-in="9"><a href="#x3">From bits to waves</a></li>
+    <li data-in="9"><a href="#x4">Sharing the air</a></li>
+    <li><a href="#x5">Wi-Fi (802.11)</a></li>
+    <li data-in="9"><a href="#x6">The 5G radio network</a></li>
+    <li data-in="9"><a href="#x7">Finding and joining a network</a></li>
+    <li data-in="9"><a href="#x8">Who sends next</a></li>
+    <li data-in="9"><a href="#x9">Saving the battery</a></li>
+    <li data-in="9"><a href="#x10">The 5G core</a></li>
+    <li data-in="9"><a href="#x11">Staying connected while you move</a></li>
+    <li data-in="9"><a href="#x12">Bluetooth, satellites and small things</a></li>
+    <li data-in="8"><a href="#x13">Bluetooth</a></li>
+    <li data-in="8"><a href="#x14">4G and 5G</a></li>
+    <li data-in="8"><a href="#x15">Staying reachable while moving</a></li>
+    <li data-in="8"><a href="#x16">What it does to the layers above</a></li>
     <li><a href="#mean">What it means in practice</a></li>
     <li><a href="#more">Watch and try</a></li>
   </ul>
@@ -122,6 +132,7 @@ header{display:flex;flex-direction:column;gap:10px}
 </style>
 <section class="card" aria-labelledby="x0">
   <h2 id="x0">The pieces</h2>
+  <p class="ta-ref">Section 7.1</p>
   <dl class="rows">
     <div><dt>Wireless host</dt><dd>Phone, laptop, sensor. It may move or stay.</dd></div>
     <div><dt>Base station</dt><dd>A cell tower or a Wi-Fi access point, connected to the larger network.</dd></div>
@@ -130,8 +141,9 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x1">
+<section class="card" aria-labelledby="x1" data-in="8">
   <h2 id="x1">Why radio is harder than wire</h2>
+  <p class="ta-ref">Section 7.2</p>
   <dl class="rows">
     <div><dt>The signal fades</dt><dd>With distance and through walls.</dd></div>
     <div><dt>Others interfere</dt><dd>Neighbours, microwave ovens, other systems on the same frequency.</dd></div>
@@ -142,8 +154,47 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x2">
-  <h2 id="x2">Wi-Fi (802.11)</h2>
+<section class="card" aria-labelledby="x2" data-in="9">
+  <h2 id="x2">How a radio signal behaves</h2>
+  <p class="ta-ref">Section 7.2.1 <b class="ta-new">Added for the 9th</b></p>
+  <p>The authors say that they greatly expanded this part.</p>
+  <dl class="rows">
+    <div><dt>Path loss</dt><dd>The signal weakens with the square of the distance in the open, and faster among walls.</dd></div>
+    <div><dt>Fading</dt><dd>It also changes from moment to moment, as you or the things around you move.</dd></div>
+    <div><dt>Multipath</dt><dd>Echoes arrive a little later and blur the signal.</dd></div>
+    <div><dt>Noise and interference</dt><dd>What matters is how much stronger the signal is than both (the signal-to-noise ratio).</dd></div>
+    <div><dt>High or low frequency</dt><dd>High ones carry more data, do not reach far, and stop at walls. Low ones reach far and carry less.</dd></div>
+    <div><dt>Hidden terminal</dt><dd>Two senders do not hear each other, and still collide at the receiver. Try it at the top of this page.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3" data-in="9">
+  <h2 id="x3">From bits to waves</h2>
+  <p class="ta-ref">Section 7.2.2 <b class="ta-new">Added for the 9th</b></p>
+  <p>How a radio turns data into a signal.</p>
+  <dl class="rows">
+    <div><dt>Symbol</dt><dd>One shape of the wave. It can stand for one bit or for many.</dd></div>
+    <div><dt>Modulation</dt><dd>How many shapes there are. QPSK has 4, so 2 bits each. 256-QAM has 256, so 8 bits each.</dd></div>
+    <div><dt>The trade</dt><dd>More bits in a symbol is faster, and the shapes lie closer together, so noise mixes them up more easily.</dd></div>
+    <div><dt>Coding</dt><dd>Extra bits, so that the receiver can repair errors. More of them on a bad channel.</dd></div>
+    <div><dt>Adapting</dt><dd>The device measures the signal and changes both all the time. That is why your speed drops as you walk away.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4" data-in="9">
+  <h2 id="x4">Sharing the air</h2>
+  <p class="ta-ref">Section 7.3.1 <b class="ta-new">Added for the 9th</b></p>
+  <dl class="rows">
+    <div><dt>By time and by frequency</dt><dd>As on a wire. OFDMA does both: small pieces of time and frequency, handed out one by one.</dd></div>
+    <div><dt>By code</dt><dd>Everybody sends at once, each with a code of their own (CDMA).</dd></div>
+    <div><dt>By direction</dt><dd>Several antennas aim the signal (beamforming), or send several streams at once (MIMO).</dd></div>
+    <div><dt>Random or scheduled</dt><dd>Wi-Fi mostly lets devices compete. In 5G the base station decides.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Wi-Fi (802.11)</h2>
+  <p class="ta-ref"><span data-in="9">Section 7.3.2</span><span data-in="8">Sections 7.3.1 to 7.3.5</span></p>
   <dl class="rows">
     <div><dt>Joining</dt><dd>The access point sends beacons with its name (SSID). Your device chooses one and associates, then usually gets an address by DHCP.</dd></div>
     <div><dt>Channels</dt><dd>At 2.4 GHz only 1, 6 and 11 do not overlap.</dd></div>
@@ -153,11 +204,98 @@ header{display:flex;flex-direction:column;gap:10px}
     <div><dt>Four address fields</dt><dd>Three are in normal use. They let the access point pass frames on to the wired network.</dd></div>
     <div><dt>Moving inside one subnet</dt><dd>Your address stays the same. The switch learns your new place from your next frame.</dd></div>
     <div><dt>Extras</dt><dd>Changing the speed with the signal, and sleeping between beacons to save the battery.</dd></div>
+    <div data-in="9"><dt>Wi-Fi 6 <b class="ta-new">Added for the 9th</b></dt><dd>Splits a channel among several devices at once (OFDMA), so many small messages do not have to queue. The access point gets more say over who sends when.</dd></div>
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x3">
-  <h2 id="x3">Bluetooth</h2>
+<section class="card" aria-labelledby="x6" data-in="9">
+  <h2 id="x6">The 5G radio network</h2>
+  <p class="ta-ref">Section 7.3.3 <b class="ta-new">Added for the 9th</b></p>
+  <dl class="rows">
+    <div><dt>Base station</dt><dd>Called a gNB. It is often split into a radio unit at the antenna, and units that do the computing further away.</dd></div>
+    <div><dt>Two ranges</dt><dd>Below about 7 GHz for reach, and above 24 GHz for speed over short distances.</dd></div>
+    <div><dt>Resource blocks</dt><dd>Time and frequency are cut into a grid. The base station gives out the squares.</dd></div>
+    <div><dt>Three goals</dt><dd>Much more speed, very short delay with high reliability, and very many small devices.</dd></div>
+    <div><dt>Opening it up</dt><dd>Parts from different makers that work together, and more of it as software.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7" data-in="9">
+  <h2 id="x7">Finding and joining a network</h2>
+  <p class="ta-ref">Section 7.3.4 <b class="ta-new">Added for the 9th</b></p>
+  <p>Your phone does this each time you switch it on.</p>
+  <dl class="rows">
+    <div><dt>1. Listen</dt><dd>Wi-Fi access points send beacons. 5G base stations send signals for timing and identity.</dd></div>
+    <div><dt>2. Read the basics</dt><dd>Name, frequencies, and how to ask for access.</dd></div>
+    <div><dt>3. Ask</dt><dd>In Wi-Fi: authenticate, then associate. In 5G: a short random access message, because nobody has scheduled you yet.</dd></div>
+    <div><dt>4. Prove who you are</dt><dd>Chapter 8.</dd></div>
+    <div><dt>5. Get an address</dt><dd>By DHCP in Wi-Fi. From the core network in 5G.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x8" data-in="9">
+  <h2 id="x8">Who sends next</h2>
+  <p class="ta-ref">Section 7.3.5 <b class="ta-new">Added for the 9th</b></p>
+  <p>Scheduling, a new topic. There is a programming assignment on it.</p>
+  <dl class="rows">
+    <div><dt>Very often</dt><dd>The 5G base station decides again in every slot, a millisecond or less.</dd></div>
+    <div><dt>What it knows</dt><dd>How good each phone's signal is, how much is waiting, and what was promised.</dd></div>
+    <div><dt>Best signal first</dt><dd>The most data in total. People at the edge get almost nothing.</dd></div>
+    <div><dt>Everybody in turn</dt><dd>Fair in time, and wasteful.</dd></div>
+    <div><dt>Proportional fair</dt><dd>Serve those whose signal is good compared with what they usually get. The common middle way.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x9" data-in="9">
+  <h2 id="x9">Saving the battery</h2>
+  <p class="ta-ref">Section 7.3.6 <b class="ta-new">Added for the 9th</b></p>
+  <dl class="rows">
+    <div><dt>The radio costs most when it listens</dt><dd>So sleep, and wake up at agreed times.</dd></div>
+    <div><dt>In Wi-Fi</dt><dd>The access point keeps your data, and its beacon says whether there is any. Wi-Fi 6 can agree on a time for each device.</dd></div>
+    <div><dt>In 5G</dt><dd>Light sleep between messages, and deep sleep when nothing happens. The network calls the phone when data arrives (paging).</dd></div>
+    <div><dt>The price</dt><dd>The longer the sleep, the later the message.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x10" data-in="9">
+  <h2 id="x10">The 5G core</h2>
+  <p class="ta-ref">Section 7.4 <b class="ta-new">Added for the 9th</b></p>
+  <p>What stands behind the base stations. It is now mostly software.</p>
+  <dl class="rows">
+    <div><dt>Network functions</dt><dd>Separate services that call each other over HTTP, like microservices.</dd></div>
+    <div><dt>Access and mobility (AMF)</dt><dd>Signs phones in and knows where they are.</dd></div>
+    <div><dt>Sessions (SMF)</dt><dd>Sets up the path for your data and gives you an IP address.</dd></div>
+    <div><dt>User plane (UPF)</dt><dd>Carries the packets, in tunnels between the base station and the Internet. It can stand close to the user when delay matters.</dd></div>
+    <div><dt>Data apart from control</dt><dd>The same idea as in chapters 4 and 5. Each part can grow by itself.</dd></div>
+    <div><dt>Who you are</dt><dd>The SIM holds your permanent identity. The phone registers with it, sent encrypted, and then opens a session.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x11" data-in="9">
+  <h2 id="x11">Staying connected while you move</h2>
+  <p class="ta-ref">Section 7.5 <b class="ta-new">Added for the 9th</b></p>
+  <dl class="rows">
+    <div><dt>Home and visited network</dt><dd>Your subscription is at home. Elsewhere you are roaming, and the two networks work together.</dd></div>
+    <div><dt>Through home, or directly</dt><dd>All traffic by way of your home network is simple, and can be a long way round. Direct is shorter and more complicated.</dd></div>
+    <div><dt>In Wi-Fi</dt><dd>Within one subnet your address stays the same. The switch learns your new place from your next frame.</dd></div>
+    <div><dt>In 5G</dt><dd>The base station you are leaving decides, using what your phone measures. It passes waiting packets to the new one, and the tunnel is moved. Your address stays the same.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x12" data-in="9">
+  <h2 id="x12">Bluetooth, satellites and small things</h2>
+  <p class="ta-ref">Section 7.6 <b class="ta-new">Added for the 9th</b></p>
+  <dl class="rows">
+    <div><dt>Bluetooth</dt><dd>Short range and low power. One device leads up to seven active others, and they change the channel in every time slot.</dd></div>
+    <div><dt>High satellites</dt><dd>About 36,000 km up. They seem to stand still, and add about 280 ms from ground to ground.</dd></div>
+    <div><dt>Low satellites (LEO)</dt><dd>Some hundreds of kilometres up, so the delay is tens of milliseconds. They move fast, so you need many, and change from one to the next every few minutes.</dd></div>
+    <div><dt>Internet of Things</dt><dd>Sensors that send little, must cost little, and live for years on a battery. They trade speed for reach and sleep.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x13" data-in="8">
+  <h2 id="x13">Bluetooth</h2>
+  <p class="ta-ref">Section 7.3.6</p>
   <dl class="rows">
     <div><dt>What it is</dt><dd>Short range, low power and low cost. A cable replacement.</dd></div>
     <div><dt>Piconet</dt><dd>One device leads, with up to seven active others.</dd></div>
@@ -165,8 +303,9 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x4">
-  <h2 id="x4">4G and 5G</h2>
+<section class="card" aria-labelledby="x14" data-in="8">
+  <h2 id="x14">4G and 5G</h2>
+  <p class="ta-ref">Section 7.4</p>
   <p>The largest change in this edition.</p>
   <dl class="rows">
     <div><dt>The parts of 4G</dt><dd>Your device with its SIM. The base station (eNode-B). The home subscriber service (HSS), which knows who you are. The mobility manager (MME). Two gateways that carry your data.</dd></div>
@@ -179,8 +318,9 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x5">
-  <h2 id="x5">Staying reachable while moving</h2>
+<section class="card" aria-labelledby="x15" data-in="8">
+  <h2 id="x15">Staying reachable while moving</h2>
+  <p class="ta-ref">Sections 7.5 and 7.6</p>
   <dl class="rows">
     <div><dt>Home network</dt><dd>Where your subscription is, and where people ask for you.</dd></div>
     <div><dt>Visited network</dt><dd>Where you are now. Using it is called roaming.</dd></div>
@@ -191,8 +331,9 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x6">
-  <h2 id="x6">What it does to the layers above</h2>
+<section class="card" aria-labelledby="x16" data-in="8">
+  <h2 id="x16">What it does to the layers above</h2>
+  <p class="ta-ref">Section 7.7</p>
   <dl class="rows">
     <div><dt>In theory nothing</dt><dd>IP is still best effort, and TCP still works.</dd></div>
     <div><dt>In practice</dt><dd>TCP takes a loss for congestion and slows down, although the radio was the problem.</dd></div>
@@ -220,12 +361,12 @@ footer{font-size:.82rem;color:var(--muted)}
 
 <section class="card" aria-labelledby="more">
   <h2 id="more">Watch and try</h2>
-  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/7">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
-  <p>In the book: Wireshark lab: 802.11. You look at real packets from your own computer.</p>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/7">The authors' free lectures for this chapter</a>, on their own site. <span data-in="9">They were made for the 8th edition and are being updated, so some parts may be older than your book.</span><span data-in="8">They are being updated for the 9th edition, so some parts may be newer than your book.</span> Their <a href="https://gaia.cs.umass.edu/kurose_ross/ppt.php">slides</a> are free too, for both editions.</p>
+  <p>In the book: <span data-in="9">Wireshark labs: WiFi and 5G</span><span data-in="8">Wireshark lab: 802.11</span>. You look at real packets from your own computer.</p>
 </section>
 
 <footer>
-  <p>A companion to chapter 7 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+  <p>A companion to chapter 7 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, <span data-in="9">9th edition</span><span data-in="8">8th edition</span>. The sections follow the published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
 </footer>
 
 </main>

@@ -58,6 +58,22 @@
   draw();
 }
 
+/* Books with more than one edition: remember the choice for each book, in this browser only. */
+document.querySelectorAll('.ta-ed').forEach(box => {
+  const KEY = 'tele-academy:editions', root = document.documentElement;
+  const draw = () => box.querySelectorAll('button').forEach(k => k.setAttribute('aria-pressed', k.dataset.pick === root.dataset.edition));
+  const saved = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  box.addEventListener('click', e => {
+    const pick = e.target.closest('button')?.dataset.pick;
+    if (!pick) return;
+    root.dataset.edition = pick;
+    try { localStorage.setItem(KEY, JSON.stringify({ ...saved(), [box.dataset.editions]: pick })); } catch {}
+    draw();
+  });
+  // A page brought back by the Back button may be older than the last choice.
+  addEventListener('pageshow', () => { const was = saved()[box.dataset.editions]; if ([...box.querySelectorAll('button')].some(k => k.dataset.pick === was)) root.dataset.edition = was; draw(); });
+});
+
 /* Search on the front page. The index loads the first time it is needed, and nothing typed here leaves the browser. */
 {
   const form = document.querySelector('.find'), box = document.getElementById('q');

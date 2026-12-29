@@ -118,6 +118,7 @@ header{display:flex;flex-direction:column;gap:10px}
 </style>
 <section class="card" aria-labelledby="x0">
   <h2 id="x0">Two ways to run it</h2>
+  <p class="ta-ref">Section 5.1</p>
   <dl class="rows">
     <div><dt>Every router for itself</dt><dd>Each runs the routing software and talks with the others. The traditional way.</dd></div>
     <div><dt>One controller</dt><dd>Software in the middle works out all tables and sends them to the routers. This is software-defined networking (SDN).</dd></div>
@@ -126,6 +127,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">Link state</h2>
+  <p class="ta-ref">Section 5.2.1</p>
   <p>Everybody knows the whole map.</p>
   <dl class="rows">
     <div><dt>How</dt><dd>Each router tells all others about its own links. Then each runs Dijkstra's algorithm.</dd></div>
@@ -136,6 +138,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">Distance vector</h2>
+  <p class="ta-ref">Section 5.2.2</p>
   <p>Everybody knows only what the neighbours say.</p>
   <dl class="rows">
     <div><dt>How</dt><dd>Cost to a neighbour, plus what the neighbour says it costs from there. Take the lowest. This is the Bellman-Ford equation.</dd></div>
@@ -147,6 +150,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x3">
   <h2 id="x3">Comparing the two</h2>
+  <p class="ta-ref">Section 5.2</p>
   <dl class="rows">
     <div><dt>Messages</dt><dd>Link state sends to everybody. Distance vector only to neighbours.</dd></div>
     <div><dt>Speed</dt><dd>Link state settles fast. Distance vector varies and can have loops meanwhile.</dd></div>
@@ -156,6 +160,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">Inside one network: OSPF</h2>
+  <p class="ta-ref">Section 5.3</p>
   <dl class="rows">
     <div><dt>Autonomous system (AS)</dt><dd>A group of routers under one management. Each has a number.</dd></div>
     <div><dt>OSPF</dt><dd>Link state inside an AS. The operator sets the costs.</dd></div>
@@ -165,6 +170,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x5">
   <h2 id="x5">Between networks: BGP</h2>
+  <p class="ta-ref">Section 5.4</p>
   <p>The protocol that holds the Internet together.</p>
   <dl class="rows">
     <div><dt>What it does</dt><dd>Says "I exist, and you can reach me here", and carries this from network to network.</dd></div>
@@ -179,17 +185,22 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x6">
   <h2 id="x6">Software-defined networking</h2>
+  <p class="ta-ref">Section 5.5</p>
   <dl class="rows">
     <div><dt>Four ideas</dt><dd>Forward on any header field. Separate data and control. Put the control outside the switches. Make the network programmable.</dd></div>
     <div><dt>The controller</dt><dd>Talks to the switches below, keeps the state of the whole network, and offers it to programs above.</dd></div>
     <div><dt>When a link fails</dt><dd>The switch tells the controller, the routing program works out new paths, and the controller updates the tables.</dd></div>
     <div><dt>Is one controller a risk?</dt><dd>It looks like one, but is not one. It runs on several servers, with the problems of any distributed system.</dd></div>
     <div><dt>Who uses it</dt><dd>Large data centres first, and now 4G and 5G networks as well.</dd></div>
+    <div data-in="9"><dt>Case study: Orion <b class="ta-new">Added for the 9th</b></dt><dd>Google's own controller, used in its data centres and between them. It is built from small programs around one shared store of the network's state.</dd></div>
+    <div data-in="9"><dt>Keep a failure small <b class="ta-new">Added for the 9th</b></dt><dd>Orion splits the network into domains, each with its own controller. One bad update or crash does not take down everything.</dd></div>
+    <div data-in="9"><dt>Control becomes ordinary software <b class="ta-new">Added for the 9th</b></dt><dd>Released, tested and rolled back like other programs. The chapter calls this softwarization.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="x7">
   <h2 id="x7">ICMP and network management</h2>
+  <p class="ta-ref">Sections 5.6 and 5.7</p>
   <dl class="rows">
     <div><dt>ICMP</dt><dd>Messages about the network itself, such as "destination unreachable".</dd></div>
     <div><dt>Ping</dt><dd>Asks for an echo.</dd></div>
@@ -218,12 +229,12 @@ footer{font-size:.82rem;color:var(--muted)}
 
 <section class="card" aria-labelledby="more">
   <h2 id="more">Watch and try</h2>
-  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/5">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/5">The authors' free lectures for this chapter</a>, on their own site. <span data-in="9">They were made for the 8th edition and are being updated, so some parts may be older than your book.</span><span data-in="8">They are being updated for the 9th edition, so some parts may be newer than your book.</span> Their <a href="https://gaia.cs.umass.edu/kurose_ross/ppt.php">slides</a> are free too, for both editions.</p>
   <p>In the book: Wireshark lab: ICMP. You look at real packets from your own computer.</p>
 </section>
 
 <footer>
-  <p>A companion to chapter 5 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+  <p>A companion to chapter 5 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, <span data-in="9">9th edition</span><span data-in="8">8th edition</span>. The sections follow the published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
 </footer>
 
 </main>

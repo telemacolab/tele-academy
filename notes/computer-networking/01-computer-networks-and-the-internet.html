@@ -129,6 +129,7 @@ header{display:flex;flex-direction:column;gap:10px}
 </style>
 <section class="card" aria-labelledby="x0">
   <h2 id="x0">What the Internet is</h2>
+  <p class="ta-ref">Section 1.1</p>
   <p>Two ways to describe the same thing.</p>
   <dl class="rows">
     <div><dt>By its parts</dt><dd>Billions of devices (hosts), joined by links and packet switches (routers and link-layer switches). Internet providers run the pieces.</dd></div>
@@ -139,6 +140,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">The edge: getting connected</h2>
+  <p class="ta-ref">Section 1.2</p>
   <p>Where your devices meet the network.</p>
   <dl class="rows">
     <div><dt>At home</dt><dd>DSL over the phone line, cable, fibre to the home, or fixed wireless over 5G. Cable is shared with the neighbours. DSL is a line of your own to the provider.</dd></div>
@@ -151,6 +153,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">The core: two ways to share a network</h2>
+  <p class="ta-ref">Sections 1.3.1 and 1.3.2</p>
   <dl class="rows">
     <div><dt>Packet switching</dt><dd>Data is cut into packets. A router receives the whole packet before it sends it on (store and forward). Nothing is reserved, so a packet may wait or be lost.</dd></div>
     <div><dt>Circuit switching</dt><dd>A path is reserved for the whole call, by frequency (FDM) or by time slots (TDM). Steady, but wasted when nobody speaks.</dd></div>
@@ -160,6 +163,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x3">
   <h2 id="x3">A network of networks</h2>
+  <p class="ta-ref">Section 1.3.3</p>
   <dl class="rows">
     <div><dt>Access providers</dt><dd>Connect homes and companies.</dd></div>
     <div><dt>Regional and tier-1 providers</dt><dd>Carry traffic between them. A customer pays its provider.</dd></div>
@@ -167,11 +171,14 @@ header{display:flex;flex-direction:column;gap:10px}
     <div><dt>Internet exchange point</dt><dd>A building where many networks meet and peer.</dd></div>
     <div><dt>Multi-homing</dt><dd>Buying from two providers, so that one failure does not cut you off.</dd></div>
     <div><dt>Content networks</dt><dd>Google and others run private networks and connect close to the user, partly to pay the big providers less.</dd></div>
+    <div data-in="9"><dt>The Internet is getting flatter <b class="ta-new">Added for the 9th</b></dt><dd>Apps used to talk to many small servers, through several levels of providers. More and more they talk to a large data centre or a content network close to the user.</dd></div>
+    <div data-in="9"><dt>What follows from that <b class="ta-new">Added for the 9th</b></dt><dd>Shorter paths, and more of the traffic in the hands of a few very large companies.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">Four delays, and loss</h2>
+  <p class="ta-ref">Section 1.4</p>
   <p>At every router on the way.</p>
   <dl class="rows">
     <div><dt>Processing</dt><dd>Checking the packet and choosing where it goes. Very short.</dd></div>
@@ -186,6 +193,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x5">
   <h2 id="x5">Five layers</h2>
+  <p class="ta-ref">Section 1.5</p>
   <p>Each layer uses the one below and serves the one above. The book goes through them from the top.</p>
   <dl class="rows">
     <div><dt>Application</dt><dd>HTTP, SMTP, DNS. The unit is a message.</dd></div>
@@ -200,6 +208,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x6">
   <h2 id="x6">Networks under attack</h2>
+  <p class="ta-ref">Section 1.6</p>
   <p>The Internet was designed for people who trusted each other.</p>
   <dl class="rows">
     <div><dt>Malware</dt><dd>Gets into a device and may enrol it in a botnet. A virus needs the user to do something. A worm does not.</dd></div>
@@ -212,6 +221,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x7">
   <h2 id="x7">A short history</h2>
+  <p class="ta-ref">Section 1.7</p>
   <dl class="rows">
     <div><dt>1961 to 1972</dt><dd>Packet switching is worked out by Kleinrock, Baran and Davies. The ARPAnet starts in 1969.</dd></div>
     <div><dt>1972 to 1980</dt><dd>Many separate networks. Cerf and Kahn describe how to join them.</dd></div>
@@ -240,12 +250,12 @@ footer{font-size:.82rem;color:var(--muted)}
 
 <section class="card" aria-labelledby="more">
   <h2 id="more">Watch and try</h2>
-  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/1">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/1">The authors' free lectures for this chapter</a>, on their own site. <span data-in="9">They were made for the 8th edition and are being updated, so some parts may be older than your book.</span><span data-in="8">They are being updated for the 9th edition, so some parts may be newer than your book.</span> Their <a href="https://gaia.cs.umass.edu/kurose_ross/ppt.php">slides</a> are free too, for both editions.</p>
   <p>In the book: Wireshark lab: Getting Started. You look at real packets from your own computer.</p>
 </section>
 
 <footer>
-  <p>A companion to chapter 1 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+  <p>A companion to chapter 1 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, <span data-in="9">9th edition</span><span data-in="8">8th edition</span>. The sections follow the published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
 </footer>
 
 </main>

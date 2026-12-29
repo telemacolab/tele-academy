@@ -92,7 +92,8 @@ header{display:flex;flex-direction:column;gap:10px}
     <li><a href="#x4">Two kinds of address</a></li>
     <li><a href="#x5">Ethernet and switches</a></li>
     <li><a href="#x6">MPLS and data centres</a></li>
-    <li><a href="#x7">A day in the life of a web request</a></li>
+    <li data-in="9"><a href="#x7">VXLAN: Ethernet over IP</a></li>
+    <li><a href="#x8">A day in the life of a web request</a></li>
     <li><a href="#mean">What it means in practice</a></li>
     <li><a href="#more">Watch and try</a></li>
   </ul>
@@ -118,6 +119,7 @@ header{display:flex;flex-direction:column;gap:10px}
 </style>
 <section class="card" aria-labelledby="x0">
   <h2 id="x0">What this layer does</h2>
+  <p class="ta-ref">Section 6.1</p>
   <dl class="rows">
     <div><dt>Services</dt><dd>Put data in a frame, decide who may use the link, and find or repair errors. Some links also deliver reliably, above all wireless ones.</dd></div>
     <div><dt>Where it is</dt><dd>Mostly in the network adapter, a chip. The rest is in the operating system.</dd></div>
@@ -127,6 +129,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">Finding errors</h2>
+  <p class="ta-ref">Section 6.2</p>
   <dl class="rows">
     <div><dt>Parity</dt><dd>One extra bit. Finds an odd number of wrong bits. In two dimensions it can also repair one.</dd></div>
     <div><dt>Checksum</dt><dd>Add up the data. Simple, used by TCP, UDP and IP in software.</dd></div>
@@ -136,6 +139,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">Sharing a link: three families</h2>
+  <p class="ta-ref">Section 6.3</p>
   <dl class="rows">
     <div><dt>Divide it up</dt><dd>By time (TDM) or frequency (FDM). Fair and without collisions, and wasteful when few have something to say.</dd></div>
     <div><dt>Random access</dt><dd>Send, and repair collisions. Good when it is quiet.</dd></div>
@@ -146,6 +150,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x3">
   <h2 id="x3">From ALOHA to Ethernet</h2>
+  <p class="ta-ref">Section 6.3.2</p>
   <dl class="rows">
     <div><dt>ALOHA</dt><dd>Send at any time. At best 18% useful.</dd></div>
     <div><dt>Slotted ALOHA</dt><dd>Send only at the start of a slot. At best 37%.</dd></div>
@@ -157,6 +162,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">Two kinds of address</h2>
+  <p class="ta-ref">Section 6.4.1</p>
   <dl class="rows">
     <div><dt>MAC address</dt><dd>48 bits, belongs to the adapter, and stays the same when you move. Like an identity number. The IP address is like a postal address.</dd></div>
     <div><dt>ARP</dt><dd>Finds the MAC address for an IP address in the same subnet. It asks everybody, and one answers. The answer is kept for some minutes.</dd></div>
@@ -166,6 +172,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x5">
   <h2 id="x5">Ethernet and switches</h2>
+  <p class="ta-ref">Sections 6.4.2 to 6.4.4</p>
   <dl class="rows">
     <div><dt>The frame</dt><dd>Preamble, destination, source, type, data and CRC.</dd></div>
     <div><dt>What it promises</dt><dd>No connection and no confirmation. Bad frames are thrown away in silence.</dd></div>
@@ -177,6 +184,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x6">
   <h2 id="x6">MPLS and data centres</h2>
+  <p class="ta-ref"><span data-in="9">Sections 6.5.1 and 6.6</span><span data-in="8">Sections 6.5 and 6.6</span></p>
   <dl class="rows">
     <div><dt>MPLS</dt><dd>Forward by a short label instead of an address. Lets a provider steer traffic along chosen paths.</dd></div>
     <div><dt>Data centre</dt><dd>Racks of servers, each with a switch on top, joined by layers of switches. Load balancers share out the requests from outside.</dd></div>
@@ -185,8 +193,22 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x7">
-  <h2 id="x7">A day in the life of a web request</h2>
+<section class="card" aria-labelledby="x7" data-in="9">
+  <h2 id="x7">VXLAN: Ethernet over IP</h2>
+  <p class="ta-ref">Section 6.5.2 <b class="ta-new">Added for the 9th</b></p>
+  <dl class="rows">
+    <div><dt>The problem</dt><dd>A VLAN ends where the local network ends, and its tag has room for only about 4,000 of them. A cloud has more customers than that.</dd></div>
+    <div><dt>The idea</dt><dd>Put the whole Ethernet frame inside a UDP packet, and send it across any IP network.</dd></div>
+    <div><dt>What you get</dt><dd>Machines in different racks, or different buildings, behave as if they were on one switch.</dd></div>
+    <div><dt>How many</dt><dd>A number of 24 bits, so about 16 million separate networks.</dd></div>
+    <div><dt>Who does the wrapping</dt><dd>The end points of the tunnel, in a switch or in the server itself. The network between sees only ordinary IP.</dd></div>
+    <div><dt>The price</dt><dd>About 50 bytes more on every packet, and one more layer to look through when something breaks.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x8">
+  <h2 id="x8">A day in the life of a web request</h2>
+  <p class="ta-ref">Section 6.7</p>
   <p>The whole book in one story. A laptop joins a network and opens a page.</p>
   <dl class="rows">
     <div><dt>1. Get an address</dt><dd>DHCP, inside UDP, inside IP, inside an Ethernet frame sent to everybody.</dd></div>
@@ -216,12 +238,12 @@ footer{font-size:.82rem;color:var(--muted)}
 
 <section class="card" aria-labelledby="more">
   <h2 id="more">Watch and try</h2>
-  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/6">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/6">The authors' free lectures for this chapter</a>, on their own site. <span data-in="9">They were made for the 8th edition and are being updated, so some parts may be older than your book.</span><span data-in="8">They are being updated for the 9th edition, so some parts may be newer than your book.</span> Their <a href="https://gaia.cs.umass.edu/kurose_ross/ppt.php">slides</a> are free too, for both editions.</p>
   <p>In the book: Wireshark labs: Ethernet and home networking. You look at real packets from your own computer.</p>
 </section>
 
 <footer>
-  <p>A companion to chapter 6 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+  <p>A companion to chapter 6 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, <span data-in="9">9th edition</span><span data-in="8">8th edition</span>. The sections follow the published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
 </footer>
 
 </main>

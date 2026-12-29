@@ -204,6 +204,35 @@ def recap(b):
 """
 
 
+def editions(b, src):
+    """A switch between editions of a book: "editions" in book.json, the default first. An element with data-in="8" shows only in the 8th."""
+    if not b.get("editions"):
+        return src
+    ids, first = [e["id"] for e in b["editions"]], b["editions"][0]["id"]
+    odd = set(re.findall(r'data-in="([^"]*)"', src)) - set(ids)
+    if odd:
+        raise SystemExit(f"{b['slug']}: data-in names an unknown edition: {', '.join(sorted(odd))}")
+    hide = "".join(f'html[data-edition="{i}"] [data-in]:not([data-in="{i}"]){{display:none!important}}' for i in ids)
+    # Set before the page is drawn, so the wrong edition never flashes up.
+    pick = f"<style>{hide}</style>\n<script>try{{const e=JSON.parse(localStorage.getItem('tele-academy:editions'))?.['{b['slug']}'];if({json.dumps(ids)}.includes(e))document.documentElement.dataset.edition=e}}catch{{}}</script>\n"
+    src = sub1(r'<html lang="en">', f'<html lang="en" data-edition="{first}">', src, f"{b['slug']} html")
+    return sub1(r"</head>", pick + "</head>", src, f"{b['slug']} head")
+
+
+def switch(b):
+    if not b.get("editions"):
+        return ""
+    keys = "".join(f'<button type="button" data-pick="{e["id"]}" aria-pressed="{str(not i).lower()}">{escape(e["name"])}</button>' for i, e in enumerate(b["editions"]))
+    return f'<div class="ta-ed" role="group" aria-label="Edition" data-editions="{b["slug"]}"><span>Edition</span>{keys}</div>\n'
+
+
+def per_edition(b, show):
+    """The same piece for each edition, or once if the book has only one."""
+    if not b.get("editions"):
+        return show(b)
+    return "".join(f'<div data-in="{e["id"]}">{show({**b, **e})}</div>' for e in b["editions"])
+
+
 def book_page(b):
     unit = b.get("unit", "chapters")
     titles = b["chapters"] or [x["title"] for x in b["notes"]]
@@ -212,7 +241,7 @@ def book_page(b):
     href = lambda x: f'../notes/{b["slug"]}/{x["file"]}'
     link = f'<a class="out" href="{escape(b["link"]["url"])}">{escape(b["link"]["text"])}</a>'
     start = f'<a class="ta-btn" data-next="{b["slug"]}" href="{href(b["notes"][0])}">Start with {unit[:-1]} {b["notes"][0]["number"]}</a>' if n else ""
-    facts = "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in b["details"].items())
+    facts = per_edition(b, lambda e: '<dl class="wrap">' + "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in e["details"].items()) + "</dl>")
     one, many, change = scenes.SCENES[b["scene"]][1:]
     home = scenes.draw(b["scene"], [(i, escape(f"{i}. {t}"), href(by_number[i]) if i in by_number else None, f'{b["slug"]}#{i}') for i, t in enumerate(titles, 1)], escape(b["title"]))
     idle = f"{total} {many}, one for each {unit[:-1]}. Finish a note and {change}."
@@ -225,21 +254,21 @@ def book_page(b):
         rows += (f'<li data-note="{b["slug"]}#{i}"><a href="{href(x)}"><b>{i}</b><div><strong>{escape(t)}</strong>'
                  f'<span>{escape(x["summary"])}</span>{'<small class="checked">Checked against the book</small>' if checked(x) else ""}<em></em></div>{picture(b, x, "../")}</a></li>\n' if x
                  else f'<li class="soon"><div class="ch"><b>{i}</b><strong>{escape(t)}</strong></div></li>\n')
-    return page(b["title"], f"""<main>
+    return editions(b, page(b["title"], f"""<main>
 <section class="sky scene {b['cover']['colour']}">
   <nav class="ta-bar" aria-label="Site"><a href="../index.html">Tele Academy</a><a href="../fields/{b['field']}.html">{escape(b['field_name'])}</a><a href="../index.html#q">Search</a></nav>
   <div style="padding:0 18px"><div class="book wrap">
     <div class="say">
       <h1>{escape(b['title'])}</h1>
       {'<p>' + escape(b['subtitle']) + '</p>' if b.get('subtitle') else ''}
-      <p>{escape(b['author'])}. {escape(b['edition'])}.</p>
-      <div class="go">{start}{jump}{link}</div>
+      {per_edition(b, lambda e: f"<p>{escape(e['author'])}. {escape(e['edition'])}.</p>")}
+      {switch(b)}      <div class="go">{start}{jump}{link}</div>
       <p class="lit" data-count="{b['slug']}" data-total="{total}" data-none="{idle}" data-some="{unit} read." data-all="All {total} {unit} read.">{idle}</p>
     </div>
     {home}
   </div></div>
 </section>
-<section class="facts"><dl class="wrap">{facts}</dl></section>
+<section class="facts">{facts}</section>
 {summary}<section class="menu band ta-paper"><div class="wrap">
   <h2>In the book</h2>
   <p>{total} {unit}, {'each with a note' if n == total else f'{n} with a note so far'}.{sure}</p>
@@ -247,7 +276,7 @@ def book_page(b):
 {rows}
   </ol>
 </div></section>
-</main>""", "../", f"The home screen of one book: a drawing with {total} {many}, each opening an interactive study note and changing once it is read, above the full list of {unit}.")
+</main>""", "../", f"The home screen of one book: a drawing with {total} {many}, each opening an interactive study note and changing once it is read, above the full list of {unit}."))
 
 
 def note_page(b, i):
@@ -268,6 +297,9 @@ def note_page(b, i):
     src = sub1(r"<body>\n", f'<body>\n<nav class="ta-bar" aria-label="Site"><a href="../../index.html">Tele Academy</a><a href="../../books/{b["slug"]}.html">{back}</a><a href="../../index.html#q">Search</a></nav>\n', src, f"{where} body")
     if checked(x):
         src = sub1(r"</header>\n", f'  <p class="ta-checked">Checked against the book, {checked(x)}</p>\n</header>\n', src, f"{where} header")
+    if b.get("editions"):
+        src = sub1(r"</header>\n", "</header>\n" + switch(b), src, f"{where} header")
+    src = editions(b, src)
     art = picture(b, x, "../../", x.get("picture", ""))
     if art:
         src = sub1(r"<header>\n", art + "\n<header>\n", src, f"{where} picture")

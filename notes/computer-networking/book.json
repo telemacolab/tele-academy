@@ -2,7 +2,7 @@
   "book": {
     "title": "Computer Networking",
     "author": "James F. Kurose and Keith W. Ross",
-    "edition": "8th edition, 2020",
+    "edition": "9th edition, 2025",
     "subtitle": "A Top-Down Approach",
     "cover": {
       "mark": "NET",
@@ -10,22 +10,40 @@
       "colour": "petrol"
     },
     "details": {
-      "Published": "2020 (copyright 2021)",
+      "Published": "2025",
       "Publisher": "Pearson",
-      "Pages": "764",
-      "ISBN": "9780136681557",
+      "Pages": "720",
+      "ISBN": "9780135429334",
       "Subjects": "Computer networks, the Internet"
     },
+    "editions": [
+      {
+        "id": "9",
+        "name": "9th"
+      },
+      {
+        "id": "8",
+        "name": "8th",
+        "edition": "8th edition, 2020",
+        "details": {
+          "Published": "2020 (copyright 2021)",
+          "Publisher": "Pearson",
+          "Pages": "764",
+          "ISBN": "9780136681557",
+          "Subjects": "Computer networks, the Internet"
+        }
+      }
+    ],
     "shelf": 36,
     "field": "build",
-    "keywords": "kurose ross computer networks top down approach 8e internet protocol osi tcp udp ip http https dns quic tls ssl vpn ipsec wifi wi-fi 802.11 bluetooth 4g 5g lte ethernet switch router routing ospf bgp sdn nat dhcp ipv4 ipv6 subnet cidr vlan arp mac firewall cdn latency bandwidth congestion encryption cryptography certificate wireshark socket load balancer",
+    "keywords": "kurose ross computer networks top down approach 8e 9e 8th 9th edition vxlan bbr satellite leo iot internet protocol osi tcp udp ip http https dns quic tls ssl vpn ipsec wifi wi-fi 802.11 bluetooth 4g 5g lte ethernet switch router routing ospf bgp sdn nat dhcp ipv4 ipv6 subnet cidr vlan arp mac firewall cdn latency bandwidth congestion encryption cryptography certificate wireshark socket load balancer",
     "scene": "phones",
     "link": {
       "text": "Visit the authors' website",
       "url": "https://gaia.cs.umass.edu/kurose_ross/index.php"
     }
   },
-  "note": "Chapter and section titles from the authors' table of contents for the 8th edition. ISBN and page count (US print edition) from library and bookshop records. The authors have since published a 9th edition (2025). All eight notes are drafts from general knowledge, not checked against the book.",
+  "note": "The notes cover the 9th edition (2025) and the 8th (2020), with a switch. Titles and section numbers from Pearson's contents page (9th) and the authors' table of contents (8th). ISBNs and page counts (US print editions) from the publisher and bookshop records. All eight notes are drafts from general knowledge, not checked against either edition.",
   "recap": {
     "thread": "Start with what people use, then take off one layer at a time: the application, the transport, the network, the link. Each layer hides a mess from the one above. The same few ideas come back everywhere: confirm, retry, share, wait, and separate the plan from the work.",
     "points": [
@@ -72,12 +90,16 @@
     ],
     "sources": [
       {
-        "text": "general knowledge, following the authors' table of contents",
+        "text": "general knowledge, following the contents of the 9th edition",
+        "url": "https://www.pearson.com/en-us/subject-catalog/p/computer-networking-a-top-down-approach/P200000013385/9780135429334"
+      },
+      {
+        "text": "those of the 8th",
         "url": "https://gaia.cs.umass.edu/kurose_ross/Kurose_Ross_TOC_8E.pdf"
       },
       {
-        "text": "their page on what is new in the 8th edition",
-        "url": "https://gaia.cs.umass.edu/kurose_ross/eighth.php"
+        "text": "the authors' page on what changed",
+        "url": "https://gaia.cs.umass.edu/kurose_ross/ninth.php"
       }
     ]
   },

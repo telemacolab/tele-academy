@@ -93,6 +93,7 @@ header{display:flex;flex-direction:column;gap:10px}
     <li><a href="#x5">Addresses</a></li>
     <li><a href="#x6">NAT and IPv6</a></li>
     <li><a href="#x7">Match plus action</a></li>
+    <li data-in="9"><a href="#x8">Principles behind the Internet</a></li>
     <li><a href="#mean">What it means in practice</a></li>
     <li><a href="#more">Watch and try</a></li>
   </ul>
@@ -124,6 +125,7 @@ header{display:flex;flex-direction:column;gap:10px}
 </style>
 <section class="card" aria-labelledby="x0">
   <h2 id="x0">Two planes</h2>
+  <p class="ta-ref">Section 4.1</p>
   <dl class="rows">
     <div><dt>Forwarding, the data plane</dt><dd>Move a packet from the way in to the right way out. In hardware, in nanoseconds.</dd></div>
     <div><dt>Routing, the control plane</dt><dd>Work out the whole path from end to end. Usually in software, in milliseconds to seconds. Chapter 5.</dd></div>
@@ -134,6 +136,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">Inside a router</h2>
+  <p class="ta-ref">Sections 4.2.1 and 4.2.2</p>
   <dl class="rows">
     <div><dt>Input ports</dt><dd>Receive the packet and look up its way out, using a copy of the table on each port.</dd></div>
     <div><dt>Switching fabric</dt><dd>Carries it across: through memory, over a shared bus, or through a network of crossings that can move several at once.</dd></div>
@@ -145,6 +148,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">Where packets wait</h2>
+  <p class="ta-ref">Sections 4.2.3 and 4.2.4</p>
   <dl class="rows">
     <div><dt>At the input</dt><dd>When the fabric is too slow. A packet can be stuck behind another one that waits for a busy output (head-of-line blocking).</dd></div>
     <div><dt>At the output</dt><dd>When several inputs send to one output. This is where packets are lost.</dd></div>
@@ -155,6 +159,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x3">
   <h2 id="x3">Who goes next</h2>
+  <p class="ta-ref">Section 4.2.5</p>
   <p>Packet scheduling.</p>
   <dl class="rows">
     <div><dt>First come, first served</dt><dd>Simple and fair in a plain way.</dd></div>
@@ -167,6 +172,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">The IPv4 packet</h2>
+  <p class="ta-ref">Section 4.3.1</p>
   <dl class="rows">
     <div><dt>A header of 20 bytes</dt><dd>Version, length, time to live, protocol above, checksum, and the two addresses.</dd></div>
     <div><dt>Time to live</dt><dd>Goes down by one at each router. At zero the packet is dropped, so nothing circles for ever.</dd></div>
@@ -176,6 +182,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x5">
   <h2 id="x5">Addresses</h2>
+  <p class="ta-ref">Section 4.3.2</p>
   <dl class="rows">
     <div><dt>One for each interface</dt><dd>Not for each machine. A router has several.</dd></div>
     <div><dt>Subnet</dt><dd>Devices that reach each other without a router. They share the first part of the address.</dd></div>
@@ -187,6 +194,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x6">
   <h2 id="x6">NAT and IPv6</h2>
+  <p class="ta-ref">Sections 4.3.3 and 4.3.4</p>
   <dl class="rows">
     <div><dt>NAT</dt><dd>Many devices behind one public address. The router rewrites addresses and ports, and keeps a table.</dd></div>
     <div><dt>The objections</dt><dd>Ports were meant for programs, and a device behind NAT is hard to reach from outside.</dd></div>
@@ -197,13 +205,27 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x7">
   <h2 id="x7">Match plus action</h2>
+  <p class="ta-ref"><span data-in="9">Section 4.4</span><span data-in="8">Sections 4.4 and 4.5</span></p>
   <p>One idea behind many boxes.</p>
   <dl class="rows">
     <div><dt>Match</dt><dd>On any header fields: addresses, ports, protocol, VLAN.</dd></div>
     <div><dt>Action</dt><dd>Forward, drop, change a field, or ask the controller.</dd></div>
     <div><dt>What you can build</dt><dd>A router, a switch, a firewall, NAT or a load balancer. OpenFlow is the standard example.</dd></div>
     <div><dt>Middleboxes</dt><dd>Everything on the path that does more than forward: NAT, firewalls, caches, load balancers. More and more of them are software on ordinary servers.</dd></div>
-    <div><dt>The shape of the Internet</dt><dd>An hourglass. Many applications above, many links below, and one IP in the middle. Keep the middle simple, and put the cleverness at the edges.</dd></div>
+    <div data-in="8"><dt>The shape of the Internet</dt><dd>An hourglass. Many applications above, many links below, and one IP in the middle. Keep the middle simple, and put the cleverness at the edges.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x8" data-in="9">
+  <h2 id="x8">Principles behind the Internet</h2>
+  <p class="ta-ref">Section 4.5 <b class="ta-new">Added for the 9th</b></p>
+  <p>In the 9th edition this is a section of its own.</p>
+  <dl class="rows">
+    <div><dt>The hourglass</dt><dd>Many applications above, many kinds of links below, and one protocol in the middle that everybody shares: IP.</dd></div>
+    <div><dt>Why it works</dt><dd>A new application needs no new network. A new kind of link needs no new applications.</dd></div>
+    <div><dt>Why the middle is hard to change</dt><dd>Everything depends on it. IPv6 shows how long it takes.</dd></div>
+    <div><dt>The end-to-end argument</dt><dd>What can only be done completely at the two ends should be done there. The network may help, and the ends must check anyway. Reliable delivery is the example.</dd></div>
+    <div><dt>Where the clean idea bends</dt><dd>NAT, firewalls and caches do work in the middle. Useful, and each one makes some new thing harder.</dd></div>
   </dl>
 </section>
 
@@ -226,12 +248,12 @@ footer{font-size:.82rem;color:var(--muted)}
 
 <section class="card" aria-labelledby="more">
   <h2 id="more">Watch and try</h2>
-  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/4">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/4">The authors' free lectures for this chapter</a>, on their own site. <span data-in="9">They were made for the 8th edition and are being updated, so some parts may be older than your book.</span><span data-in="8">They are being updated for the 9th edition, so some parts may be newer than your book.</span> Their <a href="https://gaia.cs.umass.edu/kurose_ross/ppt.php">slides</a> are free too, for both editions.</p>
   <p>In the book: Wireshark lab: IP. You look at real packets from your own computer.</p>
 </section>
 
 <footer>
-  <p>A companion to chapter 4 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+  <p>A companion to chapter 4 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, <span data-in="9">9th edition</span><span data-in="8">8th edition</span>. The sections follow the published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
 </footer>
 
 </main>

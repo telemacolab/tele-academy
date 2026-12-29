@@ -90,7 +90,7 @@ header{display:flex;flex-direction:column;gap:10px}
     <li><a href="#x2">HTTP/2 and HTTP/3</a></li>
     <li><a href="#x3">Email</a></li>
     <li><a href="#x4">DNS</a></li>
-    <li><a href="#x5">Peer-to-peer file sharing</a></li>
+    <li data-in="8"><a href="#x5">Peer-to-peer file sharing</a></li>
     <li><a href="#x6">Video and content networks</a></li>
     <li><a href="#x7">Sockets: writing it yourself</a></li>
     <li><a href="#mean">What it means in practice</a></li>
@@ -125,6 +125,7 @@ header{display:flex;flex-direction:column;gap:10px}
 </style>
 <section class="card" aria-labelledby="x0">
   <h2 id="x0">What an application needs to decide</h2>
+  <p class="ta-ref">Section 2.1</p>
   <dl class="rows">
     <div><dt>Client-server</dt><dd>A server that is always on, with a fixed address. Simple to reason about, and costly to grow.</dd></div>
     <div><dt>Peer-to-peer</dt><dd>Users serve each other. It grows by itself, and is hard to secure and rely on.</dd></div>
@@ -136,6 +137,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">HTTP</h2>
+  <p class="ta-ref">Sections 2.2.1 to 2.2.5</p>
   <p>The Web's protocol. A request, then a response.</p>
   <dl class="rows">
     <div><dt>It has no memory</dt><dd>The server keeps nothing about earlier requests. That is why it is simple.</dd></div>
@@ -149,17 +151,22 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">HTTP/2 and HTTP/3</h2>
-  <p>New in this edition.</p>
+  <p class="ta-ref"><span data-in="9">Sections 2.2.6 and 2.2.7</span><span data-in="8">Section 2.2.6</span></p>
+  <p>Two answers to the same problem.</p>
   <dl class="rows">
     <div><dt>The problem</dt><dd>On one HTTP/1.1 connection, a large file holds up the small ones behind it (head-of-line blocking). Browsers opened many connections to get round it.</dd></div>
     <div><dt>HTTP/2</dt><dd>Cuts messages into frames and mixes them. It adds priorities, and lets a server send files before they are asked for. Browsers have since mostly dropped that last part.</dd></div>
     <div><dt>What was left</dt><dd>One lost TCP packet still stops every file.</dd></div>
     <div><dt>HTTP/3</dt><dd>Runs on QUIC over UDP, where each stream recovers by itself.</dd></div>
+    <div data-in="9"><dt>One handshake for two jobs <b class="ta-new">Added for the 9th</b></dt><dd>QUIC sets up the connection and the encryption together, in one round trip. TCP and TLS need one after the other.</dd></div>
+    <div data-in="9"><dt>Moving between networks <b class="ta-new">Added for the 9th</b></dt><dd>A QUIC connection has a number of its own, so it can go on when your phone changes from Wi-Fi to mobile data.</dd></div>
+    <div data-in="9"><dt>Where the rest is <b class="ta-new">Added for the 9th</b></dt><dd>How QUIC delivers reliably and handles congestion comes in chapter 3.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="x3">
   <h2 id="x3">Email</h2>
+  <p class="ta-ref">Section 2.3</p>
   <dl class="rows">
     <div><dt>Three parts</dt><dd>The mail program, the mail servers and SMTP between them.</dd></div>
     <div><dt>SMTP pushes</dt><dd>The sender's server delivers to the receiver's server over TCP, and tries again later if it is down.</dd></div>
@@ -170,6 +177,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">DNS</h2>
+  <p class="ta-ref">Section 2.4</p>
   <p>Turns names into addresses. A very large database, spread over the world.</p>
   <dl class="rows">
     <div><dt>More than names</dt><dd>It also gives short aliases to hosts and mail servers, and spreads load over several addresses.</dd></div>
@@ -181,8 +189,10 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<section class="card" aria-labelledby="x5">
+<section class="card" aria-labelledby="x5" data-in="8">
   <h2 id="x5">Peer-to-peer file sharing</h2>
+  <p class="ta-ref">Section 2.5</p>
+  <p>This section is not in the contents of the 9th edition.</p>
   <dl class="rows">
     <div><dt>The sums</dt><dd>With one server, the time to give everyone a file grows with the number of people. With peers, each new person also brings upload capacity.</dd></div>
     <div><dt>BitTorrent</dt><dd>A file is cut into chunks. A tracker helps you find others.</dd></div>
@@ -193,21 +203,27 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="x6">
   <h2 id="x6">Video and content networks</h2>
+  <p class="ta-ref"><span data-in="9">Section 2.5</span><span data-in="8">Section 2.6</span></p>
   <dl class="rows">
     <div><dt>The size of it</dt><dd>Video is most of the traffic on the Internet.</dd></div>
     <div><dt>DASH</dt><dd>The video is stored in several qualities, cut into pieces, with a list of them (the manifest). The player chooses the next piece by the speed it sees.</dd></div>
     <div><dt>Content distribution network (CDN)</dt><dd>Copies in many places. Enter deep: many small sites inside access networks. Bring home: fewer large ones at exchange points.</dd></div>
     <div><dt>How you reach the right copy</dt><dd>Often through DNS, which answers with the address of a suitable server.</dd></div>
-    <div><dt>Three cases</dt><dd>Netflix sends from its own boxes, placed with providers. YouTube uses Google's network. Kankan mixed servers with peers.</dd></div>
+    <div data-in="8"><dt>Three cases</dt><dd>Netflix sends from its own boxes, placed with providers. YouTube uses Google's network. Kankan mixed servers with peers.</dd></div>
+    <div data-in="9"><dt>Two cases <b class="ta-new">Added for the 9th</b></dt><dd>Netflix sends from its own boxes, placed with providers and at exchange points. YouTube uses Google's own network.</dd></div>
+    <div data-in="9"><dt>Over the top <b class="ta-new">Added for the 9th</b></dt><dd>Streaming services reach you over the ordinary Internet, without a deal with your provider for each viewer. So they must cope with whatever speed there is.</dd></div>
+    <div data-in="9"><dt>More than video <b class="ta-new">Added for the 9th</b></dt><dd>Content networks now also carry web pages, downloads and parts of applications. The servers near the user have become part of the design.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="x7">
   <h2 id="x7">Sockets: writing it yourself</h2>
+  <p class="ta-ref"><span data-in="9">Section 2.6</span><span data-in="8">Section 2.7</span></p>
   <dl class="rows">
     <div><dt>With UDP</dt><dd>No connection. You put an address on every packet.</dd></div>
     <div><dt>With TCP</dt><dd>The server has a welcoming socket, and gets a new socket for each client. After that you read and write a stream.</dd></div>
     <div><dt>The trap</dt><dd>TCP gives a stream of bytes, not messages. Your protocol has to say where one ends.</dd></div>
+    <div data-in="9"><dt>With QUIC <b class="ta-new">Added for the 9th</b></dt><dd>You use a library, because QUIC lives in the application and not in the operating system. You open a connection, and then as many streams as you need.</dd></div>
   </dl>
 </section>
 
@@ -230,12 +246,12 @@ footer{font-size:.82rem;color:var(--muted)}
 
 <section class="card" aria-labelledby="more">
   <h2 id="more">Watch and try</h2>
-  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/2">The authors' free lectures for this chapter</a>, on their own site. They are being updated for the 9th edition, so some parts may differ from yours.</p>
+  <p><a href="https://gaia.cs.umass.edu/kurose_ross/videos/2">The authors' free lectures for this chapter</a>, on their own site. <span data-in="9">They were made for the 8th edition and are being updated, so some parts may be older than your book.</span><span data-in="8">They are being updated for the 9th edition, so some parts may be newer than your book.</span> Their <a href="https://gaia.cs.umass.edu/kurose_ross/ppt.php">slides</a> are free too, for both editions.</p>
   <p>In the book: Wireshark labs: HTTP and DNS. You look at real packets from your own computer.</p>
 </section>
 
 <footer>
-  <p>A companion to chapter 2 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, 8th edition. The sections follow the authors' published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
+  <p>A companion to chapter 2 of James F. Kurose and Keith W. Ross, <em>Computer Networking: A Top-Down Approach</em>, <span data-in="9">9th edition</span><span data-in="8">8th edition</span>. The sections follow the published table of contents. The text is in our words, from general knowledge, and not yet checked against the book. The model is simplified to show one idea.</p>
 </footer>
 
 </main>
