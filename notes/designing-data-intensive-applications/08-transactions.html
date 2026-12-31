@@ -163,6 +163,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="x2">The weaker levels</h2>
   <p class="ta-ref">In the book: Weak Isolation Levels. Read Committed. Snapshot Isolation and Repeatable Read.</p>
   <p>Faster than full protection. Know what they let through.</p>
+  <div class="play" id="p-snap"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Read committed</dt><dd>You see only finished work, and do not overwrite unfinished work. No dirty reads, no dirty writes.</dd></div>
     <div><dt>What it lets through</dt><dd>You look at two accounts while money moves between them, and 100 is missing. This is read skew.</dd></div>
@@ -211,6 +212,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="x6">Transactions across machines</h2>
   <p class="ta-ref">In the book: Distributed Transactions. Two-Phase Commit.</p>
   <p>All do it, or none.</p>
+  <div class="play" id="p-2pc"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>First phase</dt><dd>A coordinator asks everybody: can you? Whoever says yes has promised, and may not change their mind.</dd></div>
     <div><dt>Second phase</dt><dd>All said yes: commit. Otherwise: cancel. The coordinator writes the decision down first.</dd></div>

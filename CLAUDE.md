@@ -75,6 +75,9 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   are chapter numbers. DDIA (second edition) has a draft
   for all 14 chapters and a recap, from general knowledge and not checked against the book. Each section
   names the headings it covers on O'Reilly's contents page, and every heading there except the chapter summaries is named.
+- Small working models inside sections: put `<div class="play" id="p-name">` in a note and describe it in the book's own `play.js` with
+  `Play('p-name', {...})`. `theme/play.js` draws the picture, controls and caption, and lists the options at its top. DDIA has 29, two or
+  three for each chapter. Each has one idea, one familiar scene, something to try, and a caption that explains what just happened.
 - `shelf` in `book.json` sets the order on the shelf. `unit` replaces the word "chapters" (48 Laws uses "laws"). `subtitle` is optional
   and is only for the book's real subtitle.
 - Twenty books were added before the owner read them: Developing the Leader Within You 2.0, The Manager's

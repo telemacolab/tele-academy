@@ -319,7 +319,9 @@ def note_page(b, i):
 <div class="ta-floor"></div>
 """
     src = sub1(r"</main>\n", "</main>\n" + end, src, f"{where} main")
-    return sub1(r"</body>", '<script src="../../assets/site.js"></script>\n</body>', src, f"{where} end")
+    # Small models inside the sections: theme/play.js draws them, and the book's own play.js says what they do.
+    play = f'<script src="../../assets/play.js"></script>\n<script src="../../assets/play-{b["slug"]}.js"></script>\n' if 'class="play"' in src else ""
+    return sub1(r"</body>", play + '<script src="../../assets/site.js"></script>\n</body>', src, f"{where} end")
 
 
 def main():
@@ -357,6 +359,9 @@ def main():
         art = ROOT / "notes" / b["slug"] / "art"
         if art.exists():
             shutil.copytree(art, OUT / "art" / b["slug"])
+        play = ROOT / "notes" / b["slug"] / "play.js"
+        if play.exists():
+            shutil.copy(play, OUT / "assets" / f"play-{b['slug']}.js")
     (OUT / "assets" / "search-index.js").write_text(search_index(fields), encoding="utf-8")
     # Each asset link carries a mark of its content, so a browser never pairs a new page with an old stylesheet it saved.
     digest = lambda f: hashlib.sha256(f.read_bytes()).hexdigest()[:8]

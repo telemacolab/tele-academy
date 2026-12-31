@@ -164,6 +164,7 @@ footer{font-size:.82rem;color:var(--muted)}
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">One key that everybody wants</h2>
   <p class="ta-ref">In the book: Skewed Workloads and Relieving Hot Spots.</p>
+  <div class="play" id="p-hot"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>The celebrity problem</dt><dd>No hash helps when everybody asks for the same key.</dd></div>
     <div><dt>Cut it up</dt><dd>Add a random number from 0 to 99 to that one key. Writes spread out, and reads must collect 100 pieces.</dd></div>
@@ -198,6 +199,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="idx">Searching by something else</h2>
   <p class="ta-ref">In the book: Sharding and Secondary Indexes. Local Secondary Indexes. Global Secondary Indexes.</p>
   <p>Orders are split by order number. Now someone wants every order for red mugs. That needs a second index, and it has to be split too.</p>
+  <div class="play" id="p-index"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Local index</dt><dd>Each machine indexes only its own orders. Saving an order touches one machine.</dd><dd>The price: a search has to ask every machine and wait for the slowest.</dd></div>
     <div><dt>Global index</dt><dd>One index covers all orders and is itself split, so "red mugs" lives in one place.</dd><dd>The price: saving one order may have to update several machines, and the index can lag behind.</dd></div>

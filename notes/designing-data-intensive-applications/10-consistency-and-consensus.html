@@ -133,6 +133,7 @@ footer{font-size:.82rem;color:var(--muted)}
 <section class="card" aria-labelledby="s0">
   <h2 id="s0">What people mean by consistent</h2>
   <p class="ta-ref">In the book: Linearizability. What Makes a System Linearizable?</p>
+  <div class="play" id="p-linear"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>As if there were one copy</dt><dd>Once anyone has seen the new value, everyone who looks afterwards sees it too. The formal name is linearizability.</dd><dd>The price: machines must talk before answering, so replies are slower and some stop when the network is cut.</dd></div>
     <div><dt>Causes before effects</dt><dd>Nobody sees an answer before its question. Unrelated events may appear in any order. This is weaker, and it can keep working through a cut.</dd></div>
@@ -156,6 +157,7 @@ footer{font-size:.82rem;color:var(--muted)}
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">Giving out numbers in order</h2>
   <p class="ta-ref">In the book: ID Generators and Logical Clocks. Logical Clocks. Linearizable ID Generators.</p>
+  <div class="play" id="p-lamport"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>One counter</dt><dd>In order, and a single machine that everybody waits for.</dd></div>
     <div><dt>Numbers without asking</dt><dd>Blocks for each machine, random UUIDs, or time plus machine number. Unique and quick. The order is only roughly right, or not at all.</dd></div>

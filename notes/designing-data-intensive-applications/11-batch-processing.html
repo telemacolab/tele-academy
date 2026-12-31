@@ -135,6 +135,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="x0">Start with one machine</h2>
   <p class="ta-ref">In the book: Batch Processing with Unix Tools. Simple Log Analysis. Chain of Commands Versus Custom Program. Sorting Versus In-Memory Aggregation.</p>
   <p>Which pages are visited most? Six small commands in a row answer it.</p>
+  <div class="play" id="p-pipe"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>The chain</dt><dd>Read the log, take out the address, sort, count neighbours, sort by count, show the first five.</dd></div>
     <div><dt>Why it is still a model</dt><dd>Each tool does one thing, all speak the same language, the input stays untouched, and you can look in between.</dd></div>
@@ -181,6 +182,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="s1">Bringing related data together</h2>
   <p class="ta-ref">In the book: Shuffling Data. Joins and Grouping.</p>
   <p>Orders are in one pile and customers in another. To combine them across many machines, matching records have to meet.</p>
+  <div class="play" id="p-shuffle"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Shuffle</dt><dd>Send every record to a machine chosen by its key, so everything about one customer lands in one place.</dd><dd>The price: nearly all the data crosses the network. This is often the slowest part.</dd></div>
     <div><dt>Copy the small pile</dt><dd>If the customer list is small, give every machine its own copy and leave the orders where they are.</dd></div>

@@ -153,6 +153,7 @@ footer{font-size:.82rem;color:var(--muted)}
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">One copy, or many?</h2>
   <p class="ta-ref">In the book: The Object-Relational Mismatch. Normalization, Denormalization, and Joins. Many-to-One and Many-to-Many Relationships.</p>
+  <div class="play" id="p-city"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Normalized</dt><dd>Each fact is stored once, and others point to it by an ID. One change, one place. You pay with joins when reading.</dd></div>
     <div><dt>Denormalized</dt><dd>Copies where they are needed. Quick to read. Every copy must be updated, and one will be forgotten.</dd></div>
@@ -211,6 +212,7 @@ footer{font-size:.82rem;color:var(--muted)}
 <section class="card" aria-labelledby="x6">
   <h2 id="x6">Events in more detail</h2>
   <p class="ta-ref">In the book: Event Sourcing and CQRS.</p>
+  <div class="play" id="p-events"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Event sourcing</dt><dd>The list of events is the truth. Name them in the past tense, as facts: "seat booked".</dd></div>
     <div><dt>CQRS</dt><dd>Write in one form, and read from others that are built for each question.</dd></div>

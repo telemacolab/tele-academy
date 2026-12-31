@@ -165,6 +165,7 @@ footer{font-size:.82rem;color:var(--muted)}
 <section class="card" aria-labelledby="x3">
   <h2 id="x3">Two kinds of clock</h2>
   <p class="ta-ref">In the book: Monotonic Versus Time-of-Day Clocks. Clock Synchronization and Accuracy. Relying on Synchronized Clocks.</p>
+  <div class="play" id="p-clock"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Time of day</dt><dd>What the calendar says. It is corrected from outside (NTP), and can jump back.</dd></div>
     <div><dt>Monotonic</dt><dd>Only goes forward. Its value means nothing on another machine. Use it to measure how long something took.</dd></div>
@@ -189,6 +190,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="s1">Who is in charge?</h2>
   <p class="ta-ref">In the book: Knowledge, Truth, and Lies. The Majority Rules. Distributed Locks and Leases.</p>
   <p>One machine holds the only key to the store room, then freezes. The others wait, decide it is gone, and give the key to someone else. Then the first one wakes up.</p>
+  <div class="play" id="p-fence"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Let the group decide</dt><dd>A machine cannot be the judge of its own health. Leave it to a majority of the group.</dd></div>
     <div><dt>Number the keys</dt><dd>Each new key gets a higher number, called a fencing token. The store room remembers the highest it has seen and turns away anything lower.</dd><dd>The sleeper's old key no longer works, even if it still believes it is in charge.</dd></div>

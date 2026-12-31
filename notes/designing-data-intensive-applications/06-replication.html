@@ -205,6 +205,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="x5">When two people change the same thing</h2>
   <p class="ta-ref">In the book: Dealing with Conflicting Writes.</p>
   <p>A common way to lose customer data without noticing.</p>
+  <div class="play" id="p-conflict"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Avoid it</dt><dd>Send all changes to one record through one leader. The simplest way, where possible.</dd></div>
     <div><dt>Last write wins</dt><dd>Keep the one with the highest time. The other is gone, and its writer was told that it was saved. Clocks also disagree.</dd></div>
@@ -217,6 +218,7 @@ footer{font-size:.82rem;color:var(--muted)}
 <section class="card" aria-labelledby="x6">
   <h2 id="x6">Without a leader, in detail</h2>
   <p class="ta-ref">In the book: Writing to the Database When a Node Is Down. Single-Leader Versus Leaderless Replication Performance. Multi-Region Operation.</p>
+  <div class="play" id="p-quorum"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Catching up</dt><dd>A reader sees an old copy and writes the new value back (read repair). Another machine keeps writes for one that is away (hinted handoff). And copies are compared in the background (anti-entropy).</dd></div>
     <div><dt>Quorum</dt><dd>The number that must answer. With 5 copies, 3 for writing and 3 for reading, two may be down.</dd></div>

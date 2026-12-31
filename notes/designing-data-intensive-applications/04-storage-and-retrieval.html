@@ -144,6 +144,7 @@ footer{font-size:.82rem;color:var(--muted)}
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">Inside the two designs</h2>
   <p class="ta-ref">In the book: Log-Structured Storage. B-Trees. Comparing B-Trees and LSM-Trees.</p>
+  <div class="play" id="p-btree"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>A first design</dt><dd>Add each change at the end of a file, and keep in memory where each key is. Very fast to write. All keys must fit in memory, and ranges are hard.</dd></div>
     <div><dt>SSTable</dt><dd>A file sorted by key. Then you need to remember only some of the places, and look nearby.</dd></div>
@@ -171,6 +172,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="s1">Finding one thing, or adding up everything</h2>
   <p class="ta-ref">In the book: Data Storage for Analytics. Column-Oriented Storage.</p>
   <p>A till looks up one order. A manager wants the average of every order this year. Those jobs like different layouts.</p>
+  <div class="play" id="p-cols"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Rows together</dt><dd>Everything about one order sits side by side. Good for opening or changing a single order.</dd></div>
     <div><dt>Columns together</dt><dd>All the prices sit side by side, all the dates sit side by side. A report reads only the columns it needs, and similar values pack down small.</dd><dd>The price: changing a single order touches many places, so changes are gathered up and written in bulk.</dd></div>
@@ -205,6 +207,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="x6">Searching text and meaning</h2>
   <p class="ta-ref">In the book: Multidimensional and Full-Text Indexes. Full-Text Search. Vector Embeddings.</p>
   <p>The part that matters most for AI features.</p>
+  <div class="play" id="p-near"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Two ranges at once</dt><dd>"Restaurants in this part of the map" needs latitude and longitude together. An R-tree does this.</dd></div>
     <div><dt>Full-text search</dt><dd>For each word, a list of the documents that contain it (inverted index). Lucene, inside Elasticsearch, works like this.</dd></div>
