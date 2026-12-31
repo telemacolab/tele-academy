@@ -147,6 +147,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>One computer</dt><dd>Works or does not. The same action gives the same result.</dd></div>
     <div><dt>Many</dt><dd>Some parts work and others do not, and you may not know which. This is a partial failure.</dd></div>
     <div><dt>The good side</dt><dd>If you can live with it, you can update one machine at a time, and nobody notices.</dd></div>
+    <div><dt>Is one machine enough?</dt><dd>If one machine is enough, stay with one. Most of these problems then disappear. Use several when you need to survive failures, be close to users, or handle more than one machine can.</dd></div>
   </dl>
 </section>
 
@@ -154,11 +155,13 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="x2">More about the network</h2>
   <p class="ta-ref">In the book: The Limitations of TCP. Network Faults in Practice. Fault Detection. Timeouts and Unbounded Delays. Synchronous Versus Asynchronous Networks.</p>
   <dl class="rows">
-    <div><dt>What TCP does</dt><dd>Sends again, puts in order, removes doubles.</dd></div>
+    <div><dt>What TCP does</dt><dd>Sends again, puts in order, removes doubles, but only within one connection. If your program connects anew and sends again, the work can be done twice.</dd></div>
     <div><dt>What it does not</dt><dd>Tell you whether the other program did the work. Only an answer from that program can.</dd></div>
     <div><dt>It happens everywhere</dt><dd>Also in well-run data centres, and also from people pulling the wrong cable. Links can fail in one direction only.</dd></div>
     <div><dt>Why delays have no limit</dt><dd>Queues: in switches, in the operating system, in the virtual machine. A phone line has none because it reserves a place. Reserving wastes room when nobody talks.</dd></div>
     <div><dt>No correct timeout</dt><dd>Measure, and choose. Some systems adapt by themselves.</dd></div>
+    <div><dt>Giving up too early</dt><dd>If you declare a busy machine dead too soon, its task may be done twice. Its work also moves to the others. If they are busy too, they can fail one after another.</dd></div>
+    <div><dt>A choice about money</dt><dd>Networks and computers could give firm time limits if each user had a reserved share. Sharing is much cheaper, so most systems accept delays that vary. It is a choice about money, not a law of nature.</dd></div>
   </dl>
 </section>
 
@@ -170,8 +173,9 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Time of day</dt><dd>What the calendar says. It is corrected from outside (NTP), and can jump back.</dd></div>
     <div><dt>Monotonic</dt><dd>Only goes forward. Its value means nothing on another machine. Use it to measure how long something took.</dd></div>
     <div><dt>How wrong is normal</dt><dd>Over the Internet, tens of milliseconds, and sometimes much more. A wrong clock is not noticed, because everything seems to work.</dd></div>
-    <div><dt>Last write wins with a slow clock</dt><dd>A machine whose clock is behind cannot replace what a faster clock wrote. Its changes vanish, and no error is shown.</dd></div>
+    <div><dt>Last write wins with a slow clock</dt><dd>Until the difference has passed, a machine whose clock is behind cannot replace what a faster clock wrote. Its changes vanish, and no error is shown.</dd></div>
     <div><dt>A time with a margin</dt><dd>Google's Spanner knows how unsure its clock is, and waits that long before it confirms.</dd></div>
+    <div><dt>Watch the clocks</dt><dd>If your software depends on correct clocks, measure how far apart they are all the time. Take out any machine that drifts too far, before it quietly loses data.</dd></div>
   </dl>
 </section>
 
@@ -181,7 +185,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <dl class="rows">
     <div><dt>Why</dt><dd>Cleaning up memory, a virtual machine that is moved, a laptop that is closed, a slow disk.</dd></div>
     <div><dt>The trap</dt><dd>"I still hold the lock for 10 seconds." Then 15 seconds pass between that check and the write.</dd></div>
-    <div><dt>Real guarantees</dt><dd>Airbags have them (hard real time). They are expensive, and slow for everything else.</dd></div>
+    <div><dt>Real guarantees</dt><dd>Airbags have them (hard real time). They are expensive to build, limit which tools you can use, and may get less work done overall.</dd></div>
     <div><dt>What can be done</dt><dd>Take a machine out before it cleans up, or restart it now and then.</dd></div>
   </dl>
 </section>
@@ -193,7 +197,10 @@ footer{font-size:.82rem;color:var(--muted)}
   <div class="play" id="p-fence"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Let the group decide</dt><dd>A machine cannot be the judge of its own health. Leave it to a majority of the group.</dd></div>
-    <div><dt>Number the keys</dt><dd>Each new key gets a higher number, called a fencing token. The store room remembers the highest it has seen and turns away anything lower.</dd><dd>The sleeper's old key no longer works, even if it still believes it is in charge.</dd></div>
+    <div><dt>Number the keys</dt><dd>Each new key gets a higher number, called a fencing token. The store room remembers the highest it has seen and turns away anything lower.</dd><dd>As soon as the new holder has written once, the sleeper's old key no longer works, even if it still believes it is in charge.</dd></div>
+    <div><dt>Why a majority is safe</dt><dd>There can be only one majority at a time, so two groups can never decide opposite things. Three machines survive the loss of one, and five survive the loss of two. A machine that is voted out must step down, even if it feels fine.</dd></div>
+    <div><dt>A write that arrives late</dt><dd>The old holder need not even be awake. It may have sent a write just before it crashed, and the network delivers it a minute later. Switching the machine off does not stop that write, but a numbered key does.</dd></div>
+    <div><dt>If the storage cannot count</dt><dd>The storage must be able to refuse an old number. If it cannot, a write that succeeds only when nobody has changed the file since you last read it is also enough. The big cloud file stores offer this.</dd></div>
   </dl>
 </section>
 
@@ -215,9 +222,10 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Write down what you assume</dt><dd>About timing: usually fine, sometimes not. About machines: they crash and may come back with what was on the disk.</dd></div>
     <div><dt>Safety</dt><dd>Nothing bad happens. No two leaders. This must always hold.</dd></div>
     <div><dt>Liveness</dt><dd>Something good happens in the end. An answer comes. This may have conditions.</dd></div>
-    <div><dt>Model checking</dt><dd>Describe the design in a language such as TLA+. A program tries all orders of events.</dd></div>
+    <div><dt>Model checking</dt><dd>Describe the design in a language such as TLA+. A program tries the possible orders of events, up to a limit. It checks the description and not your real code, so it finds many faults but proves less than it seems.</dd></div>
     <div><dt>Fault injection</dt><dd>Break networks and machines in a test, and look at the results. Jepsen has found faults in many databases this way.</dd></div>
     <div><dt>Deterministic simulation</dt><dd>Run everything with a clock and network you control. A failure can then be repeated exactly.</dd></div>
+    <div><dt>Neither working nor dead</dt><dd>Some machines neither work nor crash. They still answer "I am fine" but work so slowly that they are no help. This can be harder to handle than a clean crash.</dd></div>
   </dl>
 </section>
 
@@ -233,7 +241,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 9 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The café, the bank and the payment are invented and simplified.</p>
+  <p>A companion to chapter 9 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The café, the bank and the payment are invented and simplified.</p>
 </footer>
 
 </main>

@@ -188,7 +188,7 @@ def recap(b):
     hint = f'  <p class="hint">Short of time? Read the points. For more, open a chapter. All of it takes about {whole} minutes.</p>\n' if extra else ""
     linked = [f'<a href="{escape(s["url"])}">{escape(s["text"])}</a>' for s in r.get("sources", [])]
     basis = "written from " + (", ".join(linked[:-1]) + " and " if linked[1:] else "") + linked[-1] if linked else "drafted from general knowledge"
-    sure = f"Checked against the book, {checked(r)}." if checked(r) else f"It was {basis}, and has not been checked against the book yet."
+    sure = f"Checked against the book, {checked(r)}." if checked(r) else r["basis"] if r.get("basis") else f"It was {basis}, and has not been checked against the book yet."
     title = lambda p: escape(by_number[p["number"]]["title"])
     more = lambda p: (f'<details><summary>More on {title(p)}</summary><dl>' + "".join(f'<dt>{escape(m["head"])}</dt><dd>{escape(m["text"])}</dd>' for m in p["more"]) + "</dl></details>") if p.get("more") else ""
     h = "h4" if any(p.get("part") for p in r["points"]) else "h3"

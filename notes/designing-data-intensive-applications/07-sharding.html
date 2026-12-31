@@ -141,8 +141,10 @@ footer{font-size:.82rem;color:var(--muted)}
   <dl class="rows">
     <div><dt>For</dt><dd>More data, and above all more writes, than one machine can take. For more reads, copies are enough (chapter 6).</dd></div>
     <div><dt>Against</dt><dd>You must choose a key. A question without the key goes to all shards. A change across several shards is slow and complicated.</dd></div>
-    <div><dt>One shard for each customer</dt><dd>Keeps problems, costs, backups, deletion and location separate, and lets you update customers one at a time.</dd></div>
+    <div><dt>One shard for each customer</dt><dd>Keeps problems, access, backups, deletion and location separate, and lets you update customers one at a time.</dd></div>
     <div><dt>Where that gets hard</dt><dd>One customer too large for a machine, very many tiny ones, and anything that goes across customers.</dd></div>
+    <div><dt>Sharded and copied</dt><dd>Each shard is usually copied as well. One machine can lead for some shards and follow for others, so a record belongs to one shard but lives on several machines.</dd></div>
+    <div><dt>Small customers together</dt><dd>Small customers can share a shard, but then you need a way to move one out when it grows. Some companies go further and give each group of customers its own copy of the whole system, so a fault stays inside that group.</dd></div>
   </dl>
 </section>
 
@@ -158,6 +160,9 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Ranges of the hash</dt><dd>Shards that split when they get too large. Grows with the data.</dd></div>
     <div><dt>Consistent hashing</dt><dd>A family of methods where few keys move when a machine is added.</dd></div>
     <div><dt>A bit of both</dt><dd>Hash the first part of the key, sort by the rest. All posts of one user, in order of time.</dd></div>
+    <div><dt>Ranges need not be equal</dt><dd>The ranges need not be equal. Some letters have far more entries than others, so the borders must follow the data. An administrator or the database can set them.</dd></div>
+    <div><dt>What that costs</dt><dd>The price: "all sensors in March" is now one search for each sensor.</dd></div>
+    <div><dt>The limit of a fixed number</dt><dd>You cannot use more machines than you have shards, and changing the number later is costly. Too few makes each one large and slow to move. Too many wastes effort on overhead.</dd></div>
   </dl>
 </section>
 
@@ -169,7 +174,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>The celebrity problem</dt><dd>No hash helps when everybody asks for the same key.</dd></div>
     <div><dt>Cut it up</dt><dd>Add a random number from 0 to 99 to that one key. Writes spread out, and reads must collect 100 pieces.</dd></div>
     <div><dt>Only for the few</dt><dd>For normal keys this is just extra work. Somebody has to know which are hot.</dd></div>
-    <div><dt>Give it a machine</dt><dd>Some systems place a very hot shard by itself.</dd></div>
+    <div><dt>Give it a machine</dt><dd>Some systems can give one hot key its own shard, and even its own machine.</dd></div>
     <div><dt>It changes</dt><dd>Today's hot key is quiet tomorrow.</dd></div>
   </dl>
 </section>
@@ -181,6 +186,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Automatic</dt><dd>Less work, and it can surprise you. Moving data is heavy.</dd></div>
     <div><dt>The bad combination</dt><dd>A machine is slow because it is overloaded. The system thinks it is dead and moves its data, which adds more load.</dd></div>
     <div><dt>The middle way</dt><dd>The system suggests, a person agrees. Before a big sale, do it early and by hand.</dd></div>
+    <div><dt>Splitting is hard work</dt><dd>Splitting a shard means rewriting its data. The shards that need it are often the busiest ones, so the split itself can push them over the edge.</dd></div>
   </dl>
 </section>
 
@@ -192,17 +198,19 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Ask any machine</dt><dd>It answers if it can, or passes the request to the one that owns the data.</dd></div>
     <div><dt>Ask a router</dt><dd>A layer in front keeps the map and sends each request to the right place.</dd></div>
     <div><dt>Let the client know</dt><dd>The application holds the map and connects directly.</dd><dd>In all three, the hard part is agreeing on the map while it is changing. Many systems keep it in a coordination service.</dd></div>
+    <div><dt>Who keeps the map</dt><dd>Someone must decide which machine holds which shard, and two deciders could disagree. During a move, some requests still arrive at the old machine. This is why the map is often kept by a service built on consensus (chapter 10).</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="idx">
   <h2 id="idx">Searching by something else</h2>
   <p class="ta-ref">In the book: Sharding and Secondary Indexes. Local Secondary Indexes. Global Secondary Indexes.</p>
-  <p>Orders are split by order number. Now someone wants every order for red mugs. That needs a second index, and it has to be split too.</p>
+  <p>Orders are split by order number. Now someone wants every order for something red. That needs a second index, and it has to be split too.</p>
   <div class="play" id="p-index"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Local index</dt><dd>Each machine indexes only its own orders. Saving an order touches one machine.</dd><dd>The price: a search has to ask every machine and wait for the slowest.</dd></div>
-    <div><dt>Global index</dt><dd>One index covers all orders and is itself split, so "red mugs" lives in one place.</dd><dd>The price: saving one order may have to update several machines, and the index can lag behind.</dd></div>
+    <div><dt>Global index</dt><dd>One index covers all orders and is itself split, so everything red is listed in one place.</dd><dd>The price: saving one order may have to update several machines, and the index can lag behind.</dd></div>
+    <div><dt>Two conditions at once</dt><dd>A search with two conditions may need two parts of the index, on different machines. Their lists then have to be compared, which is slow when they are long. Global indexes suit systems that read more than they write.</dd></div>
   </dl>
 </section>
 
@@ -218,7 +226,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 7 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The shop, its orders and its traffic are invented.</p>
+  <p>A companion to chapter 7 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The shop, its orders and its traffic are invented.</p>
 </footer>
 
 </main>
@@ -257,7 +265,7 @@ footer{font-size:.82rem;color:var(--muted)}
     if(s.moved!==null)mv=r==='mod'?'Changing the number of machines changed almost every remainder, so '+pct(s.moved/N)+' of orders had to move. ':
       r==='fixed'?'The new machine took a few whole shards from the others, and '+pct(s.moved/N)+' of orders moved. ':
       'The busiest range was split in two, and '+pct(s.moved/N)+' of orders moved. ';
-    if(w==='star')return mv+'One machine still carries '+t+'. No split helps, because a single record lives in a single place. The usual fix is in the application: keep several copies under different keys, and combine them when reading.';
+    if(w==='star')return mv+'One machine still carries '+t+'. No split of the shards helps, because a single record lives in a single place. If the load is reading, more copies help (chapter 6). If it is writing, the application can cut that key into pieces and add them up when reading.';
     if(w==='new'&&r==='range')return mv+(s.moved===null?'Nearly every request lands on the machine holding the newest orders. The other three have almost nothing to do.':
       'That helps for now. New orders keep arriving at the end, so the last machine will heat up again tomorrow.');
     if(w==='new')return mv+'Scrambling the numbers spreads today\'s orders around, so no machine is swamped. The price is that listing them in order means asking every machine.';

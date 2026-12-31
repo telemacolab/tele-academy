@@ -25,7 +25,7 @@
       "url": "https://dataintensive.net/"
     }
   },
-  "note": "Chapter and section titles from O'Reilly's contents page. Page count and ISBN (paperback) from Martin Kleppmann's site. Notes are numbered by chapter. All 14 notes and the summary are drafts from general knowledge, not checked against the book.",
+  "note": "Chapter and section titles from O'Reilly's contents page. Page count and ISBN (paperback) from Martin Kleppmann's site. Notes are numbered by chapter. All 14 notes and the summary were compared with the full text of the second edition by an AI model in December 2026 and corrected. The owner has not checked them.",
   "recap": {
     "thread": "Every data system is a set of trade-offs. Know what you need, keep one source of truth, and expect machines, networks and people to fail. Most of the book is about what you can still promise when they do.",
     "points": [
@@ -52,7 +52,7 @@
       },
       {
         "number": 5,
-        "point": "Old and new code run at the same time, so each must read what the other writes. Schemas make this safe. A call to another service is not like a call in your own program.",
+        "point": "Old and new code run at the same time, so each must read what the other writes. Schemas give clear rules for this, and let you check a change before release. A call to another service is not like a call in your own program.",
         "use": "Before the next release, let the old version read data from the new one."
       },
       {
@@ -84,7 +84,7 @@
       {
         "number": 11,
         "part": "Derived data",
-        "point": "Take input that never changes, calculate, and replace the output. Then a mistake is only a repeat. Most of the cost is moving data between machines.",
+        "point": "Take input that never changes, calculate, and replace the output. Then a mistake is only a repeat. A large part of the work is bringing related data together.",
         "use": "Take one nightly job. Could you run it twice today without harm?"
       },
       {
@@ -104,12 +104,7 @@
         "use": "Choose one field that you collect. Write down what it is for and when it will be deleted. If you cannot, stop collecting it."
       }
     ],
-    "sources": [
-      {
-        "text": "general knowledge, following O'Reilly's contents page",
-        "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/"
-      }
-    ]
+    "basis": "An AI model compared it with the full text of the second edition in December 2026. The owner has not checked it yet."
   },
   "chapters": [
     "Trade-Offs in Data Systems Architecture",

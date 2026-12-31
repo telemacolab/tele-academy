@@ -146,21 +146,26 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Tables</dt><dd>Good when many things refer to each other and you cannot predict every question. Each fact lives in one place, so a change happens once.</dd><dd>The price: one page of your app may need several joins.</dd></div>
     <div><dt>Documents</dt><dd>Good when data is a tree that you load all at once, such as a form, an order or a profile. Records need not all look alike.</dd><dd>The price: links between documents are more work, and copies can drift apart.</dd></div>
     <div><dt>Graphs</dt><dd>Good when the links are the point: friends of friends, routes, who owns what through whom.</dd><dd>The price: one more kind of database and language to learn, for data that may not need it.</dd></div>
+    <div><dt>Keep documents small</dt><dd>A database usually loads a whole document even if you need one line, and rewrites all of it for a small change. So keep documents small. A list that can grow to thousands, such as comments, should not live inside one.</dd></div>
   </dl>
   <p>The borders are soft. Many relational databases can store documents, and some document databases can join.</p>
 </section>
 
 <section class="card" aria-labelledby="x1">
   <h2 id="x1">One copy, or many?</h2>
-  <p class="ta-ref">In the book: The Object-Relational Mismatch. Normalization, Denormalization, and Joins. Many-to-One and Many-to-Many Relationships.</p>
+  <p class="ta-ref">In the book: The Object-Relational Mismatch. Normalization, Denormalization, and Joins. Many-to-One and Many-to-Many Relationships. When to Use Which Model.</p>
   <div class="play" id="p-city"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>Normalized</dt><dd>Each fact is stored once, and others point to it by an ID. One change, one place. You pay with joins when reading.</dd></div>
-    <div><dt>Denormalized</dt><dd>Copies where they are needed. Quick to read. Every copy must be updated, and one will be forgotten.</dd></div>
+    <div><dt>Denormalized</dt><dd>Copies where they are needed. Quick to read. Every copy must be updated. If one is missed, the data contradicts itself.</dd></div>
     <div><dt>Rule of thumb</dt><dd>Normalize what changes. Copy what is read constantly and hardly changes, and let a program keep the copies right.</dd></div>
     <div><dt>IDs, not words</dt><dd>Store the ID of a city, not its name. Names get corrected, translated and spelled in three ways.</dd></div>
     <div><dt>The gap between code and tables</dt><dd>Programs think in objects, databases in tables. Tools that translate (ORMs) save typing. They also hide slow habits, such as one query for each row (the N+1 problem).</dd></div>
     <div><dt>Schema on read, or on write</dt><dd>On write: the database checks the shape. On read: each program has to know which shapes there may be.</dd></div>
+    <div><dt>Which one to start with</dt><dd>For a live system of ordinary size, storing each fact once is usually the better start, and the joins are affordable. Copies suit analysis better, because old records rarely change and reading fast matters most.</dd></div>
+    <div><dt>A bit of both</dt><dd>The feed from chapter 2 does both. It is prepared in advance but holds only the IDs of posts, and the text, names and like counts are looked up when someone reads. Those lookups are easy to share among many machines, so joins do not have to be slow.</dd></div>
+    <div><dt>Links with two ends</dt><dd>Links between many and many get asked about in both directions: which books does Ana love, and who loves this book? Store the link in one place and let the database index both ends. If you write it on both sides, the two can disagree.</dd></div>
+    <div><dt>When the shape changes</dt><dd>The difference shows when the shape changes. Without a checked schema you just start writing the new form, and every program must also understand the old one. With a checked schema you convert the old rows, which can be slow for a large table.</dd></div>
   </dl>
 </section>
 
@@ -184,25 +189,25 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Cypher</dt><dd>You draw the pattern that you look for, with arrows. Good at "follow this link any number of times".</dd></div>
     <div><dt>The same in SQL</dt><dd>Possible with recursive queries. What takes a few lines in Cypher can take thirty.</dd></div>
     <div><dt>Triples and SPARQL</dt><dd>Every fact is a small sentence: subject, verb, object. "Ana lives in Lisbon." It comes from the idea of a Web of data.</dd></div>
-    <div><dt>Datalog</dt><dd>Older than all of these. You write rules that build on each other, step by step.</dd></div>
+    <div><dt>Datalog</dt><dd>Much older than Cypher and SPARQL. You write rules that build on each other, step by step.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">GraphQL</h2>
   <p class="ta-ref">In the book: GraphQL.</p>
-  <p>In spite of its name, not a language for graph databases.</p>
+  <p>In spite of its name, it is not tied to graph databases. It can sit in front of any kind of database.</p>
   <dl class="rows">
     <div><dt>What it is for</dt><dd>The app on the phone says exactly which fields it wants, and gets them in one answer in that shape.</dd></div>
     <div><dt>What you gain</dt><dd>The screen can change without a new server release.</dd></div>
     <div><dt>What it leaves out on purpose</dt><dd>No open-ended searches or recursion, because the questions come from people you do not know.</dd></div>
-    <div><dt>The price</dt><dd>Limits, permissions and caching are more work on the server.</dd></div>
+    <div><dt>The price</dt><dd>Permissions, limits and speed need more care on the server, and each query must be turned into calls to your own services.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="say">
   <h2 id="say">Say what, not how</h2>
-  <p class="ta-ref">In the book: Event Sourcing and CQRS.</p>
+  <p class="ta-ref">In the book: Terminology: Declarative Query Languages. Event Sourcing and CQRS.</p>
   <p>The table and graph queries above describe the answer and leave the route to the database. That is called declarative. The benefit is that the database can find a faster route later without anyone rewriting the query.</p>
   <dl class="rows">
     <div><dt>Keep the events instead</dt><dd>Another approach stores each thing that happened, such as "Ana joined" or "Ana moved branch", and works out the current picture from that list.</dd><dd>You keep the history and can build new views later. The price: more moving parts, and deleting someone's data takes planning.</dd></div>
@@ -218,6 +223,9 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>CQRS</dt><dd>Write in one form, and read from others that are built for each question.</dd></div>
     <div><dt>Command and event</dt><dd>A command is a wish and can be refused. Once accepted it becomes an event, and that cannot be refused any more.</dd></div>
     <div><dt>Watch out</dt><dd>Replaying must give the same result. So write the exchange rate of that day into the event. And do not send the emails again.</dd></div>
+    <div><dt>Views can be thrown away</dt><dd>If a view has a bug, fix the code, throw the view away and build it again from the events. This works only if every view reads the events in the same order. A cancellation that comes before its booking makes no sense.</dd></div>
+    <div><dt>Why it happened</dt><dd>An event says why something changed, not only which rows are different now. The list doubles as a record for auditors. Adding to the end is quick, so a sudden rush can be saved first and worked through later.</dd></div>
+    <div><dt>Personal data in events</dt><dd>To be able to delete someone, keep their personal details outside the events, or encrypt them with a key that you can destroy. Both make it harder to rebuild the views later.</dd></div>
   </dl>
 </section>
 
@@ -243,7 +251,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 3 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The club and its members are invented.</p>
+  <p>A companion to chapter 3 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The club and its members are invented.</p>
 </footer>
 
 </main>

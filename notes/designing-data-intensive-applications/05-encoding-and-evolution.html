@@ -155,6 +155,8 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Where that schema is kept</dt><dd>At the start of a large file, or as a version number on each record with the schemas in a registry.</dd></div>
     <div><dt>When Avro is handy</dt><dd>When schemas are made by a program, for example from the tables of a database.</dd></div>
     <div><dt>What a schema gives you</dt><dd>Small data, documentation that is always true, checks before release, and code that is made for you.</dd></div>
+    <div><dt>Defaults</dt><dd>When new code reads an old record, a missing field gets a default value. In Avro, add or remove only fields that have a default. Otherwise one of the two directions breaks.</dd></div>
+    <div><dt>Changing a type</dt><dd>Sometimes allowed, but take care. If a number field is made larger, new code reads old values well, while old code may cut off a value that is too big for it.</dd></div>
   </dl>
 </section>
 
@@ -165,6 +167,8 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Through a database</dt><dd>You are writing to your future self. A row saved five years ago is still in the shape it had then.</dd></div>
     <div><dt>Through a service call</dt><dd>Clients and servers are updated at different times. Outside customers may never update at all.</dd></div>
     <div><dt>Through messages and long-running jobs</dt><dd>A message can wait in a queue, and a job can pause for days, while the code around it changes.</dd></div>
+    <div><dt>Old code reads the database too</dt><dd>While a release rolls out, updated and older copies of the app share one database. So an older copy may read a row that a newer one has just written.</dd></div>
+    <div><dt>Old rows are rarely rewritten</dt><dd>That would be costly for a large table. When you add a simple column, most databases leave old rows alone and fill in an empty value when they are read.</dd></div>
   </dl>
 </section>
 
@@ -177,6 +181,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Why the likeness misleads</dt><dd>A local call works or fails. A remote one can also vanish. You do not know whether it was done, it takes a different time each time, and a repeat may do it twice.</dd></div>
     <div><dt>Finding the service</dt><dd>A load balancer, DNS, a registry of services, or a service mesh.</dd></div>
     <div><dt>Versions</dt><dd>Update servers first, then clients. Then requests must be readable by newer code, and answers by older code. Public interfaces must work for years.</dd></div>
+    <div><dt>When a break cannot be avoided</dt><dd>Run the old and the new version of the interface together. There is no agreed way for a client to say which one it wants. A number in the address or in a header is common.</dd></div>
   </dl>
 </section>
 
@@ -189,8 +194,9 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Workflow</dt><dd>Several steps that belong together: check for fraud, charge the card, send the parcel.</dd></div>
     <div><dt>The problem</dt><dd>The program stops between charging and sending. Now what?</dd></div>
     <div><dt>Durable execution</dt><dd>Each finished step is written down. After a crash the program runs again and skips what is done. Temporal is an example.</dd></div>
-    <div><dt>What you must still do</dt><dd>Give outside services a unique number, so that a repeat is noticed.</dd></div>
+    <div><dt>What you must still do</dt><dd>Give outside services a unique number, so that a repeat is noticed. This works only if that service checks the number.</dd></div>
     <div><dt>The trap</dt><dd>The code must do the same each time it runs. Random numbers, the clock, or a changed order of steps break a workflow that is under way.</dd></div>
+    <div><dt>Changing a workflow</dt><dd>Do not edit code that workflows under way still use. Release the new version beside it, let old runs finish on the old code, and start new runs on the new one.</dd></div>
   </dl>
 </section>
 
@@ -198,11 +204,13 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="x6">Messages in between</h2>
   <p class="ta-ref">In the book: Event-Driven Architectures.</p>
   <dl class="rows">
-    <div><dt>Message broker</dt><dd>The sender hands a message over and goes on. The broker keeps it until somebody takes it.</dd></div>
+    <div><dt>Message broker</dt><dd>The sender hands a message over and goes on. The broker keeps it at least until somebody takes it. Some can keep messages for good.</dd></div>
     <div><dt>What you gain</dt><dd>The receiver may be down or busy. One message can go to several. And the sender need not know who they are.</dd></div>
     <div><dt>The other side</dt><dd>No answer comes back by itself.</dd></div>
-    <div><dt>Actors</dt><dd>Small programs that talk only by messages, on one machine or many.</dd></div>
+    <div><dt>Actors</dt><dd>Small units inside a program, each with its own private data, that handle one message at a time. Some frameworks spread them over many machines.</dd></div>
     <div><dt>Same rule as before</dt><dd>If you read a message and pass it on, keep the fields that you do not know.</dd></div>
+    <div><dt>Queue or topic</dt><dd>In a queue, each message goes to one of the receivers. With a topic, every subscriber gets a copy.</dd></div>
+    <div><dt>If a receiver crashes</dt><dd>The broker can deliver the message again. It usually does not look at what is inside, so teams often keep a registry of schemas beside it to check that versions fit together.</dd></div>
   </dl>
 </section>
 
@@ -218,7 +226,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 5 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The café and its order form are invented, and the format is simplified.</p>
+  <p>A companion to chapter 5 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The café and its order form are invented, and the format is simplified.</p>
 </footer>
 
 </main>

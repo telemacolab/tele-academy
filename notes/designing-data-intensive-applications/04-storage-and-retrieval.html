@@ -137,7 +137,9 @@ footer{font-size:.82rem;color:var(--muted)}
   <p class="ta-ref">In the book: Storage and Indexing for OLTP. Log-Structured Storage. B-Trees. Comparing B-Trees and LSM-Trees.</p>
   <dl class="rows">
     <div><dt>Write new files, merge later</dt><dd>This is the model above, known as a log-structured or LSM design. Saving is quick because nothing on disk is edited.</dd><dd>The price: a lookup may visit several files, and merging has to keep up with the saving.</dd></div>
-    <div><dt>Edit pages in place</dt><dd>A B-tree keeps fixed-size pages, and each one points to the next, like signs in a library. A lookup follows a few signs to the right page.</dd><dd>The price: one small change rewrites a whole page. The change is also written to a log first, in case of a crash.</dd></div>
+    <div><dt>Edit pages in place</dt><dd>A B-tree keeps fixed-size pages in a tree. Each upper page is a sign that points to many pages below it, one for each range of keys. A lookup follows a few signs to the right page.</dd><dd>The price: one small change rewrites a whole page. Both designs also write each change to a simple log first, in case of a crash.</dd></div>
+    <div><dt>Reading a range</dt><dd>In a B-tree it is simple and quick. In the log-structured design every file must be read side by side and combined, and Bloom filters do not help.</dd></div>
+    <div><dt>When tidying falls behind</dt><dd>The notebook in memory can fill up before it is written out. Many engines then pause all reads and writes until there is room, so users see sudden delays.</dd></div>
   </dl>
 </section>
 
@@ -154,17 +156,19 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Tombstone</dt><dd>A delete is a note that says "gone". The data itself disappears later, at a merge. That matters for privacy.</dd></div>
     <div><dt>Pages in a B-tree</dt><dd>Often 4 to 16 KB. Four levels are enough for a very large table.</dd></div>
     <div><dt>Written more than once</dt><dd>Both designs write each change several times (write amplification). Log-structured designs usually do so less, and in long runs, which SSDs like.</dd></div>
+    <div><dt>A log for the notebook</dt><dd>What is only in memory would vanish in a crash. So each write also goes to a simple log on disk. Once the sorted file exists, that part of the log is thrown away.</dd></div>
+    <div><dt>Test with your own work</dt><dd>General rules about which design is faster often fail in the details. Let the test run long enough for merging to start, because an empty database looks faster than it will be later.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="x2">
   <h2 id="x2">More kinds of index</h2>
-  <p class="ta-ref">In the book: Multicolumn and Secondary Indexes. Storing Values Within the Index. Keeping Everything in Memory.</p>
+  <p class="ta-ref">In the book: Multicolumn and Secondary Indexes. Storing Values Within the Index. Keeping Everything in Memory. Multidimensional and Full-Text Indexes.</p>
   <dl class="rows">
     <div><dt>Secondary index</dt><dd>Finds rows by something other than the key, for example all orders of one customer.</dd></div>
     <div><dt>Where the row is</dt><dd>In the index itself (clustered), or somewhere else with a pointer to it. In between: some columns come along, so that some questions need only the index (covering).</dd></div>
     <div><dt>Several columns</dt><dd>Works like a phone book: by surname, then first name. Useless when you know only the first name.</dd></div>
-    <div><dt>Everything in memory</dt><dd>Fast mostly because it need not translate data for the disk, not because disks are slow. Logs and copies keep it safe.</dd></div>
+    <div><dt>Everything in memory</dt><dd>Fast mostly because it need not translate data for the disk, not because disks are slow. Some keep it safe with logs and copies. Others are only caches, and lose everything at a restart.</dd></div>
   </dl>
 </section>
 
@@ -176,17 +180,19 @@ footer{font-size:.82rem;color:var(--muted)}
   <dl class="rows">
     <div><dt>Rows together</dt><dd>Everything about one order sits side by side. Good for opening or changing a single order.</dd></div>
     <div><dt>Columns together</dt><dd>All the prices sit side by side, all the dates sit side by side. A report reads only the columns it needs, and similar values pack down small.</dd><dd>The price: changing a single order touches many places, so changes are gathered up and written in bulk.</dd></div>
+    <div><dt>Bitmaps</dt><dd>For each value in a column, keep a row of yes and no marks, one per record. These shrink well, and combining two filters is just comparing two rows of marks.</dd></div>
+    <div><dt>Same order everywhere</dt><dd>The tenth value in every column belongs to the tenth order, so a whole order can be rebuilt. Sorting therefore moves whole orders. Tables are also cut into blocks, often by date, so a report can skip the blocks it does not need.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">How a cloud warehouse is built</h2>
   <p class="ta-ref">In the book: Cloud Data Warehouses. Column-Oriented Storage.</p>
-  <p>Once one product. Now often four parts that you can choose.</p>
+  <p>Cloud warehouses keep the data in object storage, apart from the machines that calculate. So each can grow by itself. In the open source world, the warehouse has also split into four parts that you can choose.</p>
   <dl class="rows">
-    <div><dt>File format</dt><dd>How columns lie in a file. Parquet is the usual one.</dd></div>
+    <div><dt>Storage format</dt><dd>How a table lies in a file. Parquet is one example.</dd></div>
     <div><dt>Table format</dt><dd>Which files belong to the table now. Iceberg and Delta Lake add changes, and a look at an earlier state.</dd></div>
-    <div><dt>Catalog</dt><dd>Which tables exist, and who may see them.</dd></div>
+    <div><dt>Catalog</dt><dd>Which tables exist. Tools for finding and governing data can read it too.</dd></div>
     <div><dt>Query engine</dt><dd>Reads all this and calculates. Trino is an example.</dd></div>
     <div><dt>Sorting and packing</dt><dd>Sort by the column that you filter on most, often the date. Repeated values then shrink to almost nothing.</dd></div>
   </dl>
@@ -215,8 +221,9 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Search by meaning</dt><dd>Find the nearest lists of numbers. "How do I close my account" finds "cancelling your subscription".</dd></div>
     <div><dt>Exact</dt><dd>Compare with everything. Correct and slow (flat index).</dd></div>
     <div><dt>Groups</dt><dd>Look only in the nearest groups (IVF). Faster, and may miss some.</dd></div>
-    <div><dt>Layers</dt><dd>Walk through a network of neighbours, from coarse to fine (HNSW). Fast and popular, takes memory, may miss some.</dd></div>
+    <div><dt>Layers</dt><dd>Walk through a network of neighbours, from coarse to fine (HNSW). Fast and widely used, and may miss some.</dd></div>
     <div><dt>So measure</dt><dd>The last two give approximate answers. Check how often the right one is missing before you rely on it.</dd></div>
+    <div><dt>How many groups to open</dt><dd>With IVF you choose this number, called probes. More groups means fewer misses and slower answers.</dd></div>
   </dl>
 </section>
 
@@ -232,7 +239,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 4 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The café, its prices and its files are invented.</p>
+  <p>A companion to chapter 4 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The café, its prices and its files are invented.</p>
 </footer>
 
 </main>
@@ -253,13 +260,14 @@ footer{font-size:.82rem;color:var(--muted)}
       if(found<0){if(i&&hint&&!(q in f))mark='Skipped: not here';else{searched++;if(q in f){found=i;cls='got';mark='Found it'}else{cls='hit';mark='Searched'}}}
       var rows=Object.keys(f).sort().map(function(k){var old=seen[k];seen[k]=1;return '<span class="'+(old?'old':'')+'"><i style="font-style:normal">'+k+'</i><i style="font-style:normal" class="num">'+f[k]+'</i></span>'}).join('');
       return '<li class="'+cls+'"><b>'+(i?'File '+(s.files.length-i+1):'Notebook')+'</b><em>'+mark+'</em>'+(rows||'<span>Empty</span>')+'</li>'}).join('');
-    var disk=s.files.reduce(function(a,f){return a+Object.keys(f).length},0),stale=disk-Object.keys(s.files.reduce(function(a,f){for(var k in f)a[k]=1;return a},{})).length;
+    var disk=s.files.reduce(function(a,f){return a+Object.keys(f).length},0),stale=0,newer={};
+    places.forEach(function(f,i){for(var k in f){if(i&&newer[k])stale++}for(k in f)newer[k]=1});
     $('sC').textContent=searched;$('sC').style.color=searched>3?'var(--lost)':'';$('sL').textContent=disk;$('sW').textContent=s.wrote;
     $('save').disabled=s.files.length>=MOST;$('save').textContent=s.files.length>=MOST?'Merge first':'Save the next price';$('tidy').disabled=s.files.length<2;
-    var t=s.last==='merge'?'The files are now one, and old prices are gone. That tidy-up wrote '+Object.keys(s.files[0]).length+' prices to disk again. ':s.last==='flush'?'The notebook was full, so it became a new file. ':'';
+    var t=s.last==='merge'?'The files are now one, and the old prices inside them are gone. That tidy-up wrote '+Object.keys(s.files[0]).length+' prices to disk again. ':s.last==='flush'?'The notebook was full, so it became a new file. ':'';
     t+=found===0?q+' is in the notebook, so nothing on disk was opened.':
       found>0?(searched<3?q+' turned up quickly, in '+searched+(searched===1?' place.':' places.'):q+' was saved long ago, so the search worked back through '+searched+' places.'):
-      hint?'There is no muffin, and the hints ruled out every file without opening one.':'There is no muffin, but the only way to be sure was to search everywhere.';
+      hint?'There is no muffin, and the hints ruled out every file without opening one. A real hint now and then says maybe when the answer is no.':'There is no muffin, but the only way to be sure was to search everywhere.';
     if(stale>0)t+=' '+stale+(stale===1?' price on disk is':' prices on disk are')+' out of date and just taking up space.';
     $('verdict').textContent=t}
   $('save').addEventListener('click',function(){next();render()});$('tidy').addEventListener('click',function(){merge();render()});

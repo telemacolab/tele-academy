@@ -125,10 +125,10 @@ footer{font-size:.82rem;color:var(--muted)}
 </style>
 <section class="card" aria-labelledby="four">
   <h2 id="four">Four words that need numbers</h2>
-  <p class="ta-ref">In the book: Reliability and Fault Tolerance. Scalability. Maintainability.</p>
+  <p class="ta-ref">In the book: Describing Performance. Reliability and Fault Tolerance. Scalability. Maintainability.</p>
   <dl class="rows">
     <div><dt>Performance</dt><dd>How long one person waits, and how much work the system finishes per second.</dd><dd>Ask: how many people out of 100 must get an answer, and how quickly?</dd></div>
-    <div><dt>Reliability</dt><dd>It keeps working when a part breaks. A broken part is a fault. The whole service stopping is a failure. Good design stops the first from becoming the second.</dd><dd>Ask: which faults must it survive?</dd></div>
+    <div><dt>Reliability</dt><dd>It keeps doing its job when something goes wrong, such as a broken part or a user's mistake. A broken part is a fault. When the whole service no longer gives what was promised, even if it is only far too slow, that is a failure. Good design stops the first from becoming the second.</dd><dd>Ask: which faults must it survive?</dd></div>
     <div><dt>Scalability</dt><dd>It copes when the work grows in one particular way, such as more users, bigger files or busier evenings.</dd><dd>Ask: if this doubles, what do we add, and what will it cost?</dd></div>
     <div><dt>Maintainability</dt><dd>People can run it, understand it and change it, years after the first team has gone.</dd><dd>Ask: how long would a new colleague need to make a safe change?</dd></div>
   </dl>
@@ -142,6 +142,8 @@ footer{font-size:.82rem;color:var(--muted)}
   <dl class="rows">
     <div><dt>When someone reads</dt><dd>Collect recent posts from everyone they follow, there and then. Posting is cheap.</dd><dd>The price: every refresh repeats a heavy search, and people refresh far more often than they post.</dd></div>
     <div><dt>When someone posts</dt><dd>Drop the post into each follower's ready-made feed. Reading is quick.</dd><dd>The price: one post from an account with a million followers means a million deliveries. Those accounts are usually handled separately.</dd></div>
+    <div><dt>The names for this</dt><dd>A ready-made feed is a materialized view: an answer worked out in advance and kept up to date. How many deliveries one post causes is called fan-out.</dd></div>
+    <div><dt>When everybody posts at once</dt><dd>In a sudden rush, deliveries can wait in a queue. Posts arrive a little late, but feeds still open quickly. Someone who follows a huge number of accounts will not read everything, so their feed can leave some posts out.</dd></div>
   </dl>
 </section>
 
@@ -159,6 +161,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>One slow request blocks others</dt><dd>A few heavy ones at the front hold up the quick ones behind them. So measure at the user's side.</dd></div>
     <div><dt>Never average percentiles</dt><dd>The average of two p99 values means nothing. Add up the counts instead.</dd></div>
     <div><dt>Promises</dt><dd>A service level objective (SLO) is the target. The agreement (SLA) says what happens when you miss it.</dd></div>
+    <div><dt>Why one slow part matters</dt><dd>The model at the top has a name: tail latency amplification. The more services one page needs, the more likely it is that one of them is slow. So a service behind the scenes needs a good p99 even more than a page does.</dd></div>
   </dl>
 </section>
 
@@ -171,7 +174,10 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Single point of failure</dt><dd>A part that takes everything down with it. Look for these on purpose.</dd></div>
     <div><dt>People</dt><dd>Changes to settings are a leading cause of outages. Blaming the person does not help. Ask what made the mistake easy.</dd></div>
     <div><dt>What helps</dt><dd>Tests, gradual release, a quick way back, good monitoring, and reviews after an incident without blame.</dd></div>
-    <div><dt>Practise failure</dt><dd>Cause faults on purpose, while everybody is awake (chaos engineering).</dd></div>
+    <div><dt>Practise failure</dt><dd>Cause faults on purpose, for example by stopping a program at random. Then you know that recovery works before you need it (chaos engineering).</dd></div>
+    <div><dt>Spares that fail together</dt><dd>A spare helps only if it does not break together with the original. Parts in the same rack or building often do. So keep the copies apart, and be ready to lose a whole building.</dd></div>
+    <div><dt>One at a time</dt><dd>If the service survives the loss of one machine, you can also update the machines one at a time while people keep using it. This is called a rolling upgrade.</dd></div>
+    <div><dt>Lost data is worse than lost time</dt><dd>People often forgive an hour of downtime. They do not forgive lost or wrong data. In Britain, hundreds of people who ran post offices were convicted because faulty accounting software showed money missing.</dd></div>
   </dl>
 </section>
 
@@ -184,8 +190,9 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>A larger machine</dt><dd>Shared memory. Simple. The price rises faster than the size.</dd></div>
     <div><dt>Shared disks</dt><dd>Several machines, one set of disks. Waiting for each other limits how far this goes.</dd></div>
     <div><dt>Many separate machines</dt><dd>Shared nothing. Grows furthest, and you must split the data yourself (chapter 7).</dd></div>
-    <div><dt>No magic recipe</dt><dd>A design for 100,000 small requests looks nothing like one for three huge files. Expect to think again at each step of ten times.</dd></div>
+    <div><dt>No magic recipe</dt><dd>Many tiny requests every second and a few huge ones every minute can add up to the same amount of data, and still need completely different designs. Expect to think again at each step of ten times.</dd></div>
     <div><dt>Good habits</dt><dd>Independent parts, and nothing more complicated than needed.</dd></div>
+    <div><dt>What to hope for</dt><dd>The ideal is linear: twice the machines handle twice the work. Usually it costs more than that, because the same request takes more effort when there is more data.</dd></div>
   </dl>
 </section>
 
@@ -197,6 +204,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Operable</dt><dd>It shows its health, behaves as expected, has good default settings, and lets one machine be stopped without trouble.</dd></div>
     <div><dt>Simple</dt><dd>Some difficulty belongs to the problem. The rest comes from our tools and choices. A good abstraction hides detail behind something easy to understand.</dd></div>
     <div><dt>Easy to change</dt><dd>Needs will change. Small, loosely connected parts help. So does being able to undo a step.</dd></div>
+    <div><dt>Automate, with care</dt><dd>Large systems need automation, but it has a price. The cases it cannot handle are the hardest ones, so you need skilled people for them, and a machine that acts on its own is harder to investigate.</dd></div>
   </dl>
 </section>
 
@@ -212,7 +220,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 2 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The app and its timings are invented.</p>
+  <p>A companion to chapter 2 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The app and its timings are invented.</p>
 </footer>
 
 </main>

@@ -132,7 +132,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </style>
 <section class="card" aria-labelledby="s0">
   <h2 id="s0">What people mean by consistent</h2>
-  <p class="ta-ref">In the book: Linearizability. What Makes a System Linearizable?</p>
+  <p class="ta-ref">In the book: The chapter introduction. Linearizability. What Makes a System Linearizable? Logical Clocks.</p>
   <div class="play" id="p-linear"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
     <div><dt>As if there were one copy</dt><dd>Once anyone has seen the new value, everyone who looks afterwards sees it too. The formal name is linearizability.</dd><dd>The price: machines must talk before answering, so replies are slower and some stop when the network is cut.</dd></div>
@@ -148,7 +148,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Not the same as serializable</dt><dd>Linearizable is about one item being up to date. Serializable is about transactions with several items. You can have either without the other.</dd></div>
     <div><dt>Needed for</dt><dd>Locks, choosing a leader, unique names, the last seat.</dd></div>
     <div><dt>Two paths</dt><dd>The picture goes to storage, and a message says "make it smaller". If the message is faster, the old picture is used. A second path between two systems makes the lack visible.</dd></div>
-    <div><dt>Which designs can</dt><dd>One leader: perhaps, if you read from the real one. Consensus: yes. Several leaders: no. No leader: probably not, even with quorums.</dd></div>
+    <div><dt>Which designs can</dt><dd>One leader: perhaps, if you read from the real one. Consensus: usually, if reads are checked as well as writes. Several leaders: no. No leader: probably not, even with quorums.</dd></div>
     <div><dt>CAP</dt><dd>When the network is cut, choose: stay consistent and refuse some, or answer everybody and risk old data. It says nothing about other faults or about speed, so it helps less than its fame suggests.</dd></div>
     <div><dt>The daily price</dt><dd>Even without faults it is slower. That is why many systems leave it out.</dd></div>
   </dl>
@@ -164,7 +164,8 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Lamport clock</dt><dd>Count your own steps. When you see a higher number, continue from there. An answer then always has a higher number than its question.</dd></div>
     <div><dt>Hybrid clock</dt><dd>The same, and close to the real time as well.</dd></div>
     <div><dt>Vector clock</dt><dd>Can also tell you that two events did not know of each other. Takes more room.</dd></div>
-    <div><dt>When this is not enough</dt><dd>"Is this name still free?" You would have to ask everybody whether they gave out a lower number. For that you need a linearizable counter, or consensus.</dd></div>
+    <div><dt>When this is not enough</dt><dd>"Is this name still free?" You would have to ask everybody whether they hold a lower number, and one silent machine blocks you. Even a perfect shared counter does not solve this. For that you need consensus.</dd></div>
+    <div><dt>How the order still goes wrong</dt><dd>You set your account to private on a laptop, then post a photo from your phone. The two databases never spoke to each other, so the photo can get the lower number. A stranger may then see it as if the account were still public. One shared counter prevents this.</dd></div>
   </dl>
 </section>
 
@@ -176,19 +177,24 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Choose one leader</dt><dd>Exactly one machine takes the writes, and the rest accept it.</dd></div>
     <div><dt>Hand out a name once</dt><dd>Two people ask for the same username, and only one gets it.</dd></div>
     <div><dt>Keep one shared list</dt><dd>Every machine adds the same entries in the same order. Most consensus software works like this inside.</dd></div>
+    <div><dt>Commit everywhere, or nowhere</dt><dd>Commit everywhere or nowhere: several databases must all save a change, or all drop it. This can be turned into consensus too. Plain two-phase commit is weaker, because it needs a yes from everyone and stops if its coordinator fails.</dd></div>
+    <div><dt>What it promises</dt><dd>The promises: everyone decides the same, nobody changes their mind, and the choice was one that somebody proposed. These hold even if most machines fail. Only the promise to finish needs a working majority.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="x4">
   <h2 id="x4">How it works in practice</h2>
-  <p class="ta-ref">In the book: Consensus in Practice.</p>
+  <p class="ta-ref">In the book: Consensus. Consensus in Practice.</p>
   <dl class="rows">
     <div><dt>Known methods</dt><dd>Raft, Multi-Paxos, Zab and Viewstamped Replication. They are cousins.</dd></div>
     <div><dt>Terms</dt><dd>Every election has a higher number. Two leaders may believe in themselves, but not with the same number.</dd></div>
     <div><dt>Two votes</dt><dd>One to choose the leader, one for each decision. Both need a majority, so they share at least one machine, and that one knows.</dd></div>
     <div><dt>The shared log</dt><dd>The most useful form. All copies do the same steps in the same order, and so stay the same.</dd></div>
     <div><dt>The price</dt><dd>A majority must be reachable. Each decision takes a round trip. A shaky network causes one election after another.</dd></div>
-    <div><dt>A limit of theory</dt><dd>It is proven that no method can always finish if you may not use time at all (FLP). With timeouts it works in practice.</dd></div>
+    <div><dt>A limit of theory</dt><dd>It is proven that if a machine may crash, no method can be sure to finish without using time or chance (FLP). With timeouts it works in practice.</dd></div>
+    <div><dt>Reading needs a check too</dt><dd>Reading needs care as well. A leader that has been replaced without knowing it can give old answers. To be sure, it must ask a majority before it answers a read.</dd></div>
+    <div><dt>A new leader must have everything</dt><dd>A new leader must first have everything that was already confirmed. Some systems let a machine that is behind take over, to recover faster. That can lose data. Be careful with any automatic takeover that does not use a proven method.</dd></div>
+    <div><dt>More machines are not faster</dt><dd>Adding machines lets you survive more failures, but makes each decision slower. To handle more work, split the data and give each part its own log. Decisions across parts then need extra coordination.</dd></div>
   </dl>
 </section>
 
@@ -201,6 +207,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>What for</dt><dd>Choosing a leader, handing out shards, finding services.</dd></div>
     <div><dt>Why separate</dt><dd>Three or five machines vote for thousands. Those do not have to vote themselves.</dd></div>
     <div><dt>What not</dt><dd>Fast-changing data. It all has to fit in memory, and changes in minutes and not in milliseconds.</dd></div>
+    <div><dt>What does not need it</dt><dd>Finding services and storing settings do not really need everyone to agree. It is handy if you already run such a service. For finding services, a quick answer that may be slightly old is usually better, so keep a local copy.</dd></div>
   </dl>
 </section>
 
@@ -216,7 +223,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 10 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The ticket shop is invented, and real systems also have to run elections and recover their data.</p>
+  <p>A companion to chapter 10 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The ticket shop is invented, and real systems also have to run elections and recover their data.</p>
 </footer>
 
 </main>

@@ -150,18 +150,21 @@ footer{font-size:.82rem;color:var(--muted)}
   <dl class="rows">
     <div><dt>Distributed file system</dt><dd>Files in large blocks over many machines, with copies. HDFS. The work goes to where the data is.</dd></div>
     <div><dt>Object store</dt><dd>S3 and others. Simple and cheap, separate from the machines that calculate. Files are replaced, not changed, and there are no real folders.</dd></div>
-    <div><dt>The scheduler</dt><dd>Decides who works on what. It must be fair, and use the machines well. A perfect plan cannot be calculated, so it uses rules of thumb. YARN and Kubernetes do this.</dd></div>
+    <div><dt>The scheduler</dt><dd>Decides who works on what. It must be fair, and use the machines well. A perfect plan would take far too long to calculate, so it uses rules of thumb. YARN and Kubernetes do this.</dd></div>
     <div><dt>Cheap machines that may be taken away</dt><dd>A job that can repeat pieces can use them. This saves a lot of money.</dd></div>
     <div><dt>Workflow</dt><dd>Many jobs, one after the other. Airflow and others start them in order.</dd></div>
+    <div><dt>How jobs hand over</dt><dd>One job usually writes its result to shared storage, and the next job reads it there. So they can run at different times and belong to different teams. The next job waits until all its inputs are complete.</dd></div>
+    <div><dt>Two jobs, not enough machines</dt><dd>Two jobs each want most of the machines. Start both slowly, or let one wait? Holding machines free wastes them, and not holding them can leave a big job waiting for a very long time.</dd></div>
   </dl>
 </section>
 
 <section class="card" aria-labelledby="s0">
   <h2 id="s0">Why redoing a piece is safe</h2>
-  <p class="ta-ref">In the book: Batch Processing in Distributed Systems.</p>
+  <p class="ta-ref">In the book: The chapter introduction. Batch Processing in Distributed Systems. Serving Derived Data.</p>
   <dl class="rows">
     <div><dt>The input never changes</dt><dd>The job reads its input and leaves it alone. If something goes wrong, the ingredients are still there.</dd></div>
     <div><dt>The output appears all at once</dt><dd>Results are put in place only when they are complete. Nobody sees half a report.</dd><dd>If the code had a bug, fix it, run it again, and replace the output. That is hard to do with a database that was edited in place.</dd></div>
+    <div><dt>Only the lost piece</dt><dd>Pieces do not depend on each other, so one can be thrown away and done again alone. On cheap borrowed machines this happens often. A piece is stopped for more important work more often than for a broken machine.</dd></div>
   </dl>
 </section>
 
@@ -172,9 +175,10 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>MapReduce</dt><dd>Take each record apart (map), sort by key, combine what belongs together (reduce). It showed that this works on thousands of machines. Hardly used now, and good for understanding.</dd></div>
     <div><dt>Its weakness</dt><dd>After each step everything goes to disk, and the next step waits for all of it.</dd></div>
     <div><dt>Dataflow engines</dt><dd>Spark and Flink see the whole plan. They keep more in memory, and sort only where needed.</dd></div>
-    <div><dt>After a fault</dt><dd>They calculate the lost part again from its source. That works only if the same input gives the same output.</dd></div>
-    <div><dt>SQL</dt><dd>Most batch work today is written in it. The system finds the best plan.</dd></div>
+    <div><dt>After a fault</dt><dd>Spark remembers how each part was made, and calculates a lost part again. Flink saves its state now and then, and goes on from the last time.</dd></div>
+    <div><dt>SQL</dt><dd>The common language that nearly all of these systems understand. The system looks for a good plan. Some work, such as graphs or images, does not fit it well.</dd></div>
     <div><dt>DataFrames</dt><dd>The step-by-step style of data scientists, on many machines. Often planned first and done later.</dd></div>
+    <div><dt>Growing together</dt><dd>Batch systems learned SQL, and cloud warehouses learned to spread work over many machines. Today they overlap a lot. Cost and convenience often decide, and a warehouse can be the dearer one for very large jobs.</dd></div>
   </dl>
 </section>
 
@@ -184,8 +188,9 @@ footer{font-size:.82rem;color:var(--muted)}
   <p>Orders are in one pile and customers in another. To combine them across many machines, matching records have to meet.</p>
   <div class="play" id="p-shuffle"><p>There is a working model here. It needs JavaScript.</p></div>
   <dl class="rows">
-    <div><dt>Shuffle</dt><dd>Send every record to a machine chosen by its key, so everything about one customer lands in one place.</dd><dd>The price: nearly all the data crosses the network. This is often the slowest part.</dd></div>
-    <div><dt>Copy the small pile</dt><dd>If the customer list is small, give every machine its own copy and leave the orders where they are.</dd></div>
+    <div><dt>Shuffle</dt><dd>Send every record to a machine chosen by its key, and sort by key on the way. Everything about one customer arrives in one place, side by side.</dd><dd>The price: much of the data crosses the network, so these systems work hard to make this step fast.</dd></div>
+    <div><dt>Copy the small pile</dt><dd>Not in this chapter, but common. If the customer list is small, give every machine its own copy and leave the orders where they are.</dd></div>
+    <div><dt>Why the sorting helps</dt><dd>After the sort, a customer's record comes first and all their orders follow it. The machine needs to remember only one customer at a time, and never has to look anything up over the network.</dd></div>
   </dl>
 </section>
 
@@ -197,6 +202,8 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Analysis</dt><dd>Regular reports, and questions that somebody has just now.</dd></div>
     <div><dt>Machine learning</dt><dd>Prepare the data, train the model, and calculate many predictions in advance. Also prepare text for language models.</dd></div>
     <div><dt>Bringing results to the users</dt><dd>Do not write row by row into the live database. It overloads it, and half a result becomes visible. Build new files and switch over, or send it through a stream.</dd></div>
+    <div><dt>A stream shows half results</dt><dd>A stream lets the database take in results at its own speed. But readers could still see half of them. So the job sends a message when it is finished, and until then the new data stays hidden.</dd></div>
+    <div><dt>The weak side</dt><dd>if the input changes even a little, the whole job usually runs again. And others can use the result only when the job is finished. For fresh answers, see streams in chapter 12.</dd></div>
   </dl>
 </section>
 
@@ -212,7 +219,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 11 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The job and its timings are invented.</p>
+  <p>A companion to chapter 11 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The job and its timings are invented.</p>
 </footer>
 
 </main>

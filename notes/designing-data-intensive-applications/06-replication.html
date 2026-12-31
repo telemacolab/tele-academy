@@ -164,6 +164,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Sending the commands</dt><dd>Simple, and wrong when they contain "now" or "random".</dd></div>
     <div><dt>Sending the bytes</dt><dd>Exact, and tied to one version of the database. That makes upgrades hard.</dd></div>
     <div><dt>Sending the changed rows</dt><dd>The logical log. Works across versions, and other systems can read it too (chapter 12).</dd></div>
+    <div><dt>Leave the copying to storage</dt><dd>Some newer databases leave the copying to cloud object storage. It is cheap and very durable, and machines then need little or no disk of their own. The price is slower access and a fee for each request.</dd></div>
   </dl>
 </section>
 
@@ -185,6 +186,9 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Your own comment vanishes</dt><dd>You post, the page reloads from a follower that has not heard yet, and your comment is gone.</dd><dd>The guarantee you want is read-your-writes. One fix is to read from the leader whatever the user may have just changed.</dd></div>
     <div><dt>Time runs backwards</dt><dd>You refresh and see a new reply. You refresh again, reach a slower follower, and the reply is missing.</dd><dd>The guarantee is monotonic reads. One fix is to send each user to the same copy every time.</dd></div>
     <div><dt>The answer arrives before the question</dt><dd>Two related writes travel by different routes, and an observer sees the second one first.</dd><dd>The guarantee is consistent prefix reads. One fix is to keep causally related writes in the same shard.</dd></div>
+    <div><dt>Or let the database do it</dt><dd>Fixing each of these in your own code is hard to get right. If lag would hurt your users, a database that offers strong consistency and transactions is often the simpler choice. Several now do this across many machines.</dd></div>
+    <div><dt>Two devices</dt><dd>It is harder when someone saves on a laptop and looks on a phone. The phone does not know about the save, so the time of the last change has to be kept somewhere central.</dd></div>
+    <div><dt>Measure it</dt><dd>Watch the lag and raise an alarm when it grows. With one leader this is easy, because you can compare positions in its log. Without a leader there is no single order to compare.</dd></div>
   </dl>
 </section>
 
@@ -198,6 +202,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Sync engine</dt><dd>Software that does this for the app: a local copy, changes shown at once, and synchronised in the background.</dd></div>
     <div><dt>Local-first</dt><dd>The app goes on working even if the company behind it closes. The data is with you.</dd></div>
     <div><dt>Where it does not fit</dt><dd>When there is more data than fits on the device, or when a central decision is needed, such as the last seat.</dd></div>
+    <div><dt>Rules that several leaders cannot keep</dt><dd>With several leaders you cannot promise that a username is unique or that a balance stays above zero. Two leaders can each accept a change that is fine alone and breaks the rule together. If you need such rules, use one leader.</dd></div>
   </dl>
 </section>
 
@@ -211,7 +216,8 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Last write wins</dt><dd>Keep the one with the highest time. The other is gone, and its writer was told that it was saved. Clocks also disagree.</dd></div>
     <div><dt>Keep both</dt><dd>Store both versions, and let the app or the user decide. A basket that is merged badly brings deleted things back.</dd></div>
     <div><dt>Merge automatically</dt><dd>Types of data that always come together again, for text, lists and counters. CRDTs and operational transformation. Google Docs uses the second.</dd></div>
-    <div><dt>Some conflicts are hidden</dt><dd>Two people book the same room, in two different records. Each is fine alone. No merge can see that.</dd></div>
+    <div><dt>Some conflicts are hidden</dt><dd>Two people book the same room, in two different records. Each is fine alone, so merging record by record will not notice it. Chapters 8 and 13 return to this.</dd></div>
+    <div><dt>When last write wins is safe</dt><dd>Last write wins does no harm if records are only added, each under its own key, and never changed. If you update records, ask whether losing an update is acceptable.</dd></div>
   </dl>
 </section>
 
@@ -224,6 +230,8 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Quorum</dt><dd>The number that must answer. With 5 copies, 3 for writing and 3 for reading, two may be down.</dd></div>
     <div><dt>Good at</dt><dd>Slow or broken machines. There is no failover, and the slowest answer can be ignored.</dd></div>
     <div><dt>Less good at</dt><dd>Knowing how old an answer is, and big interruptions, when too few machines can be reached.</dd></div>
+    <div><dt>Small or large numbers</dt><dd>Small numbers are faster and keep working with more machines down, but return old data more often. Large numbers make you more likely to wait for a slow machine. Waiting for every copy on writes makes reads cheap, and one failure then stops all writing.</dd></div>
+    <div><dt>Across regions</dt><dd>Across regions, you can choose whose answers count: machines everywhere, or only those nearby. Waiting only for your own region is faster and more likely to return something old.</dd></div>
   </dl>
 </section>
 
@@ -250,7 +258,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 6 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The three-machine cluster is a simplified model.</p>
+  <p>A companion to chapter 6 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The three-machine cluster is a simplified model.</p>
 </footer>
 
 </main>

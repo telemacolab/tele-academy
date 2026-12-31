@@ -129,8 +129,8 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="s0">Two ways to carry the messages</h2>
   <p class="ta-ref">In the book: Transmitting Event Streams. Messaging Systems. Log-Based Message Brokers.</p>
   <dl class="rows">
-    <div><dt>A queue that forgets</dt><dd>Each message goes to one worker and is deleted once handled. Good for jobs to be done, such as sending emails.</dd><dd>The price: you cannot go back and look again.</dd></div>
-    <div><dt>A log that remembers</dt><dd>Messages are kept in order, and each reader remembers how far it has got. New readers can start from the beginning.</dd><dd>The price: storage, and one slow message holds up those behind it in the same part of the log.</dd></div>
+    <div><dt>A queue that forgets</dt><dd>Each message is handed out, confirmed and then deleted. Usually one worker gets it. Good for jobs to be done, such as sending emails.</dd><dd>The price: you cannot go back and look again.</dd></div>
+    <div><dt>A log that remembers</dt><dd>Messages are kept in order, and each reader remembers how far it has got. New readers can go back as far as the log is kept, often days or weeks.</dd><dd>The price: storage, and one slow message holds up those behind it in the same part of the log. A reader that falls too far behind misses messages.</dd></div>
   </dl>
 </section>
 
@@ -160,6 +160,10 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>The table is part of the contract</dt><dd>Others now read your columns. A separate table for outgoing events (outbox) lets you change the rest freely.</dd></div>
     <div><dt>Two sides of one thing</dt><dd>The state is the sum of all changes. The changes are the state, taken apart. Accountants have never erased a line.</dd></div>
     <div><dt>The limit of never deleting</dt><dd>Privacy laws, and data that changes constantly.</dd></div>
+    <div><dt>Or only one of them works</dt><dd>There is a second way to go wrong. One write succeeds and the other fails, and then the two systems differ as well. Making sure that both happen or neither does is expensive.</dd></div>
+    <div><dt>Why the outbox is safe</dt><dd>The outbox is a second write too, but into the same database. So one transaction can cover both, and they succeed or fail together.</dd></div>
+    <div><dt>Many views from one log</dt><dd>One log can feed several views, each shaped for its own questions. For a new feature, build a new view beside the old one. The drawback: a view runs a little behind, so people may not see their own change at once.</dd></div>
+    <div><dt>When something must be deleted</dt><dd>Really deleting is hard, because copies are in many places. One way is to lock each person's data with its own key and destroy the key later. You must decide beforehand which data shares a key.</dd></div>
   </dl>
 </section>
 
@@ -169,8 +173,10 @@ footer{font-size:.82rem;color:var(--muted)}
   <dl class="rows">
     <div><dt>Watch</dt><dd>Raise an alarm when a pattern appears, such as three failed payments in a minute.</dd></div>
     <div><dt>Count</dt><dd>Keep totals per minute or per hour, as in the model above.</dd></div>
-    <div><dt>Keep copies fresh</dt><dd>Treat every change in a database as an event, and let the search index and the cache follow along. This is called change data capture.</dd></div>
+    <div><dt>Keep copies fresh</dt><dd>Treat every change in a database as an event, and let the search index and the cache follow along. Getting those changes out of the database is called change data capture.</dd></div>
     <div><dt>Join</dt><dd>Match an order with its payment when either may arrive first. You have to remember one while waiting for the other.</dd></div>
+    <div><dt>Questions that wait for data</dt><dd>A database keeps the data, and questions come and go. Here it can be the other way round. The question is stored, and each new event is checked against it, like an alert for a new flat to rent.</dd></div>
+    <div><dt>Only what changed</dt><dd>Many databases refresh a saved view by calculating all of it again. Newer systems work out only the part that changed. That is less work, so the view can be much fresher.</dd></div>
   </dl>
 </section>
 
@@ -196,6 +202,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Stream and table</dt><dd>Add the customer's details to each event. Keep a copy of the table next to you, updated by its changes.</dd></div>
     <div><dt>Table and table</dt><dd>Keep a ready-made result, such as each person's feed, up to date.</dd></div>
     <div><dt>Which version?</dt><dd>The tax rate changes. An old sale needs the old rate. Give each version a number.</dd></div>
+    <div><dt>What repeating needs</dt><dd>Without this, running the same job again can give a different result. The price is that old versions must be kept, so the log cannot be reduced to the newest ones. Or write the tax rate into each sale.</dd></div>
   </dl>
 </section>
 
@@ -209,6 +216,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Exactly once</dt><dd>It means that the effect is there once. Work may well be done twice.</dd></div>
     <div><dt>The outside world</dt><dd>Save results, state and position together. Or make a second write harmless, with the message's number.</dd></div>
     <div><dt>The state itself</dt><dd>Kept close by, with a copy elsewhere, or rebuilt from the input.</dd></div>
+    <div><dt>When repeats are harmless</dt><dd>Using the message's number works only if the messages come again in the same order, the calculation gives the same result each time, and no other machine writes the same value. A machine wrongly believed dead must be kept out.</dd></div>
   </dl>
 </section>
 
@@ -224,7 +232,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 12 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The café and its orders are invented.</p>
+  <p>A companion to chapter 12 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The café and its orders are invented.</p>
 </footer>
 
 </main>

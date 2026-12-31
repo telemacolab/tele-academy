@@ -140,12 +140,13 @@ footer{font-size:.82rem;color:var(--muted)}
 </style>
 <section class="card" aria-labelledby="acid">
   <h2 id="acid">What ACID promises, letter by letter</h2>
-  <p class="ta-ref">In the book: What Exactly Is a Transaction?. The Meaning of ACID.</p>
+  <p class="ta-ref">In the book: What Exactly Is a Transaction? The Meaning of ACID.</p>
   <dl class="rows">
     <div><dt>Atomicity</dt><dd>If a step fails, everything the transaction wrote is undone.</dd><dd>The useful part is that you can safely try again. It says nothing about other people working at the same time.</dd></div>
     <div><dt>Consistency</dt><dd>Your own rules about the data still hold afterwards, such as "debits equal credits".</dd><dd>The database can enforce some rules. Most depend on your code getting them right.</dd></div>
     <div><dt>Isolation</dt><dd>Transactions running together do not trip over each other.</dd><dd>This is the letter with small print. How much you really get depends on the level you pick, as the model above shows.</dd></div>
     <div><dt>Durability</dt><dd>Once confirmed, the data stays saved.</dd><dd>No disk is perfect, so in practice this means reducing risk with logs, copies and backups.</dd></div>
+    <div><dt>It also works at large scale</dt><dd>People once thought that large systems had to do without transactions. Newer distributed databases have shown otherwise. But "ACID" on a product page tells you little, so check which isolation level is meant.</dd></div>
   </dl>
 </section>
 
@@ -156,6 +157,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>One record</dt><dd>Nearly every database makes a single write whole or not at all.</dd></div>
     <div><dt>Several</dt><dd>Needed when things must fit together: an order and its lines, a row and its index, a message and the count of unread ones.</dd></div>
     <div><dt>Trying again</dt><dd>The point of cancelling is that you may repeat. Be careful: it may have worked and only the answer was lost, the system may be overloaded, and an email that was sent stays sent.</dd></div>
+    <div><dt>Which errors to repeat</dt><dd>Retry only what may pass, such as a deadlock or a short network fault. A broken rule will fail again. Limit the number of tries and wait longer each time.</dd></div>
   </dl>
 </section>
 
@@ -170,6 +172,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Snapshot isolation</dt><dd>You see the database as it was when you began. Essential for backups and long reports.</dd></div>
     <div><dt>How it works</dt><dd>The database keeps several versions of each row (MVCC). Readers and writers do not block each other.</dd></div>
     <div><dt>The names are a mess</dt><dd>What PostgreSQL calls repeatable read is snapshot isolation. Elsewhere the same name means something else.</dd></div>
+    <div><dt>Tests rarely find this</dt><dd>Tests rarely find these mistakes, because they need unlucky timing. An attacker can create that timing by sending many requests at once. So prevent them by design, not by luck.</dd></div>
   </dl>
 </section>
 
@@ -182,7 +185,7 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Lock first</dt><dd>SELECT FOR UPDATE. Easy to forget in one place.</dd></div>
     <div><dt>Let it be noticed</dt><dd>Some databases see it and cancel one. PostgreSQL does at repeatable read, MySQL does not.</dd></div>
     <div><dt>Only if unchanged</dt><dd>"Write this if the version is still 7." Good for web forms.</dd></div>
-    <div><dt>With several copies</dt><dd>Locks do not help there. See conflicts, chapter 6.</dd></div>
+    <div><dt>With several leaders, or none</dt><dd>Neither locks nor "only if unchanged" helps, because no copy is certain to be the newest. See conflicts, chapter 6.</dd></div>
   </dl>
 </section>
 
@@ -193,7 +196,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <dl class="rows">
     <div><dt>The example</dt><dd>Two doctors are on call, and one must stay. Both look, both see two, both go home. Neither changed the same row.</dd></div>
     <div><dt>The pattern</dt><dd>Look whether a rule holds, decide, write. The write changes what the look would have found.</dd></div>
-    <div><dt>Phantom</dt><dd>What matters is a row that did not exist yet, such as another booking for the room. You cannot lock what is not there.</dd></div>
+    <div><dt>Phantom</dt><dd>What matters is a row that did not exist yet, such as another booking for the room. SELECT FOR UPDATE cannot lock a row that is not there. A serializable database can, by locking the search itself.</dd></div>
     <div><dt>What helps</dt><dd>Serializable isolation. Or a rule in the database, such as unique names. Or lock the rows that you looked at, when there are some.</dd></div>
   </dl>
 </section>
@@ -205,6 +208,10 @@ footer{font-size:.82rem;color:var(--muted)}
     <div><dt>Really run one at a time</dt><dd>A single thread handles every transaction in turn. It works when each is tiny and the data fits in memory.</dd><dd>The price: one slow transaction holds up everybody.</dd></div>
     <div><dt>Lock what you touch</dt><dd>Two-phase locking makes readers block writers and writers block readers until they finish.</dd><dd>The price: waiting, and deadlocks where two transactions wait for each other and one has to be stopped.</dd></div>
     <div><dt>Carry on, then check</dt><dd>Serializable snapshot isolation lets everyone proceed and cancels a transaction at the end if something it relied on has changed. The model above works this way.</dd><dd>The price: cancelled work has to be retried, which hurts when many people want the same rows.</dd></div>
+    <div><dt>What "one at a time" asks of you</dt><dd>The application cannot chat with the database step by step here. It sends the whole transaction as a stored procedure. Speed is limited to one processor core, unless the data is split so that each transaction stays inside one shard.</dd></div>
+    <div><dt>Why many avoid locking</dt><dd>With locking, one long report over a whole table can stop everybody from writing to it. Response times become hard to predict, which is why many applications avoid it.</dd></div>
+    <div><dt>Locking what is not there yet</dt><dd>To stop phantoms, the database must also lock the search, not only the rows it found. In practice it locks a part of the index, such as every booking for room 123. That is a little more than needed, and much cheaper to check.</dd></div>
+    <div><dt>Wait first, or check later</dt><dd>Locking is pessimistic: wait whenever something could go wrong. Checking at the end is optimistic. Optimistic is usually faster when there is spare capacity and few people want the same rows, and worse when many do.</dd></div>
   </dl>
 </section>
 
@@ -225,7 +232,7 @@ footer{font-size:.82rem;color:var(--muted)}
   <h2 id="x7">Inside one system, or across several</h2>
   <p class="ta-ref">In the book: Distributed Transactions Across Different Systems. Database-Internal Distributed Transactions. Exactly-Once Message Processing Revisited.</p>
   <dl class="rows">
-    <div><dt>Across different products</dt><dd>The XA standard. It works everywhere and suits nobody well: slow, the coordinator can be a single point of failure, and stuck cases need a person.</dd></div>
+    <div><dt>Across different products</dt><dd>The XA standard. Many older databases and message systems support it, but every one that takes part must. It offers only what they all have in common. It is slow, the coordinator can be a single point of failure, and stuck cases need a person.</dd></div>
     <div><dt>Inside one database</dt><dd>Works much better. The coordinator itself has copies, and consensus replaces the waiting. Spanner, CockroachDB and others do this.</dd></div>
     <div><dt>Exactly once, without all that</dt><dd>Save the message's number in the same transaction as its result. If the number is there already, skip it. One database is enough.</dd></div>
   </dl>
@@ -237,13 +244,13 @@ footer{font-size:.82rem;color:var(--muted)}
     <li><b>1</b><span><strong>Look up your default.</strong> PostgreSQL starts at read committed and MySQL's InnoDB at repeatable read. Neither is serializable, and the names do not mean the same thing everywhere.</span></li>
     <li><b>2</b><span><strong>Be wary of read, decide, write.</strong> If your code reads a value, thinks, then saves, ask what happens when someone else does the same in between.</span></li>
     <li><b>3</b><span><strong>Let the database do the sum.</strong> "Take one off the stock" in a single update is safer than reading 10 and writing back 9.</span></li>
-    <li><b>4</b><span><strong>Write the retry.</strong> Stricter levels work by cancelling transactions. Code that never retries turns that protection into an error on the user's screen.</span></li>
+    <li><b>4</b><span><strong>Write the retry.</strong> Stricter levels may cancel a transaction, because a check fails or because two are waiting for each other. Code that never retries turns that protection into an error on the user's screen.</span></li>
     <li><b>5</b><span><strong>A real case.</strong> In 2017 two Stanford researchers tested 12 popular online shop systems and found 22 flaws of this kind. In some, sending several checkouts at once let a buyer spend one gift card again and again. Their paper is called <a href="http://www.bailis.org/papers/acidrain-sigmod2017.pdf">ACIDRain</a>.</span></li>
   </ol>
 </section>
 
 <footer>
-  <p>A companion to chapter 8 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The database here is a simplified model with invented data.</p>
+  <p>A companion to chapter 8 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words. In December 2026 an AI model compared it with the whole chapter and corrected it. The owner has not checked it yet. The database here is a simplified model with invented data.</p>
 </footer>
 
 </main>
