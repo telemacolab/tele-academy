@@ -68,6 +68,27 @@ header{display:flex;flex-direction:column;gap:10px}
 .two div{background:var(--bg);border:2px solid var(--line);border-radius:8px;padding:12px;display:flex;flex-direction:column;gap:4px}.two b{font-size:.85rem;color:var(--muted)}.two p{font-weight:600}
 @media(max-width:430px){.two{grid-template-columns:1fr}}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">The till hears nothing</a></li>
+    <li><a href="#s0">Three things you cannot fully trust</a></li>
+    <li><a href="#x1">Half broken</a></li>
+    <li><a href="#x2">More about the network</a></li>
+    <li><a href="#x3">Two kinds of clock</a></li>
+    <li><a href="#x4">Programs that stop for a moment</a></li>
+    <li><a href="#s1">Who is in charge?</a></li>
+    <li><a href="#x6">Machines that lie</a></li>
+    <li><a href="#x7">How do you know that it works?</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">The till hears nothing</h2>
   <p>A café's till asks the bank to charge a customer. Five seconds pass with no answer. Choose what went wrong, then choose what the till should do.</p>
@@ -101,24 +122,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">Three things you cannot fully trust</h2>
-  <dl class="rows">
-    <div><dt>The network</dt><dd>A message can be lost, delayed, or arrive after you stopped waiting. A timeout tells you that no answer came. It does not tell you why.</dd></div>
-    <div><dt>The clock</dt><dd>Every machine's clock is a little wrong, and corrections can make it jump, even backwards. Two machines' times cannot safely tell you which event came first.</dd><dd>For measuring how long something took, use a clock that only moves forward.</dd></div>
-    <div><dt>Your own attention</dt><dd>A program can freeze for seconds without noticing, then carry on as if no time had passed. Anything it believed before the pause may be out of date.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">Who is in charge?</h2>
-  <p>One machine holds the only key to the store room, then freezes. The others wait, decide it is gone, and give the key to someone else. Then the first one wakes up.</p>
-  <dl class="rows">
-    <div><dt>Let the group decide</dt><dd>A machine cannot be the judge of its own health. Leave it to a majority of the group.</dd></div>
-    <div><dt>Number the keys</dt><dd>Each new key gets a higher number, called a fencing token. The store room remembers the highest it has seen and turns away anything lower.</dd><dd>The sleeper's old key no longer works, even if it still believes it is in charge.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -127,6 +130,95 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Three things you cannot fully trust</h2>
+  <p class="ta-ref">In the book: Unreliable Networks. Unreliable Clocks. Process Pauses.</p>
+  <dl class="rows">
+    <div><dt>The network</dt><dd>A message can be lost, delayed, or arrive after you stopped waiting. A timeout tells you that no answer came. It does not tell you why.</dd></div>
+    <div><dt>The clock</dt><dd>Every machine's clock is a little wrong, and corrections can make it jump, even backwards. Two machines' times cannot safely tell you which event came first.</dd><dd>For measuring how long something took, use a clock that only moves forward.</dd></div>
+    <div><dt>Your own attention</dt><dd>A program can freeze for seconds without noticing, then carry on as if no time had passed. Anything it believed before the pause may be out of date.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Half broken</h2>
+  <p class="ta-ref">In the book: Faults and Partial Failures.</p>
+  <dl class="rows">
+    <div><dt>One computer</dt><dd>Works or does not. The same action gives the same result.</dd></div>
+    <div><dt>Many</dt><dd>Some parts work and others do not, and you may not know which. This is a partial failure.</dd></div>
+    <div><dt>The good side</dt><dd>If you can live with it, you can update one machine at a time, and nobody notices.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">More about the network</h2>
+  <p class="ta-ref">In the book: The Limitations of TCP. Network Faults in Practice. Fault Detection. Timeouts and Unbounded Delays. Synchronous Versus Asynchronous Networks.</p>
+  <dl class="rows">
+    <div><dt>What TCP does</dt><dd>Sends again, puts in order, removes doubles.</dd></div>
+    <div><dt>What it does not</dt><dd>Tell you whether the other program did the work. Only an answer from that program can.</dd></div>
+    <div><dt>It happens everywhere</dt><dd>Also in well-run data centres, and also from people pulling the wrong cable. Links can fail in one direction only.</dd></div>
+    <div><dt>Why delays have no limit</dt><dd>Queues: in switches, in the operating system, in the virtual machine. A phone line has none because it reserves a place. Reserving wastes room when nobody talks.</dd></div>
+    <div><dt>No correct timeout</dt><dd>Measure, and choose. Some systems adapt by themselves.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Two kinds of clock</h2>
+  <p class="ta-ref">In the book: Monotonic Versus Time-of-Day Clocks. Clock Synchronization and Accuracy. Relying on Synchronized Clocks.</p>
+  <dl class="rows">
+    <div><dt>Time of day</dt><dd>What the calendar says. It is corrected from outside (NTP), and can jump back.</dd></div>
+    <div><dt>Monotonic</dt><dd>Only goes forward. Its value means nothing on another machine. Use it to measure how long something took.</dd></div>
+    <div><dt>How wrong is normal</dt><dd>Over the Internet, tens of milliseconds, and sometimes much more. A wrong clock is not noticed, because everything seems to work.</dd></div>
+    <div><dt>Last write wins with a slow clock</dt><dd>A machine whose clock is behind cannot replace what a faster clock wrote. Its changes vanish, and no error is shown.</dd></div>
+    <div><dt>A time with a margin</dt><dd>Google's Spanner knows how unsure its clock is, and waits that long before it confirms.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Programs that stop for a moment</h2>
+  <p class="ta-ref">In the book: Process Pauses.</p>
+  <dl class="rows">
+    <div><dt>Why</dt><dd>Cleaning up memory, a virtual machine that is moved, a laptop that is closed, a slow disk.</dd></div>
+    <div><dt>The trap</dt><dd>"I still hold the lock for 10 seconds." Then 15 seconds pass between that check and the write.</dd></div>
+    <div><dt>Real guarantees</dt><dd>Airbags have them (hard real time). They are expensive, and slow for everything else.</dd></div>
+    <div><dt>What can be done</dt><dd>Take a machine out before it cleans up, or restart it now and then.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Who is in charge?</h2>
+  <p class="ta-ref">In the book: Knowledge, Truth, and Lies. The Majority Rules. Distributed Locks and Leases.</p>
+  <p>One machine holds the only key to the store room, then freezes. The others wait, decide it is gone, and give the key to someone else. Then the first one wakes up.</p>
+  <dl class="rows">
+    <div><dt>Let the group decide</dt><dd>A machine cannot be the judge of its own health. Leave it to a majority of the group.</dd></div>
+    <div><dt>Number the keys</dt><dd>Each new key gets a higher number, called a fencing token. The store room remembers the highest it has seen and turns away anything lower.</dd><dd>The sleeper's old key no longer works, even if it still believes it is in charge.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Machines that lie</h2>
+  <p class="ta-ref">In the book: Byzantine Faults.</p>
+  <dl class="rows">
+    <div><dt>What it means</dt><dd>A machine sends false messages, on purpose or because it is broken.</dd></div>
+    <div><dt>Where it matters</dt><dd>In aircraft and spacecraft, and among parties who do not trust each other, such as in cryptocurrencies.</dd></div>
+    <div><dt>In your data centre</dt><dd>Usually assumed not to happen. The protection is expensive, and does not help against a mistake that is on all machines.</dd></div>
+    <div><dt>Cheap care</dt><dd>Checksums, checking what users send, and asking several time servers.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">How do you know that it works?</h2>
+  <p class="ta-ref">In the book: System Model and Reality. Formal Methods and Randomized Testing.</p>
+  <dl class="rows">
+    <div><dt>Write down what you assume</dt><dd>About timing: usually fine, sometimes not. About machines: they crash and may come back with what was on the disk.</dd></div>
+    <div><dt>Safety</dt><dd>Nothing bad happens. No two leaders. This must always hold.</dd></div>
+    <div><dt>Liveness</dt><dd>Something good happens in the end. An answer comes. This may have conditions.</dd></div>
+    <div><dt>Model checking</dt><dd>Describe the design in a language such as TLA+. A program tries all orders of events.</dd></div>
+    <div><dt>Fault injection</dt><dd>Break networks and machines in a test, and look at the results. Jepsen has found faults in many databases this way.</dd></div>
+    <div><dt>Deterministic simulation</dt><dd>Run everything with a clock and network you control. A failure can then be repeated exactly.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -139,7 +231,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 9 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The café, the bank and the payment are invented and simplified.</p>
+  <p>A companion to chapter 9 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The café, the bank and the payment are invented and simplified.</p>
 </footer>
 
 </main>

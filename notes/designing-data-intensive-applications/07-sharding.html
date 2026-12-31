@@ -69,6 +69,25 @@ header{display:flex;flex-direction:column;gap:10px}
 .stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
 .verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Spread the work, then grow</a></li>
+    <li><a href="#x0">Why split, and why not</a></li>
+    <li><a href="#x1">Two ways to split</a></li>
+    <li><a href="#x2">One key that everybody wants</a></li>
+    <li><a href="#x3">Moving shards</a></li>
+    <li><a href="#find">Finding a record again</a></li>
+    <li><a href="#idx">Searching by something else</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Spread the work, then grow</h2>
   <p>A shop keeps 2,400 orders on several machines, numbered in the order they arrived. Pick a rule for splitting them, pick what customers are doing, and see who gets busy.</p>
@@ -107,8 +126,66 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Why split, and why not</h2>
+  <p class="ta-ref">In the book: Pros and Cons of Sharding. Sharding for Multitenancy.</p>
+  <p>Also called partitioning. Each record belongs to one shard.</p>
+  <dl class="rows">
+    <div><dt>For</dt><dd>More data, and above all more writes, than one machine can take. For more reads, copies are enough (chapter 6).</dd></div>
+    <div><dt>Against</dt><dd>You must choose a key. A question without the key goes to all shards. A change across several shards is slow and complicated.</dd></div>
+    <div><dt>One shard for each customer</dt><dd>Keeps problems, costs, backups, deletion and location separate, and lets you update customers one at a time.</dd></div>
+    <div><dt>Where that gets hard</dt><dd>One customer too large for a machine, very many tiny ones, and anything that goes across customers.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Two ways to split</h2>
+  <p class="ta-ref">In the book: Sharding of Key-Value Data. Sharding by Key Range. Sharding by Hash of Key.</p>
+  <dl class="rows">
+    <div><dt>By range</dt><dd>A to C here, D to F there, like an encyclopaedia. Good for "everything in March".</dd></div>
+    <div><dt>Its danger</dt><dd>Split by time, and all of today's writes go to one machine. Put something else first in the key, such as the sensor.</dd></div>
+    <div><dt>By hash</dt><dd>A calculation spreads keys evenly. Neighbours are torn apart, so ranges are slow.</dd></div>
+    <div><dt>Never "hash modulo the number of machines"</dt><dd>Add one machine and nearly everything moves.</dd></div>
+    <div><dt>Many small shards</dt><dd>Make, say, 1,000 shards for 10 machines. Later you move whole shards. The number is chosen at the start.</dd></div>
+    <div><dt>Ranges of the hash</dt><dd>Shards that split when they get too large. Grows with the data.</dd></div>
+    <div><dt>Consistent hashing</dt><dd>A family of methods where few keys move when a machine is added.</dd></div>
+    <div><dt>A bit of both</dt><dd>Hash the first part of the key, sort by the rest. All posts of one user, in order of time.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">One key that everybody wants</h2>
+  <p class="ta-ref">In the book: Skewed Workloads and Relieving Hot Spots.</p>
+  <dl class="rows">
+    <div><dt>The celebrity problem</dt><dd>No hash helps when everybody asks for the same key.</dd></div>
+    <div><dt>Cut it up</dt><dd>Add a random number from 0 to 99 to that one key. Writes spread out, and reads must collect 100 pieces.</dd></div>
+    <div><dt>Only for the few</dt><dd>For normal keys this is just extra work. Somebody has to know which are hot.</dd></div>
+    <div><dt>Give it a machine</dt><dd>Some systems place a very hot shard by itself.</dd></div>
+    <div><dt>It changes</dt><dd>Today's hot key is quiet tomorrow.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Moving shards</h2>
+  <p class="ta-ref">In the book: Operations: Automatic Versus Manual Rebalancing.</p>
+  <dl class="rows">
+    <div><dt>Automatic</dt><dd>Less work, and it can surprise you. Moving data is heavy.</dd></div>
+    <div><dt>The bad combination</dt><dd>A machine is slow because it is overloaded. The system thinks it is dead and moves its data, which adds more load.</dd></div>
+    <div><dt>The middle way</dt><dd>The system suggests, a person agrees. Before a big sale, do it early and by hand.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="find">
   <h2 id="find">Finding a record again</h2>
+  <p class="ta-ref">In the book: Request Routing.</p>
   <p>Once data is split, something has to know where each piece lives, and that answer changes whenever shards move.</p>
   <dl class="rows">
     <div><dt>Ask any machine</dt><dd>It answers if it can, or passes the request to the one that owns the data.</dd></div>
@@ -119,6 +196,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="idx">
   <h2 id="idx">Searching by something else</h2>
+  <p class="ta-ref">In the book: Sharding and Secondary Indexes. Local Secondary Indexes. Global Secondary Indexes.</p>
   <p>Orders are split by order number. Now someone wants every order for red mugs. That needs a second index, and it has to be split too.</p>
   <dl class="rows">
     <div><dt>Local index</dt><dd>Each machine indexes only its own orders. Saving an order touches one machine.</dd><dd>The price: a search has to ask every machine and wait for the slowest.</dd></div>
@@ -126,14 +204,6 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<style>
-.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
-.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
-.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
-.take strong{font-weight:600}
-.card a{color:var(--liquid)}
-footer{font-size:.82rem;color:var(--muted)}
-</style>
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -146,7 +216,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 7 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The shop, its orders and its traffic are invented.</p>
+  <p>A companion to chapter 7 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The shop, its orders and its traffic are invented.</p>
 </footer>
 
 </main>

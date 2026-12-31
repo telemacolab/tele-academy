@@ -66,6 +66,26 @@ header{display:flex;flex-direction:column;gap:10px}
 .stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
 .verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Lunch rush, big report</a></li>
+    <li><a href="#two">Two kinds of work</a></li>
+    <li><a href="#x1">Getting data to the analysts</a></li>
+    <li><a href="#where">Who runs it, and on how many machines</a></li>
+    <li><a href="#x3">What cloud native changes</a></li>
+    <li><a href="#x4">When to spread out, and when not to</a></li>
+    <li><a href="#x5">Cloud and supercomputer</a></li>
+    <li><a href="#x6">Data and the law</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Lunch rush, big report</h2>
   <p>An online shop takes orders all day. The owner also wants a report that reads every order ever made and takes two hours. Choose where it runs and when.</p>
@@ -99,26 +119,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="two">
-  <h2 id="two">Two kinds of work</h2>
-  <p>The shop and the report want opposite things from a database, which is why many companies end up with two.</p>
-  <dl class="rows">
-    <div><dt>Running the business</dt><dd>Many small reads and writes, a few records at a time, with a person waiting. Usually called operational, or OLTP.</dd></div>
-    <div><dt>Understanding the business</dt><dd>A few heavy questions that read huge numbers of records. Usually called analytical, or OLAP.</dd></div>
-    <div><dt>Original or derived?</dt><dd>One place should hold the original version of each fact. Everything else, such as a warehouse, a cache or a search index, is derived and can be rebuilt from it.</dd><dd>When two systems disagree, this tells you which one to believe.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="where">
-  <h2 id="where">Who runs it, and on how many machines</h2>
-  <dl class="rows">
-    <div><dt>Rent it from a cloud provider</dt><dd>Quick to start, easy to grow and shrink, and someone else handles much of the upkeep.</dd><dd>The price: less control, a bill that follows your usage, and a harder time leaving.</dd></div>
-    <div><dt>Run it yourself</dt><dd>You can tune it and see inside it, and steady work can cost less.</dd><dd>The price: you need the skills, and you buy for your busiest day.</dd></div>
-    <div><dt>One machine</dt><dd>Simple to build, test and understand. Modern machines are large.</dd><dd>The price: when it stops, everything stops, and it can only grow so far.</dd></div>
-    <div><dt>Many machines</dt><dd>Can survive a failure, sit closer to users and share heavy work.</dd><dd>The price: networks fail in confusing ways. Chapters 6 to 10 deal with the consequences.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -127,6 +127,85 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="two">
+  <h2 id="two">Two kinds of work</h2>
+  <p class="ta-ref">In the book: Operational Versus Analytical Systems. Characterizing Transaction Processing and Analytics. Systems of Record and Derived Data.</p>
+  <p>The shop and the report want opposite things from a database, which is why many companies end up with two.</p>
+  <dl class="rows">
+    <div><dt>Running the business</dt><dd>Many small reads and writes, a few records at a time, with a person waiting. Usually called operational, or OLTP.</dd></div>
+    <div><dt>Understanding the business</dt><dd>A few heavy questions that read huge numbers of records. Usually called analytical, or OLAP.</dd></div>
+    <div><dt>Original or derived?</dt><dd>One place should hold the original version of each fact. Everything else, such as a warehouse, a cache or a search index, is derived and can be rebuilt from it.</dd><dd>When two systems disagree, this tells you which one to believe.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Getting data to the analysts</h2>
+  <p class="ta-ref">In the book: Data Warehousing.</p>
+  <p>Reports on the live database slow down the shop. So the data is copied out.</p>
+  <dl class="rows">
+    <div><dt>Data warehouse</dt><dd>A separate database for analysis, filled from the live ones. Analysts can ask heavy questions without disturbing anybody.</dd></div>
+    <div><dt>ETL</dt><dd>Extract, transform, load. Take data out, put it in a useful shape, and store it. When the shaping comes last it is called ELT.</dd></div>
+    <div><dt>Data lake</dt><dd>Files of any shape, kept raw. People decide later how to use them. Popular with data scientists.</dd></div>
+    <div><dt>The way back</dt><dd>Results of an analysis can return to the live systems, for example as recommendations in the shop.</dd></div>
+    <div><dt>Doing both in one</dt><dd>Some databases offer both kinds of work (HTAP). They help when one application needs both. They rarely replace the warehouse, which joins data from many systems.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="where">
+  <h2 id="where">Who runs it, and on how many machines</h2>
+  <p class="ta-ref">In the book: Cloud Versus Self-Hosting. Pros and Cons of Cloud Services. Distributed Versus Single-Node Systems.</p>
+  <dl class="rows">
+    <div><dt>Rent it from a cloud provider</dt><dd>Quick to start, easy to grow and shrink, and someone else handles much of the upkeep.</dd><dd>The price: less control, a bill that follows your usage, and a harder time leaving.</dd></div>
+    <div><dt>Run it yourself</dt><dd>You can tune it and see inside it, and steady work can cost less.</dd><dd>The price: you need the skills, and you buy for your busiest day.</dd></div>
+    <div><dt>One machine</dt><dd>Simple to build, test and understand. Modern machines are large.</dd><dd>The price: when it stops, everything stops, and it can only grow so far.</dd></div>
+    <div><dt>Many machines</dt><dd>Can survive a failure, sit closer to users and share heavy work.</dd><dd>The price: networks fail in confusing ways. Chapters 6 to 10 deal with the consequences.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">What cloud native changes</h2>
+  <p class="ta-ref">In the book: Cloud Native System Architecture. Operations in the Cloud Era.</p>
+  <p>More than your old database on somebody else's machine.</p>
+  <dl class="rows">
+    <div><dt>Storage and computing apart</dt><dd>Data lives in a shared storage service. Machines that do the work come and go. Each part can grow by itself.</dd></div>
+    <div><dt>Built on other services</dt><dd>A cloud warehouse keeps its files in an object store such as S3, and does not manage disks.</dd></div>
+    <div><dt>Many customers on one system</dt><dd>Cheaper for all. It takes care to keep them apart, in speed and in safety.</dd></div>
+    <div><dt>Operations do not go away</dt><dd>The work moves from disks and machines to choosing services, connecting them, watching the bill and staying secure.</dd></div>
+    <div><dt>The network is in the middle</dt><dd>Data now has to travel from storage to the machine that uses it. That is often the limit.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">When to spread out, and when not to</h2>
+  <p class="ta-ref">In the book: Problems with Distributed Systems. Microservices and Serverless.</p>
+  <dl class="rows">
+    <div><dt>Good reasons</dt><dd>People in different places, surviving a failure, more work than one machine can do, being near the user, or a law that says where data must stay.</dd></div>
+    <div><dt>What it costs</dt><dd>A call over the network can fail or hang, and you may not know whether it worked. Finding a fault means following it through many machines.</dd></div>
+    <div><dt>Microservices</dt><dd>Each service has one job, its own database and its own team. Mostly an answer to a question about people: how can teams work without waiting for each other? In a small company it is often a burden.</dd></div>
+    <div><dt>Serverless</dt><dd>You hand over code, and the provider runs it when it is needed. You pay for use. There are limits on running time, and the first call can be slow.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Cloud and supercomputer</h2>
+  <p class="ta-ref">In the book: Cloud Computing Versus Supercomputing.</p>
+  <p>Both use many machines. They live with failure in different ways.</p>
+  <dl class="rows">
+    <div><dt>Supercomputer</dt><dd>One large calculation. When a part breaks, stop everything, repair it, and go on from the last saved point.</dd></div>
+    <div><dt>Cloud</dt><dd>A service that people use all day. Stopping is not allowed, so the system must go on with parts broken.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Data and the law</h2>
+  <p class="ta-ref">In the book: Data Systems, Law, and Society.</p>
+  <dl class="rows">
+    <div><dt>Rules reach into the design</dt><dd>The GDPR in Europe and similar laws elsewhere give people rights over their data. Some fields, such as health and payment, have their own rules.</dd></div>
+    <div><dt>Deleting is hard for these systems</dt><dd>Many designs in this book never change what was written. Ask early how one person's data will be removed.</dd></div>
+    <div><dt>Storage costs more than the disk</dt><dd>Count what happens if the data leaks, or if a court asks for it. Collecting "just in case" is not free.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -139,7 +218,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 1 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The shop, its traffic and its waiting times are invented.</p>
+  <p>A companion to chapter 1 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The shop, its traffic and its waiting times are invented.</p>
 </footer>
 
 </main>

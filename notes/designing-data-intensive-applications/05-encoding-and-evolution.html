@@ -66,6 +66,26 @@ header{display:flex;flex-direction:column;gap:10px}
 .way{border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:8px}
 .way h3{font:700 1.05rem/1.2 var(--display);margin:0}.way p b{color:var(--liquid)}.way p b.bad{color:var(--lost)}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Change the order form</a></li>
+    <li><a href="#s0">Two directions, two names</a></li>
+    <li><a href="#x1">The formats</a></li>
+    <li><a href="#x2">Protocol Buffers and Avro</a></li>
+    <li><a href="#s1">Where data crosses between versions</a></li>
+    <li><a href="#x4">Calling another service</a></li>
+    <li><a href="#x5">Work that survives a crash</a></li>
+    <li><a href="#x6">Messages in between</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Change the order form</h2>
   <p>A café's app saves each order as a few labelled fields: a name and a drink. You want to change the form. Half the tablets have the new app and half still run the old one.</p>
@@ -94,23 +114,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">Two directions, two names</h2>
-  <dl class="rows">
-    <div><dt>Backward compatible</dt><dd>New code can read old data. You need this whenever data outlives the code that wrote it, which is nearly always.</dd></div>
-    <div><dt>Forward compatible</dt><dd>Old code can read new data. You need this whenever versions overlap, and to be able to undo a release.</dd><dd>The trap: an old app opens a new order, ignores the note it does not recognise, and saves the order back without it.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">Where data crosses between versions</h2>
-  <dl class="rows">
-    <div><dt>Through a database</dt><dd>You are writing to your future self. A row saved five years ago is still in the shape it had then.</dd></div>
-    <div><dt>Through a service call</dt><dd>Clients and servers are updated at different times. Outside customers may never update at all.</dd></div>
-    <div><dt>Through messages and long-running jobs</dt><dd>A message can wait in a queue, and a job can pause for days, while the code around it changes.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -119,6 +122,88 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Two directions, two names</h2>
+  <p class="ta-ref">In the book: Encoding and Evolution.</p>
+  <dl class="rows">
+    <div><dt>Backward compatible</dt><dd>New code can read old data. You need this whenever data outlives the code that wrote it, which is nearly always.</dd></div>
+    <div><dt>Forward compatible</dt><dd>Old code can read new data. You need this whenever versions overlap, and to be able to undo a release.</dd><dd>The trap: an old app opens a new order, ignores the note it does not recognise, and saves the order back without it.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">The formats</h2>
+  <p class="ta-ref">In the book: Formats for Encoding Data. Language-Specific Formats. JSON, XML, and Binary Variants.</p>
+  <p>In memory, data has pointers. On disk or on the wire it must be a row of bytes.</p>
+  <dl class="rows">
+    <div><dt>The one built into your language</dt><dd>Java's serialization, Python's pickle. Handy, tied to one language, weak on versions, and dangerous with data from outsiders, who can make it run code.</dd></div>
+    <div><dt>JSON, XML and CSV</dt><dd>Everybody can read them. They are vague about numbers: large ones lose digits in JavaScript. They have no way to hold raw bytes. CSV has no schema at all.</dd></div>
+    <div><dt>JSON Schema</dt><dd>Adds rules to JSON. Powerful, and complicated to change safely.</dd></div>
+    <div><dt>Binary kinds of JSON</dt><dd>A little smaller. The field names are still in every record.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Protocol Buffers and Avro</h2>
+  <p class="ta-ref">In the book: Protocol Buffers. Avro. The Merits of Schemas.</p>
+  <p>Both need a schema, and are small and fast because of it.</p>
+  <dl class="rows">
+    <div><dt>Protocol Buffers</dt><dd>Each field has a number, and only the number is in the data. You may rename a field. You may never reuse its number.</dd></div>
+    <div><dt>New fields</dt><dd>Get a new number. Old code skips what it does not know.</dd></div>
+    <div><dt>Avro</dt><dd>No numbers and no names in the data. The reader needs the schema it was written with, and compares it with its own, by name.</dd></div>
+    <div><dt>Where that schema is kept</dt><dd>At the start of a large file, or as a version number on each record with the schemas in a registry.</dd></div>
+    <div><dt>When Avro is handy</dt><dd>When schemas are made by a program, for example from the tables of a database.</dd></div>
+    <div><dt>What a schema gives you</dt><dd>Small data, documentation that is always true, checks before release, and code that is made for you.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Where data crosses between versions</h2>
+  <p class="ta-ref">In the book: Modes of Dataflow. Dataflow Through Databases.</p>
+  <dl class="rows">
+    <div><dt>Through a database</dt><dd>You are writing to your future self. A row saved five years ago is still in the shape it had then.</dd></div>
+    <div><dt>Through a service call</dt><dd>Clients and servers are updated at different times. Outside customers may never update at all.</dd></div>
+    <div><dt>Through messages and long-running jobs</dt><dd>A message can wait in a queue, and a job can pause for days, while the code around it changes.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Calling another service</h2>
+  <p class="ta-ref">In the book: Dataflow Through Services: REST and RPC.</p>
+  <dl class="rows">
+    <div><dt>REST</dt><dd>Uses HTTP as it is meant: addresses for things, and GET, POST and so on. Easy to try out, and good for the public. OpenAPI describes it.</dd></div>
+    <div><dt>RPC</dt><dd>Makes a call to another machine look like a call inside your program. gRPC, with Protocol Buffers, is common inside companies.</dd></div>
+    <div><dt>Why the likeness misleads</dt><dd>A local call works or fails. A remote one can also vanish. You do not know whether it was done, it takes a different time each time, and a repeat may do it twice.</dd></div>
+    <div><dt>Finding the service</dt><dd>A load balancer, DNS, a registry of services, or a service mesh.</dd></div>
+    <div><dt>Versions</dt><dd>Update servers first, then clients. Then requests must be readable by newer code, and answers by older code. Public interfaces must work for years.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Work that survives a crash</h2>
+  <p class="ta-ref">In the book: Durable Execution and Workflows.</p>
+  <p>New in this edition.</p>
+  <dl class="rows">
+    <div><dt>Workflow</dt><dd>Several steps that belong together: check for fraud, charge the card, send the parcel.</dd></div>
+    <div><dt>The problem</dt><dd>The program stops between charging and sending. Now what?</dd></div>
+    <div><dt>Durable execution</dt><dd>Each finished step is written down. After a crash the program runs again and skips what is done. Temporal is an example.</dd></div>
+    <div><dt>What you must still do</dt><dd>Give outside services a unique number, so that a repeat is noticed.</dd></div>
+    <div><dt>The trap</dt><dd>The code must do the same each time it runs. Random numbers, the clock, or a changed order of steps break a workflow that is under way.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Messages in between</h2>
+  <p class="ta-ref">In the book: Event-Driven Architectures.</p>
+  <dl class="rows">
+    <div><dt>Message broker</dt><dd>The sender hands a message over and goes on. The broker keeps it until somebody takes it.</dd></div>
+    <div><dt>What you gain</dt><dd>The receiver may be down or busy. One message can go to several. And the sender need not know who they are.</dd></div>
+    <div><dt>The other side</dt><dd>No answer comes back by itself.</dd></div>
+    <div><dt>Actors</dt><dd>Small programs that talk only by messages, on one machine or many.</dd></div>
+    <div><dt>Same rule as before</dt><dd>If you read a message and pass it on, keep the fields that you do not know.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -131,7 +216,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 5 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The café and its order form are invented, and the format is simplified.</p>
+  <p>A companion to chapter 5 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The café and its order form are invented, and the format is simplified.</p>
 </footer>
 
 </main>

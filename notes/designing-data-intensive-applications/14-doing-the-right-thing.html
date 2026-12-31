@@ -67,6 +67,26 @@ header{display:flex;flex-direction:column;gap:10px}
 .dots i{aspect-ratio:1;border-radius:50%;background:var(--liquid);border:2px solid var(--liquid)}.dots i.s{background:none;border:5px solid var(--lost)}
 .k{display:inline-block;width:13px;height:13px;border-radius:50%;background:var(--liquid);vertical-align:-2px;margin-left:6px}.k.s{background:none;border:4px solid var(--lost)}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Who gets the extra care?</a></li>
+    <li><a href="#s0">How a fair-looking system goes wrong</a></li>
+    <li><a href="#x1">When a program decides about people</a></li>
+    <li><a href="#x2">Watching people</a></li>
+    <li><a href="#s1">Whose data is it?</a></li>
+    <li><a href="#x4">What privacy means</a></li>
+    <li><a href="#x5">Data as power</a></li>
+    <li><a href="#x6">Lessons from the factories</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Who gets the extra care?</h2>
   <p>A clinic has 40 places for patients who need extra care. Northside and Southside each have 100 patients, and the two towns are exactly as ill as each other. Southside is a long bus ride away, so its patients see a doctor less often.</p>
@@ -95,25 +115,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">How a fair-looking system goes wrong</h2>
-  <dl class="rows">
-    <div><dt>The stand-in</dt><dd>You cannot measure what you care about, so you use something close. The gap between the two lands on somebody.</dd></div>
-    <div><dt>The echo</dt><dd>A model learns from past decisions, including the unfair ones, and repeats them with confidence.</dd></div>
-    <div><dt>The loop</dt><dd>A low score makes life harder, which lowers the next score. The system then looks as if it was right all along.</dd></div>
-    <div><dt>The shrug</dt><dd>"The computer decided" is not an answer. Someone chose the data, the goal and the cut-off, and a person affected should be able to ask why.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">Whose data is it?</h2>
-  <dl class="rows">
-    <div><dt>Agreeing means understanding</dt><dd>Ticking a box to use something you need is not much of a choice, above all when nobody can say what the data will be used for later.</dd></div>
-    <div><dt>Data can become a liability</dt><dd>It can be stolen, sold with the company, or demanded by a government not yet elected. What you never collected cannot leak.</dd></div>
-    <div><dt>Deleting is a feature</dt><dd>People ask to be forgotten, and in many places the law backs them. Logs, backups and copies make that hard unless it was planned for.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -122,6 +123,81 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">How a fair-looking system goes wrong</h2>
+  <p class="ta-ref">In the book: Predictive Analytics. Bias and Discrimination. Responsibility and Accountability. Feedback Loops.</p>
+  <dl class="rows">
+    <div><dt>The stand-in</dt><dd>You cannot measure what you care about, so you use something close. The gap between the two lands on somebody.</dd></div>
+    <div><dt>The echo</dt><dd>A model learns from past decisions, including the unfair ones, and repeats them with confidence.</dd></div>
+    <div><dt>The loop</dt><dd>A low score makes life harder, which lowers the next score. The system then looks as if it was right all along.</dd></div>
+    <div><dt>The shrug</dt><dd>"The computer decided" is not an answer. Someone chose the data, the goal and the cut-off, and a person affected should be able to ask why.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">When a program decides about people</h2>
+  <p class="ta-ref">In the book: Predictive Analytics. Responsibility and Accountability.</p>
+  <dl class="rows">
+    <div><dt>The algorithmic prison</dt><dd>Credit, work, housing, insurance. If the systems all say no, a person is shut out, with no court and no proof.</dd></div>
+    <div><dt>A postcode can stand for origin</dt><dd>Leaving out the forbidden field does not help if another one gives it away.</dd></div>
+    <div><dt>Judged by people like you</dt><dd>A credit report says what you did. A prediction says what others like you did.</dd></div>
+    <div><dt>Think of the whole system</dt><dd>Recommendations can lead people into ever narrower views. Include the people when you think about what the system does.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Watching people</h2>
+  <p class="ta-ref">In the book: Privacy and Tracking. Surveillance.</p>
+  <dl class="rows">
+    <div><dt>Two kinds of data</dt><dd>What a user enters because they want it stored. And what is recorded about them on the side. In the second case the user is not really the customer.</dd></div>
+    <div><dt>A test</dt><dd>Say "surveillance" where you would say "data". "Our surveillance warehouse." Does it still sound good?</dd></div>
+    <div><dt>Already in the house</dt><dd>Phones, televisions, cars and speakers. Much of what a harsh government might wish for, people have bought themselves.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Whose data is it?</h2>
+  <p class="ta-ref">In the book: Consent and Freedom of Choice. Privacy and Use of Data.</p>
+  <dl class="rows">
+    <div><dt>Agreeing means understanding</dt><dd>Ticking a box to use something you need is not much of a choice, above all when nobody can say what the data will be used for later.</dd></div>
+    <div><dt>Data can become a liability</dt><dd>It can be stolen, sold with the company, or demanded by a government not yet elected. What you never collected cannot leak.</dd></div>
+    <div><dt>Deleting is a feature</dt><dd>People ask to be forgotten, and in many places the law backs them. Logs, backups and copies make that hard unless it was planned for.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">What privacy means</h2>
+  <p class="ta-ref">In the book: Consent and Freedom of Choice. Privacy and Use of Data.</p>
+  <dl class="rows">
+    <div><dt>Not secrecy</dt><dd>It is the freedom to choose what to tell whom.</dd></div>
+    <div><dt>What happens instead</dt><dd>That choice moves from the person to the company, which decides, and mostly in silence.</dd></div>
+    <div><dt>"Then do not use it"</dt><dd>Not a real choice, if work, school or friends depend on the service.</dd></div>
+    <div><dt>Others in the data</dt><dd>Your contacts and your photos also contain people who never agreed.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Data as power</h2>
+  <p class="ta-ref">In the book: Data as Assets and Power.</p>
+  <dl class="rows">
+    <div><dt>It has a value</dt><dd>Otherwise nobody would trade in it, and young companies would not be bought for it.</dd></div>
+    <div><dt>It has a danger</dt><dd>Theft, a sale after bankruptcy, a government that asks. Some call it a hazardous material.</dd></div>
+    <div><dt>Think of the next government</dt><dd>And not only of the present one, before you collect.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Lessons from the factories</h2>
+  <p class="ta-ref">In the book: Remembering the Industrial Revolution. Legislation and Self-Regulation.</p>
+  <dl class="rows">
+    <div><dt>The comparison</dt><dd>Industry brought wealth, and also smoke, dirty water and child labour. It took a long time until there were rules.</dd></div>
+    <div><dt>A pollution problem</dt><dd>The security writer Bruce Schneier compares data to pollution. Almost every computer makes it, and it stays. How we deal with it will be judged later.</dd></div>
+    <div><dt>The law</dt><dd>The GDPR asks for a purpose, and for no more data than that needs. That goes against "collect everything and see".</dd></div>
+    <div><dt>Beyond the law</dt><dd>Users are people and not numbers to improve. Tell them what you do, do not keep data for ever, and let them see and control it.</dd></div>
+    <div><dt>It is part of the job</dt><dd>Those who build the systems share the responsibility for what they do.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -134,7 +210,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 14 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The clinic, its towns and its patients are invented.</p>
+  <p>A companion to chapter 14 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The clinic, its towns and its patients are invented.</p>
 </footer>
 
 </main>

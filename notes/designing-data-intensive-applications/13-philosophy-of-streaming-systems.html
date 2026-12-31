@@ -68,6 +68,26 @@ header{display:flex;flex-direction:column;gap:10px}
 .views .bad{border-color:var(--lost)}.views .bad b{color:var(--lost)}
 .now{font-weight:600;min-height:3em}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Two changes, several copies</a></li>
+    <li><a href="#x0">Many tools, one truth</a></li>
+    <li><a href="#x1">Batch and stream together</a></li>
+    <li><a href="#s0">The write path and the read path</a></li>
+    <li><a href="#x3">The database, taken apart</a></li>
+    <li><a href="#s1">Being right from end to end</a></li>
+    <li><a href="#x5">Rules without stopping everybody</a></li>
+    <li><a href="#x6">Trust, but verify</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Two changes, several copies</h2>
   <p>A latte costs 3. Two managers change the price a moment apart, first to 4 and then to 5. The database and the search page should both end up saying 5.</p>
@@ -98,23 +118,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">The write path and the read path</h2>
-  <dl class="rows">
-    <div><dt>Work done when something changes</dt><dd>Update the index, refresh the cache, recalculate the total. Later questions are quick to answer.</dd></div>
-    <div><dt>Work done when someone asks</dt><dd>Search, add up and combine on the spot. Changes are cheap and questions are slow.</dd><dd>An index or a cache just moves the line between the two. You can move it again when needs change.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">Being right from end to end</h2>
-  <p>Strong promises from a database do not cover the whole journey. If a customer taps Pay twice, the database sees two perfectly valid payments.</p>
-  <dl class="rows">
-    <div><dt>Carry one number all the way</dt><dd>Create an identifier when the customer first taps, and check it where the money moves. Then a repeat is caught wherever it came from.</dd></div>
-    <div><dt>Late, or wrong?</dt><dd>A page that is a few seconds behind is a nuisance and fixes itself. Money that vanishes is a disaster and does not.</dd><dd>Many businesses accept being late, and apologise when needed. Few can accept being wrong.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -123,6 +126,84 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Many tools, one truth</h2>
+  <p class="ta-ref">In the book: Data Integration. Combining Specialized Tools by Deriving Data.</p>
+  <p>No single product does everything well.</p>
+  <dl class="rows">
+    <div><dt>The task</dt><dd>The same data in a database, a search index, a cache, a warehouse and a model.</dd></div>
+    <div><dt>The answer in this book</dt><dd>One system takes the writes and gives them an order. All others are built from it.</dd></div>
+    <div><dt>Compared with distributed transactions</dt><dd>Both keep systems together. Transactions do it at once, and one fault stops all. A log does it a little later, and one fault stays where it is.</dd></div>
+    <div><dt>Limits of one order</dt><dd>One log has one leader. With many shards, regions or services there is no single order any more.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Batch and stream together</h2>
+  <p class="ta-ref">In the book: Batch and Stream Processing.</p>
+  <dl class="rows">
+    <div><dt>The same idea</dt><dd>Input that does not change, a function, an output that can be made again.</dd></div>
+    <div><dt>Changing your mind</dt><dd>Calculate the past again in a new form, show it to a few users, and then to all. You can go back at every step.</dd></div>
+    <div><dt>Two systems for one job</dt><dd>Once people ran a slow exact one and a fast rough one side by side (lambda architecture). Two programs with the same logic are a burden. Today one system can do both.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">The write path and the read path</h2>
+  <p class="ta-ref">In the book: Observing Derived State.</p>
+  <dl class="rows">
+    <div><dt>Work done when something changes</dt><dd>Update the index, refresh the cache, recalculate the total. Later questions are quick to answer.</dd></div>
+    <div><dt>Work done when someone asks</dt><dd>Search, add up and combine on the spot. Changes are cheap and questions are slow.</dd><dd>An index or a cache just moves the line between the two. You can move it again when needs change.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">The database, taken apart</h2>
+  <p class="ta-ref">In the book: Unbundling Databases. Composing Data Storage Technologies. Designing Applications Around Dataflow.</p>
+  <dl class="rows">
+    <div><dt>Look inside a database</dt><dd>Indexes, saved views, copies. All are kept up to date from the changes.</dd></div>
+    <div><dt>Now think of the whole company</dt><dd>Your search index is an index. Your cache is a saved view. Only the parts come from different makers.</dd></div>
+    <div><dt>What you gain</dt><dd>Each part can be the best for its job, fail alone, and belong to one team.</dd></div>
+    <div><dt>What you pay</dt><dd>More to learn and to run. If one product does all you need, use that one.</dd></div>
+    <div><dt>Code that reacts</dt><dd>Like a spreadsheet: a number changes, and everything that depends on it follows.</dd></div>
+    <div><dt>Subscribe instead of asking</dt><dd>Do not ask for the exchange rate at each sale. Listen to its changes and keep a copy. Faster, and it works when the other service is down.</dd></div>
+    <div><dt>Up to the screen</dt><dd>The app on the phone can listen too, and show changes without a reload.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Being right from end to end</h2>
+  <p class="ta-ref">In the book: Aiming for Correctness. The End-to-End Argument for Databases. Timeliness and Integrity.</p>
+  <p>Strong promises from a database do not cover the whole journey. If a customer taps Pay twice, the database sees two perfectly valid payments.</p>
+  <dl class="rows">
+    <div><dt>Carry one number all the way</dt><dd>Create an identifier when the customer first taps, and check it where the money moves. Then a repeat is caught wherever it came from.</dd></div>
+    <div><dt>Late, or wrong?</dt><dd>A page that is a few seconds behind is a nuisance and fixes itself. Money that vanishes is a disaster and does not.</dd><dd>Many businesses accept being late, and apologise when needed. Few can accept being wrong.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Rules without stopping everybody</h2>
+  <p class="ta-ref">In the book: Enforcing Constraints. Timeliness and Integrity.</p>
+  <dl class="rows">
+    <div><dt>Only one may have this name</dt><dd>Send all wishes for one name to the same part of a log. One program reads them in order and decides.</dd></div>
+    <div><dt>Payment between two accounts</dt><dd>One request with one number goes into the log. From it come one instruction for each account. Repeats are recognised. No transaction across machines.</dd></div>
+    <div><dt>Timeliness</dt><dd>Is it up to date? A delay repairs itself.</dd></div>
+    <div><dt>Integrity</dt><dd>Is it right? Nothing lost, nothing double. This does not repair itself, and matters far more.</dd></div>
+    <div><dt>Rules that may bend</dt><dd>Airlines sell too many seats and apologise. If saying sorry is cheap, check afterwards.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Trust, but verify</h2>
+  <p class="ta-ref">In the book: Trust, but Verify.</p>
+  <dl class="rows">
+    <div><dt>Everything fails at some point</dt><dd>Disks change bits, databases have bugs, and so has your own code.</dd></div>
+    <div><dt>Check all the time</dt><dd>Read back the backups. Compare copies. Large storage services do this in the background.</dd></div>
+    <div><dt>Make it possible to check</dt><dd>With events you can calculate everything again, and see whether it is the same. You can also see why.</dd></div>
+    <div><dt>Proof for outsiders</dt><dd>Methods from cryptography (Merkle trees) show that nothing was changed later.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -135,7 +216,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 13 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The café and its prices are invented, and real systems have more ways to go wrong.</p>
+  <p>A companion to chapter 13 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The café and its prices are invented, and real systems have more ways to go wrong.</p>
 </footer>
 
 </main>

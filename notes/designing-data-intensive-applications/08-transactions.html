@@ -71,6 +71,27 @@ header{display:flex;flex-direction:column;gap:10px}
 .verdict.bad{border-color:var(--lost)}
 .fine{font-size:.9rem;color:var(--muted)}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">You decide who goes next</a></li>
+    <li><a href="#acid">What ACID promises, letter by letter</a></li>
+    <li><a href="#x1">One record, or several</a></li>
+    <li><a href="#x2">The weaker levels</a></li>
+    <li><a href="#x3">Lost updates</a></li>
+    <li><a href="#x4">Write skew and phantoms</a></li>
+    <li><a href="#ser">Three ways to be fully serializable</a></li>
+    <li><a href="#x6">Transactions across machines</a></li>
+    <li><a href="#x7">Inside one system, or across several</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">You decide who goes next</h2>
   <p>Ana and Ben use the same database at the same moment. Step them forward in any order and try to make the result wrong.</p>
@@ -109,25 +130,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="acid">
-  <h2 id="acid">What ACID promises, letter by letter</h2>
-  <dl class="rows">
-    <div><dt>Atomicity</dt><dd>If a step fails, everything the transaction wrote is undone.</dd><dd>The useful part is that you can safely try again. It says nothing about other people working at the same time.</dd></div>
-    <div><dt>Consistency</dt><dd>Your own rules about the data still hold afterwards, such as "debits equal credits".</dd><dd>The database can enforce some rules. Most depend on your code getting them right.</dd></div>
-    <div><dt>Isolation</dt><dd>Transactions running together do not trip over each other.</dd><dd>This is the letter with small print. How much you really get depends on the level you pick, as the model above shows.</dd></div>
-    <div><dt>Durability</dt><dd>Once confirmed, the data stays saved.</dd><dd>No disk is perfect, so in practice this means reducing risk with logs, copies and backups.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="ser">
-  <h2 id="ser">Three ways to be fully serializable</h2>
-  <dl class="rows">
-    <div><dt>Really run one at a time</dt><dd>A single thread handles every transaction in turn. It works when each is tiny and the data fits in memory.</dd><dd>The price: one slow transaction holds up everybody.</dd></div>
-    <div><dt>Lock what you touch</dt><dd>Two-phase locking makes readers block writers and writers block readers until they finish.</dd><dd>The price: waiting, and deadlocks where two transactions wait for each other and one has to be stopped.</dd></div>
-    <div><dt>Carry on, then check</dt><dd>Serializable snapshot isolation lets everyone proceed and cancels a transaction at the end if something it relied on has changed. The model above works this way.</dd><dd>The price: cancelled work has to be retried, which hurts when many people want the same rows.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -136,6 +138,97 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="acid">
+  <h2 id="acid">What ACID promises, letter by letter</h2>
+  <p class="ta-ref">In the book: What Exactly Is a Transaction?. The Meaning of ACID.</p>
+  <dl class="rows">
+    <div><dt>Atomicity</dt><dd>If a step fails, everything the transaction wrote is undone.</dd><dd>The useful part is that you can safely try again. It says nothing about other people working at the same time.</dd></div>
+    <div><dt>Consistency</dt><dd>Your own rules about the data still hold afterwards, such as "debits equal credits".</dd><dd>The database can enforce some rules. Most depend on your code getting them right.</dd></div>
+    <div><dt>Isolation</dt><dd>Transactions running together do not trip over each other.</dd><dd>This is the letter with small print. How much you really get depends on the level you pick, as the model above shows.</dd></div>
+    <div><dt>Durability</dt><dd>Once confirmed, the data stays saved.</dd><dd>No disk is perfect, so in practice this means reducing risk with logs, copies and backups.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">One record, or several</h2>
+  <p class="ta-ref">In the book: Single-Object and Multi-Object Operations.</p>
+  <dl class="rows">
+    <div><dt>One record</dt><dd>Nearly every database makes a single write whole or not at all.</dd></div>
+    <div><dt>Several</dt><dd>Needed when things must fit together: an order and its lines, a row and its index, a message and the count of unread ones.</dd></div>
+    <div><dt>Trying again</dt><dd>The point of cancelling is that you may repeat. Be careful: it may have worked and only the answer was lost, the system may be overloaded, and an email that was sent stays sent.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">The weaker levels</h2>
+  <p class="ta-ref">In the book: Weak Isolation Levels. Read Committed. Snapshot Isolation and Repeatable Read.</p>
+  <p>Faster than full protection. Know what they let through.</p>
+  <dl class="rows">
+    <div><dt>Read committed</dt><dd>You see only finished work, and do not overwrite unfinished work. No dirty reads, no dirty writes.</dd></div>
+    <div><dt>What it lets through</dt><dd>You look at two accounts while money moves between them, and 100 is missing. This is read skew.</dd></div>
+    <div><dt>Snapshot isolation</dt><dd>You see the database as it was when you began. Essential for backups and long reports.</dd></div>
+    <div><dt>How it works</dt><dd>The database keeps several versions of each row (MVCC). Readers and writers do not block each other.</dd></div>
+    <div><dt>The names are a mess</dt><dd>What PostgreSQL calls repeatable read is snapshot isolation. Elsewhere the same name means something else.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Lost updates</h2>
+  <p class="ta-ref">In the book: Preventing Lost Updates.</p>
+  <p>Two people read 10, both add 1, both write 11. One is lost.</p>
+  <dl class="rows">
+    <div><dt>Let the database do it</dt><dd>"Set the value to value + 1."</dd></div>
+    <div><dt>Lock first</dt><dd>SELECT FOR UPDATE. Easy to forget in one place.</dd></div>
+    <div><dt>Let it be noticed</dt><dd>Some databases see it and cancel one. PostgreSQL does at repeatable read, MySQL does not.</dd></div>
+    <div><dt>Only if unchanged</dt><dd>"Write this if the version is still 7." Good for web forms.</dd></div>
+    <div><dt>With several copies</dt><dd>Locks do not help there. See conflicts, chapter 6.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Write skew and phantoms</h2>
+  <p class="ta-ref">In the book: Write Skew and Phantoms.</p>
+  <p>The one that surprises experienced people.</p>
+  <dl class="rows">
+    <div><dt>The example</dt><dd>Two doctors are on call, and one must stay. Both look, both see two, both go home. Neither changed the same row.</dd></div>
+    <div><dt>The pattern</dt><dd>Look whether a rule holds, decide, write. The write changes what the look would have found.</dd></div>
+    <div><dt>Phantom</dt><dd>What matters is a row that did not exist yet, such as another booking for the room. You cannot lock what is not there.</dd></div>
+    <div><dt>What helps</dt><dd>Serializable isolation. Or a rule in the database, such as unique names. Or lock the rows that you looked at, when there are some.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="ser">
+  <h2 id="ser">Three ways to be fully serializable</h2>
+  <p class="ta-ref">In the book: Serializability. Actual Serial Execution. Two-Phase Locking. Serializable Snapshot Isolation.</p>
+  <dl class="rows">
+    <div><dt>Really run one at a time</dt><dd>A single thread handles every transaction in turn. It works when each is tiny and the data fits in memory.</dd><dd>The price: one slow transaction holds up everybody.</dd></div>
+    <div><dt>Lock what you touch</dt><dd>Two-phase locking makes readers block writers and writers block readers until they finish.</dd><dd>The price: waiting, and deadlocks where two transactions wait for each other and one has to be stopped.</dd></div>
+    <div><dt>Carry on, then check</dt><dd>Serializable snapshot isolation lets everyone proceed and cancels a transaction at the end if something it relied on has changed. The model above works this way.</dd><dd>The price: cancelled work has to be retried, which hurts when many people want the same rows.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Transactions across machines</h2>
+  <p class="ta-ref">In the book: Distributed Transactions. Two-Phase Commit.</p>
+  <p>All do it, or none.</p>
+  <dl class="rows">
+    <div><dt>First phase</dt><dd>A coordinator asks everybody: can you? Whoever says yes has promised, and may not change their mind.</dd></div>
+    <div><dt>Second phase</dt><dd>All said yes: commit. Otherwise: cancel. The coordinator writes the decision down first.</dd></div>
+    <div><dt>The weak place</dt><dd>The coordinator dies after the yes. The others must wait, in doubt, and hold their locks. Others then wait for those.</dd></div>
+    <div><dt>Not two-phase locking</dt><dd>Similar name, a different thing.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Inside one system, or across several</h2>
+  <p class="ta-ref">In the book: Distributed Transactions Across Different Systems. Database-Internal Distributed Transactions. Exactly-Once Message Processing Revisited.</p>
+  <dl class="rows">
+    <div><dt>Across different products</dt><dd>The XA standard. It works everywhere and suits nobody well: slow, the coordinator can be a single point of failure, and stuck cases need a person.</dd></div>
+    <div><dt>Inside one database</dt><dd>Works much better. The coordinator itself has copies, and consensus replaces the waiting. Spanner, CockroachDB and others do this.</dd></div>
+    <div><dt>Exactly once, without all that</dt><dd>Save the message's number in the same transaction as its result. If the number is there already, skip it. One database is enough.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -148,7 +241,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 8 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The database here is a simplified model with invented data.</p>
+  <p>A companion to chapter 8 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The database here is a simplified model with invented data.</p>
 </footer>
 
 </main>

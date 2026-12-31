@@ -69,6 +69,26 @@ header{display:flex;flex-direction:column;gap:10px}
 .bars .m{background:var(--bg);color:var(--ink)}.bars .c{background:var(--liquid);color:var(--surface)}.bars .off .c{background:var(--lost)}
 .k{display:inline-block;width:13px;height:13px;border:2px solid var(--ink);border-radius:3px;vertical-align:-2px;margin-left:6px}.k.c{background:var(--liquid)}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Orders that turn up late</a></li>
+    <li><a href="#s0">Two ways to carry the messages</a></li>
+    <li><a href="#x1">Choosing how to send</a></li>
+    <li><a href="#x2">Databases as streams</a></li>
+    <li><a href="#s1">Things you can do with a stream</a></li>
+    <li><a href="#x4">Which minute does it belong to?</a></li>
+    <li><a href="#x5">Joining streams</a></li>
+    <li><a href="#x6">After a crash</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Orders that turn up late</h2>
   <p>A café counts its orders every ten minutes. Staff in the garden take orders on tablets, and when the signal drops, orders are sent later. Fourteen orders are made in half an hour.</p>
@@ -97,24 +117,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">Two ways to carry the messages</h2>
-  <dl class="rows">
-    <div><dt>A queue that forgets</dt><dd>Each message goes to one worker and is deleted once handled. Good for jobs to be done, such as sending emails.</dd><dd>The price: you cannot go back and look again.</dd></div>
-    <div><dt>A log that remembers</dt><dd>Messages are kept in order, and each reader remembers how far it has got. New readers can start from the beginning.</dd><dd>The price: storage, and one slow message holds up those behind it in the same part of the log.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">Things you can do with a stream</h2>
-  <dl class="rows">
-    <div><dt>Watch</dt><dd>Raise an alarm when a pattern appears, such as three failed payments in a minute.</dd></div>
-    <div><dt>Count</dt><dd>Keep totals per minute or per hour, as in the model above.</dd></div>
-    <div><dt>Keep copies fresh</dt><dd>Treat every change in a database as an event, and let the search index and the cache follow along. This is called change data capture.</dd></div>
-    <div><dt>Join</dt><dd>Match an order with its payment when either may arrive first. You have to remember one while waiting for the other.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -123,6 +125,91 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Two ways to carry the messages</h2>
+  <p class="ta-ref">In the book: Transmitting Event Streams. Messaging Systems. Log-Based Message Brokers.</p>
+  <dl class="rows">
+    <div><dt>A queue that forgets</dt><dd>Each message goes to one worker and is deleted once handled. Good for jobs to be done, such as sending emails.</dd><dd>The price: you cannot go back and look again.</dd></div>
+    <div><dt>A log that remembers</dt><dd>Messages are kept in order, and each reader remembers how far it has got. New readers can start from the beginning.</dd><dd>The price: storage, and one slow message holds up those behind it in the same part of the log.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Choosing how to send</h2>
+  <p class="ta-ref">In the book: Messaging Systems. Log-Based Message Brokers.</p>
+  <dl class="rows">
+    <div><dt>When the sender is too fast</dt><dd>Drop, store, or slow it down (backpressure). Decide which.</dd></div>
+    <div><dt>Share or repeat</dt><dd>Share: each message goes to one worker. Repeat: each group gets all of them.</dd></div>
+    <div><dt>Confirmation</dt><dd>A worker says "done". If it dies first, another gets the message, and the order changes.</dd></div>
+    <div><dt>The message that always fails</dt><dd>Put it aside (dead letter queue), and look at it. Otherwise it blocks the others, or goes round for ever.</dd></div>
+    <div><dt>A log in parts</dt><dd>Order is certain only within one part. So send everything about one customer to the same part.</dd></div>
+    <div><dt>When a log fits</dt><dd>Many messages, quick to handle, order matters. When each takes long and order does not matter, use a queue.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Databases as streams</h2>
+  <p class="ta-ref">In the book: Databases and Streams. Keeping Systems in Sync. Change Data Capture. State, Streams, and Immutability.</p>
+  <dl class="rows">
+    <div><dt>Two writes, one mistake</dt><dd>The app writes to the database and to the search index. Two people at the same time, and the two differ for ever.</dd></div>
+    <div><dt>Change data capture (CDC)</dt><dd>Read the database's own log, and pass each change on in order. The database leads, all others follow. Debezium is a well-known tool.</dd></div>
+    <div><dt>Start with a snapshot</dt><dd>The log does not go back to the beginning.</dd></div>
+    <div><dt>Keep the newest of each key</dt><dd>Log compaction. Then a new system can be filled from the log alone.</dd></div>
+    <div><dt>Not quite event sourcing</dt><dd>CDC says "this row is now so". Event sourcing says "the customer cancelled".</dd></div>
+    <div><dt>The table is part of the contract</dt><dd>Others now read your columns. A separate table for outgoing events (outbox) lets you change the rest freely.</dd></div>
+    <div><dt>Two sides of one thing</dt><dd>The state is the sum of all changes. The changes are the state, taken apart. Accountants have never erased a line.</dd></div>
+    <div><dt>The limit of never deleting</dt><dd>Privacy laws, and data that changes constantly.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Things you can do with a stream</h2>
+  <p class="ta-ref">In the book: Processing Streams. Uses of Stream Processing.</p>
+  <dl class="rows">
+    <div><dt>Watch</dt><dd>Raise an alarm when a pattern appears, such as three failed payments in a minute.</dd></div>
+    <div><dt>Count</dt><dd>Keep totals per minute or per hour, as in the model above.</dd></div>
+    <div><dt>Keep copies fresh</dt><dd>Treat every change in a database as an event, and let the search index and the cache follow along. This is called change data capture.</dd></div>
+    <div><dt>Join</dt><dd>Match an order with its payment when either may arrive first. You have to remember one while waiting for the other.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Which minute does it belong to?</h2>
+  <p class="ta-ref">In the book: Reasoning About Time.</p>
+  <dl class="rows">
+    <div><dt>Two times</dt><dd>When it happened, and when you saw it. After a restart you see old events fast, and it looks like a rush that never was.</dd></div>
+    <div><dt>Fixed windows</dt><dd>10:00 to 10:01, then the next. Called tumbling.</dd></div>
+    <div><dt>Overlapping windows</dt><dd>Five minutes long, a new one every minute. Called hopping.</dd></div>
+    <div><dt>Sliding windows</dt><dd>Everything within five minutes of each other.</dd></div>
+    <div><dt>Session</dt><dd>Until the user has been quiet for a while.</dd></div>
+    <div><dt>A phone's clock may be wrong</dt><dd>Write down three times: event by the phone, sending by the phone, arrival by the server. The last two show how wrong it is.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Joining streams</h2>
+  <p class="ta-ref">In the book: Stream Joins.</p>
+  <dl class="rows">
+    <div><dt>Stream and stream</dt><dd>A search and the click that follows. Keep both for an hour or so.</dd></div>
+    <div><dt>Stream and table</dt><dd>Add the customer's details to each event. Keep a copy of the table next to you, updated by its changes.</dd></div>
+    <div><dt>Table and table</dt><dd>Keep a ready-made result, such as each person's feed, up to date.</dd></div>
+    <div><dt>Which version?</dt><dd>The tax rate changes. An old sale needs the old rate. Give each version a number.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">After a crash</h2>
+  <p class="ta-ref">In the book: Fault Tolerance.</p>
+  <p>A stream never ends, so you cannot just start again.</p>
+  <dl class="rows">
+    <div><dt>Small batches</dt><dd>Every second is a little job. Spark does this.</dd></div>
+    <div><dt>Checkpoints</dt><dd>Save the state now and then, and go on from there. Flink does this.</dd></div>
+    <div><dt>Exactly once</dt><dd>It means that the effect is there once. Work may well be done twice.</dd></div>
+    <div><dt>The outside world</dt><dd>Save results, state and position together. Or make a second write harmless, with the message's number.</dd></div>
+    <div><dt>The state itself</dt><dd>Kept close by, with a copy elsewhere, or rebuilt from the input.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -135,7 +222,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 12 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The café and its orders are invented.</p>
+  <p>A companion to chapter 12 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The café and its orders are invented.</p>
 </footer>
 
 </main>

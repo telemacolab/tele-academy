@@ -75,6 +75,27 @@ header{display:flex;flex-direction:column;gap:10px}
 .stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
 .verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">One book club, three shapes</a></li>
+    <li><a href="#which">Which shape suits what?</a></li>
+    <li><a href="#x1">One copy, or many?</a></li>
+    <li><a href="#x2">Tables for analysis</a></li>
+    <li><a href="#x3">Asking a graph</a></li>
+    <li><a href="#x4">GraphQL</a></li>
+    <li><a href="#say">Say what, not how</a></li>
+    <li><a href="#x6">Events in more detail</a></li>
+    <li><a href="#x7">Tables of numbers</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">One book club, three shapes</h2>
   <p>Six members, two branches, four books and a few friendships. Pick a shape for the data, then ask it something.</p>
@@ -110,24 +131,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="which">
-  <h2 id="which">Which shape suits what?</h2>
-  <dl class="rows">
-    <div><dt>Tables</dt><dd>Good when many things refer to each other and you cannot predict every question. Each fact lives in one place, so a change happens once.</dd><dd>The price: one page of your app may need several joins.</dd></div>
-    <div><dt>Documents</dt><dd>Good when data is a tree that you load all at once, such as a form, an order or a profile. Records need not all look alike.</dd><dd>The price: links between documents are more work, and copies can drift apart.</dd></div>
-    <div><dt>Graphs</dt><dd>Good when the links are the point: friends of friends, routes, who owns what through whom.</dd><dd>The price: one more kind of database and language to learn, for data that may not need it.</dd></div>
-  </dl>
-  <p>The borders are soft. Many relational databases can store documents, and some document databases can join.</p>
-</section>
-
-<section class="card" aria-labelledby="say">
-  <h2 id="say">Say what, not how</h2>
-  <p>The table and graph queries above describe the answer and leave the route to the database. That is called declarative. The benefit is that the database can find a faster route later without anyone rewriting the query.</p>
-  <dl class="rows">
-    <div><dt>Keep the events instead</dt><dd>Another approach stores each thing that happened, such as "Ana joined" or "Ana moved branch", and works out the current picture from that list.</dd><dd>You keep the history and can build new views later. The price: more moving parts, and deleting someone's data takes planning.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -136,6 +139,96 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="which">
+  <h2 id="which">Which shape suits what?</h2>
+  <p class="ta-ref">In the book: Relational Versus Document Models. When to Use Which Model.</p>
+  <dl class="rows">
+    <div><dt>Tables</dt><dd>Good when many things refer to each other and you cannot predict every question. Each fact lives in one place, so a change happens once.</dd><dd>The price: one page of your app may need several joins.</dd></div>
+    <div><dt>Documents</dt><dd>Good when data is a tree that you load all at once, such as a form, an order or a profile. Records need not all look alike.</dd><dd>The price: links between documents are more work, and copies can drift apart.</dd></div>
+    <div><dt>Graphs</dt><dd>Good when the links are the point: friends of friends, routes, who owns what through whom.</dd><dd>The price: one more kind of database and language to learn, for data that may not need it.</dd></div>
+  </dl>
+  <p>The borders are soft. Many relational databases can store documents, and some document databases can join.</p>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">One copy, or many?</h2>
+  <p class="ta-ref">In the book: The Object-Relational Mismatch. Normalization, Denormalization, and Joins. Many-to-One and Many-to-Many Relationships.</p>
+  <dl class="rows">
+    <div><dt>Normalized</dt><dd>Each fact is stored once, and others point to it by an ID. One change, one place. You pay with joins when reading.</dd></div>
+    <div><dt>Denormalized</dt><dd>Copies where they are needed. Quick to read. Every copy must be updated, and one will be forgotten.</dd></div>
+    <div><dt>Rule of thumb</dt><dd>Normalize what changes. Copy what is read constantly and hardly changes, and let a program keep the copies right.</dd></div>
+    <div><dt>IDs, not words</dt><dd>Store the ID of a city, not its name. Names get corrected, translated and spelled in three ways.</dd></div>
+    <div><dt>The gap between code and tables</dt><dd>Programs think in objects, databases in tables. Tools that translate (ORMs) save typing. They also hide slow habits, such as one query for each row (the N+1 problem).</dd></div>
+    <div><dt>Schema on read, or on write</dt><dd>On write: the database checks the shape. On read: each program has to know which shapes there may be.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Tables for analysis</h2>
+  <p class="ta-ref">In the book: Stars and Snowflakes: Schemas for Analytics.</p>
+  <dl class="rows">
+    <div><dt>Fact table</dt><dd>One row for each event, such as each sale. It can be enormous.</dd></div>
+    <div><dt>Dimension tables</dt><dd>The who, what, where and when. The product, the shop, the day, the customer.</dd></div>
+    <div><dt>Star</dt><dd>Facts in the middle, dimensions around it. Simple for analysts, so usually preferred.</dd></div>
+    <div><dt>Snowflake</dt><dd>Dimensions split up further. Tidier, and more work to query.</dd></div>
+    <div><dt>One big table</dt><dd>Everything joined in advance. It takes space and saves joins.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">Asking a graph</h2>
+  <p class="ta-ref">In the book: Graph-Like Data Models. Property Graphs. The Cypher Query Language. Graph Queries in SQL. Triple Stores and SPARQL. Datalog.</p>
+  <dl class="rows">
+    <div><dt>Property graph</dt><dd>Points and links, each with a label and details. Anything may be linked to anything.</dd></div>
+    <div><dt>Cypher</dt><dd>You draw the pattern that you look for, with arrows. Good at "follow this link any number of times".</dd></div>
+    <div><dt>The same in SQL</dt><dd>Possible with recursive queries. What takes a few lines in Cypher can take thirty.</dd></div>
+    <div><dt>Triples and SPARQL</dt><dd>Every fact is a small sentence: subject, verb, object. "Ana lives in Lisbon." It comes from the idea of a Web of data.</dd></div>
+    <div><dt>Datalog</dt><dd>Older than all of these. You write rules that build on each other, step by step.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">GraphQL</h2>
+  <p class="ta-ref">In the book: GraphQL.</p>
+  <p>In spite of its name, not a language for graph databases.</p>
+  <dl class="rows">
+    <div><dt>What it is for</dt><dd>The app on the phone says exactly which fields it wants, and gets them in one answer in that shape.</dd></div>
+    <div><dt>What you gain</dt><dd>The screen can change without a new server release.</dd></div>
+    <div><dt>What it leaves out on purpose</dt><dd>No open-ended searches or recursion, because the questions come from people you do not know.</dd></div>
+    <div><dt>The price</dt><dd>Limits, permissions and caching are more work on the server.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="say">
+  <h2 id="say">Say what, not how</h2>
+  <p class="ta-ref">In the book: Event Sourcing and CQRS.</p>
+  <p>The table and graph queries above describe the answer and leave the route to the database. That is called declarative. The benefit is that the database can find a faster route later without anyone rewriting the query.</p>
+  <dl class="rows">
+    <div><dt>Keep the events instead</dt><dd>Another approach stores each thing that happened, such as "Ana joined" or "Ana moved branch", and works out the current picture from that list.</dd><dd>You keep the history and can build new views later. The price: more moving parts, and deleting someone's data takes planning.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Events in more detail</h2>
+  <p class="ta-ref">In the book: Event Sourcing and CQRS.</p>
+  <dl class="rows">
+    <div><dt>Event sourcing</dt><dd>The list of events is the truth. Name them in the past tense, as facts: "seat booked".</dd></div>
+    <div><dt>CQRS</dt><dd>Write in one form, and read from others that are built for each question.</dd></div>
+    <div><dt>Command and event</dt><dd>A command is a wish and can be refused. Once accepted it becomes an event, and that cannot be refused any more.</dd></div>
+    <div><dt>Watch out</dt><dd>Replaying must give the same result. So write the exchange rate of that day into the event. And do not send the emails again.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Tables of numbers</h2>
+  <p class="ta-ref">In the book: DataFrames, Matrices, and Arrays.</p>
+  <dl class="rows">
+    <div><dt>DataFrame</dt><dd>Like a table, changed step by step in code. The daily tool of data scientists, in pandas, R or Spark.</dd></div>
+    <div><dt>From table to matrix</dt><dd>Models want numbers. One row for each user, one column for each film, a rating in each cell. Categories become columns of 0 and 1.</dd></div>
+    <div><dt>Array databases</dt><dd>Made for large grids, such as satellite pictures and measurements.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -148,7 +241,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 3 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The club and its members are invented.</p>
+  <p>A companion to chapter 3 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The club and its members are invented.</p>
 </footer>
 
 </main>

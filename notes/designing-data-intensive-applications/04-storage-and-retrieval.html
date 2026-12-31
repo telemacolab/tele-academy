@@ -71,6 +71,26 @@ header{display:flex;flex-direction:column;gap:10px}
 .store b{display:block;font-size:.82rem}.store em{display:block;font-style:normal;font-size:.8rem;color:var(--muted);min-height:1.3em}
 .store span{display:flex;justify-content:space-between;gap:6px}.store .old{color:var(--muted);text-decoration:line-through}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Save fast, tidy later</a></li>
+    <li><a href="#s0">Two ways to keep things sorted</a></li>
+    <li><a href="#x1">Inside the two designs</a></li>
+    <li><a href="#x2">More kinds of index</a></li>
+    <li><a href="#s1">Finding one thing, or adding up everything</a></li>
+    <li><a href="#x4">How a cloud warehouse is built</a></li>
+    <li><a href="#x5">Making big questions fast</a></li>
+    <li><a href="#x6">Searching text and meaning</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Save fast, tidy later</h2>
   <p>A café saves its prices the quick way. New prices go in a notebook in memory. When it holds four drinks, they are copied into a sorted file on disk, and that file is never edited again.</p>
@@ -104,23 +124,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">Two ways to keep things sorted</h2>
-  <dl class="rows">
-    <div><dt>Write new files, merge later</dt><dd>This is the model above, known as a log-structured or LSM design. Saving is quick because nothing on disk is edited.</dd><dd>The price: a lookup may visit several files, and merging has to keep up with the saving.</dd></div>
-    <div><dt>Edit pages in place</dt><dd>A B-tree keeps fixed-size pages, and each one points to the next, like signs in a library. A lookup follows a few signs to the right page.</dd><dd>The price: one small change rewrites a whole page. The change is also written to a log first, in case of a crash.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">Finding one thing, or adding up everything</h2>
-  <p>A till looks up one order. A manager wants the average of every order this year. Those jobs like different layouts.</p>
-  <dl class="rows">
-    <div><dt>Rows together</dt><dd>Everything about one order sits side by side. Good for opening or changing a single order.</dd></div>
-    <div><dt>Columns together</dt><dd>All the prices sit side by side, all the dates sit side by side. A report reads only the columns it needs, and similar values pack down small.</dd><dd>The price: changing a single order touches many places, so changes are gathered up and written in bulk.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -129,6 +132,91 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Two ways to keep things sorted</h2>
+  <p class="ta-ref">In the book: Storage and Indexing for OLTP. Log-Structured Storage. B-Trees. Comparing B-Trees and LSM-Trees.</p>
+  <dl class="rows">
+    <div><dt>Write new files, merge later</dt><dd>This is the model above, known as a log-structured or LSM design. Saving is quick because nothing on disk is edited.</dd><dd>The price: a lookup may visit several files, and merging has to keep up with the saving.</dd></div>
+    <div><dt>Edit pages in place</dt><dd>A B-tree keeps fixed-size pages, and each one points to the next, like signs in a library. A lookup follows a few signs to the right page.</dd><dd>The price: one small change rewrites a whole page. The change is also written to a log first, in case of a crash.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Inside the two designs</h2>
+  <p class="ta-ref">In the book: Log-Structured Storage. B-Trees. Comparing B-Trees and LSM-Trees.</p>
+  <dl class="rows">
+    <div><dt>A first design</dt><dd>Add each change at the end of a file, and keep in memory where each key is. Very fast to write. All keys must fit in memory, and ranges are hard.</dd></div>
+    <div><dt>SSTable</dt><dd>A file sorted by key. Then you need to remember only some of the places, and look nearby.</dd></div>
+    <div><dt>Memtable</dt><dd>New writes are sorted in memory first, and go to disk as an SSTable when there are enough.</dd></div>
+    <div><dt>Bloom filter</dt><dd>A small summary of a file. It can say "certainly not here" and save a trip to the disk. "Maybe" is sometimes wrong.</dd></div>
+    <div><dt>Compaction</dt><dd>Merging files, and dropping what is old. Merge by size suits many writes. Merge by level suits many reads.</dd></div>
+    <div><dt>Tombstone</dt><dd>A delete is a note that says "gone". The data itself disappears later, at a merge. That matters for privacy.</dd></div>
+    <div><dt>Pages in a B-tree</dt><dd>Often 4 to 16 KB. Four levels are enough for a very large table.</dd></div>
+    <div><dt>Written more than once</dt><dd>Both designs write each change several times (write amplification). Log-structured designs usually do so less, and in long runs, which SSDs like.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">More kinds of index</h2>
+  <p class="ta-ref">In the book: Multicolumn and Secondary Indexes. Storing Values Within the Index. Keeping Everything in Memory.</p>
+  <dl class="rows">
+    <div><dt>Secondary index</dt><dd>Finds rows by something other than the key, for example all orders of one customer.</dd></div>
+    <div><dt>Where the row is</dt><dd>In the index itself (clustered), or somewhere else with a pointer to it. In between: some columns come along, so that some questions need only the index (covering).</dd></div>
+    <div><dt>Several columns</dt><dd>Works like a phone book: by surname, then first name. Useless when you know only the first name.</dd></div>
+    <div><dt>Everything in memory</dt><dd>Fast mostly because it need not translate data for the disk, not because disks are slow. Logs and copies keep it safe.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Finding one thing, or adding up everything</h2>
+  <p class="ta-ref">In the book: Data Storage for Analytics. Column-Oriented Storage.</p>
+  <p>A till looks up one order. A manager wants the average of every order this year. Those jobs like different layouts.</p>
+  <dl class="rows">
+    <div><dt>Rows together</dt><dd>Everything about one order sits side by side. Good for opening or changing a single order.</dd></div>
+    <div><dt>Columns together</dt><dd>All the prices sit side by side, all the dates sit side by side. A report reads only the columns it needs, and similar values pack down small.</dd><dd>The price: changing a single order touches many places, so changes are gathered up and written in bulk.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">How a cloud warehouse is built</h2>
+  <p class="ta-ref">In the book: Cloud Data Warehouses. Column-Oriented Storage.</p>
+  <p>Once one product. Now often four parts that you can choose.</p>
+  <dl class="rows">
+    <div><dt>File format</dt><dd>How columns lie in a file. Parquet is the usual one.</dd></div>
+    <div><dt>Table format</dt><dd>Which files belong to the table now. Iceberg and Delta Lake add changes, and a look at an earlier state.</dd></div>
+    <div><dt>Catalog</dt><dd>Which tables exist, and who may see them.</dd></div>
+    <div><dt>Query engine</dt><dd>Reads all this and calculates. Trino is an example.</dd></div>
+    <div><dt>Sorting and packing</dt><dd>Sort by the column that you filter on most, often the date. Repeated values then shrink to almost nothing.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Making big questions fast</h2>
+  <p class="ta-ref">In the book: Query Execution: Compilation and Vectorization. Materialized Views and Data Cubes.</p>
+  <dl class="rows">
+    <div><dt>Vectorized</dt><dd>Handle a block of values at a time, not row by row.</dd></div>
+    <div><dt>Compiled</dt><dd>Turn the query into machine code first.</dd></div>
+    <div><dt>Materialized view</dt><dd>Keep the finished answer. Quick to read, and it must be refreshed.</dd></div>
+    <div><dt>Data cube</dt><dd>Totals for each product and day, ready to add up. Very fast for the questions you planned, no help with others.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Searching text and meaning</h2>
+  <p class="ta-ref">In the book: Multidimensional and Full-Text Indexes. Full-Text Search. Vector Embeddings.</p>
+  <p>The part that matters most for AI features.</p>
+  <dl class="rows">
+    <div><dt>Two ranges at once</dt><dd>"Restaurants in this part of the map" needs latitude and longitude together. An R-tree does this.</dd></div>
+    <div><dt>Full-text search</dt><dd>For each word, a list of the documents that contain it (inverted index). Lucene, inside Elasticsearch, works like this.</dd></div>
+    <div><dt>Embedding</dt><dd>A model turns a text or picture into a long list of numbers. Similar meanings lie close together.</dd></div>
+    <div><dt>Search by meaning</dt><dd>Find the nearest lists of numbers. "How do I close my account" finds "cancelling your subscription".</dd></div>
+    <div><dt>Exact</dt><dd>Compare with everything. Correct and slow (flat index).</dd></div>
+    <div><dt>Groups</dt><dd>Look only in the nearest groups (IVF). Faster, and may miss some.</dd></div>
+    <div><dt>Layers</dt><dd>Walk through a network of neighbours, from coarse to fine (HNSW). Fast and popular, takes memory, may miss some.</dd></div>
+    <div><dt>So measure</dt><dd>The last two give approximate answers. Check how often the right one is missing before you rely on it.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -141,7 +229,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 4 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The café, its prices and its files are invented.</p>
+  <p>A companion to chapter 4 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The café, its prices and its files are invented.</p>
 </footer>
 
 </main>

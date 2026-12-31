@@ -64,6 +64,25 @@ header{display:flex;flex-direction:column;gap:10px}
 .stat span{font-size:.78rem;color:var(--muted);line-height:1.25;display:block}
 .verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Where the slow pages hide</a></li>
+    <li><a href="#four">Four words that need numbers</a></li>
+    <li><a href="#feed">Do the work now, or later?</a></li>
+    <li><a href="#x2">Measuring speed</a></li>
+    <li><a href="#x3">What goes wrong</a></li>
+    <li><a href="#x4">Growing</a></li>
+    <li><a href="#x5">Easy to look after</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Where the slow pages hide</h2>
   <p>To build one page, an app asks several services at once and waits for all of them. Each answer normally takes 100 ms, but now and then one takes a full second.</p>
@@ -96,8 +115,17 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
+<style>
+.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
+.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
+.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
+.take strong{font-weight:600}
+.card a{color:var(--liquid)}
+footer{font-size:.82rem;color:var(--muted)}
+</style>
 <section class="card" aria-labelledby="four">
   <h2 id="four">Four words that need numbers</h2>
+  <p class="ta-ref">In the book: Reliability and Fault Tolerance. Scalability. Maintainability.</p>
   <dl class="rows">
     <div><dt>Performance</dt><dd>How long one person waits, and how much work the system finishes per second.</dd><dd>Ask: how many people out of 100 must get an answer, and how quickly?</dd></div>
     <div><dt>Reliability</dt><dd>It keeps working when a part breaks. A broken part is a fault. The whole service stopping is a failure. Good design stops the first from becoming the second.</dd><dd>Ask: which faults must it survive?</dd></div>
@@ -108,6 +136,7 @@ header{display:flex;flex-direction:column;gap:10px}
 
 <section class="card" aria-labelledby="feed">
   <h2 id="feed">Do the work now, or later?</h2>
+  <p class="ta-ref">In the book: Case Study: Social Network Home Timelines. Representing Users, Posts, and Follows. Materializing and Updating Timelines.</p>
   <p>Think of the feed on a social network. Someone posts, and all their followers should see it. There are two moments when you can do the work.</p>
   <dl class="rows">
     <div><dt>When someone reads</dt><dd>Collect recent posts from everyone they follow, there and then. Posting is cheap.</dd><dd>The price: every refresh repeats a heavy search, and people refresh far more often than they post.</dd></div>
@@ -115,14 +144,60 @@ header{display:flex;flex-direction:column;gap:10px}
   </dl>
 </section>
 
-<style>
-.take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
-.take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
-.take li>b{font:700 1.1rem var(--display);color:var(--liquid)}
-.take strong{font-weight:600}
-.card a{color:var(--liquid)}
-footer{font-size:.82rem;color:var(--muted)}
-</style>
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Measuring speed</h2>
+  <p class="ta-ref">In the book: Describing Performance. Latency and Response Time. Average, Median, and Percentiles. Use of Response Time Metrics.</p>
+  <dl class="rows">
+    <div><dt>Response time</dt><dd>What the user waits, all included. Latency is the part in which the request only waits.</dd></div>
+    <div><dt>Throughput</dt><dd>How many requests, or how much data, for each second.</dd></div>
+    <div><dt>How they are connected</dt><dd>Close to the limit, requests queue and response times shoot up.</dd></div>
+    <div><dt>When it gets worse by itself</dt><dd>Users give up and try again, which adds load, and the system stays down even after the peak. Wait longer between tries, and turn work away early.</dd></div>
+    <div><dt>Median, or p50</dt><dd>Half of the visits are faster, half are slower. A good picture of a normal visit.</dd></div>
+    <div><dt>p95, p99, p999</dt><dd>95, 99 or 999 out of 100, 100 and 1,000 are faster than this. This is where unhappy users are, and often the best customers, because they have the most data.</dd></div>
+    <div><dt>One slow request blocks others</dt><dd>A few heavy ones at the front hold up the quick ones behind them. So measure at the user's side.</dd></div>
+    <div><dt>Never average percentiles</dt><dd>The average of two p99 values means nothing. Add up the counts instead.</dd></div>
+    <div><dt>Promises</dt><dd>A service level objective (SLO) is the target. The agreement (SLA) says what happens when you miss it.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">What goes wrong</h2>
+  <p class="ta-ref">In the book: Fault Tolerance. Hardware and Software Faults. Humans and Reliability.</p>
+  <dl class="rows">
+    <div><dt>Hardware</dt><dd>In a large group of machines, some disk fails every day. Keep spares: two disks, two power supplies, two machines, two buildings.</dd></div>
+    <div><dt>Software</dt><dd>Worse, because the same mistake is on every machine at the same moment. A date nobody thought of, one program that eats all memory, one service that drags down the next.</dd></div>
+    <div><dt>Single point of failure</dt><dd>A part that takes everything down with it. Look for these on purpose.</dd></div>
+    <div><dt>People</dt><dd>Changes to settings are a leading cause of outages. Blaming the person does not help. Ask what made the mistake easy.</dd></div>
+    <div><dt>What helps</dt><dd>Tests, gradual release, a quick way back, good monitoring, and reviews after an incident without blame.</dd></div>
+    <div><dt>Practise failure</dt><dd>Cause faults on purpose, while everybody is awake (chaos engineering).</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Growing</h2>
+  <p class="ta-ref">In the book: Understanding Load. Shared-Memory, Shared-Disk, and Shared-Nothing Architectures. Principles for Scalability.</p>
+  <dl class="rows">
+    <div><dt>Describe the load first</dt><dd>Requests for each second, reads against writes, followers for each person. The unusual cases may matter more than the average.</dd></div>
+    <div><dt>Two questions</dt><dd>With the same machines, how much slower does it get? To keep the speed, how much must I add?</dd></div>
+    <div><dt>A larger machine</dt><dd>Shared memory. Simple. The price rises faster than the size.</dd></div>
+    <div><dt>Shared disks</dt><dd>Several machines, one set of disks. Waiting for each other limits how far this goes.</dd></div>
+    <div><dt>Many separate machines</dt><dd>Shared nothing. Grows furthest, and you must split the data yourself (chapter 7).</dd></div>
+    <div><dt>No magic recipe</dt><dd>A design for 100,000 small requests looks nothing like one for three huge files. Expect to think again at each step of ten times.</dd></div>
+    <div><dt>Good habits</dt><dd>Independent parts, and nothing more complicated than needed.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Easy to look after</h2>
+  <p class="ta-ref">In the book: Operability. Simplicity. Evolvability.</p>
+  <p>Most of the cost of software comes after the first release.</p>
+  <dl class="rows">
+    <div><dt>Operable</dt><dd>It shows its health, behaves as expected, has good default settings, and lets one machine be stopped without trouble.</dd></div>
+    <div><dt>Simple</dt><dd>Some difficulty belongs to the problem. The rest comes from our tools and choices. A good abstraction hides detail behind something easy to understand.</dd></div>
+    <div><dt>Easy to change</dt><dd>Needs will change. Small, loosely connected parts help. So does being able to undo a step.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -135,7 +210,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 2 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The app and its timings are invented.</p>
+  <p>A companion to chapter 2 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The app and its timings are invented.</p>
 </footer>
 
 </main>

@@ -71,6 +71,25 @@ header{display:flex;flex-direction:column;gap:10px}
 .node.off{background:none;color:var(--muted);border-style:dashed;text-decoration:line-through}
 .cut{width:0;border-left:4px dashed var(--lost)}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Cut the network in two</a></li>
+    <li><a href="#s0">What people mean by consistent</a></li>
+    <li><a href="#x1">Where you need it, and what it costs</a></li>
+    <li><a href="#x2">Giving out numbers in order</a></li>
+    <li><a href="#s1">One problem in many disguises</a></li>
+    <li><a href="#x4">How it works in practice</a></li>
+    <li><a href="#x5">Coordination services</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Cut the network in two</h2>
   <p>A few machines share one job: deciding who gets the last concert ticket. Cut the network between them, or tap a machine to switch it off, and see who may still decide.</p>
@@ -103,25 +122,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">What people mean by consistent</h2>
-  <dl class="rows">
-    <div><dt>As if there were one copy</dt><dd>Once anyone has seen the new value, everyone who looks afterwards sees it too. The formal name is linearizability.</dd><dd>The price: machines must talk before answering, so replies are slower and some stop when the network is cut.</dd></div>
-    <div><dt>Causes before effects</dt><dd>Nobody sees an answer before its question. Unrelated events may appear in any order. This is weaker, and it can keep working through a cut.</dd></div>
-    <div><dt>Everyone gets there eventually</dt><dd>Copies agree once changes stop. Until then, two people can see different things.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">One problem in many disguises</h2>
-  <p>These sound different, but a solution to one can be turned into a solution to the others.</p>
-  <dl class="rows">
-    <div><dt>Choose one leader</dt><dd>Exactly one machine takes the writes, and the rest accept it.</dd></div>
-    <div><dt>Hand out a name once</dt><dd>Two people ask for the same username, and only one gets it.</dd></div>
-    <div><dt>Keep one shared list</dt><dd>Every machine adds the same entries in the same order. Most consensus software works like this inside.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -130,6 +130,78 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">What people mean by consistent</h2>
+  <p class="ta-ref">In the book: Linearizability. What Makes a System Linearizable?</p>
+  <dl class="rows">
+    <div><dt>As if there were one copy</dt><dd>Once anyone has seen the new value, everyone who looks afterwards sees it too. The formal name is linearizability.</dd><dd>The price: machines must talk before answering, so replies are slower and some stop when the network is cut.</dd></div>
+    <div><dt>Causes before effects</dt><dd>Nobody sees an answer before its question. Unrelated events may appear in any order. This is weaker, and it can keep working through a cut.</dd></div>
+    <div><dt>Everyone gets there eventually</dt><dd>Copies agree once changes stop. Until then, two people can see different things.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">Where you need it, and what it costs</h2>
+  <p class="ta-ref">In the book: Relying on Linearizability. Implementing Linearizable Systems. The Cost of Linearizability.</p>
+  <dl class="rows">
+    <div><dt>Not the same as serializable</dt><dd>Linearizable is about one item being up to date. Serializable is about transactions with several items. You can have either without the other.</dd></div>
+    <div><dt>Needed for</dt><dd>Locks, choosing a leader, unique names, the last seat.</dd></div>
+    <div><dt>Two paths</dt><dd>The picture goes to storage, and a message says "make it smaller". If the message is faster, the old picture is used. A second path between two systems makes the lack visible.</dd></div>
+    <div><dt>Which designs can</dt><dd>One leader: perhaps, if you read from the real one. Consensus: yes. Several leaders: no. No leader: probably not, even with quorums.</dd></div>
+    <div><dt>CAP</dt><dd>When the network is cut, choose: stay consistent and refuse some, or answer everybody and risk old data. It says nothing about other faults or about speed, so it helps less than its fame suggests.</dd></div>
+    <div><dt>The daily price</dt><dd>Even without faults it is slower. That is why many systems leave it out.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">Giving out numbers in order</h2>
+  <p class="ta-ref">In the book: ID Generators and Logical Clocks. Logical Clocks. Linearizable ID Generators.</p>
+  <dl class="rows">
+    <div><dt>One counter</dt><dd>In order, and a single machine that everybody waits for.</dd></div>
+    <div><dt>Numbers without asking</dt><dd>Blocks for each machine, random UUIDs, or time plus machine number. Unique and quick. The order is only roughly right, or not at all.</dd></div>
+    <div><dt>Lamport clock</dt><dd>Count your own steps. When you see a higher number, continue from there. An answer then always has a higher number than its question.</dd></div>
+    <div><dt>Hybrid clock</dt><dd>The same, and close to the real time as well.</dd></div>
+    <div><dt>Vector clock</dt><dd>Can also tell you that two events did not know of each other. Takes more room.</dd></div>
+    <div><dt>When this is not enough</dt><dd>"Is this name still free?" You would have to ask everybody whether they gave out a lower number. For that you need a linearizable counter, or consensus.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">One problem in many disguises</h2>
+  <p class="ta-ref">In the book: Consensus. The Many Faces of Consensus.</p>
+  <p>These sound different, but a solution to one can be turned into a solution to the others.</p>
+  <dl class="rows">
+    <div><dt>Choose one leader</dt><dd>Exactly one machine takes the writes, and the rest accept it.</dd></div>
+    <div><dt>Hand out a name once</dt><dd>Two people ask for the same username, and only one gets it.</dd></div>
+    <div><dt>Keep one shared list</dt><dd>Every machine adds the same entries in the same order. Most consensus software works like this inside.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">How it works in practice</h2>
+  <p class="ta-ref">In the book: Consensus in Practice.</p>
+  <dl class="rows">
+    <div><dt>Known methods</dt><dd>Raft, Multi-Paxos, Zab and Viewstamped Replication. They are cousins.</dd></div>
+    <div><dt>Terms</dt><dd>Every election has a higher number. Two leaders may believe in themselves, but not with the same number.</dd></div>
+    <div><dt>Two votes</dt><dd>One to choose the leader, one for each decision. Both need a majority, so they share at least one machine, and that one knows.</dd></div>
+    <div><dt>The shared log</dt><dd>The most useful form. All copies do the same steps in the same order, and so stay the same.</dd></div>
+    <div><dt>The price</dt><dd>A majority must be reachable. Each decision takes a round trip. A shaky network causes one election after another.</dd></div>
+    <div><dt>A limit of theory</dt><dd>It is proven that no method can always finish if you may not use time at all (FLP). With timeouts it works in practice.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">Coordination services</h2>
+  <p class="ta-ref">In the book: Coordination Services.</p>
+  <p>ZooKeeper, etcd and Consul. Small databases for the things that everybody must agree on.</p>
+  <dl class="rows">
+    <div><dt>What they give you</dt><dd>Locks with an expiry and a rising number, a list of who is alive, and a message when something changes.</dd></div>
+    <div><dt>What for</dt><dd>Choosing a leader, handing out shards, finding services.</dd></div>
+    <div><dt>Why separate</dt><dd>Three or five machines vote for thousands. Those do not have to vote themselves.</dd></div>
+    <div><dt>What not</dt><dd>Fast-changing data. It all has to fit in memory, and changes in minutes and not in milliseconds.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -142,7 +214,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 10 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The ticket shop is invented, and real systems also have to run elections and recover their data.</p>
+  <p>A companion to chapter 10 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The ticket shop is invented, and real systems also have to run elections and recover their data.</p>
 </footer>
 
 </main>

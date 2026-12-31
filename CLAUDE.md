@@ -73,7 +73,8 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   the chapter list. Set it only when the owner says so, and update the note's own footer line at the same time.
 - A book with `chapters` lists them all and links the ones that have a note; note numbers
   are chapter numbers. DDIA (second edition) has a draft
-  for all 14 chapters, written from general knowledge and not checked against the book.
+  for all 14 chapters and a recap, from general knowledge and not checked against the book. Each section
+  names the headings it covers on O'Reilly's contents page, and every heading there except the chapter summaries is named.
 - `shelf` in `book.json` sets the order on the shelf. `unit` replaces the word "chapters" (48 Laws uses "laws"). `subtitle` is optional
   and is only for the book's real subtitle.
 - Twenty books were added before the owner read them: Developing the Leader Within You 2.0, The Manager's

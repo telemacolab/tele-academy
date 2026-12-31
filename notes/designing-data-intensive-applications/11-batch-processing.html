@@ -70,6 +70,25 @@ header{display:flex;flex-direction:column;gap:10px}
 .axis span{position:absolute;white-space:nowrap;transform:translateX(-50%)}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}
 .key{display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--lost);vertical-align:-1px}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Bake it again, or only the burnt part?</a></li>
+    <li><a href="#x0">Start with one machine</a></li>
+    <li><a href="#x1">The same on many machines</a></li>
+    <li><a href="#s0">Why redoing a piece is safe</a></li>
+    <li><a href="#x3">From MapReduce to today</a></li>
+    <li><a href="#s1">Bringing related data together</a></li>
+    <li><a href="#x5">What it is used for</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Bake it again, or only the burnt part?</h2>
   <p>Overnight, four machines share 12 equal pieces of work. Each piece takes 10 minutes, so with no trouble the job is done in half an hour. Now add some trouble.</p>
@@ -104,23 +123,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="s0">
-  <h2 id="s0">Why redoing a piece is safe</h2>
-  <dl class="rows">
-    <div><dt>The input never changes</dt><dd>The job reads its input and leaves it alone. If something goes wrong, the ingredients are still there.</dd></div>
-    <div><dt>The output appears all at once</dt><dd>Results are put in place only when they are complete. Nobody sees half a report.</dd><dd>If the code had a bug, fix it, run it again, and replace the output. That is hard to do with a database that was edited in place.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="s1">
-  <h2 id="s1">Bringing related data together</h2>
-  <p>Orders are in one pile and customers in another. To combine them across many machines, matching records have to meet.</p>
-  <dl class="rows">
-    <div><dt>Shuffle</dt><dd>Send every record to a machine chosen by its key, so everything about one customer lands in one place.</dd><dd>The price: nearly all the data crosses the network. This is often the slowest part.</dd></div>
-    <div><dt>Copy the small pile</dt><dd>If the customer list is small, give every machine its own copy and leave the orders where they are.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -129,6 +131,73 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="x0">
+  <h2 id="x0">Start with one machine</h2>
+  <p class="ta-ref">In the book: Batch Processing with Unix Tools. Simple Log Analysis. Chain of Commands Versus Custom Program. Sorting Versus In-Memory Aggregation.</p>
+  <p>Which pages are visited most? Six small commands in a row answer it.</p>
+  <dl class="rows">
+    <div><dt>The chain</dt><dd>Read the log, take out the address, sort, count neighbours, sort by count, show the first five.</dd></div>
+    <div><dt>Why it is still a model</dt><dd>Each tool does one thing, all speak the same language, the input stays untouched, and you can look in between.</dd></div>
+    <div><dt>Count in memory, or sort?</dt><dd>In memory is quick while the list of different pages fits. Sorting also works when it does not, because it uses the disk well.</dd></div>
+    <div><dt>The limit</dt><dd>One machine.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">The same on many machines</h2>
+  <p class="ta-ref">In the book: Distributed Filesystems. Object Stores. Distributed Job Orchestration.</p>
+  <dl class="rows">
+    <div><dt>Distributed file system</dt><dd>Files in large blocks over many machines, with copies. HDFS. The work goes to where the data is.</dd></div>
+    <div><dt>Object store</dt><dd>S3 and others. Simple and cheap, separate from the machines that calculate. Files are replaced, not changed, and there are no real folders.</dd></div>
+    <div><dt>The scheduler</dt><dd>Decides who works on what. It must be fair, and use the machines well. A perfect plan cannot be calculated, so it uses rules of thumb. YARN and Kubernetes do this.</dd></div>
+    <div><dt>Cheap machines that may be taken away</dt><dd>A job that can repeat pieces can use them. This saves a lot of money.</dd></div>
+    <div><dt>Workflow</dt><dd>Many jobs, one after the other. Airflow and others start them in order.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s0">
+  <h2 id="s0">Why redoing a piece is safe</h2>
+  <p class="ta-ref">In the book: Batch Processing in Distributed Systems.</p>
+  <dl class="rows">
+    <div><dt>The input never changes</dt><dd>The job reads its input and leaves it alone. If something goes wrong, the ingredients are still there.</dd></div>
+    <div><dt>The output appears all at once</dt><dd>Results are put in place only when they are complete. Nobody sees half a report.</dd><dd>If the code had a bug, fix it, run it again, and replace the output. That is hard to do with a database that was edited in place.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x3">
+  <h2 id="x3">From MapReduce to today</h2>
+  <p class="ta-ref">In the book: Batch Processing Models. MapReduce. Dataflow Engines. Query Languages. DataFrames.</p>
+  <dl class="rows">
+    <div><dt>MapReduce</dt><dd>Take each record apart (map), sort by key, combine what belongs together (reduce). It showed that this works on thousands of machines. Hardly used now, and good for understanding.</dd></div>
+    <div><dt>Its weakness</dt><dd>After each step everything goes to disk, and the next step waits for all of it.</dd></div>
+    <div><dt>Dataflow engines</dt><dd>Spark and Flink see the whole plan. They keep more in memory, and sort only where needed.</dd></div>
+    <div><dt>After a fault</dt><dd>They calculate the lost part again from its source. That works only if the same input gives the same output.</dd></div>
+    <div><dt>SQL</dt><dd>Most batch work today is written in it. The system finds the best plan.</dd></div>
+    <div><dt>DataFrames</dt><dd>The step-by-step style of data scientists, on many machines. Often planned first and done later.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="s1">
+  <h2 id="s1">Bringing related data together</h2>
+  <p class="ta-ref">In the book: Shuffling Data. Joins and Grouping.</p>
+  <p>Orders are in one pile and customers in another. To combine them across many machines, matching records have to meet.</p>
+  <dl class="rows">
+    <div><dt>Shuffle</dt><dd>Send every record to a machine chosen by its key, so everything about one customer lands in one place.</dd><dd>The price: nearly all the data crosses the network. This is often the slowest part.</dd></div>
+    <div><dt>Copy the small pile</dt><dd>If the customer list is small, give every machine its own copy and leave the orders where they are.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">What it is used for</h2>
+  <p class="ta-ref">In the book: Batch Use Cases. Extract–Transform–Load. Analytics. Machine Learning. Serving Derived Data.</p>
+  <dl class="rows">
+    <div><dt>ETL</dt><dd>Move and clean data between systems. When it fails, look at the input, repair, and run it again.</dd></div>
+    <div><dt>Analysis</dt><dd>Regular reports, and questions that somebody has just now.</dd></div>
+    <div><dt>Machine learning</dt><dd>Prepare the data, train the model, and calculate many predictions in advance. Also prepare text for language models.</dd></div>
+    <div><dt>Bringing results to the users</dt><dd>Do not write row by row into the live database. It overloads it, and half a result becomes visible. Build new files and switch over, or send it through a stream.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -141,7 +210,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 11 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The job and its timings are invented.</p>
+  <p>A companion to chapter 11 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The job and its timings are invented.</p>
 </footer>
 
 </main>

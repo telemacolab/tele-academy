@@ -71,6 +71,27 @@ header{display:flex;flex-direction:column;gap:10px}
 .verdict{border-left:4px solid var(--liquid);padding-left:12px;font-weight:500}
 .sub{font:600 1rem var(--body);margin:0}
 </style>
+<style>
+.toc summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc ul{list-style:none;margin:0;padding:0}
+.toc a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+</style>
+<details class="card toc">
+  <summary>On this page</summary>
+  <ul>
+    <li><a href="#try">Break it and see what survives</a></li>
+    <li><a href="#who">Who is allowed to take a write?</a></li>
+    <li><a href="#x1">How a leader keeps its followers up to date</a></li>
+    <li><a href="#x2">When a machine is down</a></li>
+    <li><a href="#lag">What a lagging copy looks like to a user</a></li>
+    <li><a href="#x4">Several leaders, and working offline</a></li>
+    <li><a href="#x5">When two people change the same thing</a></li>
+    <li><a href="#x6">Without a leader, in detail</a></li>
+    <li><a href="#x7">Which one came first?</a></li>
+    <li><a href="#mean">What it means in practice</a></li>
+  </ul>
+</details>
+
 <section class="card" aria-labelledby="try">
   <h2 id="try">Break it and see what survives</h2>
   <p>One leader takes every write and passes it on to two followers. Choose how long it waits for them, then take a machine offline.</p>
@@ -114,25 +135,6 @@ header{display:flex;flex-direction:column;gap:10px}
 .rows dd{margin:0}
 .rows dd+dd{margin-top:6px;color:var(--muted)}
 </style>
-<section class="card" aria-labelledby="lag">
-  <h2 id="lag">What a lagging copy looks like to a user</h2>
-  <p>Spreading reads across followers is cheap, and it lets people read old data. The gap closes once writes pause and the followers catch up, which is called eventual consistency. Nothing says how long that takes.</p>
-  <dl class="rows">
-    <div><dt>Your own comment vanishes</dt><dd>You post, the page reloads from a follower that has not heard yet, and your comment is gone.</dd><dd>The guarantee you want is read-your-writes. One fix is to read from the leader whatever the user may have just changed.</dd></div>
-    <div><dt>Time runs backwards</dt><dd>You refresh and see a new reply. You refresh again, reach a slower follower, and the reply is missing.</dd><dd>The guarantee is monotonic reads. One fix is to send each user to the same copy every time.</dd></div>
-    <div><dt>The answer arrives before the question</dt><dd>Two related writes travel by different routes, and an observer sees the second one first.</dd><dd>The guarantee is consistent prefix reads. One fix is to keep causally related writes in the same shard.</dd></div>
-  </dl>
-</section>
-
-<section class="card" aria-labelledby="who">
-  <h2 id="who">Who is allowed to take a write?</h2>
-  <dl class="rows">
-    <div><dt>One leader</dt><dd>All writes go through one machine, so they have one agreed order.</dd><dd>The price: if the leader is unreachable, writes stop until another takes over.</dd></div>
-    <div><dt>Several leaders</dt><dd>Each region, or each offline device, accepts writes and swaps them later.</dd><dd>The price: two people can change the same thing at once, and something has to settle it. Keeping only the last write is simple and silently drops the other. Merging keeps both and takes more design.</dd></div>
-    <div><dt>No leader</dt><dd>The client writes to several copies and reads from several. With 3 copies, writing to 2 and reading from 2 means the two groups share at least one copy, so a read should meet the newest value. The rule is w + r &gt; n.</dd><dd>The price: that overlap is weaker than it sounds. Concurrent writes and half-failed writes can still give an old or surprising answer.</dd></div>
-  </dl>
-</section>
-
 <style>
 .take{display:flex;flex-direction:column;gap:14px;padding:0;margin:0;list-style:none}
 .take li{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:baseline}
@@ -141,6 +143,99 @@ header{display:flex;flex-direction:column;gap:10px}
 .card a{color:var(--liquid)}
 footer{font-size:.82rem;color:var(--muted)}
 </style>
+<section class="card" aria-labelledby="who">
+  <h2 id="who">Who is allowed to take a write?</h2>
+  <p class="ta-ref">In the book: Single-Leader Replication. Multi-Leader Replication. Leaderless Replication.</p>
+  <dl class="rows">
+    <div><dt>One leader</dt><dd>All writes go through one machine, so they have one agreed order.</dd><dd>The price: if the leader is unreachable, writes stop until another takes over.</dd></div>
+    <div><dt>Several leaders</dt><dd>Each region, or each offline device, accepts writes and swaps them later.</dd><dd>The price: two people can change the same thing at once, and something has to settle it. Keeping only the last write is simple and silently drops the other. Merging keeps both and takes more design.</dd></div>
+    <div><dt>No leader</dt><dd>The client writes to several copies and reads from several. With 3 copies, writing to 2 and reading from 2 means the two groups share at least one copy, so a read should meet the newest value. The rule is w + r &gt; n.</dd><dd>The price: that overlap is weaker than it sounds. Concurrent writes and half-failed writes can still give an old or surprising answer.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x1">
+  <h2 id="x1">How a leader keeps its followers up to date</h2>
+  <p class="ta-ref">In the book: Synchronous Versus Asynchronous Replication. Setting Up New Followers. Implementation of Replication Logs.</p>
+  <dl class="rows">
+    <div><dt>Synchronous</dt><dd>Wait until the follower has it. Safe, and one slow follower stops everybody.</dd></div>
+    <div><dt>Asynchronous</dt><dd>Do not wait. Fast, and a crash of the leader can lose the newest writes.</dd></div>
+    <div><dt>The usual middle way</dt><dd>One follower synchronous, the others not. Or wait for a majority.</dd></div>
+    <div><dt>A new follower</dt><dd>Take a snapshot, copy it, then ask for everything since. No need to stop.</dd></div>
+    <div><dt>Sending the commands</dt><dd>Simple, and wrong when they contain "now" or "random".</dd></div>
+    <div><dt>Sending the bytes</dt><dd>Exact, and tied to one version of the database. That makes upgrades hard.</dd></div>
+    <div><dt>Sending the changed rows</dt><dd>The logical log. Works across versions, and other systems can read it too (chapter 12).</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x2">
+  <h2 id="x2">When a machine is down</h2>
+  <p class="ta-ref">In the book: Handling Node Outages.</p>
+  <dl class="rows">
+    <div><dt>A follower</dt><dd>Knows how far it got, and asks for the rest.</dd></div>
+    <div><dt>The leader</dt><dd>Three steps (failover): decide that it is gone, choose the follower with the newest data, and send everybody there.</dd></div>
+    <div><dt>What can go wrong</dt><dd>Writes that had not arrived are lost. The old leader comes back and still thinks it leads. Or the timeout was too short, and the change was not needed.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="lag">
+  <h2 id="lag">What a lagging copy looks like to a user</h2>
+  <p class="ta-ref">In the book: Problems with Replication Lag. Solutions for Replication Lag.</p>
+  <p>Spreading reads across followers is cheap, and it lets people read old data. The gap closes once writes pause and the followers catch up, which is called eventual consistency. Nothing says how long that takes.</p>
+  <dl class="rows">
+    <div><dt>Your own comment vanishes</dt><dd>You post, the page reloads from a follower that has not heard yet, and your comment is gone.</dd><dd>The guarantee you want is read-your-writes. One fix is to read from the leader whatever the user may have just changed.</dd></div>
+    <div><dt>Time runs backwards</dt><dd>You refresh and see a new reply. You refresh again, reach a slower follower, and the reply is missing.</dd><dd>The guarantee is monotonic reads. One fix is to send each user to the same copy every time.</dd></div>
+    <div><dt>The answer arrives before the question</dt><dd>Two related writes travel by different routes, and an observer sees the second one first.</dd><dd>The guarantee is consistent prefix reads. One fix is to keep causally related writes in the same shard.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x4">
+  <h2 id="x4">Several leaders, and working offline</h2>
+  <p class="ta-ref">In the book: Geographically Distributed Operation. Sync Engines and Local-First Software.</p>
+  <dl class="rows">
+    <div><dt>One leader in each region</dt><dd>Writes are quick everywhere, and a region can work alone. The price is conflicts.</dd></div>
+    <div><dt>The path between them</dt><dd>In a ring or a star, one broken machine cuts the line. When all talk to all, messages can overtake each other.</dd></div>
+    <div><dt>Your phone is a leader too</dt><dd>A calendar that works on a plane has its own copy, and exchanges changes later.</dd></div>
+    <div><dt>Sync engine</dt><dd>Software that does this for the app: a local copy, changes shown at once, and synchronised in the background.</dd></div>
+    <div><dt>Local-first</dt><dd>The app goes on working even if the company behind it closes. The data is with you.</dd></div>
+    <div><dt>Where it does not fit</dt><dd>When there is more data than fits on the device, or when a central decision is needed, such as the last seat.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x5">
+  <h2 id="x5">When two people change the same thing</h2>
+  <p class="ta-ref">In the book: Dealing with Conflicting Writes.</p>
+  <p>A common way to lose customer data without noticing.</p>
+  <dl class="rows">
+    <div><dt>Avoid it</dt><dd>Send all changes to one record through one leader. The simplest way, where possible.</dd></div>
+    <div><dt>Last write wins</dt><dd>Keep the one with the highest time. The other is gone, and its writer was told that it was saved. Clocks also disagree.</dd></div>
+    <div><dt>Keep both</dt><dd>Store both versions, and let the app or the user decide. A basket that is merged badly brings deleted things back.</dd></div>
+    <div><dt>Merge automatically</dt><dd>Types of data that always come together again, for text, lists and counters. CRDTs and operational transformation. Google Docs uses the second.</dd></div>
+    <div><dt>Some conflicts are hidden</dt><dd>Two people book the same room, in two different records. Each is fine alone. No merge can see that.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x6">
+  <h2 id="x6">Without a leader, in detail</h2>
+  <p class="ta-ref">In the book: Writing to the Database When a Node Is Down. Single-Leader Versus Leaderless Replication Performance. Multi-Region Operation.</p>
+  <dl class="rows">
+    <div><dt>Catching up</dt><dd>A reader sees an old copy and writes the new value back (read repair). Another machine keeps writes for one that is away (hinted handoff). And copies are compared in the background (anti-entropy).</dd></div>
+    <div><dt>Quorum</dt><dd>The number that must answer. With 5 copies, 3 for writing and 3 for reading, two may be down.</dd></div>
+    <div><dt>Good at</dt><dd>Slow or broken machines. There is no failover, and the slowest answer can be ignored.</dd></div>
+    <div><dt>Less good at</dt><dd>Knowing how old an answer is, and big interruptions, when too few machines can be reached.</dd></div>
+  </dl>
+</section>
+
+<section class="card" aria-labelledby="x7">
+  <h2 id="x7">Which one came first?</h2>
+  <p class="ta-ref">In the book: Detecting Concurrent Writes.</p>
+  <dl class="rows">
+    <div><dt>Happened before</dt><dd>B knew about A, so B may replace A.</dd></div>
+    <div><dt>Concurrent</dt><dd>Neither knew of the other. The clock does not matter. Both must be kept or merged.</dd></div>
+    <div><dt>Version numbers</dt><dd>The client sends the number it last read. The database then sees what may be replaced, and what may not.</dd></div>
+    <div><dt>Version vectors</dt><dd>With several copies, one number for each copy.</dd></div>
+  </dl>
+</section>
+
 <section class="card" aria-labelledby="mean">
   <h2 id="mean">What it means in practice</h2>
   <ol class="take">
@@ -153,7 +248,7 @@ footer{font-size:.82rem;color:var(--muted)}
 </section>
 
 <footer>
-  <p>A companion to chapter 6 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). Drafted from general knowledge of the topic and not yet checked against the book. The three-machine cluster is a simplified model.</p>
+  <p>A companion to chapter 6 of Martin Kleppmann and Chris Riccomini, <em>Designing Data-Intensive Applications</em>, second edition (2026). The sections follow the publisher's contents page. The text is in our words, from general knowledge, and not yet checked against the book. The three-machine cluster is a simplified model.</p>
 </footer>
 
 </main>

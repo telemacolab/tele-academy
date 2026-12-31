@@ -3,7 +3,7 @@
     "scene": "jars",
     "shelf": 2,
     "field": "build",
-    "keywords": "ddia sql nosql replication sharding streaming backend data engineering",
+    "keywords": "ddia sql nosql replication sharding streaming backend data engineering cap theorem acid mvcc isolation write skew two-phase commit 2pc raft paxos lsm b-tree bloom filter vector embedding hnsw semantic search rag avro protobuf grpc rest graphql cqrs event sourcing crdt local-first quorum failover hot spot consistent hashing lamport clock byzantine jepsen mapreduce spark flink kafka cdc outbox etl data lake warehouse microservices serverless percentile p99 sla gdpr privacy",
     "title": "Designing Data-Intensive Applications",
     "author": "Martin Kleppmann and Chris Riccomini",
     "edition": "Second edition, 2026",
@@ -25,7 +25,92 @@
       "url": "https://dataintensive.net/"
     }
   },
-  "note": "Chapter titles from O'Reilly's contents page. Page count and ISBN (paperback) from Martin Kleppmann's site. Notes are numbered by chapter. All 14 notes are drafts from general knowledge, not checked against the book.",
+  "note": "Chapter and section titles from O'Reilly's contents page. Page count and ISBN (paperback) from Martin Kleppmann's site. Notes are numbered by chapter. All 14 notes and the summary are drafts from general knowledge, not checked against the book.",
+  "recap": {
+    "thread": "Every data system is a set of trade-offs. Know what you need, keep one source of truth, and expect machines, networks and people to fail. Most of the book is about what you can still promise when they do.",
+    "points": [
+      {
+        "number": 1,
+        "part": "Foundations",
+        "point": "There is no best system, only trade-offs. Daily work and analysis want different databases. One place holds the truth, and the rest is derived from it. Cloud and many machines both solve problems and bring new ones.",
+        "use": "For your most important fact, write down which system owns it. Are all other copies built from that one?"
+      },
+      {
+        "number": 2,
+        "point": "Say what you need in numbers: how fast for how many out of 100, which faults it must survive, what happens when the load doubles, and how easy it is to change.",
+        "use": "Look up your p99 for one important page. If nobody knows it, start measuring."
+      },
+      {
+        "number": 3,
+        "point": "Tables, documents and graphs each suit some questions. Store what changes once, and copy with care. Events keep the history that tables forget.",
+        "use": "List the five questions your product asks most. Does the shape of your data suit them?"
+      },
+      {
+        "number": 4,
+        "point": "Writing in new files is quick to save, B-trees are quick to find, and columns are quick to add up. Text and meaning need indexes of their own.",
+        "use": "Find your slowest query. Does it have the right index, or does it belong in another system?"
+      },
+      {
+        "number": 5,
+        "point": "Old and new code run at the same time, so each must read what the other writes. Schemas make this safe. A call to another service is not like a call in your own program.",
+        "use": "Before the next release, let the old version read data from the new one."
+      },
+      {
+        "number": 6,
+        "part": "Many machines",
+        "point": "Copies keep you running and close to the user. They can be behind, and with more than one writer they can disagree. Decide how to settle that, or data is lost quietly.",
+        "use": "Ask what happens in your product when two people save the same record at once."
+      },
+      {
+        "number": 7,
+        "point": "Split data only when one machine is not enough. The key decides everything. Hashing spreads, ranges keep neighbours together, and one famous key can still overload a machine.",
+        "use": "Name the key you would split by. Which of your questions would then have to ask every machine?"
+      },
+      {
+        "number": 8,
+        "point": "A transaction lets you forget about crashes and about others. Weaker levels let some mistakes through. Look out for lost updates and write skew. Across machines it gets slow and delicate.",
+        "use": "Look up the isolation level of your main database, and find one place that reads, decides and writes."
+      },
+      {
+        "number": 9,
+        "point": "Networks lose messages, clocks are wrong and programs freeze. No machine can be sure about itself. Majorities and rising numbers make it workable.",
+        "use": "Take one call to another service. What happens if it worked and the answer got lost?"
+      },
+      {
+        "number": 10,
+        "point": "Sometimes everybody must agree: one leader, one winner, one order. Consensus does that. It is slow and precious, so use a proven service, and only for small things.",
+        "use": "List what in your system must be unique or have one owner. Where is that decided?"
+      },
+      {
+        "number": 11,
+        "part": "Derived data",
+        "point": "Take input that never changes, calculate, and replace the output. Then a mistake is only a repeat. Most of the cost is moving data between machines.",
+        "use": "Take one nightly job. Could you run it twice today without harm?"
+      },
+      {
+        "number": 12,
+        "point": "A stream is a batch that never ends. A log lets many systems follow the same changes. Time is the difficult part, and so is doing everything once.",
+        "use": "Find a place where your app writes to two systems. Could the second one follow the first?"
+      },
+      {
+        "number": 13,
+        "point": "Build systems from one ordered list of changes, and derive the rest. Being late is mostly fine, being wrong is not. Carry one number from the user's click to the end, and keep checking.",
+        "use": "Follow one payment from the button to the books. Where could it be counted twice?"
+      },
+      {
+        "number": 14,
+        "part": "Responsibility",
+        "point": "Data is about people. Systems can repeat old injustice, watch more than they need to, and keep what they should not. Those who build them share the responsibility.",
+        "use": "Choose one field that you collect. Write down what it is for and when it will be deleted. If you cannot, stop collecting it."
+      }
+    ],
+    "sources": [
+      {
+        "text": "general knowledge, following O'Reilly's contents page",
+        "url": "https://www.oreilly.com/library/view/designing-data-intensive-applications/9781098119058/"
+      }
+    ]
+  },
   "chapters": [
     "Trade-Offs in Data Systems Architecture",
     "Defining Nonfunctional Requirements",
