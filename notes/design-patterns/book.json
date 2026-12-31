@@ -1,0 +1,159 @@
+{
+  "book": {
+    "title": "Design Patterns",
+    "author": "Tele Academy",
+    "edition": "Guide, December 2026",
+    "cover": {
+      "mark": "SHAPE",
+      "text": "Design Patterns",
+      "colour": "berry"
+    },
+    "details": {
+      "Kind": "A guide of our own",
+      "Level": "Beginner to advanced",
+      "Subjects": "Design patterns, object-oriented design"
+    },
+    "shelf": 40,
+    "field": "fundamentals",
+    "guide": true,
+    "keywords": "patterns, GoF, Gang of Four, object-oriented, OOP, clean code, software design, Python, refactoring",
+    "scene": "quilt"
+  },
+  "note": "A guide of our own. Written by an AI model in December 2026 from public documentation, linked in each chapter, and general knowledge of the books named there. The owner has not checked it.",
+  "recap": {
+    "thread": "Patterns are names for trade-offs. Each one makes some change easier and adds something for the reader to follow. The basics of coupling and cohesion tell you which change to protect, and the patterns show known ways to do it. In Python many of them shrink to a function, a generator or a module.",
+    "points": [
+      {
+        "number": 1,
+        "point": "Good design makes the next change cheap. Hide what may change behind a small promise, and point dependencies at things that rarely move.",
+        "use": "Look at your last five changes and note which files changed together."
+      },
+      {
+        "number": 2,
+        "point": "Creation patterns move the choice of what to make into one place. A singleton makes a global look tidy, so create one object and pass it in instead.",
+        "use": "Find one singleton or global in your code and give it to its users as an argument."
+      },
+      {
+        "number": 3,
+        "point": "Adapter changes the interface, facade makes it smaller, decorator adds to it and proxy controls access. Only the reason tells the last two apart.",
+        "use": "Put one adapter, in your own words, around a supplier's library that you call directly."
+      },
+      {
+        "number": 4,
+        "point": "A composite lets a group answer like a single thing. A bridge turns kinds times channels into kinds plus channels.",
+        "use": "Write down where you have a class for each combination, and count what a split would save."
+      },
+      {
+        "number": 5,
+        "point": "Strategy is chosen from outside, state changes from within, and a command is a request you can keep, repeat and undo.",
+        "use": "Draw the states of one order, case or booking, and look for the missing arrow."
+      },
+      {
+        "number": 6,
+        "point": "Passing messages loosens the parts and hides the flow. Prefer a direct call until you truly do not know who is listening.",
+        "use": "Pick one event in your system and write down what should happen when a listener fails."
+      },
+      {
+        "number": 7,
+        "point": "Give objects what they need, keep each action in one transaction, and keep rules out of both the screen and the database code.",
+        "use": "Test one business rule without a database. If you cannot, pass the dependency in."
+      },
+      {
+        "number": 8,
+        "point": "Every call that leaves your process needs a timeout. Retry only what is safe to do twice, in one layer, with growing and random waits.",
+        "use": "Search for calls without a timeout and set one from measured response times."
+      },
+      {
+        "number": 9,
+        "point": "Let the code show that it needs a pattern. Every layer must make a real change easier, and removing one that does not is also design.",
+        "use": "Remove one interface that has a single implementation and no other use."
+      }
+    ],
+    "basis": "An AI model wrote it in December 2026. The owner has not checked it yet."
+  },
+  "chapters": [
+    "Before the Patterns: Good Design",
+    "Creating Objects",
+    "Wrapping Objects",
+    "Building Structures",
+    "Swapping Behaviour",
+    "Passing Work Along",
+    "Patterns for Applications",
+    "Patterns for Failure and Concurrency",
+    "Choosing, and Anti-patterns"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Before the Patterns: Good Design",
+      "summary": "Low coupling, high cohesion, and promises instead of details",
+      "file": "01-before-the-patterns-good-design.html",
+      "picture": "A person with a plug in hand stands by three identical wall sockets, and a lamp on a table is plugged into one of them.",
+      "keywords": "SOLID, DRY, Law of Demeter, encapsulation, composition over inheritance, interface, protocol, dependency inversion, Liskov, Gang of Four, GoF"
+    },
+    {
+      "number": 2,
+      "title": "Creating Objects",
+      "summary": "Five ways to decide what gets made, and how many",
+      "file": "02-creating-objects.html",
+      "picture": "A baker holds up a star-shaped cutter beside a rack with three shelves of identical star biscuits.",
+      "keywords": "factory method, abstract factory, simple factory, builder, prototype, singleton, creational patterns, global variable, deep copy"
+    },
+    {
+      "number": 3,
+      "title": "Wrapping Objects",
+      "summary": "Four wrappers that look alike and differ in purpose",
+      "file": "03-wrapping-objects.html",
+      "picture": "A person stands by a table with four boxes inside each other and a small cake in the innermost one.",
+      "keywords": "adapter, facade, decorator, proxy, structural patterns, middleware, lazy loading, N+1, caching proxy, Python decorators"
+    },
+    {
+      "number": 4,
+      "title": "Building Structures",
+      "summary": "Trees of parts, two sides that grow apart, and shared data",
+      "file": "04-building-structures.html",
+      "picture": "A person reaches up to a hanging mobile, where one bar carries a red ball and a smaller bar that holds other shapes.",
+      "keywords": "composite, bridge, flyweight, structural patterns, tree, DOM, class explosion, memory, interning"
+    },
+    {
+      "number": 5,
+      "title": "Swapping Behaviour",
+      "summary": "Take a decision out of a long if and give it its own place",
+      "file": "05-swapping-behaviour.html",
+      "picture": "A person pulls a lever by a railway line that splits in two, while a small red engine waits.",
+      "keywords": "strategy, state machine, template method, command, undo, redo, behavioural patterns, hooks, job queue"
+    },
+    {
+      "number": 6,
+      "title": "Passing Work Along",
+      "summary": "Seven ways for objects to tell, ask, pass on and walk through",
+      "file": "06-passing-work-along.html",
+      "picture": "Three people stand in a line and pass buckets from a barrel towards a stove with a fire.",
+      "keywords": "observer, mediator, chain of responsibility, iterator, visitor, memento, interpreter, publish subscribe, generator, signals, event listener"
+    },
+    {
+      "number": 7,
+      "title": "Patterns for Applications",
+      "summary": "Where the rules live, how data is saved, and what the screen knows",
+      "file": "07-patterns-for-applications.html",
+      "picture": "A guest waits on one side of a wall with a serving hatch, and a cook works on the other side beside a stove.",
+      "keywords": "dependency injection, repository, unit of work, service layer, DTO, MVC, MVP, MVVM, active record, data mapper, specification, ORM"
+    },
+    {
+      "number": 8,
+      "title": "Patterns for Failure and Concurrency",
+      "summary": "Keep a small fault small, and keep shared data right",
+      "file": "08-patterns-for-failure-and-concurrency.html",
+      "picture": "A ship cut open to show four separate rooms: one is filled with water, and the others are dry with people and cargo.",
+      "keywords": "timeout, retry, backoff, jitter, circuit breaker, bulkhead, rate limiter, token bucket, fallback, producer consumer, thread pool, read-write lock, future, async, actor, immutable, idempotent"
+    },
+    {
+      "number": 9,
+      "title": "Choosing, and Anti-patterns",
+      "summary": "See when a pattern helps, and when it has become the problem",
+      "file": "09-choosing-and-anti-patterns.html",
+      "picture": "A person lifts a huge golden hammer over one small screw on a bench, while the right tools hang on the wall.",
+      "keywords": "anti-patterns, code smell, refactoring, god object, anemic domain model, golden hammer, premature abstraction, speculative generality, YAGNI, functional programming, expression problem, code review"
+    }
+  ]
+}

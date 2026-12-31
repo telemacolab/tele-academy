@@ -1,0 +1,145 @@
+{
+  "book": {
+    "title": "Cloud Architecture",
+    "author": "Tele Academy",
+    "edition": "Guide, December 2026",
+    "cover": {
+      "mark": "CLOUD",
+      "text": "Cloud Architecture",
+      "colour": "denim"
+    },
+    "details": {
+      "Kind": "A guide of our own",
+      "Level": "Beginner to advanced",
+      "Subjects": "Cloud architecture"
+    },
+    "shelf": 38,
+    "field": "fundamentals",
+    "guide": true,
+    "keywords": "aws azure google cloud gcp kubernetes serverless infrastructure devops hosting data centre migration",
+    "scene": "clouds"
+  },
+  "note": "A guide of our own. Written by an AI model in December 2026 from public documentation, linked in each chapter, and general knowledge of the books named there. The owner has not checked it.",
+  "recap": {
+    "thread": "The cloud lets you rent almost any part of a system, and each part you rent moves some work and some control to the provider. The chapters take the questions in order: where the code runs, where the data stays, how the parts reach each other, who may touch them, what happens when they fail, how they change, and what it all costs. The same question returns each time: what do I gain, what do I give up, and who does the rest?",
+    "points": [
+      {
+        "number": 1,
+        "point": "The cloud is rented, metered computing that you order yourself. The provider secures the building and the machines. Your data and who may reach it stay your job.",
+        "use": "For one service you use, write one page: what the provider does, what you do, and who does it."
+      },
+      {
+        "number": 2,
+        "point": "Copies of your program are started and stopped all the time, so keep nothing important inside one. Take the simplest way to run code that fits.",
+        "use": "Stop one copy in a test while people use it, and see whether anybody loses something."
+      },
+      {
+        "number": 3,
+        "point": "Durable does not mean safe from mistakes, and cheap to keep does not mean cheap to read. Assume that each message may arrive twice.",
+        "use": "Pick one message handler and make it safe to run twice with the same message."
+      },
+      {
+        "number": 4,
+        "point": "A packet needs a road and an open door: a route and a rule. Zones protect against local trouble, and the front door should be the only public thing.",
+        "use": "List everything you run that has a public address, and give a reason for each."
+      },
+      {
+        "number": 5,
+        "point": "Every action is a request with a name on it. Give each name little, for a short time, and keep a log that it cannot change.",
+        "use": "List all long-lived keys with their age, and replace the oldest with a role."
+      },
+      {
+        "number": 6,
+        "point": "Copies protect you from broken machines, not from bad releases or wrong deletes. Have spare capacity running before you need it.",
+        "use": "Restore one backup into an empty place, and time it."
+      },
+      {
+        "number": 7,
+        "point": "Describe systems in files, release to a few people first, and wake somebody only for what users feel.",
+        "use": "Look at your last twenty alerts, and delete or change those that led to no action."
+      },
+      {
+        "number": 8,
+        "point": "Every gain is paid for somewhere: in money, speed, safety or effort. Say what you gave up, and put a price on it.",
+        "use": "In your next design, show two options with their monthly cost now and at ten times the traffic."
+      }
+    ],
+    "basis": "An AI model wrote it in December 2026. The owner has not checked it yet."
+  },
+  "chapters": [
+    "What the Cloud Is",
+    "Ways to Run Your Code",
+    "Where Data Lives",
+    "Networks and Regions",
+    "Identity and Security",
+    "Surviving Failure",
+    "Shipping and Watching",
+    "Cost and Trade-offs"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "What the Cloud Is",
+      "summary": "Rented computing: five signs, three models, and who does what",
+      "file": "01-what-the-cloud-is.html",
+      "picture": "A person fills a bucket at a tap whose pipe comes from a large cloud.",
+      "keywords": "iaas paas saas nist shared responsibility public private hybrid community on-premises capex opex elasticity lift and shift repatriation"
+    },
+    {
+      "number": 2,
+      "title": "Ways to Run Your Code",
+      "summary": "Virtual machines, containers, Kubernetes, functions and scaling",
+      "file": "02-ways-to-run-your-code.html",
+      "picture": "A ship carries five coloured containers across the sea.",
+      "keywords": "vm docker pod node deployment serverless lambda cloud run fargate cold start autoscaler hpa stateless twelve-factor 12factor orchestrator image sigterm"
+    },
+    {
+      "number": 3,
+      "title": "Where Data Lives",
+      "summary": "Block, file and object storage, queues, and the weight of data",
+      "file": "03-where-data-lives.html",
+      "picture": "A person stands between shelves of books and boxes and a large freezer.",
+      "keywords": "s3 blob ebs durability availability storage class archive glacier managed database cache stream idempotent dead-letter visibility timeout egress data gravity data act"
+    },
+    {
+      "number": 4,
+      "title": "Networks and Regions",
+      "summary": "Regions, zones, subnets, firewalls, load balancers and CDNs",
+      "file": "04-networks-and-regions.html",
+      "picture": "Two islands with two houses each, joined by a bridge with a small red car on top.",
+      "keywords": "vpc vnet route table security group nat private endpoint dns cdn l4 l7 peering vpn direct connect expressroute edge cidr ip address hub"
+    },
+    {
+      "number": 5,
+      "title": "Identity and Security",
+      "summary": "Who may do what, for how long, and how you notice trouble",
+      "file": "05-identity-and-security.html",
+      "picture": "A visitor shows a pass to a guard in front of a heavy door with a large keyhole.",
+      "keywords": "iam role policy least privilege zero trust kms encryption secrets workload identity oidc landing zone account audit log mfa envelope guardrail tls"
+    },
+    {
+      "number": 6,
+      "title": "Surviving Failure",
+      "summary": "Spare zones, retries, backups and four plans for a disaster",
+      "file": "06-surviving-failure.html",
+      "picture": "A dark shop stands under a storm cloud. Next to it a second shop is lit, and a person waves.",
+      "keywords": "rto rpo disaster recovery pilot light warm standby active-active failover backoff jitter static stability health check redundancy nines sla backup restore outage"
+    },
+    {
+      "number": 7,
+      "title": "Shipping and Watching",
+      "summary": "Infrastructure as code, safe releases, and alerts that matter",
+      "file": "07-shipping-and-watching.html",
+      "picture": "Parcels ride on a conveyor belt while a person stands under a screen with a rising line.",
+      "keywords": "iac terraform opentofu drift gitops ci cd pipeline canary blue-green rolling feature flag observability logs metrics traces opentelemetry slo burn rate error budget monitoring"
+    },
+    {
+      "number": 8,
+      "title": "Cost and Trade-offs",
+      "summary": "The bill, commitments, pillars that pull, and lock-in",
+      "file": "08-cost-and-trade-offs.html",
+      "picture": "A large balance weighs a server against gold coins, and the coins are lighter. A person looks on.",
+      "keywords": "finops cost savings plan reserved spot right-sizing scale to zero tags budget well-architected pillars multi-cloud vendor lock-in sustainability carbon unit cost"
+    }
+  ]
+}

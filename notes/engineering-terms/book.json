@@ -1,0 +1,145 @@
+{
+  "book": {
+    "title": "Engineering Terms in Plain Words",
+    "author": "Tele Academy",
+    "edition": "Guide, December 2026",
+    "cover": {
+      "mark": "WORDS",
+      "text": "Engineering Terms in Plain Words",
+      "colour": "dusk"
+    },
+    "details": {
+      "Kind": "A guide of our own",
+      "Level": "Beginner to advanced",
+      "Subjects": "Terminology, glossary"
+    },
+    "shelf": 42,
+    "field": "fundamentals",
+    "guide": true,
+    "keywords": "glossary dictionary jargon vocabulary acronyms abbreviations definitions meaning words buzzwords terminology",
+    "scene": "keys"
+  },
+  "note": "A guide of our own. Written by an AI model in December 2026 from public documentation, linked in each chapter, and general knowledge of the books named there. The owner has not checked it.",
+  "recap": {
+    "thread": "Most terms are a short name for a trade-off. Learn them in pairs that people mix up, such as replica and shard or PoC and MVP, because the difference is where the cost lies. If a word has two meanings, ask which one is meant.",
+    "points": [
+      {
+        "number": 1,
+        "point": "A library is code you call. A framework calls yours. The version number tells you how much an update may break.",
+        "use": "List the five packages your main system depends on most. When was each last updated?"
+      },
+      {
+        "number": 2,
+        "point": "A program is instructions, memory and a turn on the processor. Slow usually means waiting, and strange usually means sharing.",
+        "use": "For your slowest job, find out what it waits for: processor, disk, network or a lock."
+      },
+      {
+        "number": 3,
+        "point": "The web is questions and answers. A 4 at the front of the code points to the caller, and a 5 to the server. Distance costs a round trip each time.",
+        "use": "Pick one API call that costs money, and check what happens if it is sent twice."
+      },
+      {
+        "number": 4,
+        "point": "Running the business and studying it are two kinds of work. Name one source of truth for each fact, and treat the rest as copies.",
+        "use": "For your most quoted figure, trace its lineage back to the system it comes from."
+      },
+      {
+        "number": 5,
+        "point": "Replicas are copies, shards are parts. Messages may come twice, and a timeout tells you nothing about whether the work was done.",
+        "use": "Choose one queue and ask: what happens if the same message arrives again?"
+      },
+      {
+        "number": 6,
+        "point": "Deploying puts a version there, and releasing lets people use it. An SLI measures, an SLO aims, and an SLA has consequences.",
+        "use": "Ask your team how to undo today's release, and time it."
+      },
+      {
+        "number": 7,
+        "point": "Authentication asks who you are, authorisation what you may do. Encryption can be undone with a key, and a hash cannot.",
+        "use": "Sign in as an ordinary user and try the address of someone else's record in a test system."
+      },
+      {
+        "number": 8,
+        "point": "Many business words hide a question: PoC or MVP, SLO or SLA, price or total cost. Debt matters where you change the code often.",
+        "use": "In your next meeting, ask what one acronym means. You will rarely be the only one who wondered."
+      }
+    ],
+    "basis": "An AI model wrote it in December 2026. The owner has not checked it yet."
+  },
+  "chapters": [
+    "Code and How It Is Built",
+    "How a Computer Runs It",
+    "The Web and APIs",
+    "Data",
+    "Many Machines",
+    "Cloud and Operations",
+    "Security",
+    "Quality, Delivery and Business"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "Code and How It Is Built",
+      "summary": "From source text to a shipped program, and how a team changes it.",
+      "file": "01-code-and-how-it-is-built.html",
+      "picture": "Sheets of text go into a red machine with gears, and wrapped boxes come out on the belt. One person stands at each end.",
+      "keywords": "source code machine compiler interpreter binary runtime bug version control repository repo commit branch merge conflict pull request pr api application programming interface library framework sdk software development kit package dependency semantic lock file build artifact linter unit test integration end-to-end mock regression coverage type static typing dynamic inference jit just-in-time refactor deprecated legacy monorepo reproducible coding git github testing semver"
+    },
+    {
+      "number": 2,
+      "title": "How a Computer Runs It",
+      "summary": "Processor, memory and turns, and what happens when threads meet.",
+      "file": "02-how-a-computer-runs-it.html",
+      "picture": "One cook looks after three steaming pans on a stove with a single oven.",
+      "keywords": "cpu central processing unit core memory ram random access disk cache i/o input output operating system os kernel process thread scheduler data structure array hash map tree stack heap garbage collection gc leak algorithm big o worst case average concurrency parallelism blocking asynchronous async race condition atomic lock mutex mutual exclusion deadlock thread-safe gil global interpreter call virtual page fault swapping context switch locality performance threads stackoverflow"
+    },
+    {
+      "number": 3,
+      "title": "The Web and APIs",
+      "summary": "The question, the answer, and who may read it.",
+      "file": "03-the-web-and-apis.html",
+      "picture": "A guest sits out front at a table, a waiter holds up the order, and a cook waits behind the kitchen hatch.",
+      "keywords": "client server front end back ip address domain name dns system url uniform resource locator html css javascript http hypertext transfer protocol https method header status code round trip endpoint json object notation rest representational state graphql grpc pagination rate limit polling webhook websocket stateless cookie session token spa single-page application ssr server-side rendering cdn content delivery network ttl time live origin same-origin policy cors cross-origin sharing preflight safe idempotent idempotency key reverse proxy 502 504 internet web browser api login 401 403 404 429 500 503"
+    },
+    {
+      "number": 4,
+      "title": "Data",
+      "summary": "Keeping today's facts right, and asking about years of them.",
+      "file": "04-data.html",
+      "picture": "Two people at a shop till. Behind them, a third works at a desk with a chart in front of full shelves.",
+      "keywords": "database table schema primary key foreign null query sql structured language join index transaction commit rollback acid isolation level normalisation denormalisation migration orm object-relational mapping n+1 problem relational nosql cardinality oltp online processing olap analytical data warehouse lake lakehouse etl extract transform load elt batch stream fact dimension cdc change capture lineage source truth contract personal pii personally identifiable information pseudonymised vector embedding search rag retrieval-augmented generation databases bi analytics gdpr ai normalization denormalization"
+    },
+    {
+      "number": 5,
+      "title": "Many Machines",
+      "summary": "Copies, shares and messages between computers that can fail.",
+      "file": "05-many-machines.html",
+      "picture": "Three shops at night on one wire. The clocks above their doors show different times.",
+      "keywords": "node cluster distributed system latency throughput bandwidth percentile p99 scale up vertical out horizontal replica leader follower failover shard hot spot message queue event publish subscribe pub/sub broker consumer lag fan-out most once least exactly dead letter timeout retry with backoff storm backpressure circuit breaker network partition replication strong consistency eventual read own writes cap theorem heartbeat quorum consensus split brain fencing token clock skew logical systems kafka messaging at-least-once at-most-once exactly-once partitioning sharding scaling"
+    },
+    {
+      "number": 6,
+      "title": "Cloud and Operations",
+      "summary": "Where software lives, how it gets there, and who gets woken up.",
+      "file": "06-cloud-and-operations.html",
+      "picture": "Three people stand at a blue house with lit windows. A green one waits in the dark, and beside it someone holds up a canary.",
+      "keywords": "on-premises on-prem cloud iaas paas saas virtual machine vm environment region availability zone container image orchestration pod serverless cold start vpc private firewall load balancer health check autoscaling infrastructure as code iac drift ci continuous integration cd delivery deploy release feature flag rollback rolling update blue-green canary monitoring observability log metric trace sli service level indicator slo objective sla agreement error budget incident on-call runbook postmortem toil rto recovery time rpo point devops sre docker kubernetes terraform aws azure bluegreen post-mortem uptime"
+    },
+    {
+      "number": 7,
+      "title": "Security",
+      "summary": "Who are you, what may you do, and who else can read this?",
+      "file": "07-security.html",
+      "picture": "A safe with a fingerprint on its door. On the left someone holds up a key, and on the right a masked thief carries a list.",
+      "keywords": "authentication authn authorisation authz credential mfa multi-factor phishing passkey sso single sign-on least privilege encryption rest transit hash encoding salt symmetric asymmetric digital signature certificate tls transport layer security mtls mutual secret oauth 2 0 oidc openid connect saml assertion markup language jwt json web token rbac role-based access control vulnerability cve common vulnerabilities exposures cvss scoring system zero-day injection xss cross-site scripting csrf request forgery ddos distributed denial service threat model attack surface defence depth zero trust penetration test pen supply chain sbom software bill materials audit log ca cybersecurity login password iam authorization"
+    },
+    {
+      "number": 8,
+      "title": "Quality, Delivery and Business",
+      "summary": "The words of the meeting room, and what each one costs.",
+      "file": "08-quality-delivery-and-business.html",
+      "picture": "On a paved road someone pulls a light cart. Below, another person drags a cart full of stones through mud.",
+      "keywords": "stakeholder requirement functional non-functional nfr user story acceptance criteria definition done backlog scope creep prototype poc proof concept mvp minimum viable product pilot spike coupling cohesion technical debt adr architecture decision record conway's law rfp request for proposal sow statement work sla contract api fixed price time materials roi return investment tco total cost ownership capex opex build buy lock-in uat testing go-live hypercare wip progress lead cycle dora metrics bus factor kpi key performance indicator okr objectives results churn sunk opportunity goodhart's agile scrum project management finance"
+    }
+  ]
+}

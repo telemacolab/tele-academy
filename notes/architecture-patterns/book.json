@@ -1,0 +1,173 @@
+{
+  "book": {
+    "title": "Software Architecture Patterns",
+    "author": "Tele Academy",
+    "edition": "Guide, December 2026",
+    "cover": {
+      "mark": "PLAN",
+      "text": "Software Architecture Patterns",
+      "colour": "brick"
+    },
+    "details": {
+      "Kind": "A guide of our own",
+      "Level": "Beginner to advanced",
+      "Subjects": "Software architecture"
+    },
+    "shelf": 39,
+    "field": "fundamentals",
+    "guide": true,
+    "keywords": "software architecture, system design, monolith, microservices, event driven, layered, hexagonal, clean architecture, CQRS, saga, integration, distributed systems",
+    "scene": "houses"
+  },
+  "note": "A guide of our own. Written by an AI model in December 2026 from public documentation, linked in each chapter, and general knowledge of the books named there. The owner has not checked it.",
+  "recap": {
+    "thread": "Every style in this guide answers the same question: where do the borders go, and what may cross them? Each border buys freedom to change one side alone, and costs something in calls, copies and care. So start with few borders, put them where the business has them, and add more when a real need asks for it.",
+    "points": [
+      {
+        "number": 1,
+        "point": "Architecture is the set of choices that cost most to reverse. Keep together what changes together, and keep few, visible ties between the rest.",
+        "use": "Write one decision record today for a choice that people keep asking about, with its drawbacks."
+      },
+      {
+        "number": 2,
+        "point": "A monolith is one deployment, and it can be tidy inside. Divide it by business area first, and by layer inside each area.",
+        "use": "Look at your last ten changes and count how many modules each one touched."
+      },
+      {
+        "number": 3,
+        "point": "Let the business rules say what they need, and make the technology fit. Then the rules can be tested without a database.",
+        "use": "Take one rule that needs a database in its test, and pass in what it needs as an argument."
+      },
+      {
+        "number": 4,
+        "point": "The gain of services is that teams release alone. Shared tables or broken contracts take that gain away and leave the cost.",
+        "use": "Ask of each service: could it go live this afternoon, by itself?"
+      },
+      {
+        "number": 5,
+        "point": "A command asks, an event states a fact. Most brokers can deliver a message twice, so receivers must be ready for it.",
+        "use": "Send every message twice in a test environment and see what breaks."
+      },
+      {
+        "number": 6,
+        "point": "CQRS separates reading from writing, and event sourcing keeps every change. They are independent, and each belongs only where it pays.",
+        "use": "Ask the business for one question that needs the full history. Without one, store the present state."
+      },
+      {
+        "number": 7,
+        "point": "Some work has a natural shape: steps in a row, a core with plugins, a sudden crowd. In a pipeline the slowest step sets the pace.",
+        "use": "Measure each step of one slow process before you add machines."
+      },
+      {
+        "number": 8,
+        "point": "A network call can fail, be slow or stay silent. Set a time limit, let one level retry, and change contracts by adding.",
+        "use": "List every outgoing call of one service with its timeout, retries and fallback."
+      },
+      {
+        "number": 9,
+        "point": "Saving and sending are two actions, and a crash can fall between them. An outbox, repeatable receivers and compensations replace the one big transaction.",
+        "use": "Search your code for places that save and then send, and pick the riskiest for an outbox."
+      },
+      {
+        "number": 10,
+        "point": "There is no best style, only one that fits your three main needs and your teams. Replace old systems piece by piece, and let automatic checks guard the rules.",
+        "use": "Write your three most important characteristics at the top of the next design."
+      }
+    ],
+    "basis": "An AI model wrote it in December 2026. The owner has not checked it yet."
+  },
+  "chapters": [
+    "What Architecture Is",
+    "Layers and Monoliths",
+    "Ports, Adapters and Clean Architecture",
+    "Services and Microservices",
+    "Events and Messages",
+    "CQRS and Event Sourcing",
+    "Pipelines, Plugins and Other Styles",
+    "How Services Talk",
+    "Keeping Data Right Across Services",
+    "Choosing and Changing"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "What Architecture Is",
+      "summary": "The choices that cost most to change, and how to record them",
+      "file": "01-what-architecture-is.html",
+      "picture": "A person holds a lamp that is easy to move, next to a house cut open to show the thick walls and beam that hold it up, and a sofa.",
+      "keywords": "C4 model, ADR, architecture decision record, coupling, cohesion, quality attributes, characteristics, architecture style, diagram"
+    },
+    {
+      "number": 2,
+      "title": "Layers and Monoliths",
+      "summary": "One program, well divided, is a good place to start",
+      "file": "02-layers-and-monoliths.html",
+      "picture": "A person beside a cake in three layers; one slice, cut from top to bottom, stands on its own plate.",
+      "keywords": "modular monolith, layered architecture, n-tier, sinkhole, big ball of mud, presentation, data access, import-linter, open layer, closed layer"
+    },
+    {
+      "number": 3,
+      "title": "Ports, Adapters and Clean Architecture",
+      "summary": "Business rules inside, technology plugged in from outside",
+      "file": "03-ports-adapters-and-clean-architecture.html",
+      "picture": "Two people hold plugs on either side of a six-sided socket, and a third plug waits above it.",
+      "keywords": "hexagonal architecture, onion architecture, clean architecture, dependency rule, dependency inversion, dependency injection, port, adapter, fake, testing"
+    },
+    {
+      "number": 4,
+      "title": "Services and Microservices",
+      "summary": "Separate releases for separate teams, and what they cost",
+      "file": "04-services-and-microservices.html",
+      "picture": "Three market stalls, each with its own crate; two are open and the one in the middle has its shutter down.",
+      "keywords": "microservice, service-based, bounded context, domain-driven design, DDD, database per service, distributed monolith, independent deployment"
+    },
+    {
+      "number": 5,
+      "title": "Events and Messages",
+      "summary": "Leave a message, and let others react in their own time",
+      "file": "05-events-and-messages.html",
+      "picture": "A person rings a large bell, and three people stand listening.",
+      "keywords": "event-driven, EDA, command, event, query, queue, topic, broker, Kafka, RabbitMQ, SQS, pub/sub, choreography, orchestration, at least once, dead letter"
+    },
+    {
+      "number": 6,
+      "title": "CQRS and Event Sourcing",
+      "summary": "Separate reads from writes, or keep every change as a fact",
+      "file": "06-cqrs-and-event-sourcing.html",
+      "picture": "A long paper roll with coloured entries lies on a counter; behind it a person raises both arms next to a board with seven round marks.",
+      "keywords": "CQRS, event sourcing, projection, read model, snapshot, upcasting, event store, crypto-shredding, GDPR, optimistic concurrency, audit"
+    },
+    {
+      "number": 7,
+      "title": "Pipelines, Plugins and Other Styles",
+      "summary": "Shapes for work in steps, plugins, crowds and large data",
+      "file": "07-pipelines-plugins-and-other-styles.html",
+      "picture": "Boxes travel on a belt through three machines and pile up in front of the red one in the middle; a person stands behind the belt.",
+      "keywords": "pipe and filter, microkernel, plug-in, space-based, serverless, FaaS, lambda architecture, kappa architecture, client-server, peer to peer, bottleneck"
+    },
+    {
+      "number": 8,
+      "title": "How Services Talk",
+      "summary": "Calls, gateways, timeouts, and contracts that can change",
+      "file": "08-how-services-talk.html",
+      "picture": "Two people hold tin cans joined by a string, and a letter box with a letter in it stands between them.",
+      "keywords": "REST, gRPC, GraphQL, webhook, API gateway, BFF, service discovery, service mesh, sidecar, Istio, contract test, Pact, timeout, retry, jitter, synchronous"
+    },
+    {
+      "number": 9,
+      "title": "Keeping Data Right Across Services",
+      "summary": "Undo by steps, messages that survive, repeats that do no harm",
+      "file": "09-keeping-data-right-across-services.html",
+      "picture": "A person sits at a desk with a yellow ledger and a tray of envelopes; an arrow leads to a courier who carries one away.",
+      "keywords": "saga, compensation, outbox, inbox, dual write, idempotency key, idempotent, two-phase commit, 2PC, eventual consistency, distributed transaction, Debezium"
+    },
+    {
+      "number": 10,
+      "title": "Choosing and Changing",
+      "summary": "Pick a style that fits, and change it in small steps",
+      "file": "10-choosing-and-changing.html",
+      "picture": "A person waters a green fig that winds around the grey trunk of an old tree.",
+      "keywords": "strangler fig, anti-corruption layer, fitness function, Conway's law, evolutionary architecture, migration, legacy, trade-off, decision"
+    }
+  ]
+}

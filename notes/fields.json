@@ -7,6 +7,13 @@
     "tree": "oak"
   },
   {
+    "slug": "fundamentals",
+    "name": "Computer engineering fundamentals",
+    "line": "Databases, cloud, architecture and patterns, from the first idea to the hard parts.",
+    "start": "database-fundamentals",
+    "tree": "ginkgo"
+  },
+  {
     "slug": "teams",
     "name": "Run teams and delivery",
     "line": "How good teams are shaped, kept safe and able to ship.",

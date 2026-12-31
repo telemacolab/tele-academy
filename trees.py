@@ -13,6 +13,7 @@ LEAVES = {
     "pine": ("#2f6d5c", "#55a083", "#93cdb0"),
     "blossom": ("#a3486a", "#cf7793", "#eba9b8"),
     "citrus": ("#476b2c", "#648a3a", "#8aad53"),
+    "ginkgo": ("#9c6414", "#cf9330", "#eabb58"),
 }
 
 
@@ -55,6 +56,8 @@ def round_canopy(kind, spots):
         x, y = x + (i * 7) % 13 - 6, y + (i * 5) % 11 - 5
         if kind == "blossom":
             out += f'<g transform="translate({x} {y}) rotate({i * 25})" fill="#fbdfe0">' + "".join(f'<circle cx="0" cy="-6" r="5" transform="rotate({a})"/>' for a in range(0, 360, 72)) + '<circle r="3.5" fill="#ffcf6b"/></g>'
+        elif kind == "ginkgo":  # a fan of a leaf
+            out += f'<g transform="translate({x} {y}) rotate({i * 47 % 120 - 60})"><path d="M0 9Q-13 2-14-7-7-13 0-9 7-13 14-7 13 2 0 9z" fill="#ffe08a"/><path d="M0 8v10" stroke="#9c6414" stroke-width="2.5" stroke-linecap="round"/></g>'
         elif kind == "citrus":
             out += f'<circle cx="{x}" cy="{y}" r="11" fill="#d98a3a"/><circle cx="{x - 3}" cy="{y - 4}" r="3" fill="#ffcf6b"/><path d="M{x} {y - 10}q8-10 15-6-4 8-15 6z" fill="#2f4d1c"/>'
     return out

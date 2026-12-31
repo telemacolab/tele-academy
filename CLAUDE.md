@@ -45,7 +45,7 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 - Look: retro coffee house inside a library tree (a nod to the Library of Ohara; no
   artwork or characters from it). One fixed palette, no light and dark switch.
 - The front page is a grove for portfolio visitors first (the owner's choice): one tree for each field, then search, then all the
-  books. Fields live in `notes/fields.json` (`start` is the book to begin with, `tree` is `oak`, `pine`, `blossom` or `citrus`,
+  books. Fields live in `notes/fields.json` (`start` is the book to begin with, `tree` is `oak`, `pine`, `blossom`, `citrus` or `ginkgo`,
   drawn in `trees.py`), and every `book.json` has one `field`. A tree sizes itself to its books. Each field has a page in `fields/`.
 - Search is in `theme/site.js`, over an index the build writes from titles, summaries, `Subjects` and each book's `keywords`
   (words a visitor might type that the notes do not use). It must keep working from a folder, so the index is a script, not a fetch.
@@ -54,11 +54,11 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   chapter that lights up when its note is read. A new book needs a scene there. Marks live in the
   browser's localStorage under `tele-academy:stamps`, so they do not follow the owner to
   another device and are lost if site data is cleared.
-- The owner has thirty-six books, entered by hand in `notes/<book>/book.json`. The
+- The owner has thirty-six books (and six guides of our own), entered by hand in `notes/<book>/book.json`. The
   Goodreads importer is not built and is not needed yet; it needs their real CSV first.
 - Each book folder has an `art.svg` (480 by 400, original artwork, drawn inline) used on its
   shelf cover and page header, and a `cover` colour in `book.json`:
-  `red`, `teal`, `amber`, `navy`, `olive`, `green`, `plum`, `indigo`, `slate`, `rose`, `sky`, `violet`, `fern`, `night`, `jade`, `bronze`, `ocean`, `copper`, `flame`, `orchid`, `steel`, `ink`, `clay`, `moss`, `cobalt`, `wine`, `mustard`, `lagoon`, `mauve`, `umber`, `spruce`, `grape`, `harbour`, `coal`, `cherry` or `petrol`, each defined in `theme/site.css`.
+  `red`, `teal`, `amber`, `navy`, `olive`, `green`, `plum`, `indigo`, `slate`, `rose`, `sky`, `violet`, `fern`, `night`, `jade`, `bronze`, `ocean`, `copper`, `flame`, `orchid`, `steel`, `ink`, `clay`, `moss`, `cobalt`, `wine`, `mustard`, `lagoon`, `mauve`, `umber`, `spruce`, `grape`, `harbour`, `coal`, `cherry`, `petrol`, `sage`, `denim`, `brick`, `berry`, `honey` or `dusk`, each defined in `theme/site.css`.
   Do not use publishers' cover images or O'Reilly's animal.
 - A book can also have a picture per note: `art/NN.svg` (480 by 240), with its description in the
   note's `picture` field in `book.json`. Every note has one, and
@@ -110,6 +110,12 @@ Standard library only. Open `site/index.html` directly; no server is needed.
   four meetings in short, and The Motive points to the others.
 - Computer Networking: A Top-Down Approach (Kurose and Ross) is on the shelf as 36, in the build field, with a switch between the 9th edition (2025, the
   owner's copy and the default) and the 8th. Sections follow the published contents of each. The text is general knowledge, not checked against either book.
+- The fundamentals tree (the owner asked for it) holds six guides of our own, shelf 37 to 42: databases, cloud, architecture patterns, design patterns,
+  non-functional requirements and terms. `guide: true` in `book.json` marks one, and changes "book" to "guide" and the footer on its pages. Chapters are
+  Markdown (`NN-*.md`), turned into pages by `guides.py`; its first lines list the format. Each has beginner, intermediate and advanced sections, at least one
+  working model, four or more questions, and links. `keywords` on a note feeds the search; for the terms guide it lists every term. The text comes from public
+  documentation (linked) and general knowledge of the books named, December 2026. The owner has not checked it, so no `checked` dates. Product facts age.
+  Each subject has one home; the other guides link to it instead of repeating it.
 - `editions` in `book.json` gives a book that switch, the default first. A later edition lists only what differs (`edition`, `details`). In a note,
   `data-in="8"` on an element shows it only in the 8th; without it, it shows in all. The choice is kept in localStorage under `tele-academy:editions`.
   Read marks are shared by the editions. If the owner checks a note, say in its footer which edition it was.
@@ -121,6 +127,7 @@ Standard library only. Open `site/index.html` directly; no server is needed.
 ```
 CLAUDE.md                              this file
 build.py                               builds the site
+guides.py                              turns a guide's Markdown into note pages
 scenes.py                              draws each book's home screen
 trees.py                               draws the tree for each field
 notes/fields.json                      the fields, in the order of the front page

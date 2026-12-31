@@ -1,0 +1,145 @@
+{
+  "book": {
+    "title": "Non-functional Requirements",
+    "author": "Tele Academy",
+    "edition": "Guide, December 2026",
+    "cover": {
+      "mark": "WELL",
+      "text": "Non-functional Requirements",
+      "colour": "honey"
+    },
+    "details": {
+      "Kind": "A guide of our own",
+      "Level": "Beginner to advanced",
+      "Subjects": "Non-functional requirements, quality attributes"
+    },
+    "shelf": 41,
+    "field": "fundamentals",
+    "guide": true,
+    "keywords": "NFR, quality attributes, -ilities, performance, scalability, availability, security, maintainability, usability, accessibility, SLA, system design, requirements engineering, ISO 25010",
+    "scene": "gauges"
+  },
+  "note": "A guide of our own. Written by an AI model in December 2026 from public documentation, linked in each chapter, and general knowledge of the books named there. The owner has not checked it.",
+  "recap": {
+    "thread": "Every system has qualities, whether or not someone chose them. This guide turns each one into a number with a condition, shows what it costs, and ends with a page that a client can sign and a team can test. The skill underneath is choosing: a few qualities get the money, and the others are good enough on purpose.",
+    "points": [
+      {
+        "number": 1,
+        "point": "A quality without a number, a condition and a way to measure it is a wish.",
+        "use": "Take one vague line from a current project and rewrite it with all three."
+      },
+      {
+        "number": 2,
+        "point": "The average hides the people who wait. Give each step a time budget, and work on the largest one.",
+        "use": "Look up p95 for your busiest page and compare it with the average."
+      },
+      {
+        "number": 3,
+        "point": "One part fills up first, and waiting starts long before 100%. Adding machines around it can make things worse.",
+        "use": "Work out the requests a second in your busiest hour, on five lines of paper."
+      },
+      {
+        "number": 4,
+        "point": "Parts that are all needed multiply their weaknesses. Recovery time is often easier to improve than the number of failures.",
+        "use": "Restore a backup this month and time it."
+      },
+      {
+        "number": 5,
+        "point": "Assume that one password will be stolen, and decide how little it opens. Data that you never collected cannot leak.",
+        "use": "Remove one field from a form that no task needs."
+      },
+      {
+        "number": 6,
+        "point": "Small releases are easier to repair, and debt matters where people work often.",
+        "use": "Look at the last five changes and count the places that each one touched."
+      },
+      {
+        "number": 7,
+        "point": "People, devices, languages and laws are part of the requirement. Tools find only some of the problems.",
+        "use": "Do your main task with the keyboard only, at 400% zoom."
+      },
+      {
+        "number": 8,
+        "point": "Choose three winners, write down what loses, and let an automatic check guard each promise.",
+        "use": "Fill in one requirement card, with a proof and an owner."
+      }
+    ],
+    "basis": "An AI model wrote it in December 2026. The owner has not checked it yet."
+  },
+  "chapters": [
+    "What Non-functional Requirements Are",
+    "Speed",
+    "Growth",
+    "Staying Up",
+    "Security and Privacy",
+    "Easy to Change",
+    "Fit for People and Places",
+    "Trading Off and Proving It"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "What Non-functional Requirements Are",
+      "summary": "Turn wishes such as \"fast\" and \"secure\" into numbers",
+      "file": "01-what-non-functional-requirements-are.html",
+      "picture": "A person measures a tall door with an even taller ruler, with a small box beside them.",
+      "keywords": "quality attributes, NFR, -ilities, ISO 25010, SMART requirements, acceptance criteria, discovery questions, constraints, elicitation"
+    },
+    {
+      "number": 2,
+      "title": "Speed",
+      "summary": "Waiting time, throughput, slow visits, and tests that prove it",
+      "file": "02-speed.html",
+      "picture": "A big stopwatch stands beside three people who queue at a cafe counter with a cup on it.",
+      "keywords": "performance, latency, response time, percentile, p99, Core Web Vitals, LCP, INP, CLS, load testing, k6, Little's law, Amdahl's law, tail latency"
+    },
+    {
+      "number": 3,
+      "title": "Growth",
+      "summary": "More machines or larger ones, and the part that fills up first",
+      "file": "03-growth.html",
+      "picture": "One small market stall with one customer, an arrow, and then three stalls in a row with a customer at each.",
+      "keywords": "scalability, horizontal scaling, vertical scaling, autoscaling, stateless, load balancer, capacity planning, bottleneck, elasticity, queueing theory, USL"
+    },
+    {
+      "number": 4,
+      "title": "Staying Up",
+      "summary": "Nines, spares, promises and the way back after a bad day",
+      "file": "04-staying-up.html",
+      "picture": "Two lamps hang over two tables. One lamp is out, and a person reads a book in the light of the other.",
+      "keywords": "availability, uptime, downtime, reliability, durability, SLA, SLO, SLI, error budget, disaster recovery, RTO, RPO, MTTR, chaos engineering, resilience, high availability"
+    },
+    {
+      "number": 5,
+      "title": "Security and Privacy",
+      "summary": "Who may see what, what to leave out, and tests for both",
+      "file": "05-security-and-privacy.html",
+      "picture": "A person holds out a key towards an open safe that holds a medical file.",
+      "keywords": "authentication, authorisation, OWASP Top 10, STRIDE, threat model, encryption, GDPR, HIPAA, data protection, least privilege, MFA, audit log, compliance"
+    },
+    {
+      "number": 6,
+      "title": "Easy to Change",
+      "summary": "Small releases, clear walls, and debt that you can explain",
+      "file": "06-easy-to-change.html",
+      "picture": "A person holds a red block in front of the empty place in a wall of coloured blocks. An old block lies on the floor.",
+      "keywords": "maintainability, modularity, testability, observability, deployability, DORA metrics, technical debt, ADR, CI/CD, refactoring, coupling, cohesion, supportability"
+    },
+    {
+      "number": 7,
+      "title": "Fit for People and Places",
+      "summary": "Usable, accessible, translated, connected and allowed",
+      "file": "07-fit-for-people-and-places.html",
+      "picture": "One door with steps on the left, where a person stands, and a ramp on the right, where a person in a wheelchair goes up.",
+      "keywords": "usability, accessibility, a11y, WCAG, i18n, l10n, localisation, internationalisation, portability, interoperability, offline, European Accessibility Act, ADA, contrast"
+    },
+    {
+      "number": 8,
+      "title": "Trading Off and Proving It",
+      "summary": "Choose what matters most, give up the rest, and prove it",
+      "file": "08-trading-off-and-proving-it.html",
+      "picture": "A balance scale with a large block that hangs lower than a small one, beside a clipboard with three of four boxes ticked.",
+      "keywords": "trade-offs, prioritisation, ATAM, utility tree, fitness functions, NFR template, example, acceptance, architecture review, checklist"
+    }
+  ]
+}

@@ -66,3 +66,47 @@ header .eyebrow{font-size:1rem;letter-spacing:0;text-transform:none}
 .play-acts button{min-height:44px;padding:8px 16px;border:1.5px solid var(--ink);border-radius:999px;background:var(--surface);color:var(--ink);font:600 1rem/1.2 var(--body);cursor:pointer}
 .play-acts button:first-child{background:var(--ink);color:var(--surface)}
 .play-acts button[aria-disabled=true]{background:transparent;color:var(--muted);border-color:var(--line);border-style:dashed;cursor:default}
+
+/* Guides of our own: guides.py writes these pages from Markdown. */
+.eyebrow{font-weight:600;color:var(--liquid)}
+main>header{display:flex;flex-direction:column;gap:10px}
+main>header h1{font-size:clamp(2.1rem,9vw,3rem)}
+.lede{font-size:1.12rem;max-width:34em}
+.lvl{align-self:flex-start;margin-bottom:-6px;padding:1px 12px;border-radius:999px;font-weight:600;font-size:.95rem;color:#fff4dc;background:#1f5f5e}
+.lvl.intermediate{background:#8f4a18}.lvl.advanced{background:#7c2436}
+.card>.lvl+h2{margin:0}
+:where(.card) .rows{margin:0;display:flex;flex-direction:column;gap:14px}
+:where(.card) .rows>div{border-top:1px solid var(--line);padding-top:14px}
+:where(.card) .rows>div:first-child{border-top:0;padding-top:0}
+:where(.card) .rows dt{font:700 1.05rem/1.2 var(--display);margin-bottom:4px}
+:where(.card) .rows dd{margin:0}
+:where(.card) .rows dd+dd{margin-top:6px;color:var(--muted)}
+.card code{font:.9em/1.4 ui-monospace,"SF Mono",Menlo,Consolas,"DejaVu Sans Mono",monospace;background:var(--bg);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.card pre{margin:0;background:#331c12;color:#fbeccb;border-radius:6px;padding:14px;overflow-x:auto;font-size:.95rem}
+.card pre code{background:none;padding:0;color:inherit;overflow-wrap:normal;white-space:pre}
+.scroll{overflow-x:auto}
+.scroll table{border-collapse:collapse;width:100%;line-height:1.35}
+.scroll :is(th,td){text-align:left;vertical-align:top;padding:9px 12px 9px 0;border-top:1px solid var(--line);min-width:5.6em}
+.scroll thead th{border-top:0;color:var(--muted);font-weight:600}
+.steps{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:14px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:1.4em minmax(0,1fr);gap:8px}
+.steps li::before{content:counter(s);font:400 1.15rem/1.35 var(--display);color:var(--liquid)}
+.links{margin:0;padding:0;list-style:none}
+.links li+li{border-top:1px solid var(--line)}
+.links li{padding:11px 0}
+.card :is(p,dd,li,td) a{color:inherit;text-underline-offset:3px}
+:where(.card.toc) summary{cursor:pointer;font-weight:600;padding:10px 0;min-height:44px}
+.toc h3{font:600 1rem var(--body);color:var(--liquid);margin:12px 0 0}
+:where(.card.toc) ul{list-style:none;margin:0;padding:0}
+:where(.card.toc) a{display:block;padding:10px 0;color:inherit;text-underline-offset:3px}
+.q{display:flex;flex-direction:column;gap:8px}
+.q+.q{border-top:1px solid var(--line);padding-top:16px}
+.q>p:first-child{font-weight:600}
+.q button{min-height:44px;padding:9px 16px;border:1.5px solid var(--ink);border-radius:8px;background:var(--surface);color:var(--ink);font:500 1rem/1.35 var(--body);text-align:left;cursor:pointer}
+.q button:not([aria-disabled]):hover{background:var(--bg)}
+.q button[aria-disabled]{cursor:default;border-color:var(--line)}
+.q button.good{background:var(--liquid);border-color:var(--liquid);color:var(--surface)}
+.q button.bad{background:var(--lost);border-color:var(--lost);color:var(--surface)}
+.q button:is(.good,.bad) code{background:none}
+.q .why:empty,.score:empty{display:none}
+.score{font-weight:600;color:var(--liquid)}

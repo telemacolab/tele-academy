@@ -31,7 +31,7 @@
       if (el.dataset.label) el.setAttribute('aria-label', el.dataset.label + (done ? `, ${done} of ${total} read` : ''));
     });
     const books = document.querySelector('[data-books]');
-    if (books) books.textContent = begun ? `${begun} of ${shelf.length} books started. The ring round a window shows how far you are.` : books.dataset.books;
+    if (books) books.textContent = begun ? `${begun} of ${shelf.length} started. The ring round a window shows how far you are.` : books.dataset.books;
     const next = document.querySelector('[data-next]');
     if (next) {
       const done = all[next.dataset.next] || {}, rows = [...document.querySelectorAll('.menu li[data-note]')];
@@ -42,7 +42,7 @@
     if (btn) {
       const when = all[btn.dataset.book]?.[btn.dataset.n], change = btn.dataset.change;
       btn.textContent = when ? 'Mark as unread' : 'Mark as read';
-      document.getElementById('ta-stamped').textContent = when ? `Read ${pretty(when)}.` : `Finished? Mark it, and ${change} on the book's page. Only this browser remembers it.`;
+      document.getElementById('ta-stamped').textContent = when ? `Read ${pretty(when)}.` : `Finished? Mark it, and ${change} on its home page. Only this browser remembers it.`;
     }
   };
 
@@ -92,8 +92,8 @@ document.querySelectorAll('.ta-ed').forEach(box => {
     }).then(() => {
       rows = [];
       for (const b of teleIndex) {
-        rows.push({ book: true, url: b.u, title: b.t, sub: `${b.s}. ${b.f}`, main: split(b.t), more: split(`${b.s} ${b.k}`), from: '' });
-        for (const [file, title, summary, n] of b.n) rows.push({ url: b.d + file, title, sub: summary, from: `${b.t}, ${b.w} ${n}`, main: split(title), more: split(summary), last: split(b.t) });
+        rows.push({ book: b.g ? 'guide' : 'book', url: b.u, title: b.t, sub: `${b.s}. ${b.f}`, main: split(b.t), more: split(`${b.s} ${b.k}`), from: '' });
+        for (const [file, title, summary, n, extra = ''] of b.n) rows.push({ url: b.d + file, title, sub: summary, from: `${b.t}, ${b.w} ${n}`, main: split(title), more: split(`${summary} ${extra}`), last: split(b.t) });
       }
     });
     // A word in the title counts most, then in the text around it, then (for a note) in its book's title. Every word typed must be found.
@@ -155,8 +155,8 @@ document.querySelectorAll('.ta-ed').forEach(box => {
       }
       const books = got.filter(r => r.book), notes = got.filter(r => !r.book);
       tally.textContent = !got.length ? `Nothing for "${typed}". Try one word, such as teams, data or habits.`
-        : `${said === typed ? '' : `Nothing for "${typed}". Showing "${said}": `}${[books.length && count(books.length, 'book'), notes.length && count(notes.length, 'note')].filter(Boolean).join(' and ')}`;
-      hits.replaceChildren(...[books.length && list('Books', books, true), notes.length && list('Notes', notes)].filter(Boolean));
+        : `${said === typed ? '' : `Nothing for "${typed}". Showing "${said}": `}${[...['book', 'guide'].map(k => { const n = books.filter(r => r.book === k).length; return n && count(n, k); }), notes.length && count(notes.length, 'note')].filter(Boolean).join(', ')}`;
+      hits.replaceChildren(...[books.length && list(books.every(r => r.book === 'book') ? 'Books' : books.some(r => r.book === 'book') ? 'Books and guides' : 'Guides', books, true), notes.length && list('Notes', notes)].filter(Boolean));
     };
     form.hidden = false;
     form.addEventListener('submit', e => { e.preventDefault(); show(); box.blur(); });
@@ -172,3 +172,21 @@ document.querySelectorAll('.ta-ed').forEach(box => {
     addEventListener('pageshow', start);
   }
 }
+
+/* Questions at the end of a guide's chapter. The first answer shows whether it was right, and why. */
+document.querySelectorAll('.quiz').forEach(box => {
+  const all = [...box.querySelectorAll('.q')], tell = document.createElement('p');
+  tell.className = 'score'; tell.setAttribute('role', 'status');
+  box.append(tell);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('.q button'), q = b?.parentElement;
+    if (!q || q.dataset.done) return;
+    const right = 'ok' in b.dataset, why = q.querySelector('.why');
+    q.dataset.done = right ? 1 : 0;
+    q.querySelectorAll('button').forEach(o => { o.setAttribute('aria-disabled', 'true'); if ('ok' in o.dataset) o.classList.add('good'); });
+    if (!right) b.classList.add('bad');
+    why.innerHTML = `<strong>${right ? 'Right.' : 'Not quite.'}</strong> ${why.dataset.why}`;
+    const done = all.filter(x => x.dataset.done);
+    if (done.length === all.length) tell.textContent = `${done.filter(x => x.dataset.done === '1').length} of ${all.length} right the first time.`;
+  });
+});

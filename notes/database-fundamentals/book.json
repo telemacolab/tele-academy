@@ -1,0 +1,173 @@
+{
+  "book": {
+    "title": "Database Fundamentals",
+    "author": "Tele Academy",
+    "edition": "Guide, December 2026",
+    "cover": {
+      "mark": "DATA",
+      "text": "Database Fundamentals",
+      "colour": "sage"
+    },
+    "details": {
+      "Kind": "A guide of our own",
+      "Level": "Beginner to advanced",
+      "Subjects": "Databases"
+    },
+    "shelf": 37,
+    "field": "fundamentals",
+    "guide": true,
+    "keywords": "database sql postgresql postgres mysql nosql index join transaction backup replication",
+    "scene": "drawers"
+  },
+  "note": "A guide of our own. Written by an AI model in December 2026 from public documentation, linked in each chapter, and general knowledge of the books named there. The owner has not checked it.",
+  "recap": {
+    "thread": "A database is a promise about shared facts: they stay correct, they can be found quickly, and they survive a crash. Each chapter shows how that promise is kept, and what it costs. Most problems come from a guess nobody checked: a plan, an isolation level, a backup.",
+    "points": [
+      {
+        "number": 1,
+        "point": "A database keeps shared facts correct while many people change them. Its rules hold for every program, also for the script that nobody remembers.",
+        "use": "Pick one table and add the rule that everyone assumes, such as NOT NULL, unique or a foreign key."
+      },
+      {
+        "number": 2,
+        "point": "Each type makes some questions easy by giving something else up. One relational database covers most new systems.",
+        "use": "Write down your five main questions with numbers before you compare products."
+      },
+      {
+        "number": 3,
+        "point": "Store each fact once, and give each row a clear meaning. A copied value is right only when it is a different fact, such as the price paid that day.",
+        "use": "For your largest table, finish the sentence \"one row is one ...\". If you cannot, split it."
+      },
+      {
+        "number": 4,
+        "point": "SQL works from the rows to the columns, joins can multiply rows, and NULL means unknown. Most wrong totals come from one of these three.",
+        "use": "Search your queries for NOT IN with a subquery, and replace it with NOT EXISTS."
+      },
+      {
+        "number": 5,
+        "point": "An index is a sorted copy. It makes chosen reads fast and every write a little slower.",
+        "use": "Take your slowest frequent query and check whether an index has the right columns in the right order."
+      },
+      {
+        "number": 6,
+        "point": "The planner picks a route from a guess about row counts. A wrong guess, or the same question asked 200 times, explains most slow pages.",
+        "use": "Run EXPLAIN ANALYZE on one slow query, and find the first step where guess and reality differ."
+      },
+      {
+        "number": 7,
+        "point": "A transaction makes changes count as one. The default level in most products still lets two people overwrite each other.",
+        "use": "Find one place that reads a value, changes it in the program and writes it back. Make it safe."
+      },
+      {
+        "number": 8,
+        "point": "A change is safe when the log is on disk, not when the table is. The same log lets you go back to the moment before a mistake.",
+        "use": "Restore your latest backup this month, and write down how long it took."
+      },
+      {
+        "number": 9,
+        "point": "Copies help reading, splitting helps writing, and caches remember answers. All three can show old data, so decide how old is acceptable.",
+        "use": "For each main screen, write down how old its data may be."
+      },
+      {
+        "number": 10,
+        "point": "Disasters are mostly ordinary: a blocked table, too much access, an untested backup. Small steps that can be undone prevent most of them.",
+        "use": "Put a short lock_timeout at the top of your next migration."
+      }
+    ],
+    "basis": "An AI model wrote it in December 2026. The owner has not checked it yet."
+  },
+  "chapters": [
+    "What a Database Is For",
+    "Types of Databases",
+    "Modelling Data",
+    "SQL and Joins",
+    "Indexes",
+    "Query Plans and Tuning",
+    "Transactions and Locks",
+    "Storage and Recovery",
+    "Copies, Shards and Caches",
+    "Running One Safely"
+  ],
+  "notes": [
+    {
+      "number": 1,
+      "title": "What a Database Is For",
+      "summary": "Keeps shared facts correct while many people change them.",
+      "file": "01-what-a-database-is-for.html",
+      "picture": "A clerk sits at a desk in front of a large round store. Three people hold up slips of paper.",
+      "keywords": "table row column primary key foreign key schema constraint sql oltp olap client server spreadsheet excel sqlite connection"
+    },
+    {
+      "number": 2,
+      "title": "Types of Databases",
+      "summary": "Eleven kinds, what each is good at, and why to start with one.",
+      "file": "02-types-of-databases.html",
+      "picture": "Five things stand on a table: a round store, a folder, a block of small drawers, a net of dots and three bars.",
+      "keywords": "relational nosql document key-value wide-column graph time-series search vector warehouse in-memory embedded postgresql mysql mongodb redis cassandra dynamodb neo4j elasticsearch jsonb"
+    },
+    {
+      "number": 3,
+      "title": "Modelling Data",
+      "summary": "What each row means, where each fact lives, and what to keep.",
+      "file": "03-modelling-data.html",
+      "picture": "A person takes papers from one mixed pile. Three trays, joined by red lines, each hold one colour.",
+      "keywords": "normalisation normal form 1nf 2nf 3nf bcnf entity relationship many-to-many surrogate natural key uuid uuidv7 denormalise soft delete timestamptz time zone money numeric temporal"
+    },
+    {
+      "number": 4,
+      "title": "SQL and Joins",
+      "summary": "How a query is read, how joins match rows, and what NULL does.",
+      "file": "04-sql-and-joins.html",
+      "picture": "A person stands between two columns of cards. Red and yellow lines tie cards on the left to cards on the right.",
+      "keywords": "inner left full anti semi join group by having null not in not exists cte with recursive window function row_number over order"
+    },
+    {
+      "number": 5,
+      "title": "Indexes",
+      "summary": "A sorted copy with pointers. Fast reads, slower writes.",
+      "file": "05-indexes.html",
+      "picture": "A librarian pulls one card from a small drawer. Behind stands a wall of books.",
+      "keywords": "b-tree btree composite covering partial gin gist brin hash hnsw selectivity skip scan include concurrently"
+    },
+    {
+      "number": 6,
+      "title": "Query Plans and Tuning",
+      "summary": "Read the plan, find the wrong guess, and make fewer trips.",
+      "file": "06-query-plans-and-tuning.html",
+      "picture": "A person studies a map where two paths begin. A long winding one and a short one lead to the same flag.",
+      "keywords": "explain analyze planner optimiser sequential scan nested loop hash join merge join n+1 orm offset keyset pagination work_mem statistics slow query"
+    },
+    {
+      "number": 7,
+      "title": "Transactions and Locks",
+      "summary": "Changes that count as one, and people who work at the same time.",
+      "file": "07-transactions-and-locks.html",
+      "picture": "A person holds a key next to a drawer with a padlock. Another waits beside an hourglass and a stool.",
+      "keywords": "acid isolation level read committed repeatable read serializable mvcc deadlock lost update write skew phantom for update skip locked job queue optimistic pessimistic"
+    },
+    {
+      "number": 8,
+      "title": "Storage and Recovery",
+      "summary": "Memory first, a log for safety, and backups you have tried.",
+      "file": "08-storage-and-recovery.html",
+      "picture": "A person writes on a long scroll at a desk with a small lamp. A round store stands on the left and a safe on the right.",
+      "keywords": "page buffer cache wal write-ahead log fsync checkpoint vacuum bloat repack lsm b-tree backup restore pitr point in time recovery rpo rto checksum"
+    },
+    {
+      "number": 9,
+      "title": "Copies, Shards and Caches",
+      "summary": "Three ways past one machine, and how each can be wrong.",
+      "file": "09-copies-shards-and-caches.html",
+      "picture": "A large round store feeds two smaller ones by arrows. Four people beside the small ones raise their hands.",
+      "keywords": "replica replication lag failover partition shard sharding cache redis cache-aside invalidation ttl connection pool pgbouncer cap pacelc read your writes split brain"
+    },
+    {
+      "number": 10,
+      "title": "Running One Safely",
+      "summary": "Small steps, short locks, little access and tested restores.",
+      "file": "10-running-one-safely.html",
+      "picture": "A person carries a box between an old shelf and a new one. A customer with a bag shops at the same time.",
+      "keywords": "migration expand contract lock_timeout least privilege sql injection row-level security rls encryption tls monitoring gdpr health data audit"
+    }
+  ]
+}

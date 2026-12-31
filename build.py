@@ -12,7 +12,7 @@ from datetime import date
 from html import escape
 from pathlib import Path
 
-import scenes
+import guides, scenes
 from trees import grow
 
 ROOT = Path(__file__).resolve().parent
@@ -26,7 +26,11 @@ def sub1(pattern, repl, text, what, flags=0, optional=False):
     return text
 
 
-def page(title, body, up, desc):
+FOOT = """  <p>A companion for rereading. The notes are paraphrased and sit beside the book, not in place of it.</p>
+  <p>Most were written from memory. One marked as checked has been compared with the book. Look at a copy before you quote any of them.</p>"""
+
+
+def page(title, body, up, desc, foot=FOOT):
     return f"""<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -41,8 +45,7 @@ def page(title, body, up, desc):
 {body}
 <div class="ta-floor"></div>
 <footer class="ta-foot">
-  <p>A companion for rereading. The notes are paraphrased and sit beside the book, not in place of it.</p>
-  <p>Most were written from memory. One marked as checked has been compared with the book. Look at a copy before you quote any of them.</p>
+{foot}
 </footer>
 <script src="{up}assets/site.js"></script>
 </body>
@@ -72,8 +75,33 @@ def shelf(books, up=""):
     return '<div class="row">' + "".join(f'<div class="slot">{s}</div>' for s in slots) + "</div>"
 
 
+def things(books, word="book"):
+    """How many books, and how many guides of our own, in words."""
+    own = sum(bool(b.get("guide")) for b in books)
+    return " and ".join(count(n, w) for n, w in ((len(books) - own, "book"), (own, "guide")) if n)
+
+
+def kind(b):
+    return "guide" if b.get("guide") else "book"
+
+
+def source(b, x):
+    """The note as a page: written as HTML for a book, as Markdown for a guide."""
+    if not b.get("guide"):
+        return (ROOT / "notes" / b["slug"] / x["file"]).read_text(encoding="utf-8")
+    f = ROOT / "notes" / b["slug"] / x["file"].replace(".html", ".md")
+    text = f.read_text(encoding="utf-8")
+    if not text.startswith(f"# {x['title']}\n"):
+        raise SystemExit(f"{f.name}: its title is not the one in book.json")
+    return guides.render(text, b["title"], x["number"], f.name)
+
+
 def count(n, word):
     return f"{n} {word}" + ("" if n == 1 else "s")
+
+
+GUIDE_FOOT = """  <p>A guide of our own, not notes on one book. An AI model wrote it in December 2026 from public documentation, which each chapter links to, and from general knowledge of the books named there.</p>
+  <p>The owner has not checked it yet. Products change, so look at the current documentation before you decide anything important.</p>"""
 
 
 SEARCH = """<form class="find" role="search" hidden>
@@ -86,12 +114,12 @@ def home(fields, books):
     """The front page: a grove with one tree for each field, a search over every note, and all the books below."""
     grove = "".join(f"""<div class="plot">
       <a class="grow" href="fields/{f['slug']}.html" tabindex="-1" aria-hidden="true">{grow(f['tree'], f['books'])}</a>
-      <div class="sign"><h2><a href="fields/{f['slug']}.html">{escape(f['name'])}</a></h2><p>{escape(f['line'])}</p><p>{count(len(f['books']), 'book')}, {count(sum(len(b['notes']) for b in f['books']), 'note')}.</p>
+      <div class="sign"><h2><a href="fields/{f['slug']}.html">{escape(f['name'])}</a></h2><p>{escape(f['line'])}</p><p>{things(f['books'])}, {count(sum(len(b['notes']) for b in f['books']), 'note')}.</p>
       <a class="first" href="books/{f['first']['slug']}.html">Start with <cite>{escape(f['first'].get('short', f['first']['title']))}</cite></a></div>
     </div>""" for f in fields)
     lists = "".join(f"""<div><h3><a href="fields/{f['slug']}.html">{escape(f['name'])}</a></h3><ul>""" + "".join(
         f'<li><a href="books/{b["slug"]}.html">{escape(b["title"])}</a><span>{escape(b["author"])}</span></li>' for b in f["books"]) + "</ul></div>" for f in fields)
-    idle = f"{count(len(books), 'book')} with {sum(len(b['notes']) for b in books)} short notes, and something to try in each one."
+    idle = f"{things(books)} with {sum(len(b['notes']) for b in books)} short notes, and something to try in each one."
     return page("Tele Academy", f"""<main>
 <section class="sky front">
   <div class="wrap">
@@ -107,7 +135,7 @@ def home(fields, books):
   </div>
 </section>
 <section class="shelf band" id="shelf"><div class="wrap">
-  <h2>All the books</h2>
+  <h2>All the books and guides</h2>
   {shelf(books)}
   <div class="under by-field">{lists}</div>
 </div></section>
@@ -117,12 +145,13 @@ def home(fields, books):
 def field_page(f, fields):
     """One field: its tree, large, with a window for each book, and the books below."""
     books = f["books"]
-    idle = f"{count(len(books), 'window')}, one for each book. Open one and look around."
+    one = "guide" if all(b.get("guide") for b in books) else "book"
+    idle = f"{count(len(books), 'window')}, one for each {one}. Open one and look around."
     about = "\n    ".join(
         f'<div><h3><a href="../books/{x["slug"]}.html">{escape(x["title"])}</a></h3><p>{escape(x["author"])}. {escape(x["edition"])}. '
         + (f'{len(x["chapters"])} {x.get("unit", "chapters")}, {"each" if len(x["notes"]) == len(x["chapters"]) else len(x["notes"])} with an interactive note.' if x["chapters"] else f'{len(x["notes"])} interactive notes, in order.')
         + '</p></div>' for x in books)
-    others = "".join(f'<a href="{o["slug"]}.html"><b>{escape(o["name"])}</b><span>{count(len(o["books"]), "book")}</span></a>' for o in fields if o is not f)
+    others = "".join(f'<a href="{o["slug"]}.html"><b>{escape(o["name"])}</b><span>{things(o["books"])}</span></a>' for o in fields if o is not f)
     return page(f"{f['name']} | Tele Academy", f"""<main>
 <section class="sky field">
   <div class="lake"></div>
@@ -134,7 +163,7 @@ def field_page(f, fields):
       <a class="ta-btn" href="../books/{f['first']['slug']}.html">Start with {escape(f['first'].get('short', f['first']['title']))}</a>
       <p class="lit" data-books="{idle}">{idle}</p>
     </div>
-    {grow(f['tree'], books, "../", f"The {f['name']} tree. Each window opens a book.")}
+    {grow(f['tree'], books, "../", f"The {f['name']} tree. Each window opens a {one}.")}
   </div>
 </section>
 <section class="shelf band" id="shelf"><div class="wrap">
@@ -156,7 +185,7 @@ def search_index(fields):
         for b in f["books"]:
             words = " ".join([b.get("subtitle", ""), b["details"].get("Subjects", ""), b.get("keywords", ""), b["cover"]["mark"], f["name"]])
             rows.append({"u": f"books/{b['slug']}.html", "t": b["title"], "s": b["author"], "k": words, "f": f["name"],
-                         "n": [[x["file"], x["title"], x["summary"], x["number"]] for x in b["notes"]], "d": f"notes/{b['slug']}/", "w": b.get("unit", "chapters")[:-1]})
+                         "n": [[x["file"], x["title"], x["summary"], x["number"]] + ([x["keywords"]] if x.get("keywords") else []) for x in b["notes"]], "d": f"notes/{b['slug']}/", "w": b.get("unit", "chapters")[:-1], **({"g": 1} if b.get("guide") else {})})
     return "window.teleIndex=" + json.dumps(rows, ensure_ascii=False, separators=(",", ":")) + ";\n"
 
 
@@ -197,7 +226,7 @@ def recap(b):
                    f'<p>{escape(p["point"])}</p><p class="use"><strong>Use it:</strong> {escape(p["use"])}</p>{more(p)}</div></li>\n' for p in r["points"])
     listed = f"  <ol>\n{rows}  </ol>\n".replace("  <ol>\n</ol>\n", "", 1)
     return '<a class="out" href="#summary">Read the summary</a>', f"""<section class="recap band{" long" if extra else ""}" id="summary"><div class="wrap">
-  <h2>The book in {time}</h2>
+  <h2>The {kind(b)} in {time}</h2>
   <p class="thread">{escape(r['thread'])}</p>
 {hint}{listed}  <p class="sure">In our own words. {sure}</p>
 </div></section>
@@ -239,7 +268,7 @@ def book_page(b):
     n, total = len(b["notes"]), len(titles)
     by_number = {x["number"]: x for x in b["notes"]}
     href = lambda x: f'../notes/{b["slug"]}/{x["file"]}'
-    link = f'<a class="out" href="{escape(b["link"]["url"])}">{escape(b["link"]["text"])}</a>'
+    link = f'<a class="out" href="{escape(b["link"]["url"])}">{escape(b["link"]["text"])}</a>' if b.get("link") else ""
     start = f'<a class="ta-btn" data-next="{b["slug"]}" href="{href(b["notes"][0])}">Start with {unit[:-1]} {b["notes"][0]["number"]}</a>' if n else ""
     facts = per_edition(b, lambda e: '<dl class="wrap">' + "".join(f"<div><dt>{escape(k)}</dt><dd>{escape(v)}</dd></div>" for k, v in e["details"].items()) + "</dl>")
     one, many, change = scenes.SCENES[b["scene"]][1:]
@@ -270,30 +299,31 @@ def book_page(b):
 </section>
 <section class="facts">{facts}</section>
 {summary}<section class="menu band ta-paper"><div class="wrap">
-  <h2>In the book</h2>
+  <h2>In the {kind(b)}</h2>
   <p>{total} {unit}, {'each with a note' if n == total else f'{n} with a note so far'}.{sure}</p>
   <ol>
 {rows}
   </ol>
 </div></section>
-</main>""", "../", f"The home screen of one book: a drawing with {total} {many}, each opening an interactive study note and changing once it is read, above the full list of {unit}."))
+</main>""", "../", f"The home screen of one book: a drawing with {total} {many}, each opening an interactive study note and changing once it is read, above the full list of {unit}.", GUIDE_FOOT if b.get("guide") else FOOT))
 
 
 def note_page(b, i):
     x = b["notes"][i]
-    src = (ROOT / "notes" / b["slug"] / x["file"]).read_text(encoding="utf-8")
+    src = source(b, x)
     where = x["file"]
     back = f"All {b.get('unit', 'chapters')}" if b["chapters"] else f"All {len(b['notes'])} notes"
-    # Hosting leftovers from the platform the notes were first written on.
-    src = sub1(r'<meta name="claude:search"[^>]*>\n', "", src, f"{where} search tag", optional=True)
-    src = sub1(r'<script type="module">const h=self\.claude\?\.hot.*?</script>\n?|  window\.claude\?\.hot\?\.snapshot\([^\n]*\n  window\.claude\?\.hot\?\.ready[^\n]*\n', "__HOT__", src, f"{where} hot script", re.S, optional=True)
-    src = src.replace("__HOT__", "" if "window.claude" not in (ROOT / "notes" / b["slug"] / x["file"]).read_text(encoding="utf-8") else "  start({});\n")
-    src = sub1(r'(<link rel="preconnect"[^>]*>\n){2}<link href="https://fonts\.googleapis[^>]*>\n', '<link rel="stylesheet" href="../../assets/theme.css">\n', src, f"{where} fonts")
-    # Swap the page's base style block for the shared one, keeping only its own variables (--e, --l and so on).
-    block = re.search(r"<style>.*?</style>", src, re.S)[0]
-    own = re.search(r"system-ui,sans-serif;?([^}]*)\}", block)[1].strip()
-    keep = f"<style>:root{{{own}}}</style>\n" if own else ""
-    src = src.replace(block, keep + '<link rel="stylesheet" href="../../assets/note.css">', 1)
+    if not b.get("guide"):
+        # Hosting leftovers from the platform the notes were first written on.
+        src = sub1(r'<meta name="claude:search"[^>]*>\n', "", src, f"{where} search tag", optional=True)
+        src = sub1(r'<script type="module">const h=self\.claude\?\.hot.*?</script>\n?|  window\.claude\?\.hot\?\.snapshot\([^\n]*\n  window\.claude\?\.hot\?\.ready[^\n]*\n', "__HOT__", src, f"{where} hot script", re.S, optional=True)
+        src = src.replace("__HOT__", "" if "window.claude" not in (ROOT / "notes" / b["slug"] / x["file"]).read_text(encoding="utf-8") else "  start({});\n")
+        src = sub1(r'(<link rel="preconnect"[^>]*>\n){2}<link href="https://fonts\.googleapis[^>]*>\n', '<link rel="stylesheet" href="../../assets/theme.css">\n', src, f"{where} fonts")
+        # Swap the page's base style block for the shared one, keeping only its own variables (--e, --l and so on).
+        block = re.search(r"<style>.*?</style>", src, re.S)[0]
+        own = re.search(r"system-ui,sans-serif;?([^}]*)\}", block)[1].strip()
+        keep = f"<style>:root{{{own}}}</style>\n" if own else ""
+        src = src.replace(block, keep + '<link rel="stylesheet" href="../../assets/note.css">', 1)
     src = sub1(r"<body>\n", f'<body>\n<nav class="ta-bar" aria-label="Site"><a href="../../index.html">Tele Academy</a><a href="../../books/{b["slug"]}.html">{back}</a><a href="../../index.html#q">Search</a></nav>\n', src, f"{where} body")
     if checked(x):
         src = sub1(r"</header>\n", f'  <p class="ta-checked">Checked against the book, {checked(x)}</p>\n</header>\n', src, f"{where} header")
@@ -311,13 +341,14 @@ def note_page(b, i):
         p = b["notes"][i + 1]
         turn += f'<a rel="next" href="{p["file"]}"><span>Next</span>{escape(p["title"])}</a>'
     else:
-        turn += f'<a href="../../books/{b["slug"]}.html"><span>{"That was the last one" if i else "Done for now"}</span>Back to the book</a>'
+        turn += f'<a href="../../books/{b["slug"]}.html"><span>{"That was the last one" if i else "Done for now"}</span>Back to the {kind(b)}</a>'
+    foot = f'<footer class="ta-foot">\n{GUIDE_FOOT}\n</footer>\n' if b.get("guide") else ""
     end = f"""<div class="ta-end">
   <div class="ta-stamp"><button class="ta-btn" id="ta-stamp" type="button" data-book="{b['slug']}" data-n="{x['number']}" data-change="{scenes.SCENES[b['scene']][3]}">Mark as read</button><p id="ta-stamped" aria-live="polite"></p></div>
   <nav class="ta-turn" aria-label="Notes">{turn}</nav>
 </div>
 <div class="ta-floor"></div>
-"""
+{foot}"""
     src = sub1(r"</main>\n", "</main>\n" + end, src, f"{where} main")
     # Small models inside the sections: theme/play.js draws them, and the book's own play.js says what they do.
     play = f'<script src="../../assets/play.js"></script>\n<script src="../../assets/play-{b["slug"]}.js"></script>\n' if 'class="play"' in src else ""

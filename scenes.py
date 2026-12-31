@@ -832,6 +832,140 @@ def umbrellas(n):
     return 560, 670, back, spots, ""
 
 
+def drawers(n):
+    """A card cabinet. A drawer you have read stands open, full of cards."""
+    back = circle(280, 300, 280, "#54806a") + ground(642, "#26402f", "#7fa68d")
+    rows = -(-n // 2)
+    back += rect(52, 40, 456, 606, WOOD2, 10) + rect(66, 54, 428, 578, WOOD, 6) + rect(40, 26, 480, 20, "#a9693f", 6)
+    back += rect(84, 646, 40, 18, WOOD) + rect(436, 646, 40, 18, WOOD)
+    spots, h = [], 566 / rows
+    for i in range(n):
+        r, c = divmod(i, 2)
+        x, y = 174 + c * 212, 60 + h * (r + .5)
+        front = lambda f, e, dy, w: rect(x - w / 2, y - h / 2 + 5 + dy, w, h - 10, f, 6) + rect(x - w / 2 + 8, y - h / 2 + 13 + dy, w - 16, h - 26, e, 3)
+        knob = lambda dy: rect(x + 34, y - 6 + dy, 42, 12, LAMP, 6)
+        tag = lambda dy: rect(x - 74, y - 17 + dy, 54, 34, "#fff4dc", 4)
+        off = front(WOOD2, "#7a4629", 0, 198) + knob(0) + tag(6)
+        cards = "".join(rect(x - 84 + k * 7, y - h / 2 - 14 + (k * 5) % 9, 128 - k * 2, 44, [CREAM, MINT, TAN, LAMP, ORANGE][k], 4) for k in range(5))
+        on = rect(x - 99, y - h / 2 + 5, 198, h - 10, "#2b140c", 6) + cards + front(ORANGE, "#eaa55a", 12, 208) + rect(x + 34, y + 6, 42, 12, CREAM, 6) + tag(6)
+        spots.append((x, y, 204, h - 6, off, on, x - 47, y + 8))
+        spots[-1] = spots[-1][:7] + (y + 14,)
+    return 560, 690, back, spots, ""
+
+
+def clouds(n):
+    """Clouds over a small town. On a cloud you have read stands a house with its lights on."""
+    if n != 8:
+        raise SystemExit("the sky has eight clouds")
+    back = circle(280, 300, 280, "#456699") + ground(636, "#1d2f4d", "#7393c4")
+    back += "".join(circle((i * 137) % 700 - 70, (i * 89) % 420 + 10, 2.5, LAMP) for i in range(26))
+    back += "".join(rect(20 + i * 66, 636 - h, 46, h, "#1d2f4d") + rect(32 + i * 66, 636 - h + 12, 9, 9, LAMP) for i, h in enumerate((44, 62, 38, 70, 48, 58, 40, 64)))
+    spots = []
+    for i in range(n):
+        r, c = divmod(i, 2)
+        x, y = (150 if r % 2 else 128) + c * 270, 104 + r * 134
+        puff = lambda f, e: path(f"M{x - 76} {y + 30}a26 26 0 0 1 4-51 38 38 0 0 1 68-19 34 34 0 0 1 60 15 28 28 0 0 1 16 55z", e) + path(f"M{x - 76} {y + 24}a24 24 0 0 1 6-44 36 36 0 0 1 64-18 32 32 0 0 1 58 14 26 26 0 0 1 18 48z", f)
+        wall = [CREAM, ORANGE, MINT, TAN][i % 4]
+        home = (rect(x - 26, y - 84, 52, 60, wall) + path(f"M{x - 36} {y - 82}L{x} {y - 114}L{x + 36} {y - 82}z", RED) + rect(x - 18, y - 74, 14, 14, LAMP, 2) + rect(x + 4, y - 74, 14, 14, LAMP, 2)
+                + rect(x - 6, y - 54, 12, 20, WOOD, 2) + rect(x + 14, y - 114, 8, 18, WOOD2))
+        tag = circle(x, y + 2, 16, "#fff4dc")
+        spots.append((x, y - 28, 184, 126, puff("#8fa6c9", "#6d86ae") + tag, f'<g transform="translate(0 15)">{home}</g>' + puff(CREAM, "#d7c39a") + tag, x, y + 10))
+    return 560, 690, back, spots, ""
+
+
+def houses(n):
+    """A drawing board. A house you have read is no longer a plan: it is built."""
+    if n != 10:
+        raise SystemExit("the plan has ten houses")
+    back = circle(280, 300, 280, "#8f4532")
+    back += rect(22, 18, 516, 640, WOOD, 10) + rect(36, 32, 488, 612, "#2f4a75", 4)
+    back += "".join(path(f"M36 {y}H524", s="#3d5b8b", w=1.5) for y in range(56, 640, 24)) + "".join(path(f"M{x} 32V644", s="#3d5b8b", w=1.5) for x in range(60, 520, 24))
+    spots, tall = [], (58, 84, 66, 92, 70, 60, 88, 64, 94, 72)
+    for i in range(n):
+        r, c = (0, i) if i < 3 else (1, i - 3) if i < 5 else (2, i - 5) if i < 8 else (3, i - 8)
+        count = (3, 2, 3, 2)[r]
+        x, y, h = 280 + (c - (count - 1) / 2) * 158, 180 + r * 148, tall[i]
+        roof = [f"M{x - 50} {y - h}L{x} {y - h - 34}L{x + 50} {y - h}z", f"M{x - 46} {y - h}V{y - h - 14}H{x + 46}V{y - h}z", f"M{x - 48} {y - h}Q{x} {y - h - 52} {x + 48} {y - h}z"][i % 3]
+        holes = [(a, b) for b in range(int(y - h + 12), int(y - 38), 24) for a in (-30, 14)]
+        line = "#cfe0f5"
+        off = (path(f"M{x - 40} {y}V{y - h}H{x + 40}V{y}z", s=line, w=2.5) + path(roof, s=line, w=2.5) + "".join(path(f"M{x + a} {b}h16v14h-16z", s=line, w=2) for a, b in holes)
+               + path(f"M{x - 56} {y}H{x + 56}", s=line, w=2.5) + circle(x, y - 17, 14, "#fff4dc"))
+        wall, top = [(CREAM, RED), (ORANGE, TEAL), (MINT, WOOD2), (TAN, LEAF)][i % 4]
+        on = (rect(x - 40, y - h, 80, h, wall) + path(roof, top) + "".join(rect(x + a, b, 16, 14, LAMP, 2) + path(f"M{x + a + 8} {b}v14", s=WOOD, w=2) for a, b in holes)
+              + rect(x - 60, y, 120, 7, LEAF, 3) + circle(x, y - 17, 14, "#fff4dc"))
+        spots.append((x, y - 50, 132, 144, off, on, x, y - 9))
+    return 560, 680, back, spots, ""
+
+
+def quilt(n):
+    """A quilt on a line. A patch you have read gets its pattern."""
+    if n != 9:
+        raise SystemExit("the quilt has nine patches")
+    back = circle(280, 310, 280, "#8a3d6b") + path("M-1600 44Q280 78 2160 44", s="#e0a9c6", w=5) + ground(640, "#481735", "#b06a93")
+    back += rect(44, 62, 472, 536, TAN, 8) + rect(52, 70, 456, 520, "#b06a93", 4)
+    back += "".join(rect(x, 44, 12, 34, WOOD2, 3) for x in (90, 274, 458))
+    s, spots = 142, []
+    sew = [lambda x, y: "".join(path(f"M{x} {y}L{x + a * 62} {y + b * 62}L{x + c * 62} {y + d * 62}z", f) for a, b, c, d, f in ((-1, -1, 0, -1, RED), (1, -1, 1, 0, TEAL), (1, 1, 0, 1, RED), (-1, 1, -1, 0, TEAL))),
+           lambda x, y: "".join(rect(x - 62 + 31 * i, y - 62 + 31 * j, 31, 31, TEAL) for i in range(4) for j in range(4) if (i + j) % 2),
+           lambda x, y: "".join(circle(x, y, r, f) for r, f in ((58, RED), (44, CREAM), (32, ORANGE))),
+           lambda x, y: path(f"M{x} {y - 60}L{x + 60} {y}L{x} {y + 60}L{x - 60} {y}z", LEAF) + path(f"M{x} {y - 38}L{x + 38} {y}L{x} {y + 38}L{x - 38} {y}z", LAMP),
+           lambda x, y: "".join(path(f"M{x} {y}L{x - 17} {y - 26}L{x} {y - 60}L{x + 17} {y - 26}z", RED if a % 90 else TEAL).replace("<path", f'<path transform="rotate({a} {x} {y})"') for a in range(0, 360, 45)),
+           lambda x, y: "".join(path(f"M{x - 62} {y - 44 + 30 * k}l31-14 31 14 31-14 31 14", s=[RED, ORANGE, TEAL, LEAF][k], w=9) for k in range(4)),
+           lambda x, y: "".join(circle(x + a, y + b, 22, f) for a, b, f in ((-34, -34, ORANGE), (34, -34, TEAL), (-34, 34, TEAL), (34, 34, ORANGE))),
+           lambda x, y: "".join(rect(x - r, y - r, 2 * r, 2 * r, f) for r, f in ((58, TEAL), (46, CREAM), (34, RED), (24, CREAM))),
+           lambda x, y: "".join(circle(x, y - 34, 19, RED).replace("<circle", f'<circle transform="rotate({a} {x} {y})"') for a in range(0, 360, 60))]
+    for i in range(n):
+        r, c = divmod(i, 3)
+        x, y = 280 + (c - 1) * 148, 162 + r * 168
+        patch = lambda f, e: rect(x - s / 2, y - 80, s, 160, f, 3) + f'<rect x="{x - s / 2 + 5:g}" y="{y - 75}" width="{s - 10}" height="150" rx="2" fill="none" stroke="{e}" stroke-width="2" stroke-dasharray="7 6"/>'
+        tag = circle(x, y, 16, "#fff4dc")
+        spots.append((x, y, s, 160, patch("#7f3b63", "#b06a93") + tag, patch(CREAM, ORANGE) + sew[i](x, y) + tag, x, y + 8))
+    return 560, 690, back, spots, ""
+
+
+def gauges(n):
+    """The dials of a coffee machine. A dial you have read has its needle in the green."""
+    if n != 8:
+        raise SystemExit("the machine has eight dials")
+    from math import cos, sin, pi
+    back = circle(280, 300, 280, "#94691d") + ground(646, "#4d3406", "#b8903f")
+    back += rect(60, 40, 440, 606, RED, 26) + rect(60, 40, 440, 34, "#d0514c", 17) + rect(84, 600, 392, 18, "#7a1c1a", 6) + rect(44, 646, 60, 16, DARK, 4) + rect(456, 646, 60, 16, DARK, 4)
+    back += path("M200 40V8h160v32", s="#a9693f", w=9) + "".join(circle(x, 12, 6, LAMP) for x in (236, 280, 324))
+    at = lambda x, y, r, a: f"{x + r * cos(a * pi / 180):.1f} {y - r * sin(a * pi / 180):.1f}"
+    spots = []
+    for i in range(n):
+        r, c = divmod(i, 2)
+        x, y = 172 + c * 216, 142 + r * 126
+        arc = lambda a, b, f: path(f"M{at(x, y, 40, a)}A40 40 0 0 1 {at(x, y, 40, b)}", s=f, w=9)
+        def dial(face, rim, a, lit):
+            return (circle(x, y, 60, rim) + circle(x, y, 53, face) + arc(200, 130, "#b32d2a" if lit else "#a98a63") + arc(118, 62, ORANGE if lit else "#a98a63") + arc(50, -20, LEAF if lit else "#a98a63")
+                    + path(f"M{x} {y}L{at(x, y, 36, a)}", s=DARK, w=6) + circle(x, y, 6, DARK) + circle(x, y + 27, 14, "#fff4dc"))
+        spots.append((x, y, 124, 122, dial("#d8bd8b", "#8a5230", 200, False), circle(x, y, 68, LAMP) + dial(CREAM, "#e9c06a", 14 + i % 3 * 6, True), x, y + 35))
+    return 560, 690, back, spots, ""
+
+
+def keys(n):
+    """An old typewriter. A key you have read has printed its word on the page."""
+    if n != 8:
+        raise SystemExit("the typewriter has eight keys")
+    back = circle(280, 300, 280, "#63568f") + ground(650, "#2f2849", "#8d80b8")
+    back += rect(112, 6, 336, 252, "#fff4dc", 4) + rect(66, 246, 428, 34, DARK, 17) + circle(58, 263, 20, WOOD2) + circle(502, 263, 20, WOOD2)
+    back += path("M92 280H468L520 650H40z", TEAL) + path("M92 280H468L472 306H88z", "#2f7f7c") + rect(180, 604, 200, 24, CREAM, 12)
+    spots = []
+    words = (92, 120, 74, 104, 112, 82, 126, 96)
+    for i in range(n):
+        r, c = divmod(i, 4)
+        x, y = 280 + (c - 1.5) * (98 + r * 8), 372 + r * 130
+        px, py = 140 + (i % 2) * 150, 40 + (i // 2) * 54
+        key = lambda rim, face, d: circle(x, y + 8, 42, "#123f40") + circle(x, y + d, 42, rim) + circle(x, y + d, 34, face)
+        ink = [RED, TEAL, LEAF, ORANGE, "#4a3f6e", WOOD2, TEAL, RED][i]
+        word = rect(px, py, words[i], 14, ink, 7) + rect(px, py + 23, words[i] * .62, 8, TAN, 4)
+        spots.append((x, y, 92, 104, key("#7d9c98", "#456f6c", 0), key(LAMP, "#fff4dc", 6) + word, x, y + 11, DARK))
+    # Numbers on unread keys sit on a dark face, so give each one a light plate.
+    spots = [(*s[:4], s[4] + circle(s[0], s[1], 20, "#fff4dc"), *s[5:]) for s in spots]
+    return 560, 690, back, spots, ""
+
+
 # name: (drawing, what one object is called, what several are called, what happens to it)
 SCENES = {
     "stairs": (stairs, "step", "steps", "someone joins you on its step"),
@@ -869,6 +1003,12 @@ SCENES = {
     "windmills": (windmills, "windmill", "windmills", "its windmill catches the wind"),
     "posters": (posters, "poster", "posters", "its poster lights up"),
     "phones": (phones, "telephone", "telephones", "its telephone rings"),
+    "drawers": (drawers, "drawer", "drawers", "its drawer opens"),
+    "clouds": (clouds, "cloud", "clouds", "its cloud gets a house"),
+    "houses": (houses, "house", "houses", "its house is built"),
+    "quilt": (quilt, "patch", "patches", "its patch gets a pattern"),
+    "gauges": (gauges, "dial", "dials", "its needle moves into the green"),
+    "keys": (keys, "key", "keys", "its key prints a word"),
     "umbrellas": (umbrellas, "umbrella", "umbrellas", "its umbrella opens"),
 }
 
